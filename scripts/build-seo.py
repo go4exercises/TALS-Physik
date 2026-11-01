@@ -421,6 +421,12 @@ SEITEN = {
    titel='Schiefe Ebene – Kräfte, Reibung und Energie',
    beschreibung='Block auf der schiefen Ebene simulieren: Haften oder Rutschen, Gewichtskraft zerlegen, Normal- und Reibungskraft, Bremsweg und Energien mit Reibung verfolgen.',
    themen=['Schiefe Ebene', 'Hangabtriebskraft', 'Normalkraft', 'Haftreibung', 'Gleitreibung', 'Freischneiden', 'Energieerhaltung']),
+ 'simulationen/virtuelles-elektrolabor.html': dict(
+   ort='Simulationen · Virtuelles Elektrolabor',
+   typ='article', lrt='Simulation',
+   titel='Virtuelles Elektrolabor',
+   beschreibung='Messübung im virtuellen Elektrolabor: Widerstände, Spannungen und Kennlinien an Laborposten messen, Reihen-, Parallel- und gemischte Schaltungen auswerten.',
+   themen=['Messen', 'Ohmmeter', 'Voltmeter', 'Netzgerät', 'Reihenschaltung', 'Parallelschaltung', 'Kennlinie', 'Spannungsteiler']),
  'simulationen/sonnenfinsternis-12-08-2026.html': dict(
    ort='Simulationen · Sonnenfinsternis vom 12. August 2026',
    typ='article', lrt='Simulation',

@@ -24,3 +24,17 @@ Ordner gearbeitet wird. Die Regeln der Wurzel-`CLAUDE.md` gelten weiter; bei Wid
   \(E_\text{mech}+E_\text{diss}=E_0\), Reibungsarbeit). Verweise: 4.2 `#schiefe-ebene`, 4.3 `#erhaltung`; kein Leitprogramm.
   **Bekannt, nicht geändert:** Das Symbol \(F_\mathrm{H}\) steht hier für die Haftreibung (Phase «Haften»), in 4.2 für die
   Hangabtriebskraft; die Höhenmarke «h = … m» wird abgeschnitten, sobald die Kamera der Bewegung folgt.
+- `simulationen/virtuelles-elektrolabor.html` — Virtuelles Elektrolabor (6.2, seit 01.11.2026): Messübung an Laborposten
+  (Ohmmeter, Voltmeter, Netzgerät; Einzel-, Reihen-, Parallel- und gemischte Schaltungen, Spannungsteiler, Kennlinien,
+  Arbeitsblatt mit Protokoll). **Bewusste Ausnahme vom Simulationsrahmen**, nach dem Vorbild des Parabeltrainers in Mathe
+  (`werkzeuge/parabeltrainer.html`): extern gebaut und auf Wunsch des Auftraggebers fast unverändert übernommen, mit eigenem
+  `<style>` (samt Dunkelmodus), ohne `nav.js` und `style.css`. Er **öffnet in einem neuen Fenster**: Kachel in
+  `simulationen.html` (unter `lg6`) und Baustein in 6.2 `#messen` mit `target="_blank"`. Angepasst nur der Rahmen:
+  HTML-Gerüst (Kopf aus dem Export aufgelöst, `<title>` und Stile in den `<head>`), `../schriften.css` statt Google Fonts
+  (Saira Condensed und IBM Plex Sans → Source Sans 3, IBM Plex Mono → JetBrains Mono), SEO- und FUSS-Marken samt
+  `.site-footer`-Regel im `<style>`. Speichert Bauteilsatz und Eingaben (auch einen Namen) unter `velab-messuebung-v1` im
+  `localStorage` — in `rechtliches.html` genannt. Der Pre-Flight zählt IDs nur ausserhalb von `<script>`, weil die Seite
+  ihr Markup aus JS-Vorlagen baut. Kein Selbsttest. **Bekannt, nicht geändert (Inhalt):** Auf Posten 1a tragen die
+  Bausteinzeile «3 kΩ» und die Serienzeile «R3 = 1 kΩ + 220 kΩ» dieselben Feld-IDs (`1a.R3.p`, `1a.R3.m`) und teilen sich
+  darum Eingabe und Speicher; «Serieschaltung» statt «Reihenschaltung»; Hinweis «Strom ★ an Posten 5», einen Posten 5
+  gibt es nicht.

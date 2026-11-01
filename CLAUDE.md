@@ -38,10 +38,11 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
   Anleitung: `HOWTO-simulationen.md`, `HOWTO-werkzeuge.md`; der Pre-Flight prüft die
   Verknüpfung (`check_sim_wz`). Umgezogene Adressen leitet `404.html` weiter
   (Tabelle `WEITERLEITUNGEN`) — keine Hilfsseiten an der alten Stelle.
-- `simulationen/bungee-sprung.html` und `simulationen/schiefe-ebene.html` — Simulationen Bungee-Jumping und Schiefe Ebene (Fassungen des Auftraggebers, Texte wörtlich). Details: `simulationen/CLAUDE.md`.
+- `simulationen/bungee-sprung.html` und `simulationen/schiefe-ebene.html` — Simulationen Bungee-Jumping und Schiefe Ebene (Fassungen des Auftraggebers, Texte wörtlich). `simulationen/virtuelles-elektrolabor.html` — extern gebaut, fast unverändert, eigenes Aussehen ohne Menü, öffnet in neuem Fenster. Details: `simulationen/CLAUDE.md`.
 - `werkzeuge/` — sechs Trainer (Einheitentrainer, Freischneiden, Bewegungsdiagramme, Fall und Wurf, Formeln umstellen,
-  Schaltungen zusammenfassen), je mit Selbsttest `scripts/verify_*.js` im Pre-Flight. **Der Einheitentrainer ist der einzige
-  Ort im Repo mit `localStorage`** (Key `tals-physik-p0-4-lernstand-v1`, steht in `rechtliches.html`). Details je Trainer:
+  Schaltungen zusammenfassen), je mit Selbsttest `scripts/verify_*.js` im Pre-Flight. **`localStorage` nutzen nur der
+  Einheitentrainer** (Key `tals-physik-p0-4-lernstand-v1`) **und das Virtuelle Elektrolabor** (Key `velab-messuebung-v1`);
+  beide stehen in `rechtliches.html`. Details je Trainer:
   `werkzeuge/CLAUDE.md`.
 - `themen/` — 10 Themenseiten: `p4-1`…`p4-5` (Mechanik), `p5-1`…`p5-3` (Thermo),
   `p6-1`,`p6-2` (Wellen/Elektrizität). Alle inhaltlich fertig und auditiert.

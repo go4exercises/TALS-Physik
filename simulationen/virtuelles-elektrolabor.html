@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Virtuelles Elektrolabor</title>
+<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<meta name="description" content="Messübung im virtuellen Elektrolabor: Widerstände, Spannungen und Kennlinien an Laborposten messen, Reihen-, Parallel- und gemischte Schaltungen auswerten.">
+<meta name="author" content="Raphael Arnold Kohler">
+<link rel="canonical" href="https://physik.begreifbar.ch/simulationen/virtuelles-elektrolabor.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Physik begreifbar">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Virtuelles Elektrolabor">
+<meta property="og:description" content="Messübung im virtuellen Elektrolabor: Widerstände, Spannungen und Kennlinien an Laborposten messen, Reihen-, Parallel- und gemischte Schaltungen auswerten.">
+<meta property="og:url" content="https://physik.begreifbar.ch/simulationen/virtuelles-elektrolabor.html">
+<meta property="og:image" content="https://physik.begreifbar.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://physik.begreifbar.ch/simulationen/virtuelles-elektrolabor.html#inhalt",
+   "url": "https://physik.begreifbar.ch/simulationen/virtuelles-elektrolabor.html",
+   "name": "Virtuelles Elektrolabor",
+   "description": "Messübung im virtuellen Elektrolabor: Widerstände, Spannungen und Kennlinien an Laborposten messen, Reihen-, Parallel- und gemischte Schaltungen auswerten.",
+   "inLanguage": "de-CH",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+   "creator": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "dateModified": "2026-08-01",
+   "isPartOf": {
+    "@id": "https://physik.begreifbar.ch/#website"
+   },
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "name": "Messen"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Ohmmeter"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Voltmeter"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Netzgerät"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Reihenschaltung"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Parallelschaltung"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Kennlinie"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Spannungsteiler"
+    }
+   ],
+   "keywords": "Messen, Ohmmeter, Voltmeter, Netzgerät, Reihenschaltung, Parallelschaltung, Kennlinie, Spannungsteiler",
+   "learningResourceType": "Simulation",
+   "educationalLevel": "Sekundarstufe II — Berufsmaturität (Schweiz)",
+   "typicalAgeRange": "16-20",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "interactivityType": "active"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://physik.begreifbar.ch/#website",
+   "url": "https://physik.begreifbar.ch/",
+   "name": "Physik begreifbar"
+  }
+ ]
+}
+</script>
+<!-- SEO:ENDE -->
+<link rel="stylesheet" href="../schriften.css">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+/* Layout: Laborbank links (Schaltung + Geräte), Arbeitsblatt rechts; auf dem Handy untereinander. */
+:root{
+  --bench:#e9ece8; --panel:#f8f9f6; --ink:#1c2427; --muted:#5b6669; --line:#c7cec9; --soft:#dfe4df;
+  --brick:#c3282d; --brick-ink:#ffffff; --prep:#fff2c2; --prep-line:#e7cf7a; --meas:#dcefd8; --meas-line:#9fcb98;
+  --ok:#1f7a3a; --bad:#b3261e; --warn:#a15c00; --wire:#26302f; --node:#26302f;
+  --meter:#ef8a26; --meter-dark:#2f3a4a; --lcd:#b7c2ad; --lcd-ink:#1a2116; --lcd-off:#a6b19d;
+  --psu:#e6e8e4; --psu-lcd:#2546e6; --psu-seg:#f2f5ff; --psu-off:#3a5af0;
+  --flow:#d8701a; --focus:#1f5fd1; --bridge:#2f8f5b; --alarm:#fde3e1;
+  --f-disp:"Source Sans 3","Arial Narrow",sans-serif; --f-body:"Source Sans 3",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bench:#141a1b; --panel:#1d2426; --ink:#e3e8e5; --muted:#9aa7a8; --line:#344145; --soft:#263033;
+  --brick:#e0524c; --brick-ink:#1a0a0a; --prep:#3d3412; --prep-line:#7c6a28; --meas:#1d3523; --meas-line:#3f7048;
+  --ok:#6fd08b; --bad:#ff8a80; --warn:#f0b35a; --wire:#cfd8d5; --node:#cfd8d5;
+  --psu:#2a3133; --lcd:#9fae96; --flow:#f09440; --focus:#7aa7ff; --bridge:#5fcf8f; --alarm:#4a1f1c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bench:#141a1b; --panel:#1d2426; --ink:#e3e8e5; --muted:#9aa7a8; --line:#344145; --soft:#263033;
+  --brick:#e0524c; --brick-ink:#1a0a0a; --prep:#3d3412; --prep-line:#7c6a28; --meas:#1d3523; --meas-line:#3f7048;
+  --ok:#6fd08b; --bad:#ff8a80; --warn:#f0b35a; --wire:#cfd8d5; --node:#cfd8d5;
+  --psu:#2a3133; --lcd:#9fae96; --flow:#f09440; --focus:#7aa7ff; --bridge:#5fcf8f; --alarm:#4a1f1c; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bench);color:var(--ink);font:14px/1.45 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bench)}
+h1,h2,h3{font-family:var(--f-disp);font-weight:700;letter-spacing:.01em;text-wrap:balance;margin:0}
+h1{font-size:22px;line-height:1.1}
+h2{font-size:20px;line-height:1.15}
+h3{font-size:18px;line-height:1.2;margin-top:4px}
+p{margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+small,.small{font-size:13px}
+
+/* Kopf */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bench);padding-top:8px;padding-bottom:6px;border-bottom:1px solid var(--line);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px))) 0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.brandrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;justify-content:space-between}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand .tag{font-family:var(--f-disp);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;background:var(--brick);color:var(--brick-ink);padding:1px 7px;border-radius:3px}
+.setinfo{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.setinfo button{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:2px 8px;cursor:pointer}
+nav.tabs{display:flex;gap:5px;overflow-x:auto;padding:6px 0 2px;scrollbar-width:thin}
+nav.tabs a{flex:none;text-decoration:none;color:var(--ink);font-family:var(--f-disp);font-weight:600;font-size:14px;letter-spacing:.02em;padding:2px 9px 2px;border:1px solid var(--line);border-radius:6px;background:var(--panel);white-space:nowrap}
+nav.tabs a[aria-current="page"]{background:var(--ink);color:var(--bench);border-color:var(--ink)}
+nav.tabs a .pn{color:var(--brick);margin-right:4px}
+nav.tabs a[aria-current="page"] .pn{color:var(--bench);opacity:.75}
+
+main{max-width:1500px;margin:0 auto;padding-top:10px}
+.viewhead{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;margin-bottom:8px}
+.viewhead .sub{color:var(--muted);font-style:italic;font-size:13px}
+.layout{display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr);gap:14px;align-items:start}
+@media (max-width:1060px){.layout{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.bench{display:grid;gap:8px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 86px);max-height:calc(100vh - 96px);overflow:auto;scrollbar-width:thin;padding-right:2px}
+@media (max-width:1060px){.bench{position:static;max-height:none;overflow:visible}}
+.bench .card{padding:10px}
+
+/* Schaltung */
+.variants{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:4px}
+.chip{border:1px solid var(--line);background:var(--bench);border-radius:999px;padding:2px 10px;cursor:pointer;font-size:12.5px}
+.chip[aria-pressed="true"]{background:var(--brick);border-color:var(--brick);color:var(--brick-ink)}
+.circwrap{overflow-x:auto}
+svg.circ{width:100%;min-width:400px;max-height:240px;height:auto;display:block;touch-action:manipulation;margin:0 auto}
+svg.circ .w{fill:none;stroke:var(--wire);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+svg.circ .flow{fill:none;stroke:var(--flow);stroke-width:3.2;stroke-dasharray:3 15;stroke-linecap:round;opacity:0}
+svg.circ .comp{fill:var(--panel);stroke:var(--wire);stroke-width:2.2}
+svg.circ .lbl{fill:var(--ink);font:13px var(--f-body)}
+svg.circ .lbl.s{font-size:12px;fill:var(--muted)}
+svg.circ .dot{fill:var(--node)}
+svg.circ .node{cursor:pointer}
+svg.circ .node .hit{fill:transparent}
+svg.circ .node .ring{fill:var(--panel);stroke:var(--node);stroke-width:2}
+svg.circ .bridge{cursor:pointer}
+svg.circ .brl{stroke:var(--bridge);stroke-width:4;stroke-linecap:round}
+svg.circ .brl.gap{stroke:var(--line);stroke-width:1.5;stroke-dasharray:2 3}
+svg.circ .bridge:hover .brl,svg.circ .bridge:focus-visible .brl{stroke:var(--focus)}
+svg.circ .node:focus-visible .ring,svg.circ g:focus{outline:none}
+svg.circ .node:hover .ring{stroke:var(--focus);stroke-width:3}
+svg.circ .probe{pointer-events:none}
+svg.circ .lampx{stroke:var(--wire);stroke-width:2.2}
+svg.circ .lamp{cursor:pointer}
+svg.circ .out .comp,svg.circ .out .lampx{opacity:.3}
+svg.circ .plus{fill:var(--brick);font:bold 15px var(--f-body)}
+.legend{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:11.5px;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.toolrow{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:4px}
+.btn{border:1px solid var(--line);background:var(--bench);border-radius:7px;padding:3px 9px;cursor:pointer;font-size:13px}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--bench);border-color:var(--ink)}
+.btn[aria-pressed="true"]{background:var(--brick);color:var(--brick-ink);border-color:var(--brick)}
+.probebtn[data-c="red"][aria-pressed="true"]{background:#c3282d;color:#fff;border-color:#c3282d}
+.probebtn[data-c="black"][aria-pressed="true"]{background:#2e9e4f;color:#fff;border-color:#2e9e4f}
+.msg{border-radius:8px;padding:5px 9px;font-size:12.5px;line-height:1.35;border:1px solid var(--line);background:var(--bench)}
+.msg.warn{border-color:var(--warn);color:var(--warn)}
+.msg.bad{border-color:var(--bad);color:var(--bad)}
+.msg.alarm{border:2px solid var(--bad);background:var(--alarm);color:var(--ink);font-weight:500;animation:alarmblink 1.1s ease-in-out 3}
+@keyframes alarmblink{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 4px rgba(179,38,30,.35)}}
+.dmm.pop{animation:fusepop .9s ease-out 1}
+@keyframes fusepop{0%{filter:brightness(1)}8%{filter:brightness(2.2)}14%{filter:brightness(.7)}22%{filter:brightness(1.6)}40%{filter:brightness(1)}100%{filter:brightness(1)}}
+.dmm.blown .lcd{background:#9aa591}
+.dmm.blown .fuse{animation:fuseblink 1.2s ease-in-out infinite;font-size:13px;color:#b3261e}
+@keyframes fuseblink{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.msg.alarm,.dmm.pop,.dmm.blown .fuse{animation:none}}
+.msg.info{color:var(--muted)}
+.thermo{display:flex;align-items:center;gap:10px;font-size:14px}
+.thermo .bar{flex:1;height:8px;background:var(--soft);border-radius:4px;overflow:hidden;max-width:180px}
+.thermo .bar span{display:block;height:100%;background:linear-gradient(90deg,#3b7dd8,#e0524c);width:0}
+.slider{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.slider input[type=range]{flex:1;min-width:160px;accent-color:var(--brick)}
+
+/* Geräte */
+.instruments{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px}
+.instruments.nopsu{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr)}
+@media (max-width:640px){.instruments{grid-template-columns:minmax(0,1fr)}}
+.psu{background:var(--psu);border:1px solid var(--line);border-radius:10px;padding:9px;display:grid;gap:6px;align-content:start}
+.devhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.devhead b{font-family:var(--f-disp);font-size:15px;letter-spacing:.03em}
+.devhead span{font-size:11px;color:var(--muted)}
+.lcd{border-radius:6px;padding:6px 8px;display:grid;gap:1px;position:relative}
+.psu .lcd{background:var(--psu-lcd);box-shadow:inset 0 0 0 2px #1b33a8}
+.psu .lcd.dark{background:#1a2a7a}
+.lcd .row{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.lcd .unit{font:600 15px var(--f-body);width:18px;color:var(--psu-seg);opacity:.95}
+.psu .ann{position:absolute;left:10px;font:600 11px var(--f-body);letter-spacing:.06em;color:var(--psu-seg)}
+.psu .ann.cc{top:8px;opacity:.15}.psu .ann.cc.on{opacity:1;color:#ffe066}
+.psu .ann.off{bottom:6px;opacity:0}.psu .ann.off.on{opacity:.9}
+.seg{height:34px;width:auto}
+.seg.big{height:34px}
+.ctrl{display:grid;grid-template-columns:1fr;gap:2px;font-size:12px}
+.ctrl label{margin-top:2px;color:var(--muted)}
+.stepper{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.stepper button{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:1px 6px;cursor:pointer;font:500 12px var(--f-mono)}
+.stepper input{width:66px;border:1px solid var(--line);border-radius:6px;padding:1px 5px;background:var(--panel);font:500 13px var(--f-mono);text-align:right}
+.onoff{display:flex;align-items:center;gap:10px}
+.onoff button{border:1px solid var(--line);border-radius:6px;padding:2px 12px;cursor:pointer;background:var(--panel);font-weight:600;font-size:13px}
+.onoff button[aria-pressed="true"]{background:#3d6bff;color:#fff;border-color:#3d6bff;box-shadow:0 0 10px #6f8dff}
+.dmm{background:var(--meter);border-radius:12px;padding:8px;display:grid;gap:6px;color:#1a1a1a;border:3px solid var(--meter-dark);grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"head head" "lcd dial" "sock dial" "btns dial"}
+.dmm .devhead{grid-area:head}.dmm .lcd{grid-area:lcd;align-self:start}.dmm .dial{grid-area:dial}.dmm .sockets{grid-area:sock;align-self:end}.dmm .dmmbtns{grid-area:btns}
+@media (max-width:640px){.dmm{grid-template-columns:1fr;grid-template-areas:"head" "lcd" "dial" "sock" "btns"}}
+.dmm .devhead b{color:#1a1a1a}.dmm .devhead span{color:#3a2a10}
+.dmm .lcd{background:var(--lcd);box-shadow:inset 0 0 0 3px #4b5540}
+.dmm .lcd .unit{color:var(--lcd-ink);width:auto;min-width:26px;font-size:14px}
+.dmm .ann{position:absolute;left:10px;top:6px;font:600 11px var(--f-body);color:var(--lcd-ink)}
+.dmm .fuse{position:absolute;left:10px;bottom:6px;font:600 11px var(--f-body);color:#7a0d0d}
+.dial{display:flex;justify-content:center}
+.dial svg{width:190px;max-width:100%;height:auto}
+.dial .pos{cursor:pointer}
+.dial .pos text{font:600 11.5px var(--f-body);fill:#1a1a1a;text-anchor:middle;dominant-baseline:central}
+.dial .pos circle{fill:transparent}
+.dial .pos.sel text{fill:#fff}
+.dial .pos.sel circle{fill:#1a1a1a}
+.dial .grp{font:700 13px var(--f-disp);fill:#1a1a1a;text-anchor:middle}
+.sockets{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;text-align:center;font:600 10.5px var(--f-body)}
+.sock{display:grid;justify-items:center;gap:3px;cursor:pointer;background:none;border:0;padding:2px;color:#1a1a1a;font:600 10.5px var(--f-body)}
+.sock .hole{width:22px;height:22px;border-radius:50%;background:#20262e;border:3px solid #9a9a9a;display:grid;place-items:center;position:relative}
+.sock .hole i{width:13px;height:13px;border-radius:3px}
+.sock.red .hole i{background:#d22a2a}.sock.black .hole i{background:#3ab54a}
+.sock .hole i::after{content:"";position:absolute;left:50%;top:100%;width:6px;height:30px;margin-left:-3px;border-radius:0 0 3px 3px;background:inherit;opacity:.95}
+.sock.red .hole i::after,.sock.black .hole i::after{box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.sockets{padding-bottom:26px}
+.sock .lbl2{font:600 10.5px var(--f-body)}
+.dmmbtns{display:flex;gap:6px;flex-wrap:wrap}
+.dmmbtns .btn{background:#fff3e2;border-color:#7a4b14;color:#1a1a1a}
+.target{font-size:11.5px;color:#3a2a10}
+
+/* Arbeitsblatt */
+.sheet{display:grid;gap:10px}
+.sheet section{display:grid;gap:8px}
+.sheet .goal{font-size:13.5px}
+.sheet ol,.sheet ul{margin:0;padding-left:18px;font-size:13px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:3px 5px;text-align:left;vertical-align:middle}
+table.c5 .f input{width:52px}table.c5 td.lab{min-width:0;max-width:130px;font-size:12.5px}table.c5 select.s{max-width:92px;font-size:12px}table.c5 .f .u{display:none}table.c5 th,table.c5 td{padding:3px 4px}table.c5 .f .mk{width:12px}
+th{font:600 11.5px var(--f-body);color:var(--muted);background:var(--soft);white-space:nowrap}
+th.p,td.p{background:var(--prep)}th.p{color:var(--ink);border-bottom-color:var(--prep-line)}
+th.m,td.m{background:var(--meas)}th.m{color:var(--ink);border-bottom-color:var(--meas-line)}
+tr:last-child td{border-bottom:0}
+td.lab{min-width:120px}
+.f{display:flex;align-items:center;gap:4px}
+.f input{width:74px;border:1px solid var(--line);border-radius:5px;padding:2px 5px;background:var(--panel);font:500 13px var(--f-mono);text-align:right}
+.f input.wide{width:120px}
+.f .u{font-size:13px;color:var(--muted);white-space:nowrap}
+.f .mk{width:16px;font-weight:700;font-size:14px}
+.f .mk.ok{color:var(--ok)}.f .mk.bad{color:var(--bad)}.f .mk.warn{color:var(--warn)}
+.f .mk[title]:not([title=""]){cursor:help}
+.hints{font-size:13px;color:var(--muted);display:grid;gap:2px}
+.hints b{color:var(--bad);font-weight:600}
+td.m .f input.armed,.calc input.armed{outline:2px solid var(--focus);outline-offset:1px}
+select.s{border:1px solid var(--line);border-radius:5px;padding:2px 4px;background:var(--panel);max-width:100%}
+.dev{font-family:var(--f-mono);font-size:13.5px;white-space:nowrap}
+textarea{width:100%;min-height:48px;border:1px solid var(--line);border-radius:7px;padding:5px 8px;background:var(--panel);resize:vertical;font-size:13.5px}
+.model{border-left:3px solid var(--ok);padding:6px 10px;background:var(--bench);font-size:14px;border-radius:0 6px 6px 0}
+.hint{font-size:13px;color:var(--warn)}
+.calc{display:grid;gap:4px}
+.calc .line{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.sentence{line-height:2}
+.sentence select{margin:0 3px}
+.sentence .f{display:inline-flex;vertical-align:middle}
+.checkrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.score{font-size:13.5px;color:var(--muted)}
+.plot svg{width:100%;height:auto;display:block}
+.plot .ax{stroke:var(--ink);stroke-width:1.2}
+.plot .gr{stroke:var(--line);stroke-width:.6}
+.plot .gr2{stroke:var(--soft);stroke-width:.5}
+.plot text{fill:var(--muted);font:11px var(--f-body)}
+.plot .pred{stroke:var(--brick);stroke-width:1.8;stroke-dasharray:6 4;fill:none}
+.plot .meas{stroke:var(--focus);stroke-width:2;fill:none}
+.plot .curve{stroke:var(--focus);stroke-width:1.4;fill:none}
+.plot .pp{fill:var(--brick)}
+.intro{display:grid;gap:14px}
+.intro .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:720px){.intro .grid3{grid-template-columns:minmax(0,1fr)}}
+.mini{border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bench);display:grid;gap:6px;align-content:start}
+.mini svg{width:100%;height:auto}
+.mini svg .w{fill:none;stroke:var(--wire);stroke-width:2.2}
+.mini svg .comp{fill:var(--panel);stroke:var(--wire);stroke-width:2.2}
+.mini svg .meter{fill:var(--panel);stroke:var(--brick);stroke-width:2.4}
+.mini svg .mt{fill:var(--brick);font:bold 15px var(--f-body);text-anchor:middle;dominant-baseline:central}
+.mini svg .opt{cursor:pointer}
+.mini svg .opt .bpr{fill:transparent;stroke:var(--muted);stroke-dasharray:3 3;stroke-width:1.5}
+.mini svg .opt:hover .bpr{stroke:var(--focus)}
+.mini svg .opt.chosen .bpr{stroke:var(--brick);stroke-dasharray:none;stroke-width:2.5}
+.steps{counter-reset:s;display:grid;gap:8px;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:8px}
+.steps li::before{content:counter(s);font:700 16px var(--f-disp);background:var(--brick);color:var(--brick-ink);border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
+.star{color:var(--brick);font-weight:700}
+.confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){svg.circ .flow{display:none}}
+/* Fusszeile (build-seo.py) */
+.site-footer{max-width:1320px;margin:28px auto 0;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;text-align:center}
+.site-footer p{margin:2px 0}.site-footer a{color:inherit}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brandrow">
+    <div class="brand"><span class="tag">Messübung</span><h1>Virtuelles Elektrolabor</h1></div>
+    <div class="setinfo"><span>Bauteilsatz <b class="mono" id="setno">–</b></span><button type="button" id="newset" title="Andere Bauteile mit anderen Toleranzen">neuer Satz</button></div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Posten"></nav>
+</header>
+<main id="main"></main>
+
+<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<footer class="site-footer">
+  <p><strong>Physik begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
+  <p>Simulationen · Virtuelles Elektrolabor</p>
+  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+  <p><a href="../feedback.html">Kontakt &amp; Feedback</a> · <a href="../rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p>Keine Cookies · Kein Tracking · Version 2.0 · Stand 10. Oktober 2026</p>
+</footer>
+<!-- FUSS:ENDE -->
+
+<script>
+"use strict";
+/* ================================================================ Zustand & Speicher */
+const STORE = 'velab-messuebung-v1';
+let SAVE = {set: 0, inputs: {}};
+try { const s = JSON.parse(localStorage.getItem(STORE) || 'null'); if (s && typeof s === 'object') SAVE = Object.assign(SAVE, s); } catch (e) {}
+if (!SAVE.set) SAVE.set = 1 + Math.floor(Math.random() * 899);
+function persist() { try { localStorage.setItem(STORE, JSON.stringify(SAVE)); } catch (e) {} }
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const fmtN = (v, d) => (Math.round(v * 10 ** d) / 10 ** d).toFixed(d);
+const num = s => { if (s == null) return NaN; const t = String(s).trim().replace(/\s/g, '').replace(',', '.').replace('−', '-'); return t === '' ? NaN : Number(t); };
+
+/* ================================================================ Bauteile (Toleranzen je Satz) */
+function rng(seed) { let a = seed * 2654435761 >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+let PARTS;
+function makeParts(seed) {
+  const r = rng(seed), tol = (n, p) => n * (1 + (r() * 2 - 1) * p);
+  PARTS = {
+    R1A: tol(1000, .018), R1B: tol(1000, .018), R3: tol(3000, .018), R10: tol(10000, .018), R15: tol(15000, .018),
+    R220: tol(220000, .018), Rpot: tol(10000, .03), NTC25: tol(4700, .05), lead: 0.25 + r() * 0.15,
+    lamps: [0, 1, 2].map(() => ({Rc: tol(6.4, .06), Rh: tol(72, .03)})),
+  };
+}
+makeParts(SAVE.set);
+const NAMES = {R1A: '1 kΩ (A)', R1B: '1 kΩ (B)', R3: '3 kΩ', R10: '10 kΩ', R15: '15 kΩ', R220: '220 kΩ'};
+
+/* Glühlampe: stationärer Widerstand als Funktion der Leistung (Wolfram, Kennlinie I ~ U^0.55) */
+function lampRss(L, P) { return L.Rc + (L.Rh - L.Rc) * Math.pow(Math.max(P, 0) / 2, 0.327); }
+function ntcR(T) { return PARTS.NTC25 * Math.exp(3950 * (1 / (T + 273.15) - 1 / 298.15)); }
+
+/* ================================================================ Laborzustand */
+const ST = {
+  view: 'start', circ: null, variant: null,
+  probes: {red: null, black: null}, next: 'red', touch: false, finger: false, am: null,
+  dial: 'OFF', sock: 'VO', fuse: true, fuseHeat: 0, open: {},
+  psu: {on: false, U: 0, I: 0.05},
+  ntcT: 22, heat: 'none', lampR: [6.4, 6.4, 6.4], lampOut: [false, false, false], pot: 0.5, load: false,
+  last: null, armed: null,
+};
+ST.lampR = PARTS.lamps.map(l => l.Rc);
+
+/* ================================================================ Knotenanalyse */
+function solveMNA(els, gnd, inj) {
+  const idx = {}, nodes = [];
+  const add = n => { if (n !== gnd && !(n in idx)) { idx[n] = nodes.length; nodes.push(n); } };
+  els.forEach(e => { add(e.a); add(e.b); });
+  if (inj) { add(inj.a); add(inj.b); }
+  const vs = els.filter(e => e.t === 'V');
+  const N = nodes.length + vs.length;
+  const A = Array.from({length: N}, () => new Float64Array(N)), z = new Float64Array(N);
+  const g = (i, j, v) => { if (i >= 0 && j >= 0) A[i][j] += v; };
+  const ix = n => n === gnd ? -1 : idx[n];
+  for (let i = 0; i < nodes.length; i++) A[i][i] += 1e-11;
+  els.forEach(e => {
+    const a = ix(e.a), b = ix(e.b);
+    if (e.t === 'R') { const c = 1 / e.R; g(a, a, c); g(b, b, c); g(a, b, -c); g(b, a, -c); }
+    if (e.t === 'I') { if (a >= 0) z[a] += e.I; if (b >= 0) z[b] -= e.I; }
+  });
+  if (inj) { const a = ix(inj.a), b = ix(inj.b); if (a >= 0) z[a] += inj.I; if (b >= 0) z[b] -= inj.I; }
+  vs.forEach((e, k) => { const r = nodes.length + k, a = ix(e.a), b = ix(e.b); if (a >= 0) { A[r][a] = 1; A[a][r] = 1; } if (b >= 0) { A[r][b] = -1; A[b][r] = -1; } z[r] = e.U; });
+  for (let c = 0; c < N; c++) {
+    let p = c; for (let r = c + 1; r < N; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
+    if (p !== c) { [A[p], A[c]] = [A[c], A[p]]; [z[p], z[c]] = [z[c], z[p]]; }
+    const d = A[c][c]; if (Math.abs(d) < 1e-300) continue;
+    for (let r = c + 1; r < N; r++) { const f = A[r][c] / d; if (!f) continue; for (let k = c; k < N; k++) A[r][k] -= f * A[c][k]; z[r] -= f * z[c]; }
+  }
+  const x = new Float64Array(N);
+  for (let r = N - 1; r >= 0; r--) { let s = z[r]; for (let k = r + 1; k < N; k++) s -= A[r][k] * x[k]; x[r] = Math.abs(A[r][r]) < 1e-300 ? 0 : s / A[r][r]; }
+  const V = {[gnd]: 0}; nodes.forEach((n, i) => V[n] = x[i]);
+  const I = {}; els.forEach(e => { if (e.t === 'R') I[e.id] = (V[e.a] - V[e.b]) / e.R; });
+  return {V, I};
+}
+
+/* Stromkreis mit Netzgerät (Konstantspannung, bei Überschreiten der Grenze Konstantstrom) */
+function solveCirc(c, st, extra = []) {
+  const els = c.build(st).concat(extra);
+  if (!c.supply || !st.psu.on) { const V = {}; const I = {}; els.forEach(e => { V[e.a] = 0; V[e.b] = 0; I[e.id] = 0; }); V.P = 0; V.M = 0; return {V, I, U: 0, Iout: 0, cc: false}; }
+  const leave = r => els.reduce((s, e) => e.t !== 'R' ? s : s + (e.a === 'P' ? r.I[e.id] : e.b === 'P' ? -r.I[e.id] : 0), 0);
+  let r = solveMNA(els.concat([{t: 'V', a: 'P', b: 'M', U: st.psu.U}]), 'M');
+  let Iout = leave(r), cc = false;
+  if (Iout > st.psu.I + 1e-9) { r = solveMNA(els.concat([{t: 'I', a: 'P', b: 'M', I: st.psu.I}]), 'M'); Iout = st.psu.I; cc = true; }
+  r.U = r.V.P; r.Iout = Iout; r.cc = cc; return r;
+}
+
+/* ================================================================ Messgeräte */
+const RANGES = {
+  V400m: {f: 'V', max: .4, sc: 1000, d: 1, u: 'mV', lab: '400m'}, V4: {f: 'V', max: 4, sc: 1, d: 3, u: 'V', lab: '4'}, V40: {f: 'V', max: 40, sc: 1, d: 2, u: 'V', lab: '40'},
+  V400: {f: 'V', max: 400, sc: 1, d: 1, u: 'V', lab: '400'}, V1000: {f: 'V', max: 1000, sc: 1, d: 0, u: 'V', lab: '1000'},
+  O400: {f: 'O', max: 400, sc: 1, d: 1, u: 'Ω', lab: '400'}, O4k: {f: 'O', max: 4e3, sc: 1e-3, d: 3, u: 'kΩ', lab: '4k'}, O40k: {f: 'O', max: 4e4, sc: 1e-3, d: 2, u: 'kΩ', lab: '40k'},
+  O400k: {f: 'O', max: 4e5, sc: 1e-3, d: 1, u: 'kΩ', lab: '400k'}, O4M: {f: 'O', max: 4e6, sc: 1e-6, d: 3, u: 'MΩ', lab: '4M'}, O40M: {f: 'O', max: 4e7, sc: 1e-6, d: 2, u: 'MΩ', lab: '40M'},
+  A4m: {f: 'A', max: .004, sc: 1000, d: 3, u: 'mA', lab: '4m'}, A40m: {f: 'A', max: .04, sc: 1000, d: 2, u: 'mA', lab: '40m'}, A400m: {f: 'A', max: .4, sc: 1000, d: 1, u: 'mA', lab: '400m'},
+  A2000m: {f: 'A', max: 2, sc: 1000, d: 0, u: 'mA', lab: '2000m'}, A20: {f: 'A', max: 20, sc: 1, d: 2, u: 'A', lab: '20A'},
+  OFF: {f: 'OFF', lab: 'OFF'}, OFF2: {f: 'OFF', lab: 'OFF'},
+};
+const shuntR = () => ST.sock === 'A20' ? 0.01 : 1.0;
+function probeNode(id) { const c = ST.circ; return c && c.nodes[id] ? c.nodes[id].n : null; }
+
+/* zusätzliche Elemente durch die Messgeräte */
+function meterExtras() {
+  const ex = [], rn = probeNode(ST.probes.red), bn = probeNode(ST.probes.black), R = RANGES[ST.dial];
+  if (rn && bn && rn !== bn) {
+    if (ST.sock === 'VO') { if (R.f === 'V' || R.f === 'O' || R.f === 'OFF' || R.f === 'A') ex.push({t: 'R', id: '_VM', a: rn, b: bn, R: 1e7}); }
+    else if (ST.fuse) ex.push({t: 'R', id: '_AM', a: rn, b: bn, R: shuntR()});
+  }
+  return ex;
+}
+/* Widerstand einer Messstelle: Leitung, Amperemeter oder unterbrochen */
+function bpR(id) {
+  if (ST.am !== id) return 1e-3;
+  if (ST.sock === 'VO' || !ST.fuse) return 1e7;
+  return shuntR();
+}
+
+function ohmReading() {
+  const c = ST.circ;
+  if (ST.touch) return PARTS.lead;
+  const rn = probeNode(ST.probes.red), bn = probeNode(ST.probes.black);
+  if (!rn || !bn) return Infinity;
+  if (rn === bn) return PARTS.lead;
+  if (c.supply && ST.psu.on) return null;
+  const els = c.build(ST).filter(e => e.t === 'R');
+  if (ST.finger) els.push({t: 'R', id: '_body', a: rn, b: bn, R: 1.5e6});
+  const r = solveMNA(els, bn, {a: rn, b: bn, I: 1e-3});
+  const R = (r.V[rn] - r.V[bn]) / 1e-3;
+  return R > 5e8 ? Infinity : R + PARTS.lead;
+}
+
+let noise = 0;
+function meterValue() {
+  /* liefert {txt, unit, val (in SI), warn} */
+  const R = RANGES[ST.dial], res = ST.last;
+  if (R.f === 'OFF') return {txt: '', unit: '', val: NaN};
+  const out = (v, rr) => {
+    const disp = v * rr.sc;
+    if (Math.abs(v) >= rr.max) return {txt: (v < 0 ? '-' : '') + ' OL', unit: rr.u, val: NaN, ol: true};
+    const last = Math.round(disp * 10 ** rr.d) + (Math.abs(disp) * 10 ** rr.d < 0.5 ? 0 : noise);
+    return {txt: (last / 10 ** rr.d).toFixed(rr.d), unit: rr.u, val: last / 10 ** rr.d / rr.sc};
+  };
+  const rn = probeNode(ST.probes.red), bn = probeNode(ST.probes.black);
+  if (R.f === 'V') {
+    if (ST.sock !== 'VO') return Object.assign(out(0, R), {warn: 'sockA'});
+    if (!rn || !bn || !res) return out(0, R);
+    return out((res.V[rn] || 0) - (res.V[bn] || 0), R);
+  }
+  if (R.f === 'O') {
+    if (ST.sock !== 'VO') return Object.assign({txt: ' OL', unit: R.u, val: NaN}, {warn: 'sockA'});
+    const Rv = ohmReading();
+    if (Rv === null) { const fake = R.max * (0.05 + 0.9 * Math.random()) * (Math.random() < .3 ? -1 : 1); return Object.assign(out(fake, R), {warn: 'ohmlive'}); }
+    if (!isFinite(Rv)) return {txt: ' OL', unit: R.u, val: NaN, ol: true};
+    return out(Rv, R);
+  }
+  if (R.f === 'A') {
+    const needSock = ST.dial === 'A20' ? 'A20' : 'mA';
+    if (ST.sock === 'VO') return Object.assign(out(0, R), {warn: ST.am ? 'sockV_open' : 'sockV'});
+    if (ST.sock !== needSock) return Object.assign(out(0, R), {warn: 'sockWrong'});
+    if (!ST.fuse) return Object.assign(out(0, R), {warn: 'fuse'});
+    if (!res) return out(0, R);
+    if (ST.am) return out(res.I['bp_' + ST.am] ?? res.I[ST.am] ?? 0, R);
+    if (rn && bn && rn !== bn) return out(res.I._AM || 0, R);
+    return out(0, R);
+  }
+}
+
+/* ================================================================ Schaltbild-Bausteine */
+const P2 = p => p.map(q => q.join(',')).join(' ');
+const S = {
+  w: pts => `<polyline class="w" points="${P2(pts)}"/>`,
+  rh: (x, y, lab, below) => `<rect class="comp" x="${x - 26}" y="${y - 9}" width="52" height="18"/>` + (lab ? `<text class="lbl" x="${x}" y="${below ? y + 26 : y - 15}" text-anchor="middle">${lab}</text>` : ''),
+  rv: (x, y, lab, right) => `<rect class="comp" x="${x - 9}" y="${y - 26}" width="18" height="52"/>` + (lab ? `<text class="lbl" x="${right ? x + 16 : x - 16}" y="${y + 4}" text-anchor="${right ? 'start' : 'end'}">${lab}</text>` : ''),
+  dot: (x, y) => `<circle class="dot" cx="${x}" cy="${y}" r="3.6"/>`,
+  bat: (x = 70, lab = 'Netzgerät') => `<line x1="${x - 20}" y1="160" x2="${x + 20}" y2="160" stroke="var(--wire)" stroke-width="2.4"/><line x1="${x - 9}" y1="176" x2="${x + 9}" y2="176" stroke="var(--wire)" stroke-width="6"/><text class="plus" x="${x + 26}" y="158">+</text><text class="lbl" x="${x + 26}" y="190">−</text><text class="lbl s" x="${x + 40}" y="174">${lab}</text>`,
+  lamp: (i, x, y, lab, pos = 'below') => {
+    const out = ST.lampOut[i];
+    const lx = pos === 'right' ? x + 24 : pos === 'left' ? x - 24 : x, ly = pos === 'below' ? y + 34 : pos === 'above' ? y - 26 : y + 4;
+    const an = pos === 'right' ? 'start' : pos === 'left' ? 'end' : 'middle';
+    return `<g class="lamp${out ? ' out' : ''}" data-lamp="${i}" role="button" tabindex="0" aria-label="Lampe ${lab || i + 1} ${out ? 'hineindrehen' : 'herausdrehen'}"><circle id="glow${i}" cx="${x}" cy="${y}" r="30" fill="url(#glowg)" opacity="0"/><circle id="bulb${i}" class="comp" cx="${x}" cy="${y}" r="16"/><line class="lampx" x1="${x - 11}" y1="${y - 11}" x2="${x + 11}" y2="${y + 11}"/><line class="lampx" x1="${x - 11}" y1="${y + 11}" x2="${x + 11}" y2="${y - 11}"/>${lab ? `<text class="lbl" x="${lx}" y="${ly}" text-anchor="${an}">${lab}${out ? ' (heraus)' : ''}</text>` : ''}<circle cx="${x}" cy="${y}" r="22" fill="transparent"/></g>`;
+  },
+};
+const TERM = (x, y, lab, side) => `<circle cx="${x}" cy="${y}" r="5" fill="var(--panel)" stroke="var(--wire)" stroke-width="2"/><text class="lbl" x="${side === 'l' ? x - 12 : x + 12}" y="${y + 5}" text-anchor="${side === 'l' ? 'end' : 'start'}" font-weight="600">${lab}</text>`;
+
+/* Schaltungen: Knoten zum Anklicken (x,y,n = elektrischer Knoten), Messstellen bp (a,b), Elemente, Stromfluss */
+const C = {};
+const bpEl = (id, a, b) => ({t: 'R', id: 'bp_' + id, a, b, R: bpR(id)});
+/* Brücke zwischen zwei Klemmen (praxisnahe Strommessung): Knoten = Klemmen, Brücke = Leitung oder entfernt */
+const brEl = (id, a, b) => ({t: 'R', id: 'br_' + id, a, b, R: ST.open[id] ? 1e9 : 1e-3});
+/* ---------- Posten 1: ohne Netzgerät */
+C.single = {
+  supply: false, title: 'Einzelwiderstand',
+  nodes: {A: {x: 110, y: 160, n: 'A'}, B: {x: 530, y: 160, n: 'B'}},
+  build: st => [{t: 'R', id: 'X', a: 'A', b: 'B', R: PARTS[st.single || 'R1A']}],
+  draw: st => S.w([[110, 160], [294, 160]]) + S.rh(320, 160, NAMES[st.single || 'R1A']) + S.w([[346, 160], [530, 160]]) + TERM(110, 160, 'A', 'l') + TERM(530, 160, 'B', 'r'),
+};
+const ser = (k2, lab2) => ({
+  supply: false, nodes: {A: {x: 110, y: 160, n: 'A'}, n1: {x: 320, y: 160, n: 'n1'}, B: {x: 530, y: 160, n: 'B'}},
+  build: st => [{t: 'R', id: 'Ra', a: 'A', b: 'n1', R: PARTS.R1A}, {t: 'R', id: 'Rb', a: 'n1', b: 'B', R: PARTS[k2]}],
+  draw: () => S.w([[110, 160], [204, 160]]) + S.rh(230, 160, '1 kΩ (A)') + S.w([[256, 160], [384, 160]]) + S.rh(410, 160, lab2) + S.w([[436, 160], [530, 160]]) + TERM(110, 160, 'A', 'l') + TERM(530, 160, 'B', 'r'),
+});
+C.r2 = ser('R3', '3 kΩ'); C.r2.title = 'R2: 1 kΩ + 3 kΩ';
+C.r3 = ser('R220', '220 kΩ'); C.r3.title = 'R3: 1 kΩ + 220 kΩ';
+const par = (k1, l1, k2, l2) => ({
+  supply: false, nodes: {A: {x: 110, y: 160, n: 'A'}, B: {x: 530, y: 160, n: 'B'}},
+  build: () => [{t: 'R', id: 'Ra', a: 'A', b: 'B', R: PARTS[k1]}, {t: 'R', id: 'Rb', a: 'A', b: 'B', R: PARTS[k2]}],
+  draw: () => S.w([[110, 160], [200, 160], [200, 100], [294, 100]]) + S.rh(320, 100, l1) + S.w([[346, 100], [440, 100], [440, 160], [530, 160]]) +
+    S.w([[200, 160], [200, 220], [294, 220]]) + S.rh(320, 220, l2, true) + S.w([[346, 220], [440, 220], [440, 160]]) + S.dot(200, 160) + S.dot(440, 160) + TERM(110, 160, 'A', 'l') + TERM(530, 160, 'B', 'r'),
+});
+C.r4 = par('R1A', '1 kΩ (A)', 'R1B', '1 kΩ (B)'); C.r4.title = 'R4: 1 kΩ ∥ 1 kΩ';
+C.r5 = par('R10', '10 kΩ', 'R15', '15 kΩ'); C.r5.title = 'R5: 10 kΩ ∥ 15 kΩ';
+C.r6 = par('R1A', '1 kΩ (A)', 'R220', '220 kΩ'); C.r6.title = 'R6: 1 kΩ ∥ 220 kΩ';
+C.r7 = {
+  supply: false, title: 'R7: 3 kΩ + (10 kΩ ∥ 15 kΩ)', nodes: {A: {x: 90, y: 160, n: 'A'}, n1: {x: 260, y: 160, n: 'n1'}, B: {x: 530, y: 160, n: 'B'}},
+  build: () => [{t: 'R', id: 'R3', a: 'A', b: 'n1', R: PARTS.R3}, {t: 'R', id: 'R10', a: 'n1', b: 'B', R: PARTS.R10}, {t: 'R', id: 'R15', a: 'n1', b: 'B', R: PARTS.R15}],
+  draw: () => S.w([[90, 160], [144, 160]]) + S.rh(170, 160, '3 kΩ') + S.w([[196, 160], [260, 160], [260, 100], [324, 100]]) + S.rh(350, 100, '10 kΩ') + S.w([[376, 100], [440, 100], [440, 160], [530, 160]]) +
+    S.w([[260, 160], [260, 220], [324, 220]]) + S.rh(350, 220, '15 kΩ', true) + S.w([[376, 220], [440, 220], [440, 160]]) + S.dot(440, 160) + TERM(90, 160, 'A', 'l') + TERM(530, 160, 'B', 'r'),
+};
+C.ntc = {
+  supply: false, title: 'NTC', nodes: {A: {x: 110, y: 160, n: 'A'}, B: {x: 530, y: 160, n: 'B'}},
+  build: st => [{t: 'R', id: 'NTC', a: 'A', b: 'B', R: ntcR(st.ntcT)}],
+  draw: () => S.w([[110, 160], [294, 160]]) + S.rh(320, 160, '') + `<line x1="296" y1="182" x2="344" y2="138" stroke="var(--wire)" stroke-width="2"/><line x1="284" y1="182" x2="296" y2="182" stroke="var(--wire)" stroke-width="2"/><text class="lbl" x="320" y="122" text-anchor="middle" font-weight="600">NTC</text><text class="lbl s" x="352" y="194">−ϑ</text>` + S.w([[346, 160], [530, 160]]) + TERM(110, 160, 'A', 'l') + TERM(530, 160, 'B', 'r'),
+};
+C.lampcold = {
+  supply: false, title: 'Glühlampe kalt', nodes: {A: {x: 110, y: 160, n: 'A'}, B: {x: 530, y: 160, n: 'B'}},
+  build: st => [{t: 'R', id: 'L0', a: 'A', b: 'B', R: st.lampR[0]}],
+  draw: () => S.w([[110, 160], [304, 160]]) + S.lamp(0, 320, 160, '12 V / 2 W') + S.w([[336, 160], [530, 160]]) + TERM(110, 160, 'A', 'l') + TERM(530, 160, 'B', 'r'),
+};
+/* ---------- Posten 2–4: mit Netzgerät (P = Plus, M = Minus) */
+C.serie = {
+  supply: true, title: 'Serie 1 kΩ + 3 kΩ',
+  nodes: {v1a: {x: 120, y: 70, n: 'P', k: 1}, v1b: {x: 156, y: 70, n: 'a1', k: 1}, z12a: {x: 302, y: 70, n: 'n1', k: 1}, z12b: {x: 338, y: 70, n: 'b1', k: 1}, reta: {x: 302, y: 270, n: 'c1', k: 1}, retb: {x: 338, y: 270, n: 'M', k: 1}},
+  bridges: {v1: {a: 'v1a', b: 'v1b', lab: 'vor dem 1 kΩ'}, z12: {a: 'z12a', b: 'z12b', lab: 'zwischen 1 kΩ und 3 kΩ'}, ret: {a: 'reta', b: 'retb', lab: 'Rückleitung'}},
+  build: st => [brEl('v1', 'P', 'a1'), {t: 'R', id: 'R1', a: 'a1', b: 'n1', R: PARTS.R1A}, brEl('z12', 'n1', 'b1'), {t: 'R', id: 'R3', a: 'b1', b: 'n2', R: PARTS.R3}, {t: 'R', id: 'w2', a: 'n2', b: 'c1', R: 1e-3}, brEl('ret', 'c1', 'M')],
+  flows: [{pts: [[70, 160], [70, 70], [194, 70]], br: 'R1'}, {pts: [[246, 70], [394, 70]], br: 'R1'}, {pts: [[446, 70], [570, 70], [570, 270], [70, 270], [70, 176]], br: 'R3'}],
+  draw: () => S.bat() + S.w([[70, 160], [70, 70], [194, 70]]) + S.rh(220, 70, '1 kΩ') + S.w([[246, 70], [394, 70]]) + S.rh(420, 70, '3 kΩ') + S.w([[446, 70], [570, 70], [570, 270], [70, 270], [70, 176]]),
+};
+const parBranches = (x1, x2, top) => S.w([[x1, top], [x1, 144]]) + S.rv(x1, 170, '10 kΩ') + S.w([[x1, 196], [x1, 270]]) + S.w([[x1, top], [x2, top], [x2, 144]]) + S.rv(x2, 170, '15 kΩ') + S.w([[x2, 196], [x2, 270], [70, 270], [70, 176]]) + S.dot(x1, top) + S.dot(x1, 270);
+const parFlows = (x1, x2, top, mainBr) => [{pts: [[x1, top], [x1, 144]], br: 'R10'}, {pts: [[x1, 196], [x1, 270]], br: 'R10'}, {pts: [[x1, top], [x2, top], [x2, 144]], br: 'R15'}, {pts: [[x2, 196], [x2, 270], [x1, 270]], br: 'R15'}, {pts: [[x1, 270], [70, 270], [70, 176]], br: mainBr}];
+C.par = {
+  supply: true, title: 'Parallel 10 kΩ ∥ 15 kΩ',
+  nodes: {zula: {x: 150, y: 70, n: 'P', k: 1}, zulb: {x: 186, y: 70, n: 'T', k: 1}, b10a: {x: 300, y: 96, n: 'T', k: 1}, b10b: {x: 300, y: 132, n: 't10', k: 1}, b15a: {x: 500, y: 96, n: 'T', k: 1}, b15b: {x: 500, y: 132, n: 't15', k: 1}, M: {x: 400, y: 270, n: 'M'}},
+  bridges: {zul: {a: 'zula', b: 'zulb', lab: 'Zuleitung'}, b10: {a: 'b10a', b: 'b10b', lab: 'Zweig 10 kΩ'}, b15: {a: 'b15a', b: 'b15b', lab: 'Zweig 15 kΩ'}},
+  build: () => [brEl('zul', 'P', 'T'), brEl('b10', 'T', 't10'), {t: 'R', id: 'R10', a: 't10', b: 'M', R: PARTS.R10}, brEl('b15', 'T', 't15'), {t: 'R', id: 'R15', a: 't15', b: 'M', R: PARTS.R15}],
+  flows: [{pts: [[70, 160], [70, 70], [300, 70]], br: 'br_zul'}].concat(parFlows(300, 500, 70, 'br_zul')),
+  draw: () => S.bat() + S.w([[70, 160], [70, 70], [300, 70]]) + parBranches(300, 500, 70),
+};
+C.gem = {
+  supply: true, title: 'Gemischt 3 kΩ + (10 kΩ ∥ 15 kΩ)',
+  nodes: {P: {x: 100, y: 70, n: 'P'}, r3a: {x: 232, y: 70, n: 'a', k: 1}, r3b: {x: 268, y: 70, n: 'T', k: 1}, b10a: {x: 320, y: 96, n: 'T', k: 1}, b10b: {x: 320, y: 132, n: 't10', k: 1}, b15a: {x: 510, y: 96, n: 'T', k: 1}, b15b: {x: 510, y: 132, n: 't15', k: 1}, M: {x: 415, y: 270, n: 'M'}},
+  bridges: {r3: {a: 'r3a', b: 'r3b', lab: 'durch 3 kΩ'}, b10: {a: 'b10a', b: 'b10b', lab: 'Zweig 10 kΩ'}, b15: {a: 'b15a', b: 'b15b', lab: 'Zweig 15 kΩ'}},
+  build: () => [{t: 'R', id: 'R3', a: 'P', b: 'a', R: PARTS.R3}, brEl('r3', 'a', 'T'), brEl('b10', 'T', 't10'), {t: 'R', id: 'R10', a: 't10', b: 'M', R: PARTS.R10}, brEl('b15', 'T', 't15'), {t: 'R', id: 'R15', a: 't15', b: 'M', R: PARTS.R15}],
+  flows: [{pts: [[70, 160], [70, 70], [144, 70]], br: 'R3'}, {pts: [[196, 70], [320, 70]], br: 'R3'}].concat(parFlows(320, 510, 70, 'R3')),
+  draw: () => S.bat() + S.w([[70, 160], [70, 70], [144, 70]]) + S.rh(170, 70, '3 kΩ') + S.w([[196, 70], [320, 70]]) + parBranches(320, 510, 70),
+};
+C.poti = {
+  supply: true, title: 'Potentiometer 0–10 kΩ',
+  get nodes() { const y = this.ys(); return {P: {x: 200, y: 70, n: 'P'}, S: {x: 400, y, n: 'S'}, M: {x: 200, y: 270, n: 'M'}}; },
+  ys: () => 200 - 60 * ST.pot,
+  build: st => { const e = [{t: 'R', id: 'Rup', a: 'P', b: 'S', R: PARTS.Rpot * (1 - st.pot) + 0.5}, {t: 'R', id: 'Rdn', a: 'S', b: 'M', R: PARTS.Rpot * st.pot + 0.5}]; if (st.load) e.push({t: 'R', id: 'RL', a: 'S', b: 'M', R: PARTS.R10}); return e; },
+  get flows() { const y = this.ys(); const f = [{pts: [[70, 160], [70, 70], [300, 70], [300, 140]], br: 'Rup'}, {pts: [[300, 200], [300, 270]], br: 'Rdn'}, {pts: [[300, 270], [70, 270], [70, 176]], br: 'Rup'}]; if (ST.load) f.push({pts: [[400, y], [520, y], [520, 204]], br: 'RL'}, {pts: [[520, 256], [520, 270], [300, 270]], br: 'RL'}); return f; },
+  draw: () => {
+    const y = C.poti.ys();
+    let s = S.bat() + S.w([[70, 160], [70, 70], [300, 70], [300, 140]]) + `<rect class="comp" x="291" y="140" width="18" height="60"/><text class="lbl" x="280" y="174" text-anchor="end">0–10 kΩ</text>` + S.w([[300, 200], [300, 270], [70, 270], [70, 176]]) +
+      `<polyline class="w" points="400,${y} 318,${y}"/><polygon points="310,${y} 322,${y - 6} 322,${y + 6}" fill="var(--wire)"/><text class="lbl s" x="330" y="${y + 22}" text-anchor="start">Schleifer S</text>`;
+    if (ST.load) s += S.w([[400, y], [520, y], [520, 204]]) + S.rv(520, 230, '10 kΩ', true) + S.w([[520, 256], [520, 270], [300, 270]]) + S.dot(400, y) + S.dot(300, 270);
+    return s;
+  },
+};
+C.klR = {
+  supply: true, kl: true, title: '1 kΩ am Netzgerät', nodes: {P: {x: 220, y: 70, n: 'P'}, M: {x: 220, y: 270, n: 'M'}},
+  build: () => [{t: 'R', id: 'R', a: 'P', b: 'M', R: PARTS.R1A}],
+  flows: [{pts: [[70, 160], [70, 70], [360, 70], [360, 144]], br: 'R'}, {pts: [[360, 196], [360, 270], [70, 270], [70, 176]], br: 'R'}],
+  draw: () => S.bat() + S.w([[70, 160], [70, 70], [360, 70], [360, 144]]) + S.rv(360, 170, '1 kΩ (A)', true) + S.w([[360, 196], [360, 270], [70, 270], [70, 176]]),
+};
+C.klL = {
+  supply: true, kl: true, title: 'Glühlampe am Netzgerät', nodes: {P: {x: 220, y: 70, n: 'P'}, M: {x: 220, y: 270, n: 'M'}},
+  build: st => [{t: 'R', id: 'L0', a: 'P', b: 'M', R: st.lampOut[0] ? 1e12 : st.lampR[0]}],
+  lamps: [0],
+  flows: [{pts: [[70, 160], [70, 70], [360, 70], [360, 154]], br: 'L0'}, {pts: [[360, 186], [360, 270], [70, 270], [70, 176]], br: 'L0'}],
+  draw: () => S.bat() + S.w([[70, 160], [70, 70], [360, 70], [360, 154]]) + S.lamp(0, 360, 170, '12 V / 2 W', 'right') + S.w([[360, 186], [360, 270], [70, 270], [70, 176]]),
+};
+const lampEl = (st, i, a, b) => ({t: 'R', id: 'L' + i, a, b, R: st.lampOut[i] ? 1e12 : st.lampR[i]});
+C.l3s = {
+  supply: true, title: 'Drei Lampen in Serie',
+  nodes: {P: {x: 125, y: 70, n: 'P'}, n1: {x: 270, y: 70, n: 'n1'}, n2: {x: 410, y: 70, n: 'n2'}, n3: {x: 530, y: 70, n: 'M'}, M: {x: 320, y: 270, n: 'M'}},
+  build: st => [lampEl(st, 0, 'P', 'n1'), lampEl(st, 1, 'n1', 'n2'), lampEl(st, 2, 'n2', 'M')], lamps: [0, 1, 2],
+  flows: [{pts: [[70, 160], [70, 70], [184, 70]], br: 'L0'}, {pts: [[216, 70], [324, 70]], br: 'L0'}, {pts: [[356, 70], [464, 70]], br: 'L1'}, {pts: [[496, 70], [570, 70], [570, 270], [70, 270], [70, 176]], br: 'L2'}],
+  draw: () => S.bat() + S.w([[70, 160], [70, 70], [184, 70]]) + S.lamp(0, 200, 70, 'L1') + S.w([[216, 70], [324, 70]]) + S.lamp(1, 340, 70, 'L2') + S.w([[356, 70], [464, 70]]) + S.lamp(2, 480, 70, 'L3') + S.w([[496, 70], [570, 70], [570, 270], [70, 270], [70, 176]]),
+};
+C.l3p = {
+  supply: true, title: 'Drei Lampen parallel',
+  nodes: {p1: {x: 220, y: 70, n: 'p1'}, p2: {x: 360, y: 70, n: 'p2'}, p3: {x: 500, y: 70, n: 'p3'}, m1: {x: 220, y: 270, n: 'm1'}, m2: {x: 360, y: 270, n: 'm2'}, m3: {x: 500, y: 270, n: 'm3'}},
+  build: st => { const e = []; [0, 1, 2].forEach(i => { e.push({t: 'R', id: 'wp' + i, a: i ? 'p' + i : 'P', b: 'p' + (i + 1), R: 0.03}); e.push(lampEl(st, i, 'p' + (i + 1), 'm' + (i + 1))); e.push({t: 'R', id: 'wm' + i, a: 'm' + (i + 1), b: i < 2 ? 'm' + (i + 2) : 'M', R: 0.03}); }); return e; },
+  lamps: [0, 1, 2],
+  flows: [{pts: [[70, 160], [70, 70], [220, 70]], br: 'wp0'}, {pts: [[220, 70], [360, 70]], br: 'wp1'}, {pts: [[360, 70], [500, 70]], br: 'wp2'},
+    {pts: [[220, 70], [220, 154]], br: 'L0'}, {pts: [[220, 186], [220, 270]], br: 'L0'}, {pts: [[360, 70], [360, 154]], br: 'L1'}, {pts: [[360, 186], [360, 270]], br: 'L1'}, {pts: [[500, 70], [500, 154]], br: 'L2'}, {pts: [[500, 186], [500, 270]], br: 'L2'},
+    {pts: [[220, 270], [70, 270], [70, 176]], br: 'SRC'}, {pts: [[360, 270], [220, 270]], br: 'wm1x'}, {pts: [[500, 270], [360, 270]], br: 'L2'}],
+  draw: () => S.bat() + S.w([[70, 160], [70, 70], [500, 70]]) + [220, 360, 500].map((x, i) => S.w([[x, 70], [x, 154]]) + S.lamp(i, x, 170, 'L' + (i + 1), 'right') + S.w([[x, 186], [x, 270]])).join('') + S.w([[500, 270], [70, 270], [70, 176]]) + S.dot(220, 70) + S.dot(360, 70) + S.dot(220, 270) + S.dot(360, 270),
+};
+
+/* ================================================================ Schaltung zeichnen */
+function drawCirc() {
+  const c = ST.circ, host = $('#circ'); if (!c || !host) return;
+  const R = RANGES[ST.dial];
+  let s = `<defs><radialGradient id="glowg"><stop offset="0" stop-color="#fff4c9"/><stop offset=".45" stop-color="#ffc35a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a1a" stop-opacity="0"/></radialGradient></defs>`;
+  s += c.draw(ST);
+  (c.flows || []).forEach((f, i) => s += `<polyline class="flow" id="fl${i}" points="${P2(f.pts)}"/>`);
+  Object.entries(c.bridges || {}).forEach(([id, b]) => {
+    const A = c.nodes[b.a], B = c.nodes[b.b], openB = !!ST.open[id];
+    const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2, horiz = A.y === B.y;
+    // Leitung zwischen den Klemmen: farbig markiert = eingesetzt, Lücke = entfernt
+    s += `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="var(--panel)" stroke-width="6"/>`;
+    s += `<g class="bridge${openB ? ' off' : ''}" data-bridge="${id}" role="button" tabindex="0" aria-label="Verbindung ${b.lab} ${openB ? 'wieder einsetzen' : 'entfernen'}">`;
+    if (!openB) s += `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" class="brl"/>`;
+    else s += `<line x1="${A.x + (horiz ? 9 : 0)}" y1="${A.y + (horiz ? 0 : 9)}" x2="${B.x - (horiz ? 9 : 0)}" y2="${B.y - (horiz ? 0 : 9)}" class="brl gap"/>`;
+    s += `<rect x="${Math.min(A.x, B.x) - (horiz ? 0 : 9)}" y="${Math.min(A.y, B.y) - (horiz ? 9 : 0)}" width="${horiz ? Math.abs(B.x - A.x) : 18}" height="${horiz ? 18 : Math.abs(B.y - A.y)}" fill="rgba(0,0,0,0.001)"/><title>${openB ? 'Verbindung wieder einsetzen' : 'Verbindung entfernen: hier wird für die Strommessung aufgetrennt'}</title></g>`;
+  });
+  Object.entries(c.nodes).forEach(([id, n]) => s += n.k ? `<g class="node" data-node="${id}" role="button" tabindex="0" aria-label="Klemme ${id}"><circle class="hit" cx="${n.x}" cy="${n.y}" r="13"/><circle class="ring" cx="${n.x}" cy="${n.y}" r="5.5"/></g>` : `<g class="node" data-node="${id}" role="button" tabindex="0" aria-label="Knoten ${id}"><circle class="hit" cx="${n.x}" cy="${n.y}" r="15"/><circle class="ring" cx="${n.x}" cy="${n.y}" r="5.5"/></g>`);
+  /* Messspitze: schräg von oben aussen, damit Beschriftungen frei bleiben; rot nach links, schwarz nach rechts */
+  const pr = (id, col, lab, dir) => { const n = c.nodes[id]; if (!n) return ''; const up = n.y < 120 ? 1 : -1; const dy = up > 0 ? -1 : -1; const ex = dir * 30, ey = -34; return `<g class="probe" transform="translate(${n.x},${n.y})"><line x1="0" y1="0" x2="${ex}" y2="${ey}" stroke="${col}" stroke-width="3" stroke-linecap="round"/><g transform="translate(${ex},${ey}) rotate(${dir * 41})"><rect x="-6" y="-24" width="12" height="24" rx="4" fill="${col}" stroke="var(--panel)" stroke-width="1.5"/></g><text x="${ex + dir * 14}" y="${ey - 14}" text-anchor="${dir < 0 ? 'end' : 'start'}" font-size="11" font-weight="700" fill="${col}">${lab}</text></g>`; };
+  if (ST.probes.red && !ST.am) s += pr(ST.probes.red, '#c3282d', ST.sock === 'VO' ? 'VΩ' : 'mA', -1);
+  if (ST.probes.black && !ST.am) s += pr(ST.probes.black, '#2e9e4f', 'COM', 1);
+  const flat = ['single', 'r2', 'r3', 'ntc', 'lampcold'].includes(ST.circId);
+  const vb = c.supply ? '0 0 620 300' : flat ? '0 90 620 145' : '0 30 620 240';
+  host.innerHTML = `<svg class="circ${R.f === 'A' || ST.sock !== 'VO' ? ' amode' : ''}" viewBox="${vb}" role="img" aria-label="Schaltbild ${esc(c.title)}">${s}</svg>`;
+}
+
+/* ================================================================ Messgeräte-Oberfläche */
+const SEGS = {'0': 'abcdef', '1': 'bc', '2': 'abged', '3': 'abgcd', '4': 'fgbc', '5': 'afgcd', '6': 'afgedc', '7': 'abc', '8': 'abcdefg', '9': 'abcdfg', '-': 'g', 'O': 'abcdef', 'L': 'fed', ' ': '', 'F': 'aefg', 'E': 'adefg'};
+function segSVG(str, n, on, off, cls = 'seg') {
+  /* str mit Punkt, n Stellen, rechtsbündig */
+  const cells = []; let s = String(str);
+  for (let i = 0; i < s.length; i++) { const ch = s[i]; if (ch === '.') { if (cells.length) cells[cells.length - 1].dp = true; else cells.push({c: ' ', dp: true}); } else cells.push({c: ch, dp: false}); }
+  while (cells.length < n) cells.unshift({c: ' ', dp: false});
+  const W = 30, H = 50; let g = '';
+  cells.slice(-n).forEach((cl, i) => {
+    const x = i * W + 4, segs = SEGS[cl.c] ?? '';
+    const sk = 3; // Schrägstellung
+    const P = {
+      a: [[x + 6 + sk, 2], [x + 22 + sk, 2], [x + 19 + sk, 6], [x + 9 + sk, 6]], b: [[x + 23 + sk, 3], [x + 23 + sk * .5, 23], [x + 19 + sk * .5, 21], [x + 20 + sk, 7]],
+      c: [[x + 23 - sk * .5, 27], [x + 23 - sk, 47], [x + 19 - sk, 43], [x + 20 - sk * .5, 29]], d: [[x + 6 - sk, 48], [x + 22 - sk, 48], [x + 19 - sk, 44], [x + 9 - sk, 44]],
+      e: [[x + 5 - sk * .5, 27], [x + 5 - sk, 47], [x + 9 - sk, 43], [x + 8 - sk * .5, 29]], f: [[x + 5 + sk, 3], [x + 5 + sk * .5, 23], [x + 9 + sk * .5, 21], [x + 8 + sk, 7]],
+      g: [[x + 7, 25], [x + 10, 22.5], [x + 19, 22.5], [x + 22, 25], [x + 19, 27.5], [x + 10, 27.5]],
+    };
+    for (const k of 'abcdefg') g += `<polygon points="${P2(P[k])}" fill="${segs.includes(k) ? on : off}"/>`;
+    g += `<circle cx="${x + 27 - sk}" cy="46" r="2.4" fill="${cl.dp ? on : off}"/>`;
+  });
+  return `<svg class="${cls}" viewBox="0 0 ${n * W + 8} ${H}" aria-hidden="true">${g}</svg>`;
+}
+
+const DIAL_ORDER = ['OFF', null, 'V1000', 'V400', 'V40', 'V4', 'V400m', null, null, null, 'OFF2', null, 'O400', 'O4k', 'O40k', 'O400k', 'O4M', 'O40M', null, 'A4m', 'A40m', 'A400m', 'A2000m', 'A20', null];
+function dialSVG() {
+  const cx = 160, cy = 128, r = 104, n = DIAL_ORDER.length; let s = '';
+  s += `<circle cx="${cx}" cy="${cy}" r="58" fill="#2f3a4a"/><circle cx="${cx}" cy="${cy}" r="${r + 16}" fill="none" stroke="#1a1a1a" stroke-width="1" stroke-dasharray="2 5" opacity=".5"/>`;
+  let selAng = -90;
+  DIAL_ORDER.forEach((k, i) => {
+    if (!k) return; const ang = -90 + i * 360 / n, rad = ang * Math.PI / 180;
+    const x = cx + r * Math.cos(rad), y = cy + r * Math.sin(rad);
+    const sel = ST.dial === k; if (sel) selAng = ang;
+    s += `<g class="pos${sel ? ' sel' : ''}" data-dial="${k}" role="button" tabindex="0" aria-label="${k.startsWith('O') && k !== 'OFF' && k !== 'OFF2' ? 'Ohm ' : k[0] === 'V' ? 'Volt ' : k[0] === 'A' ? 'Ampere ' : ''}${RANGES[k].lab}"><circle cx="${x}" cy="${y}" r="15"/><text x="${x}" y="${y}">${RANGES[k].lab}</text></g>`;
+  });
+  s += `<text class="grp" x="${cx + 140}" y="${cy - 40}">V ⎓</text><text class="grp" x="${cx - 142}" y="${cy + 58}">Ω</text><text class="grp" x="${cx - 140}" y="${cy - 58}">A ⎓</text>`;
+  s += `<g transform="rotate(${selAng} ${cx} ${cy})"><rect x="${cx - 14}" y="${cy - 11}" width="${72}" height="22" rx="8" fill="#1d2430"/><circle cx="${cx + 48}" cy="${cy}" r="4" fill="#9aa"/></g>`;
+  return `<svg viewBox="0 0 320 256" aria-label="Drehschalter">${s}</svg>`;
+}
+
+function instrumentsHTML(c) {
+  const psu = c.supply ? `
+  <div class="psu" id="psu">
+    <div class="devhead"><b>ELABO SmartDC</b><span>0…30 V / 0…2 A</span></div>
+    <div class="lcd" id="psulcd"><span class="ann cc" id="ann-cc">CC</span><span class="ann off" id="ann-off">OFF</span>
+      <div class="row"><span id="psuU"></span><span class="unit">V</span></div>
+      <div class="row"><span id="psuI"></span><span class="unit">A</span></div></div>
+    <div class="onoff"><button type="button" id="psuOn" aria-pressed="${ST.psu.on}">On / Off</button><span class="small muted" id="psuState"></span></div>${c.kl ? `<button type="button" class="btn primary" data-klpt="${ST.circId}">Messpunkt aufnehmen →</button>` : ''}
+    <div class="ctrl">
+      <label for="setU">U einstellen</label><div class="stepper"><button type="button" data-u="-1">−1</button><button type="button" data-u="-0.1">−.1</button><input id="setU" inputmode="decimal" value="${ST.psu.U.toFixed(2)}" aria-label="Spannung in Volt"><button type="button" data-u="0.1">+.1</button><button type="button" data-u="1">+1</button></div>
+      <label for="setI">Strombegrenzung</label><div class="stepper"><button type="button" data-i="-0.05">−.05</button><button type="button" data-i="-0.01">−.01</button><input id="setI" inputmode="decimal" value="${ST.psu.I.toFixed(3)}" aria-label="Strombegrenzung in Ampere"><button type="button" data-i="0.01">+.01</button><button type="button" data-i="0.05">+.05</button></div>
+    </div>
+  </div>` : `<div class="psu"><div class="devhead"><b>Netzgerät</b><span>bleibt abgehängt</span></div><p class="small muted">Ohne Speisung messen: Das Ohmmeter speist mit seiner eigenen kleinen Messspannung.</p>
+    <p class="small muted">Die Messleitungen haben einen eigenen Widerstand. Prüfe ihn mit «Messspitzen aneinander».</p></div>`;
+  return `<div class="instruments${c.supply ? '' : ' nopsu'}">${psu}
+  <div class="dmm">
+    <div class="devhead"><b>Dynatek D9200</b><span>Digital Multimeter</span></div>
+    <div class="lcd"><span class="ann">DC</span><span class="fuse" id="fuseann"></span><div class="row"><span id="dmmTxt"></span><span class="unit" id="dmmUnit"></span></div></div>
+    <div class="dial" id="dial">${dialSVG()}</div>
+    <div class="sockets">
+      ${[['A20', '20A'], ['mA', 'µA mA'], ['COM', 'COM'], ['VO', 'VΩ']].map(([k, l]) => `<button type="button" class="sock${k === 'COM' ? ' black' : ST.sock === k ? ' red' : ''}" data-sock="${k}" aria-label="Buchse ${l}${k === ST.sock ? ', rotes Kabel steckt hier' : k === 'COM' ? ', grünes Kabel steckt hier' : ''}" title="${k === 'COM' ? 'COM: grünes Messkabel' : ST.sock === k ? 'Rotes Messkabel steckt hier' : 'Rotes Messkabel hierhin umstecken'}">${l}<span class="hole"><i></i></span></button>`).join('')}
+    </div>
+    <div class="dmmbtns">${c.kl ? `<span class="target" id="target">Bei diesem Posten liest du U und I am Netzgerät ab. Das Multimeter kannst du zur Kontrolle an die Klemmen halten.</span>` : `<button type="button" class="btn" id="take">Anzeige übernehmen →</button><span class="target" id="target">Erst ein grünes Feld anklicken.</span>`}</div>
+  </div></div>`;
+}
+
+/* ================================================================ Werkbank je Posten */
+function benchHTML(p) {
+  const v = p.variants;
+  return `<div class="card">
+    ${v.length > 1 ? `<div class="variants" role="group" aria-label="Schaltung wählen">${v.map(x => `<button type="button" class="chip" data-var="${x.id}" aria-pressed="${ST.variant === x.id}">${x.lab}</button>`).join('')}</div>` : ''}
+    ${p.singleSel ? `<div class="variants" id="singlesel" ${ST.variant === 'single' ? '' : 'hidden'} role="group" aria-label="Baustein wählen">${Object.keys(NAMES).map(k => `<button type="button" class="chip" data-single="${k}" aria-pressed="${(ST.single || 'R1A') === k}">${NAMES[k]}</button>`).join('')}</div>` : ''}
+    <div class="circwrap" id="circ"></div>
+    <div class="toolrow">
+      <button type="button" class="btn probebtn" data-c="red" aria-pressed="${ST.next === 'red'}">rote Spitze setzen</button>
+      <button type="button" class="btn probebtn" data-c="black" aria-pressed="${ST.next === 'black'}">grüne Spitze setzen</button>
+      <button type="button" class="btn" id="unprobe">Spitzen lösen</button>
+      ${p.tools || ''}
+    </div>
+    <div class="legend"><span><i style="background:var(--panel);border:2px solid var(--node)"></i>Knoten: Messspitze anklicken</span>${ST.circ.bridges ? '<span><i style="background:var(--bridge);border-radius:2px;width:16px;height:5px"></i>Messstelle: grüne Verbindung anklicken = entfernen, dann Spitzen auf die beiden Knoten</span>' : ''}${ST.circ.supply ? '<span><i style="background:var(--flow)"></i>Stromfluss (technische Richtung)</span>' : ''}</div>
+  </div>
+  <div id="msgs" aria-live="polite"></div>
+  ${instrumentsHTML(ST.circ)}`;
+}
+
+/* ================================================================ Arbeitsblatt-Bausteine */
+/* Zelle: {k:'num',id,unit,ans,tol,abs,hint,truth} | {k:'sel',id,opts,ans} | {k:'txt',id,model,ph} | {k:'giv',t} | {k:'dev',p,m} | {k:'auto',f} */
+const V = id => SAVE.inputs[id];
+function cellHTML(c, role) {
+  if (!c) return '';
+  if (c.k === 'giv') return `<span class="mono">${c.t}</span>`;
+  if (c.k === 'num') return `<span class="f"><input id="in-${c.id}" data-id="${c.id}" data-role="${role}" inputmode="decimal" value="${esc(V(c.id) ?? '')}" aria-label="${esc(c.aria || '')}"${c.wide ? ' class="wide"' : ''}><span class="u">${c.unit || ''}</span><span class="mk" id="mk-${c.id}"></span></span>`;
+  if (c.k === 'sel') return `<span class="f"><select class="s" id="in-${c.id}" data-id="${c.id}" data-role="${role}"><option value="">–</option>${c.opts.map(o => `<option${V(c.id) === o ? ' selected' : ''}>${o}</option>`).join('')}</select><span class="mk" id="mk-${c.id}"></span></span>`;
+  if (c.k === 'dev') return `<span class="dev" data-dev="${c.p}|${c.m}"></span>`;
+  if (c.k === 'auto') return `<span class="dev" data-auto="${c.id}"></span>`;
+  if (c.k === 'txt') return `<textarea id="in-${c.id}" data-id="${c.id}" data-role="${role}" rows="2" placeholder="${esc(c.ph || '')}">${esc(V(c.id) ?? '')}</textarea>`;
+  return '';
+}
+const ALL = {}; // id -> spec (für Prüfen)
+function reg(c) { if (c && c.id) ALL[c.id] = c; return c; }
+function tableHTML(t) {
+  const head = t.cols.map(c => `<th class="${c.r || ''}">${c.h}</th>`).join('');
+  const cls = t.cols.length >= 5 ? ' class="c5"' : '';
+  const rows = t.rows.map(r => `<tr>${r.cells.map((c, i) => { reg(c); const role = t.cols[i].r || ''; return i === 0 ? `<td class="lab">${r.l}</td>` : `<td class="${role}">${cellHTML(c, role === 'p' ? 'prep' : 'meas')}</td>`; }).join('')}</tr>`).join('');
+  return `<div class="tbl"><table${cls}><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function blockHTML(b) {
+  if (b.t === 'h') return `<h3>${b.s}</h3>`;
+  if (b.t === 'p') return `<p class="${b.c || ''}">${b.s}</p>`;
+  if (b.t === 'steps') return `<ul>${b.items.map(i => `<li>${i}</li>`).join('')}</ul>`;
+  if (b.t === 'table') return tableHTML(b);
+  if (b.t === 'calc') return `<div class="calc">${b.items.map(it => { reg(it); return `<div class="line"><span>${it.l}</span>${cellHTML(it, it.role || 'prep')}</div>`; }).join('')}</div>`;
+  if (b.t === 'sent') return `<p class="sentence">${b.parts.map(x => typeof x === 'string' ? x : (reg(x), cellHTML(x, x.role || 'prep'))).join('')}</p>`;
+  if (b.t === 'q') { reg(b.c); return `<div class="qbox"><p>${b.s}</p>${cellHTML(b.c, b.c.role || 'prep')}<div class="checkrow"><button type="button" class="btn" data-model="${b.c.id}">Musterantwort vergleichen</button></div><div class="model" id="model-${b.c.id}" hidden>${b.c.model}</div></div>`; }
+  if (b.t === 'kl') return klHTML(b);
+  if (b.t === 'check') return `<div class="checkrow"><button type="button" class="btn primary" data-check="prep">Vorbereitung prüfen</button><button type="button" class="btn" data-check="meas">Messwerte prüfen</button><span class="score" id="score"></span></div>`;
+  if (b.t === 'html') return b.s;
+  return '';
+}
+
+/* ---------- Kennlinien */
+function klHTML(b) {
+  const cols = b.U.map(u => `<th class="m">${u}</th>`).join('');
+  const pred = b.pred ? `<tr><td class="lab">I berechnet in mA</td>${b.U.map(u => `<td class="p">${cellHTML(reg({k: 'num', id: `${b.id}.pred.${u}`, ans: u, tol: .02, abs: .05, unit: ''}), 'prep')}</td>`).join('')}</tr>` : '';
+  const mrow = (lab, key, fmtf) => `<tr><td class="lab">${lab}</td>${b.U.map(u => `<td class="m mono" data-kl="${b.id}|${u}|${key}">${''}</td>`).join('')}</tr>`;
+  const glow = b.glow ? `<tr><td class="lab">glüht? 0 nein, 1 schwach, 2 hell</td>${b.U.map(u => `<td class="m">${cellHTML(reg({k: 'sel', id: `${b.id}.glow.${u}`, opts: ['0', '1', '2']}), 'meas')}</td>`).join('')}</tr>` : '';
+  return `<div class="checkrow"><button type="button" class="btn primary" data-klpt="${b.id}">Messpunkt aufnehmen</button><button type="button" class="btn" data-klclr="${b.id}">Messpunkte löschen</button><span class="small muted" id="klmsg-${b.id}">U am Netzgerät auf einen Tabellenwert stellen, warten, dann aufnehmen.</span></div>
+  <div class="plot" id="plot-${b.id}"></div>
+  <div class="tbl"><table><thead><tr><th>U eingestellt in V</th>${cols}</tr></thead><tbody>${pred}${mrow('U abgelesen in V', 'U')}${mrow('I abgelesen in mA', 'I')}${mrow(b.rUnit === 'kΩ' ? 'R = U : I in kΩ' : 'R = U : I in Ω', 'R')}${glow}</tbody></table></div>`;
+}
+function klPoints(id) { return (SAVE.inputs['kl.' + id] || []); }
+function renderKL(b) {
+  const pts = klPoints(b.id);
+  b.U.forEach(u => {
+    const p = pts.find(q => q.us === u);
+    const set = (key, v) => { const td = $(`[data-kl="${b.id}|${u}|${key}"]`); if (td) td.textContent = v; };
+    set('U', p ? p.U.toFixed(2) : ''); set('I', p ? String(Math.round(p.I * 1000)) : '');
+    set('R', p && p.I > 0 ? (b.rUnit === 'kΩ' ? (p.U / p.I / 1000).toFixed(2) : (p.U / p.I).toFixed(0)) : (p ? '–' : ''));
+  });
+  const host = $('#plot-' + b.id); if (!host) return;
+  const W = 560, H = 250, L = 44, Rm = 12, T = 12, B = 34, xmax = 12.5, ymax = b.ymax;
+  const X = u => L + (W - L - Rm) * u / xmax, Y = i => H - B - (H - T - B) * i / ymax;
+  let s = '';
+  for (let u = 0; u <= 12; u += 0.5) s += `<line class="${u % 1 ? 'gr2' : 'gr'}" x1="${X(u)}" x2="${X(u)}" y1="${Y(0)}" y2="${Y(ymax)}"/>`;
+  for (let i = 0; i <= ymax; i += b.ystep / 2) s += `<line class="${(i / b.ystep) % 1 ? 'gr2' : 'gr'}" x1="${X(0)}" x2="${X(xmax)}" y1="${Y(i)}" y2="${Y(i)}"/>`;
+  for (let u = 0; u <= 12; u++) s += `<text x="${X(u)}" y="${H - B + 15}" text-anchor="middle">${u}</text>`;
+  for (let i = 0; i <= ymax; i += b.ystep) s += `<text x="${L - 6}" y="${Y(i) + 4}" text-anchor="end">${i}</text>`;
+  s += `<line class="ax" x1="${X(0)}" y1="${Y(0)}" x2="${X(xmax)}" y2="${Y(0)}"/><line class="ax" x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(ymax)}"/>`;
+  s += `<text x="${X(xmax)}" y="${H - 6}" text-anchor="end">U in V</text><text x="12" y="${T + 4}" transform="rotate(-90 12 ${T + 4})" text-anchor="end">I in mA</text>`;
+  /* Vorhersage */
+  if (b.pred) {
+    const pp = b.U.map(u => [u, num(V(`${b.id}.pred.${u}`))]).filter(q => !isNaN(q[1]));
+    if (pp.length >= 2) s += `<polyline class="pred" points="${P2(pp.map(q => [X(q[0]), Y(q[1])]))}"/>`;
+  }
+  if (b.predPoint) {
+    const ip = num(V(b.predPoint)); if (!isNaN(ip)) s += `<line class="pred" x1="${X(0)}" y1="${Y(0)}" x2="${X(12)}" y2="${Y(ip)}"/><circle class="pp" cx="${X(12)}" cy="${Y(ip)}" r="4"/>`;
+  }
+  const mp = pts.slice().sort((a, c) => a.U - c.U);
+  if (b.curve && mp.length >= 3) s += `<polyline class="curve" points="${P2([[X(0), Y(0)]].concat(mp.map(p => [X(p.U), Y(p.I * 1000)])))}"/>`;
+  mp.forEach(p => { const x = X(p.U), y = Y(p.I * 1000); s += `<path class="meas" d="M${x - 5} ${y - 5}L${x + 5} ${y + 5}M${x - 5} ${y + 5}L${x + 5} ${y - 5}"/>`; });
+  s += `<g transform="translate(${X(0.4)},${T + 6})"><line class="pred" x1="0" y1="6" x2="22" y2="6"/><text x="28" y="10">${b.predLabel}</text><path class="meas" d="M4 18 L12 26 M4 26 L12 18" transform="translate(0,4)"/><text x="28" y="31">gemessen</text></g>`;
+  host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="I-U-Diagramm">${s}</svg>`;
+}
+
+/* ================================================================ Sollwerte für die Plausibilitätsprüfung */
+function staticSolve(cid, extraSt = {}) {
+  const st = Object.assign({}, ST, {psu: {on: true, U: 12, I: 2}, am: null, probes: {}}, extraSt);
+  const save = ST.am; ST.am = null; const r = solveCirc(C[cid], st); ST.am = save; return r;
+}
+const tU = (cid, a, b, ex) => () => { const r = staticSolve(cid, ex); return r.V[a] - r.V[b]; };
+const tI = (cid, el, ex) => () => staticSolve(cid, ex).I[el] * 1000;
+const par2 = (a, b) => a * b / (a + b);
+
+/* ================================================================ Posten */
+const PREP = {r: 'p', h: 'Vorbereitung<br>berechnet / vermutet'}, MEAS = {r: 'm', h: 'Labor<br>gemessen'}, DEV = {r: 'm', h: 'Abweichung'};
+const STD = [{h: 'Grösse'}, PREP, MEAS, DEV];
+const row = (id, l, p, m, opts = {}) => ({l, cells: [null, p, m, p && p.k === 'num' && m && m.k === 'num' ? {k: 'dev', p: p.id, m: m.id} : (opts.devText ? {k: 'giv', t: opts.devText} : null)]});
+const n = (id, unit, ans, tol = .02, extra = {}) => Object.assign({k: 'num', id, unit, ans, tol}, extra);
+const m = (id, unit, truth, extra = {}) => Object.assign({k: 'num', id, unit, truth}, extra);
+const sel = (id, opts, ans) => ({k: 'sel', id, opts, ans});
+const txt = (id, model, ph) => ({k: 'txt', id, model, ph});
+
+const POSTEN = [
+  {id: 'start', nav: 'Start', title: 'So funktioniert das virtuelle Labor', intro: true},
+  {id: 'p1a', nr: '1a', nav: 'Einzel & Serie', title: 'Posten 1a – Einzelwiderstände und Serieschaltung', sub: 'Ohmmeter · Netzgerät bleibt abgehängt',
+    variants: [{id: 'single', lab: 'Einzelwiderstand', c: 'single'}, {id: 'r2', lab: 'R2: 1 kΩ + 3 kΩ', c: 'r2'}, {id: 'r3', lab: 'R3: 1 kΩ + 220 kΩ', c: 'r3'}], singleSel: true,
+    tools: `<button type="button" class="btn" id="touch" aria-pressed="false">Messspitzen aneinander</button><button type="button" class="btn" id="finger" aria-pressed="false">Spitzen mit den Fingern halten</button>`,
+    sheet: () => [
+      {t: 'p', c: 'goal', s: '<b>Ziel:</b> Du misst Widerstände und vergleichst sie mit deinen Berechnungen.'},
+      {t: 'steps', items: ['Drehschalter auf einen <b>Ω-Bereich</b>, rotes Kabel in <b>VΩ</b>.', 'Rote und grüne Messspitze auf die Klemmen A und B klicken.', 'Grünes Feld anklicken, dann «Anzeige übernehmen».']},
+      {t: 'h', s: 'Einzelwiderstände'},
+      {t: 'table', cols: [{h: 'Baustein'}, {r: 'p', h: 'Vorbereitung<br>Messbereich'}, {r: 'm', h: 'Labor<br>gemessen'}, {r: 'm', h: 'Abweichung zum Aufdruck'}],
+        rows: [['R1A', 1, '4k'], ['R1B', 1, '4k'], ['R3', 3, '4k'], ['R10', 10, '40k'], ['R15', 15, '40k'], ['R220', 220, '400k']].map(([k, nom, rg]) => ({l: NAMES[k], cells: [null, sel(`1a.${k}.p`, ['400', '4k', '40k', '400k'], rg), m(`1a.${k}.m`, 'kΩ', () => (PARTS[k] + PARTS.lead) / 1000), {k: 'dev', p: '#' + nom, m: `1a.${k}.m`}]}))},
+      {t: 'table', cols: [{h: 'Fingerversuch (220 kΩ)'}, PREP, MEAS], rows: [{l: 'Beide Messspitzen mit den Fingern festhalten', cells: [null, txt('1a.fing.p', 'Der Wert wird kleiner: Der Körper (rund 1–2 MΩ) liegt parallel zum Widerstand.', 'Vermutung'), m('1a.fing.m', 'kΩ', () => (par2(PARTS.R220, 1.5e6) + PARTS.lead) / 1000)]}]},
+      {t: 'h', s: 'Serieschaltung'},
+      {t: 'table', cols: STD, rows: [
+        row('', 'R2 = 1 kΩ + 3 kΩ', n('1a.R2.p', 'kΩ', 4), m('1a.R2.m', 'kΩ', () => (PARTS.R1A + PARTS.R3 + PARTS.lead) / 1000)),
+        row('', 'R3 = 1 kΩ + 220 kΩ', n('1a.R3.p', 'kΩ', 221), m('1a.R3.m', 'kΩ', () => (PARTS.R1A + PARTS.R220) / 1000)),
+        row('', 'R3 − (220 kΩ einzeln)', n('1a.R3d.p', 'kΩ', 1, .05), m('1a.R3d.m', 'kΩ', () => PARTS.R1A / 1000, {tolT: .15})),
+      ]},
+      {t: 'sent', parts: ['In Serie ist der Gesamtwiderstand immer ', sel('1a.s1', ['grösser', 'kleiner', 'gleich'], 'grösser'), ' als der grösste Einzelwiderstand.']},
+      {t: 'check'},
+    ]},
+  {id: 'p1b', nr: '1b', nav: 'Parallel & gemischt', title: 'Posten 1b – Parallelschaltung und gemischte Schaltung', sub: 'Ohmmeter · Netzgerät bleibt abgehängt',
+    variants: [{id: 'r4', lab: 'R4', c: 'r4'}, {id: 'r5', lab: 'R5', c: 'r5'}, {id: 'r6', lab: 'R6', c: 'r6'}, {id: 'r7', lab: 'R7 gemischt', c: 'r7'}],
+    tools: `<button type="button" class="btn" id="touch" aria-pressed="false">Messspitzen aneinander</button>`,
+    sheet: () => [
+      {t: 'p', c: 'goal', s: '<b>Ziel:</b> Du berechnest Ersatzwiderstände und prüfst sie mit dem Ohmmeter. Für 1 kΩ immer Baustein A.'},
+      {t: 'calc', items: [{k: 'num', id: '1b.c1', unit: 'kΩ', ans: 6, tol: .01, l: 'Rechnung R7: 10 kΩ ∥ 15 kΩ ='}, {k: 'num', id: '1b.c2', unit: 'kΩ', ans: 9, tol: .01, l: 'R7 ='}]},
+      {t: 'table', cols: STD, rows: [
+        row('', 'R4 = 1 kΩ ∥ 1 kΩ', n('1b.R4.p', 'Ω', 500), m('1b.R4.m', 'Ω', () => par2(PARTS.R1A, PARTS.R1B) + PARTS.lead)),
+        row('', 'R5 = 10 kΩ ∥ 15 kΩ', n('1b.R5.p', 'kΩ', 6), m('1b.R5.m', 'kΩ', () => (par2(PARTS.R10, PARTS.R15) + PARTS.lead) / 1000)),
+        row('', 'R6 = 1 kΩ ∥ 220 kΩ', n('1b.R6.p', 'Ω', 995.5, .004), m('1b.R6.m', 'Ω', () => par2(PARTS.R1A, PARTS.R220) + PARTS.lead)),
+        row('', 'R6 − (1 kΩ A einzeln)', n('1b.R6d.p', 'Ω', -4.5, 0, {abs: 1}), m('1b.R6d.m', 'Ω', () => par2(PARTS.R1A, PARTS.R220) - PARTS.R1A, {absT: 2})),
+        row('', 'R7 gemischt', n('1b.R7.p', 'kΩ', 9), m('1b.R7.m', 'kΩ', () => (PARTS.R3 + par2(PARTS.R10, PARTS.R15) + PARTS.lead) / 1000)),
+      ]},
+      {t: 'sent', parts: ['Parallel ist der Gesamtwiderstand immer ', sel('1b.s1', ['grösser', 'kleiner', 'gleich'], 'kleiner'), ' als der kleinste Einzelwiderstand.']},
+      {t: 'sent', parts: ['Faustregel: Parallel bestimmt der ', sel('1b.s2', ['kleinste', 'grösste'], 'kleinste'), ' Widerstand, in Serie der ', sel('1b.s3', ['kleinste', 'grösste'], 'grösste'), ' Widerstand den Gesamtwiderstand.']},
+      {t: 'check'},
+    ]},
+  {id: 'p1c', nr: '1c', nav: 'NTC & Lampe', title: 'Posten 1c – NTC und Glühlampe, kalt und warm', sub: 'Ohmmeter · Netzgerät bleibt abgehängt',
+    variants: [{id: 'ntc', lab: 'NTC (Heissleiter)', c: 'ntc'}, {id: 'lampcold', lab: 'Glühlampe 12 V / 2 W', c: 'lampcold'}],
+    tools: `<button type="button" class="btn" id="touch" aria-pressed="false">Messspitzen aneinander</button><span id="ntctools"><button type="button" class="btn" id="hand" aria-pressed="false">mit den Fingern umschliessen</button><button type="button" class="btn" id="foehn" aria-pressed="false">Föhn</button></span><span class="thermo" id="thermo"><span>NTC <b class="mono" id="tval">22.0 °C</b></span><span class="bar"><span id="tbar"></span></span></span>`,
+    sheet: () => [
+      {t: 'p', c: 'goal', s: '<b>Vorbereitung:</b> Berechne den Widerstand der Lampe im Betrieb aus der Aufschrift.'},
+      {t: 'calc', items: [{k: 'num', id: '1c.I', unit: 'A', ans: 0.1667, tol: .02, l: 'I = P : U ='}, {k: 'num', id: '1c.R', unit: 'Ω', ans: 72, tol: .02, l: 'R = U : I ='}]},
+      {t: 'table', cols: STD, rows: [
+        {l: 'Kabelwiderstand (Messspitzen aneinander, Bereich 400)', cells: [null, sel('1c.kab.p', ['fast 0 Ω', 'etwa 1 kΩ', 'unendlich'], 'fast 0 Ω'), m('1c.kab.m', 'Ω', () => PARTS.lead, {absT: .15}), {k: 'giv', t: 'später abziehen'}]},
+        {l: 'NTC bei Raumtemperatur (22 °C)', cells: [null, {k: 'giv', t: '–'}, m('1c.ntc0.m', 'kΩ', () => (ntcR(22) + PARTS.lead) / 1000, {tolT: .05}), null]},
+        {l: 'NTC 1 min mit den Fingern umschlossen', cells: [null, sel('1c.ntc1.p', ['grösser als kalt', 'kleiner als kalt', 'gleich'], 'kleiner als kalt'), m('1c.ntc1.m', 'kΩ', null), {k: 'dev', p: '1c.ntc0.m', m: '1c.ntc1.m'}]},
+        {l: 'Glühlampe kalt (Bereich 400, Kabel abziehen)', cells: [null, sel('1c.lk.p', ['kleiner als 72 Ω', 'gleich 72 Ω', 'grösser als 72 Ω'], 'kleiner als 72 Ω'), m('1c.lk.m', 'Ω', () => PARTS.lamps[0].Rc, {absT: .4}), null]},
+        {l: 'Glühlampe im Betrieb (aus Posten 3b)', cells: [null, n('1c.lb.p', 'Ω', 72), m('1c.lb.m', 'Ω', () => PARTS.lamps[0].Rh, {tolT: .06}), {k: 'dev', p: '1c.lb.p', m: '1c.lb.m'}]},
+      ]},
+      {t: 'q', s: 'Warum kannst du den Widerstand einer leuchtenden Lampe nicht mit dem Ohmmeter messen?', c: txt('1c.q1', 'Das Ohmmeter misst nur ohne Speisung, mit seiner eigenen kleinen Messspannung. Dabei bleibt der Faden kalt. Den Widerstand im Betrieb bestimmt man aus R = U : I.')},
+      {t: 'sent', parts: ['Ein NTC leitet warm ', sel('1c.s1', ['besser', 'schlechter'], 'besser'), ' als kalt. Eine Glühlampe leitet warm ', sel('1c.s2', ['besser', 'schlechter'], 'schlechter'), ' als kalt.']},
+      {t: 'check'},
+    ]},
+  {id: 'p2a', nr: '2a', nav: 'Serie an 12 V', title: 'Posten 2a – Serieschaltung an 12 V', sub: 'Voltmeter · Strom ★ an Posten 5 · Netzgerät 12.00 V / 0.050 A',
+    variants: [{id: 'serie', lab: 'Serie', c: 'serie'}],
+    sheet: () => [
+      {t: 'steps', items: ['Netzgerät: <b>12.00 V</b>, Strombegrenzung <b>0.050 A</b>, dann einschalten.', 'Spannung: Drehschalter auf <b>V 40</b>, Spitzen links und rechts <b>neben</b> den Widerstand setzen (parallel).', '<span class="star">★</span> Strom: grüne Verbindung an der Messstelle anklicken (entfernen), Drehschalter auf <b>A 40m</b>, rotes Kabel in <b>µA mA</b>, dann die Spitzen auf die beiden Knoten der Lücke setzen. Das Amperemeter liegt jetzt in Serie.']},
+      {t: 'calc', items: [{k: 'num', id: '2a.R', unit: 'kΩ', ans: 4, tol: .01, l: 'Rechnung: R ='}, {k: 'num', id: '2a.I', unit: 'mA', ans: 3, tol: .01, l: 'I ='}, {k: 'num', id: '2a.U1', unit: 'V', ans: 3, tol: .01, l: 'U₁ ='}, {k: 'num', id: '2a.U2', unit: 'V', ans: 9, tol: .01, l: 'U₂ ='}]},
+      {t: 'table', cols: STD, rows: [
+        {l: 'U₀ (direkt an der Schaltung)', cells: [null, {k: 'giv', t: '12 V'}, m('2a.U0.m', 'V', () => 12, {absT: .05}), null]},
+        row('', 'U₁ am 1 kΩ', n('2a.U1.p', 'V', 3), m('2a.U1.m', 'V', tU('serie', 'P', 'n1'))),
+        row('', 'U₂ am 3 kΩ', n('2a.U2.p', 'V', 9), m('2a.U2.m', 'V', tU('serie', 'n1', 'n2'))),
+        {l: 'Masche U₀ − U₁ − U₂', cells: [null, n('2a.Ma.p', 'V', 0, 0, {abs: .01}), m('2a.Ma.m', 'V', () => 0, {absT: .05}), null]},
+        row('', '<span class="star">★</span> I vor dem 1 kΩ', n('2a.Iv.p', 'mA', 3), m('2a.Iv.m', 'mA', tI('serie', 'R1'))),
+        row('', '<span class="star">★</span> I zwischen 1 kΩ und 3 kΩ', n('2a.Iz.p', 'mA', 3), m('2a.Iz.m', 'mA', tI('serie', 'R3'))),
+      ]},
+      {t: 'q', s: 'U₂ ist wie viel mal grösser als U₁? Warum?', c: txt('2a.q', '3-mal: Der Strom ist überall gleich, und U = R · I. Dreifacher Widerstand ergibt dreifache Spannung.')},
+      {t: 'check'},
+    ]},
+  {id: 'p2b', nr: '2b', nav: 'Parallel an 12 V', title: 'Posten 2b – Parallelschaltung an 12 V', sub: 'Voltmeter · Strom ★ an Posten 5 · Netzgerät 12.00 V / 0.050 A',
+    variants: [{id: 'par', lab: 'Parallel', c: 'par'}],
+    sheet: () => [
+      {t: 'calc', items: [{k: 'num', id: '2b.R', unit: 'kΩ', ans: 6, tol: .01, l: 'Rechnung: R ='}, {k: 'num', id: '2b.I10', unit: 'mA', ans: 1.2, tol: .01, l: 'I₁₀ ='}, {k: 'num', id: '2b.I15', unit: 'mA', ans: 0.8, tol: .01, l: 'I₁₅ ='}, {k: 'num', id: '2b.I', unit: 'mA', ans: 2, tol: .01, l: 'I ='}]},
+      {t: 'table', cols: STD, rows: [
+        row('', 'U₁₀ am 10 kΩ', n('2b.U10.p', 'V', 12), m('2b.U10.m', 'V', tU('par', 'T', 'M'))),
+        row('', 'U₁₅ am 15 kΩ', n('2b.U15.p', 'V', 12), m('2b.U15.m', 'V', tU('par', 'T', 'M'))),
+        row('', '<span class="star">★</span> I₁₀ durch 10 kΩ', n('2b.I10.p', 'mA', 1.2), m('2b.I10.m', 'mA', tI('par', 'R10'))),
+        row('', '<span class="star">★</span> I₁₅ durch 15 kΩ', n('2b.I15.p', 'mA', 0.8), m('2b.I15.m', 'mA', tI('par', 'R15'))),
+        row('', '<span class="star">★</span> I in der Zuleitung', n('2b.Iz.p', 'mA', 2), m('2b.Iz.m', 'mA', tI('par', 'br_zul'))),
+        {l: 'Knoten I₁₀ + I₁₅', cells: [null, n('2b.Kn.p', 'mA', 2), {k: 'auto', id: 'sum:2b.I10.m+2b.I15.m|mA'}, {k: 'giv', t: 'mit Zuleitung vergleichen'}]},
+      ]},
+      {t: 'q', s: 'Durch welchen Widerstand fliesst mehr Strom? Warum?', c: txt('2b.q', 'Durch den 10 kΩ: Beide haben die gleiche Spannung, der kleinere Widerstand lässt mehr Strom durch.')},
+      {t: 'check'},
+    ]},
+  {id: 'p2c', nr: '2c', nav: 'Gemischt an 12 V', title: 'Posten 2c – Gemischte Schaltung an 12 V', sub: 'Voltmeter · Strom ★ an Posten 5 · Netzgerät 12.00 V / 0.050 A',
+    variants: [{id: 'gem', lab: 'Gemischt', c: 'gem'}],
+    sheet: () => [
+      {t: 'calc', items: [
+        {k: 'num', id: '2c.c1', unit: 'kΩ', ans: 6, tol: .01, l: '1. Parallelteil 10 kΩ ∥ 15 kΩ ='}, {k: 'num', id: '2c.c2', unit: 'kΩ', ans: 9, tol: .01, l: '2. Gesamtwiderstand R ='},
+        {k: 'num', id: '2c.c3', unit: 'mA', ans: 4 / 3, tol: .01, l: '3. Gesamtstrom I = U₀ : R ='}, {k: 'num', id: '2c.c4', unit: 'V', ans: 4, tol: .01, l: '4. U₃ = 3 kΩ · I ='},
+        {k: 'num', id: '2c.c5', unit: 'V', ans: 8, tol: .01, l: '5. Spannung am Parallelteil = 6 kΩ · I ='}, {k: 'num', id: '2c.c6', unit: 'mA', ans: 0.8, tol: .015, l: '6. I₁₀ ='}, {k: 'num', id: '2c.c7', unit: 'mA', ans: 8 / 15, tol: .015, l: '7. I₁₅ ='}]},
+      {t: 'table', cols: STD, rows: [
+        row('', 'U₃ am 3 kΩ', n('2c.U3.p', 'V', 4), m('2c.U3.m', 'V', tU('gem', 'P', 'T'))),
+        row('', 'U₁₀ am 10 kΩ', n('2c.U10.p', 'V', 8), m('2c.U10.m', 'V', tU('gem', 'T', 'M'))),
+        row('', 'U₁₅ am 15 kΩ', n('2c.U15.p', 'V', 8), m('2c.U15.m', 'V', tU('gem', 'T', 'M'))),
+        {l: 'Masche U₀ − U₃ − U₁₀', cells: [null, n('2c.Ma.p', 'V', 0, 0, {abs: .01}), m('2c.Ma.m', 'V', () => 0, {absT: .05}), null]},
+        row('', '<span class="star">★</span> I durch 3 kΩ', n('2c.I3.p', 'mA', 4 / 3), m('2c.I3.m', 'mA', tI('gem', 'R3'))),
+        row('', '<span class="star">★</span> I₁₀', n('2c.I10.p', 'mA', 0.8, .015), m('2c.I10.m', 'mA', tI('gem', 'R10'))),
+        row('', '<span class="star">★</span> I₁₅', n('2c.I15.p', 'mA', 8 / 15, .015), m('2c.I15.m', 'mA', tI('gem', 'R15'))),
+        {l: 'Knoten I₁₀ + I₁₅', cells: [null, n('2c.Kn.p', 'mA', 4 / 3), {k: 'auto', id: 'sum:2c.I10.m+2c.I15.m|mA'}, {k: 'giv', t: 'mit I durch 3 kΩ vergleichen'}]},
+      ]},
+      {t: 'check'},
+    ]},
+  {id: 'p2d', nr: '2d', nav: 'Spannungsteiler', title: 'Posten 2d – Spannungsteiler mit dem Potentiometer', sub: 'Voltmeter · Netzgerät 12.00 V / 0.050 A',
+    variants: [{id: 'poti', lab: 'Potentiometer', c: 'poti'}],
+    tools: `<span class="slider"><label for="pot">Drehknopf</label><input type="range" id="pot" min="0" max="100" step="1" value="50"><span class="mono small" id="potv">Mitte</span></span><button type="button" class="btn" id="load" aria-pressed="false">10 kΩ zwischen S und Minus</button>`,
+    sheet: () => [
+      {t: 'p', c: 'goal', s: 'Speise die beiden äusseren Buchsen und miss die Spannung zwischen Schleifer S und Minus.'},
+      {t: 'table', cols: [{h: 'Stellung des Drehknopfs'}, {r: 'p', h: 'Vorbereitung<br>Uₛ vermutet'}, {r: 'm', h: 'Labor<br>Uₛ gemessen'}],
+        rows: [
+          {l: 'Anschlag links (0 %)', cells: [null, n('2d.a1.p', 'V', 0, 0, {abs: .05}), m('2d.a1.m', 'V', () => 0, {absT: .05})]},
+          {l: 'Mitte (50 %)', cells: [null, n('2d.mi.p', 'V', 6, .02), m('2d.mi.m', 'V', () => 6, {absT: .15})]},
+          {l: 'Anschlag rechts (100 %)', cells: [null, n('2d.a2.p', 'V', 12, .01), m('2d.a2.m', 'V', () => 12, {absT: .1})]},
+        ]},
+      {t: 'q', s: 'Wozu braucht man einen Spannungsteiler?', c: txt('2d.q', 'Um aus einer festen Spannung jede kleinere Spannung einzustellen, zum Beispiel als Lautstärke- oder Helligkeitsregler.')},
+      {t: 'h', s: 'Für Schnelle: belasteter Spannungsteiler'},
+      {t: 'p', s: 'Knopf auf Mitte (6 V). Schliesse zusätzlich 10 kΩ zwischen S und Minus an. Was passiert mit Uₛ?'},
+      {t: 'table', cols: [{h: ''}, PREP, MEAS], rows: [{l: 'Uₛ mit 10 kΩ belastet', cells: [null, n('2d.bel.p', 'V', 4.8, .03), m('2d.bel.m', 'V', () => { const r = staticSolve('poti', {pot: 0.5, load: true}); return r.V.S - r.V.M; }, {tolT: .03})]}]},
+      {t: 'q', s: 'Erklärung:', c: txt('2d.q2', 'Der untere Teil des Potentiometers (5 kΩ) liegt jetzt parallel zu 10 kΩ: zusammen nur 3.3 kΩ. Er bekommt deshalb einen kleineren Anteil der 12 V, gerechnet 4.8 V.')},
+      {t: 'check'},
+    ]},
+  {id: 'p3a', nr: '3a', psuU: 0, psuI: 0.05, nav: 'Kennlinie 1 kΩ', title: 'Posten 3a – Kennlinie eines Widerstands (1 kΩ)', sub: 'U und I am Netzgerät ablesen · Netzgerät 0–12 V / 0.050 A',
+    variants: [{id: 'klR', lab: '1 kΩ', c: 'klR'}],
+    sheet: () => [
+      {t: 'p', c: 'goal', s: 'Eine Kennlinie zeigt, welcher Strom I bei welcher Spannung U fliesst. U und I liest du am Netzgerät ab; das Multimeter brauchst du nicht. <b>Vorbereitung:</b> I = U : 1 kΩ in die gelbe Zeile, die Gerade erscheint gestrichelt.'},
+      {t: 'kl', id: 'klR', U: [0, 2, 4, 6, 8, 10, 12], pred: true, rUnit: 'kΩ', ymax: 14, ystep: 2, predLabel: 'berechnet', curve: false},
+      {t: 'q', s: 'Woran erkennst du im Diagramm, dass der Widerstand konstant ist?', c: txt('3a.q', 'Die Messpunkte liegen auf einer Geraden durch den Ursprung: doppelte Spannung, doppelter Strom.', ''), },
+      {t: 'check'},
+    ]},
+  {id: 'p3b', nr: '3b', psuU: 0, psuI: 0.3, nav: 'Kennlinie Lampe', title: 'Posten 3b – Kennlinie einer Glühlampe (12 V / 2 W)', sub: 'U und I am Netzgerät ablesen · Strombegrenzung 0.300 A',
+    variants: [{id: 'klL', lab: 'Glühlampe', c: 'klL'}],
+    sheet: () => [
+      {t: 'calc', items: [{k: 'num', id: '3b.I12', unit: 'mA', ans: 166.7, tol: .02, l: 'Vorbereitung: Strom bei 12 V: I = P : U ='}]},
+      {t: 'p', c: 'small muted', s: 'Der berechnete Punkt und die gestrichelte Gerade vom Ursprung dorthin zeigen, wie ein fester Widerstand von 72 Ω aussähe. <b>Labor:</b> Strombegrenzung <b>0.300 A</b>, nach jeder Spannungsänderung warten, bis der Strom ruhig ist. Beobachte, wann der Faden glüht.'},
+      {t: 'kl', id: 'klL', U: [0, 0.5, 1, 2, 4, 6, 8, 10, 12], predPoint: '3b.I12', glow: true, rUnit: 'Ω', ymax: 180, ystep: 20, predLabel: 'fester Widerstand 72 Ω', curve: true},
+      {t: 'q', s: 'Vermutung vor dem Messen: Gerade oder gekrümmt? Warum?', c: txt('3b.v', 'Gekrümmt, flacher werdend: Der heisse Faden hat einen grösseren Widerstand als der kalte.')},
+      {t: 'q', s: 'Liegt die Kurve bei kleinen Spannungen über oder unter der gestrichelten Geraden? Was heisst das?', c: txt('3b.q', 'Darüber: Es fliesst mehr Strom als bei 72 Ω. Die kühlere Lampe hat also einen kleineren Widerstand.')},
+      {t: 'calc', items: [{k: 'num', id: '3b.Rh', unit: 'Ω', l: 'R heiss (bei 12 V) =', role: 'meas', truth: () => PARTS.lamps[0].Rh, tolT: .05}, {k: 'num', id: '3b.Rk', unit: 'Ω', l: 'R kalt (aus Posten 1c) =', role: 'meas', truth: () => PARTS.lamps[0].Rc, absT: .5}, {k: 'auto', id: 'ratio:3b.Rh/3b.Rk', l: 'R heiss : R kalt ='}]},
+      {t: 'check'},
+    ]},
+  {id: 'p4', nr: '4', psuU: 12, psuI: 0.6, nav: 'Drei Lampen', title: 'Posten 4 – Drei gleiche Lampen in Serie und parallel', sub: 'Voltmeter, Strom am Netzgerät · Strombegrenzung 0.600 A',
+    variants: [{id: 'l3s', lab: 'Serie', c: 'l3s'}, {id: 'l3p', lab: 'Parallel', c: 'l3p'}],
+    tools: `<span class="small muted">Lampe anklicken: heraus- oder hineindrehen.</span>`,
+    sheet: () => {
+      const col = [{h: 'Grösse'}, {r: 'p', h: 'Serie<br>ber.'}, {r: 'm', h: 'Serie<br>gem.'}, {r: 'p', h: 'Parallel<br>ber.'}, {r: 'm', h: 'Parallel<br>gem.'}];
+      const H = ['0', '1', '2'];
+      const r4 = (l, k, sp, pp, unit, ts, tp) => ({l, cells: [null, sp, m(`4.${k}.sm`, unit, ts, {tolT: .06}), pp, m(`4.${k}.pm`, unit, tp, {tolT: .06})]});
+      const Rs = () => hotR('l3s'), Rp = () => hotR('l3p');
+      const sU = i => () => { const R = Rs(); const r = staticSolve('l3s', {lampR: R}); return r.I['L' + i] * R[i]; };
+      const pU = () => 12, sI = () => staticSolve('l3s', {lampR: Rs()}).Iout * 1000, pI = () => staticSolve('l3p', {lampR: Rp()}).Iout * 1000;
+      return [
+        {t: 'p', s: 'Beim Einschalten kann kurz <b>CC</b> erscheinen: Kalte Fäden ziehen kurz viel Strom. Bleibt CC stehen, liegt ein Fehler vor.', c: 'small muted'},
+        {t: 'table', cols: col, rows: [
+          {l: 'Helligkeit<br><small>0 aus · 1 schwach · 2 hell</small>', cells: [null, sel('4.hell.sp', H, '1'), sel('4.hell.sm', H), sel('4.hell.pp', H, '2'), sel('4.hell.pm', H)]},
+          r4('U an L1 in V', 'U1', n('4.U1.sp', 'V', 4), n('4.U1.pp', 'V', 12), 'V', sU(0), pU),
+          r4('U an L2 in V', 'U2', n('4.U2.sp', 'V', 4), n('4.U2.pp', 'V', 12), 'V', sU(1), pU),
+          r4('U an L3 in V', 'U3', n('4.U3.sp', 'V', 4), n('4.U3.pp', 'V', 12), 'V', sU(2), pU),
+          r4('I gesamt in mA<br><small>(Netzgerät)</small>', 'Ig', n('4.Ig.sp', 'mA', 55.6, .03), n('4.Ig.pp', 'mA', 500, .02), 'mA', sI, pI),
+          r4('I pro Lampe in mA', 'Il', n('4.Il.sp', 'mA', 55.6, .03), n('4.Il.pp', 'mA', 166.7, .02), 'mA', sI, () => pI() / 3),
+          r4('R pro Lampe in Ω<br><small>U : I</small>', 'R', n('4.R.sp', 'Ω', 72, .02), n('4.R.pp', 'Ω', 72, .02), 'Ω', () => Rs()[0], () => Rp()[0]),
+          r4('P pro Lampe in W<br><small>U · I</small>', 'P', n('4.P.sp', 'W', 0.222, .05), n('4.P.pp', 'W', 2, .02), 'W', () => { const i = sI() / 1000; return i * i * Rs()[0]; }, () => { const i = pI() / 3000; return i * i * Rp()[0]; }),
+          {l: 'Eine Lampe heraus:<br><small>die anderen?</small>', cells: [null, sel('4.out.sp', ['alle aus', 'Rest an'], 'alle aus'), sel('4.out.sm', ['alle aus', 'Rest an']), sel('4.out.pp', ['alle aus', 'Rest an'], 'Rest an'), sel('4.out.pm', ['alle aus', 'Rest an'])]},
+        ]},
+        {t: 'sent', parts: ['Der Strom in Serie ist ', sel('4.s1', ['grösser', 'kleiner', 'gleich'], 'grösser'), ' als berechnet. Vergleiche mit deiner Kennlinie 3b bei 4 V: ', Object.assign(m('4.kl4', 'mA', sI, {tolT: .08}), {role: 'meas'}), '.']},
+        {t: 'q', s: 'Erklärung:', c: txt('4.q', 'Bei 4 V ist der Faden kühler und hat nur etwa 44 Ω statt 72 Ω. Deshalb fliesst mehr Strom als mit 72 Ω berechnet. Es ist derselbe Wert wie in der Kennlinie bei 4 V.')},
+        {t: 'check'},
+      ];
+    }},
+  {id: 'fazit', nav: 'Fazit', title: 'Auswertung und Fazit', sub: 'zum Schluss · 15 min', fazit: true},
+];
+function hotR(cid) { return PARTS.lamps.map(l => { let R = l.Rh; for (let k = 0; k < 60; k++) { const r = staticSolve(cid, {lampR: [0, 1, 2].map(() => R)}); const i = r.I.L0; R = lampRss(l, i * i * R); } return R; }); }
+
+/* ================================================================ Ansichten */
+function navHTML() {
+  return POSTEN.map(p => `<a href="#${p.id}" ${ST.view === p.id ? 'aria-current="page"' : ''}>${p.nr ? `<span class="pn">${p.nr}</span>` : ''}${p.nav}</a>`).join('');
+}
+function introHTML() {
+  return `<div class="viewhead"><h2>So funktioniert das virtuelle Labor</h2><span class="sub">für alle, die nicht im Labor dabei sein konnten</span></div>
+  <div class="intro">
+    <div class="card"><ol class="steps">
+      <li><div><b>Vorbereitung (gelb).</b> Rechne und vermute wie im Schulzimmer. «Vorbereitung prüfen» zeigt dir, was stimmt.</div></li>
+      <li><div><b>Messen (grün).</b> Netzgerät einstellen, am Multimeter Funktion und Messbereich wählen, rotes Kabel in die richtige Buchse stecken. Dann die rote und die grüne Messspitze (COM) auf Knoten klicken. Für Ströme entfernst du die grüne Verbindung an der Messstelle und setzt die Spitzen auf die beiden Knoten der Lücke: Das Amperemeter liegt dann in Serie.</div></li>
+      <li><div><b>Übernehmen und vergleichen.</b> Ein grünes Feld anklicken und «Anzeige übernehmen». Die Abweichung zur Vorbereitung rechnet die Seite aus.</div></li>
+      <li><div><b>Fazit.</b> Notiere Beobachtungen, Erkenntnisse und offene Fragen. «Protokoll kopieren» legt alle Einträge in die Zwischenablage, zum Einfügen in Word oder Teams.</div></li>
+    </ol></div>
+    <div class="card"><h3>Die drei Messregeln</h3><p class="small muted">Klicke in jeder Schaltung an, wo das Messgerät hingehört.</p>
+      <div class="grid3" id="rules">${['ohm', 'volt', 'amp'].map(rulesMini).join('')}</div>
+      <div class="tbl" style="margin-top:10px"><table><thead><tr><th>Grösse</th><th>Messgerät</th><th class="p">So wird es angeschlossen</th></tr></thead><tbody>
+        <tr><td>Widerstand R</td><td>Ohmmeter (Ω)</td><td class="p">${(reg(sel('st.r1', ['ohne Speisung', 'parallel', 'in Serie'], 'ohne Speisung')), cellHTML(ALL['st.r1'], 'prep'))}</td></tr>
+        <tr><td>Spannung U</td><td>Voltmeter (V)</td><td class="p">${(reg(sel('st.r2', ['ohne Speisung', 'parallel', 'in Serie'], 'parallel')), cellHTML(ALL['st.r2'], 'prep'))}</td></tr>
+        <tr><td>Strom I</td><td>Amperemeter (A)</td><td class="p">${(reg(sel('st.r3', ['ohne Speisung', 'parallel', 'in Serie'], 'in Serie')), cellHTML(ALL['st.r3'], 'prep'))}</td></tr>
+      </tbody></table></div>
+      <div class="qbox" style="margin-top:10px"><p>Ein Amperemeter hat fast keinen Widerstand. Was passiert, wenn man es direkt an die Spannungsquelle anschliesst?</p>${(reg(txt('st.q', 'Es wirkt wie ein Kurzschluss: Es fliesst ein sehr grosser Strom, die Sicherung im Multimeter brennt durch. Im Labor schützt die Strombegrenzung des Netzgeräts.')), cellHTML(ALL['st.q'], 'prep'))}<div class="checkrow"><button type="button" class="btn" data-model="st.q">Musterantwort vergleichen</button><button type="button" class="btn primary" data-check="prep">Prüfen</button><span class="score" id="score"></span></div><div class="model" id="model-st.q" hidden>${ALL['st.q'].model}</div></div>
+    </div>
+    <div class="card"><h3>Im virtuellen Labor wie im echten</h3><ul>
+      <li>Jeder <b>Bauteilsatz</b> hat eigene Toleranzen (bis etwa ±2 %). Deine Messwerte weichen deshalb leicht von den Sollwerten ab, wie im Labor.</li>
+      <li>Das <b>Ohmmeter</b> zeigt Unsinn, wenn die Schaltung gespeist ist. Die Messleitungen haben einen kleinen eigenen Widerstand.</li>
+      <li>Das <b>Netzgerät</b> begrenzt den Strom: Wird die Grenze erreicht, leuchtet <b>CC</b> und die Spannung sinkt.</li>
+      <li>Steckt das rote Kabel in <b>µA mA</b> und hältst du die Spitzen an zwei Knoten, ist das ein <b>Kurzschluss</b>. Die Seite warnt schon vor dem Einschalten. Fliessen dann mehr als 500 mA, brennt die Sicherung im Multimeter durch, und du kannst keinen Strom mehr messen, bis du sie ersetzt hast.</li>
+      <li>Glühlampe und NTC ändern ihren Widerstand mit der Temperatur, auch während du misst.</li>
+      <li><span class="star">★</span> Ströme misst im Labor die Lehrperson in einer Demo (Posten 5). Hier misst du sie selbst auf den Posten 2a–2c.</li>
+      <li>Die Werte bleiben nur in diesem Browser gespeichert. Gib dein Protokoll am Schluss mit «Protokoll kopieren» ab.</li>
+    </ul></div>
+  </div>`;
+}
+function rulesMini(kind) {
+  const titles = {ohm: 'Widerstand der Lampe messen', volt: 'Spannung an der Lampe messen', amp: 'Strom durch die Lampe messen'};
+  const chosen = SAVE.inputs['rule.' + kind];
+  const lampG = (x, y) => `<circle class="comp" cx="${x}" cy="${y}" r="14"/><line x1="${x - 10}" y1="${y - 10}" x2="${x + 10}" y2="${y + 10}" stroke="var(--wire)" stroke-width="2"/><line x1="${x - 10}" y1="${y + 10}" x2="${x + 10}" y2="${y - 10}" stroke="var(--wire)" stroke-width="2"/>`;
+  const opt = (id, x, y, w, h, inner) => `<g class="opt${chosen === id ? ' chosen' : ''}" data-rule="${kind}" data-opt="${id}" role="button" tabindex="0"><rect class="bpr" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>${chosen === id ? inner : ''}</g>`;
+  const meter = (x, y, t) => `<circle class="meter" cx="${x}" cy="${y}" r="13"/><text class="mt" x="${x}" y="${y + 1}">${t}</text>`;
+  const bat = `<line x1="22" y1="68" x2="46" y2="68" stroke="var(--wire)" stroke-width="2.2"/><line x1="28" y1="78" x2="40" y2="78" stroke="var(--wire)" stroke-width="5"/>`;
+  let g;
+  const sym = {ohm: 'Ω', volt: 'V', amp: 'A'}[kind];
+  if (kind === 'ohm') g = `<polyline class="w" points="60,70 86,70"/>${lampG(100, 70)}<polyline class="w" points="114,70 140,70"/><polyline class="w" points="60,70 60,110 86,110"/><polyline class="w" points="114,110 140,110 140,70"/>${meter(100, 110, sym)}<text x="100" y="22" text-anchor="middle" style="font:7px var(--f-body);fill:var(--muted)">Ohmmeter liegt an der Lampe. Und das Netzgerät?</text>` +
+    opt('sup', 6, 40, 44, 60, `<polyline class="w" points="60,70 28,70 28,58"/><polyline class="w" points="28,82 28,110 60,110"/><line x1="16" y1="58" x2="40" y2="58" stroke="var(--wire)" stroke-width="2.2"/><line x1="22" y1="66" x2="34" y2="66" stroke="var(--wire)" stroke-width="5"/><text x="28" y="98" text-anchor="middle" style="font:6.5px var(--f-body);fill:var(--ink)">12 V</text>`) + opt('par', 150, 40, 44, 60, `<text x="172" y="66" text-anchor="middle" style="font:7px var(--f-body);fill:var(--ink)">ohne</text><text x="172" y="78" text-anchor="middle" style="font:7px var(--f-body);fill:var(--ink)">Speisung</text>`);
+  else g = bat + `<polyline class="w" points="34,68 34,24 80,24"/><polyline class="w" points="120,24 150,24 150,56"/>${lampG(150, 70)}<polyline class="w" points="150,84 150,118 34,118 34,78"/>` +
+    opt('ser', 80, 6, 40, 36, meter(100, 24, sym)) + opt('par', 164, 40, 30, 60, `<polyline class="w" points="150,40 182,40 182,57"/><polyline class="w" points="182,83 182,100 150,100"/>${meter(182, 70, sym)}`);
+  if (kind !== 'ohm' && chosen !== 'ser') g += `<polyline class="w" points="80,24 120,24"/>`;
+  const right = {ohm: 'par', volt: 'par', amp: 'ser'}[kind];
+  const fb = chosen ? (chosen === right ? `<span style="color:var(--ok)">✓ richtig${kind === 'ohm' ? ': am Bauteil, Schaltung ohne Speisung' : kind === 'volt' ? ': parallel zur Lampe' : ': in Serie, Leitung aufgetrennt'}</span>` : `<span style="color:var(--bad)">✗ ${kind === 'amp' ? 'parallel zur Lampe wäre ein Kurzschluss über das Amperemeter' : kind === 'volt' ? 'in Serie unterbricht das Voltmeter den Stromkreis' : 'mit Speisung zeigt das Ohmmeter Unsinn: Es misst mit eigener Messspannung'}</span>`) : '<span class="muted">' + (kind === 'ohm' ? 'Wähle: mit oder ohne Netzgerät?' : 'Stelle wählen') + '</span>';
+  return `<div class="mini"><b class="small">${titles[kind]}</b><svg viewBox="0 0 200 134">${g}</svg><span class="small">${fb}</span></div>`;
+}
+function fazitHTML() {
+  const f = (id, t, q, ph) => { reg(txt(id, '', ph)); return `<div class="card" style="display:grid;gap:6px"><h3>${t}</h3><p class="small muted">${q}</p>${cellHTML(ALL[id], 'prep')}</div>`; };
+  return `<div class="viewhead"><h2>Auswertung und Fazit</h2><span class="sub">zum Schluss · 15 min</span></div>
+  <div class="layout"><div style="display:grid;gap:12px">
+    ${f('fz.beob', 'Beobachtungen und Überraschungen', 'Was ist dir beim Messen aufgefallen? Wo lag deine Vermutung daneben, und warum?', '«Ich habe beobachtet, dass …»   «Überrascht hat mich …, weil ich … vermutet hatte.»')}
+    ${f('fz.erk', 'Erkenntnisse', 'Was weisst oder kannst du jetzt, was du vorher nicht wusstest? Denk an: Rechnen · Messen · Genauigkeit und Fehlerquellen · Alltagsbezug · Methoden und Vorgehen.', '«Jetzt weiss ich, dass …»   «Nächstes Mal würde ich …»')}
+    ${f('fz.fra', 'Neue offene Fragen', 'Welche Frage ist beim Messen neu entstanden, die du noch nicht beantworten kannst?', '«Ich frage mich noch, …»   «Was passiert, wenn …?»')}
+  </div><div style="display:grid;gap:12px">
+    <div class="card" style="display:grid;gap:8px"><h3>Protokoll</h3><p class="small">«Protokoll kopieren» legt alle Einträge aller Posten als Text in die Zwischenablage. Füge ihn in Word, OneNote oder Teams ein und gib ihn ab.</p>
+      <label class="f" for="in-fz.name">Name:&nbsp;${(reg({k: 'num', id: 'fz.name', wide: true, aria: 'Name'}), cellHTML(ALL['fz.name'], 'prep').replace('inputmode="decimal"', '').replace('class="wide"', 'class="wide" style="text-align:left;width:220px;font-family:var(--f-body)"'))}</label>
+      <div class="checkrow"><button type="button" class="btn primary" id="copy">Protokoll kopieren</button><span class="small" id="copymsg"></span></div>
+      <textarea id="prot" rows="8" readonly hidden></textarea>
+      <div class="small muted" id="progress"></div></div>
+    <div class="card" style="display:grid;gap:8px"><h3>Neu beginnen</h3><p class="small muted">Löscht alle Einträge in diesem Browser. Der Bauteilsatz bleibt.</p>
+      <div class="confirm" id="resetbox"><button type="button" class="btn" id="reset">Alle Einträge löschen</button></div></div>
+  </div></div>`;
+}
+function postenHTML(p) {
+  return `<div class="viewhead"><h2>${p.title}</h2><span class="sub">${p.sub || ''}</span></div>
+  <div class="layout"><div class="bench" id="bench">${benchHTML(p)}</div><div class="card sheet" id="sheet">${p.sheet().map(blockHTML).join('')}</div></div>`;
+}
+
+let CUR = null;
+function show(view) {
+  const p = POSTEN.find(x => x.id === view) || POSTEN[0];
+  ST.view = p.id; CUR = p;
+  for (const k in ALL) delete ALL[k];
+  $('#tabs').innerHTML = navHTML();
+  const cur = $('#tabs [aria-current="page"]'); if (cur) cur.scrollIntoView({block: 'nearest', inline: 'nearest'});
+  if (p.intro) { ST.circ = null; $('#main').innerHTML = introHTML(); }
+  else if (p.fazit) { ST.circ = null; $('#main').innerHTML = fazitHTML(); progress(); }
+  else {
+    if (!p.variants.find(v => v.id === ST.variant)) ST.variant = p.variants[0].id;
+    if (ST.lastPosten !== p.id) { ST.psu.on = false; ST.psu.U = p.psuU ?? 12; ST.psu.I = p.psuI ?? 0.05; ST.dial = 'OFF'; ST.sock = 'VO'; ST.open = {}; ST.finger = false; ST.heat = 'none'; ST.load = false; ST.lampOut = [false, false, false]; }
+    ST.lastPosten = p.id;
+    setCirc(p.variants.find(v => v.id === ST.variant).c, true);
+    $('#main').innerHTML = postenHTML(p);
+    afterBench();
+    $$('.plot').forEach(() => {}); p.sheet().filter(b => b.t === 'kl').forEach(renderKL);
+  }
+  ST.armed = null;
+  refreshSheet();
+  window.scrollTo({top: 0});
+}
+function setCirc(cid, silent) {
+  ST.circ = C[cid]; ST.circId = cid; ST.probes = {red: null, black: null}; ST.next = 'red'; ST.am = null; ST.touch = false;
+  if (!silent) { drawCirc(); syncTools(); }
+}
+function afterBench() { drawCirc(); syncTools(); updatePSU(true); updateDMM(true); }
+function rebuildBench() { const b = $('#bench'); if (!b || !CUR) return; b.innerHTML = benchHTML(CUR); afterBench(); }
+function syncTools() {
+  $$('.probebtn').forEach(b => b.setAttribute('aria-pressed', String(ST.next === b.dataset.c)));
+  const t = $('#touch'); if (t) t.setAttribute('aria-pressed', String(ST.touch));
+  const f = $('#finger'); if (f) { f.setAttribute('aria-pressed', String(ST.finger)); f.hidden = ST.circId !== 'single'; }
+  const nt = $('#ntctools'), th = $('#thermo'); if (nt) { nt.hidden = ST.circId !== 'ntc'; th.hidden = ST.circId !== 'ntc'; }
+  const h = $('#hand'), fo = $('#foehn'); if (h) { h.setAttribute('aria-pressed', String(ST.heat === 'hand')); fo.setAttribute('aria-pressed', String(ST.heat === 'foehn')); }
+  const ld = $('#load'); if (ld) ld.setAttribute('aria-pressed', String(ST.load));
+  const pot = $('#pot'); if (pot) { pot.value = Math.round(ST.pot * 100); $('#potv').textContent = ST.pot === 0 ? 'Anschlag links' : ST.pot === 1 ? 'Anschlag rechts' : ST.pot === 0.5 ? 'Mitte' : Math.round(ST.pot * 100) + ' %'; }
+  const ss = $('#singlesel'); if (ss) { ss.hidden = ST.variant !== 'single'; $$('[data-single]', ss).forEach(b => b.setAttribute('aria-pressed', String((ST.single || 'R1A') === b.dataset.single))); }
+}
+
+/* ================================================================ Anzeigen */
+let tDmm = 0, tPsu = 0, dmmShown = null;
+function updatePSU(force) {
+  const u = $('#psuU'); if (!u) return;
+  const r = ST.last, on = ST.psu.on;
+  const U = on ? (r ? r.U : 0) : ST.psu.U, I = on ? (r ? r.Iout : 0) : ST.psu.I;
+  u.innerHTML = segSVG(fmtN(Math.max(0, U), 2).padStart(5, ' '), 4, '#f2f5ff', 'rgba(255,255,255,.08)', 'seg big');
+  $('#psuI').innerHTML = segSVG(fmtN(Math.max(0, I), 3), 4, '#f2f5ff', 'rgba(255,255,255,.08)', 'seg big');
+  $('#ann-cc').classList.toggle('on', !!(on && r && r.cc));
+  $('#ann-off').classList.toggle('on', !on);
+  $('#psulcd').classList.toggle('dark', false);
+  const stx = on ? (r && r.cc ? 'Strombegrenzung aktiv (CC)' : 'Ausgang ein') : 'Ausgang aus: Anzeige zeigt die eingestellten Werte';
+  const se = $('#psuState'); if (se.dataset.s !== stx) { se.dataset.s = stx; se.textContent = stx; }
+  const b = $('#psuOn'); if (b) b.setAttribute('aria-pressed', String(on));
+  const iu = $('#setU'), ii = $('#setI');
+  if (iu && document.activeElement !== iu && iu.value !== ST.psu.U.toFixed(2)) iu.value = ST.psu.U.toFixed(2);
+  if (ii && document.activeElement !== ii && ii.value !== ST.psu.I.toFixed(3)) ii.value = ST.psu.I.toFixed(3);
+}
+function updateDMM() {
+  const t = $('#dmmTxt'); if (!t) return;
+  const mv = meterValue(); dmmShown = mv;
+  const R = RANGES[ST.dial];
+  if (R.f === 'OFF') { t.innerHTML = segSVG('     ', 5, '#1a2116', 'rgba(0,0,0,.04)'); $('#dmmUnit').textContent = ''; }
+  else { t.innerHTML = segSVG(mv.txt, 5, '#1a2116', 'rgba(0,0,0,.06)'); $('#dmmUnit').textContent = mv.unit; }
+  $('#fuseann').textContent = ST.fuse ? '' : 'FUSE';
+  const dm = $('.dmm'); if (dm) { dm.classList.toggle('blown', !ST.fuse); if (!ST.fuse && ST.blownAt && performance.now() - ST.blownAt < 1200) dm.classList.add('pop'); else dm.classList.remove('pop'); }
+  messages(mv);
+}
+function fuseLimit() { return ST.sock === 'A20' ? 20 : 0.5; }
+function fmtI(i) { return i >= 1 ? i.toFixed(2) + ' A' : (i * 1000).toFixed(i < 0.01 ? 2 : 0) + ' mA'; }
+/* rechnerischer Strom durch das falsch angeschlossene Amperemeter bei eingeschaltetem Netzgerät */
+function shortCurrent() {
+  const c = ST.circ; if (!c || !c.supply) return 0;
+  const st = Object.assign({}, ST, {psu: {on: true, U: ST.psu.U, I: ST.psu.I}});
+  const r = solveCirc(c, st, meterExtras());
+  return Math.abs(r.I._AM || 0);
+}
+function messages(mv) {
+  const host = $('#msgs'); if (!host) return;
+  const out = [], R = RANGES[ST.dial], c = ST.circ, r = ST.last;
+  if (!ST.fuse) out.push(['alarm', `<b>Sicherung durchgebrannt.</b> Über das Amperemeter floss mehr als ${ST.blown === 'A20' ? '20 A' : '500 mA'} (Nennstrom der Sicherung im mA-Eingang): Es lag parallel zur Schaltung, und die Strombegrenzung war zu hoch. Die Strombereiche zeigen jetzt nur noch 0 und das Multimeter misst keinen Strom mehr, bis die Sicherung ersetzt ist. <button type="button" class="btn" id="fusefix">Sicherung ersetzen (Reset)</button>`]);
+  const onBridge = c && c.bridges && Object.entries(c.bridges).find(([k, b]) => [b.a, b.b].sort().join() === [ST.probes.red, ST.probes.black].sort().join());
+  const inSeries = !!(onBridge && ST.open[onBridge[0]]), parBridge = !!(onBridge && !ST.open[onBridge[0]]);
+  const amWrong = ST.sock !== 'VO' && ST.probes.red && ST.probes.black && !ST.am && !inSeries && !parBridge && probeNode(ST.probes.red) !== probeNode(ST.probes.black) && c && c.supply;
+  if (amWrong && ST.fuse) {
+    const Ik = shortCurrent();
+    if (!ST.psu.on) out.push(['alarm', `<b>Achtung, Kurzschluss vorbereitet!</b> Das rote Kabel steckt in der Strombuchse, und die Spitzen liegen an zwei verschiedenen Knoten: Das Amperemeter läge <b>parallel</b> statt in Serie. Beim Einschalten würden rechnerisch etwa <b>${fmtI(Ik)}</b> durch das Multimeter fliessen${Ik > fuseLimit() ? ', die Sicherung im mA-Eingang (500 mA) brennt durch' : ', nur die Strombegrenzung des Netzgeräts hält den Strom unter 500 mA'}. Spitzen lösen oder Verbindung an der Messstelle entfernen.`]);
+    else out.push(['alarm', `<b>Kurzschluss!</b> Das Amperemeter liegt parallel statt in Serie. Es fliessen ${fmtI(Math.abs(r && r.I._AM || 0))} durch das Multimeter${r && r.cc ? ' (Netzgerät im CC-Betrieb)' : ''}.`]);
+  }
+  if (R.f === 'OFF') out.push(['info', 'Das Multimeter ist ausgeschaltet (OFF). Wähle am Drehschalter eine Funktion und einen Messbereich.']);
+  if (c && !c.supply && (R.f === 'V' || R.f === 'A')) out.push(['info', 'Bei diesem Posten misst du Widerstände: Drehschalter auf einen <b>Ω</b>-Bereich stellen.']);
+  if (c && c.supply && R.f === 'O' && !ST.psu.on && !(ST.circId === 'klR' || ST.circId === 'klL')) out.push(['info', 'Hier misst du Spannungen (V) oder Ströme (A). Das Ohmmeter brauchst du bei diesem Posten nicht.']);
+  if (c && c.bridges && Object.keys(ST.open).some(k => ST.open[k])) {
+    const rn = probeNode(ST.probes.red), bn = probeNode(ST.probes.black), br = Object.entries(c.bridges).find(([k]) => ST.open[k])[1];
+    const na = c.nodes[br.a].n, nb = c.nodes[br.b].n, onIt = rn && bn && ((rn === na && bn === nb) || (rn === nb && bn === na));
+    if (!onIt) out.push(['warn', 'Verbindung entfernt: Der Stromkreis ist offen. Setze die rote und die grüne Spitze auf die beiden Knoten der Lücke, dann fliesst der Strom durch das Multimeter.']);
+    else if (ST.sock === 'VO') out.push(['warn', 'Das Multimeter sitzt in der Lücke, aber das rote Kabel steckt in <b>VΩ</b>: Es wirkt wie ein sehr grosser Widerstand, der Kreis bleibt offen. Stecke um in <b>µA mA</b> und wähle einen A-Bereich.']);
+    else if (R.f !== 'A') out.push(['warn', 'Rotes Kabel in µA mA, aber der Drehschalter steht nicht auf einem A-Bereich.']);
+    else if (mv.val < 0) out.push(['info', 'Negativer Strom: Die Spitzen sind vertauscht. Rot gehört auf die Klemme, von der der Strom kommt (Richtung Pluspol).']);
+  }
+  if (parBridge && ST.sock !== 'VO' && R.f === 'A') out.push(['info', 'Das Amperemeter liegt parallel zur Verbindung und zeigt 0: Der Strom nimmt den Weg über die Leitung. Entferne zuerst die Verbindung.']);
+  if (mv.warn === 'ohmlive') out.push(['warn', 'Das Ohmmeter misst nur ohne Speisung. Schalte das Netzgerät aus, dann wird die Anzeige ruhig.']);
+  if (mv.warn === 'sockA') out.push(['warn', 'Für Spannung und Widerstand gehört das rote Kabel in die Buchse <b>VΩ</b>.']);
+  if (mv.warn === 'sockV') out.push(['warn', 'Für die Strommessung gehört das rote Kabel in <b>µA mA</b>' + (ST.dial === 'A20' ? ' bzw. 20A' : '') + '.']);
+  if (mv.warn === 'sockV_open') out.push(['warn', 'Das rote Kabel steckt in <b>VΩ</b>: Das eingesetzte Messgerät wirkt wie ein sehr grosser Widerstand. Der Stromkreis ist praktisch unterbrochen. Stecke um in <b>µA mA</b>.']);
+  if (mv.warn === 'sockWrong') out.push(['warn', ST.dial === 'A20' ? 'Für den 20-A-Bereich gehört das rote Kabel in die Buchse 20A.' : 'Für die mA-Bereiche gehört das rote Kabel in <b>µA mA</b>.']);
+  if (mv.ol) out.push(['info', 'OL: Der Wert ist grösser als der Messbereich. Wähle einen grösseren Bereich.']);
+  if (R.f === 'V' && mv.val < 0) out.push(['info', 'Negative Anzeige: Die Spitzen sind vertauscht. Rot gehört an den Punkt mit dem höheren Potential (näher am Pluspol).']);
+  if (R.f === 'A' && ST.sock !== 'VO' && !(ST.probes.red && ST.probes.black) && c && c.bridges && !Object.keys(ST.open).some(k => ST.open[k])) out.push(['info', 'Strommessung: Zuerst die grüne Verbindung an der Messstelle anklicken (entfernen), dann die Spitzen auf die beiden Knoten der Lücke.']);
+  if (c && c.supply && !ST.psu.on && R.f !== 'O') out.push(['info', 'Das Netzgerät ist ausgeschaltet. Einstellungen prüfen (Kopfzeile des Postens), dann On / Off drücken.']);
+  if (c && c.supply && ST.psu.on && r && r.cc && !(ST.sock !== 'VO' && ST.probes.red && ST.probes.black) && (ST.circId === 'l3p' || ST.circId === 'l3s' || ST.circId === 'klL')) out.push(['info', 'CC: Die Strombegrenzung greift. Beim Einschalten kalter Lampen ist das normal, solange es nur kurz dauert.']);
+  else if (c && c.supply && ST.psu.on && r && r.cc && !(ST.sock !== 'VO' && ST.probes.red && ST.probes.black)) out.push(['warn', 'CC: Die Strombegrenzung greift, die Spannung ist kleiner als eingestellt. Erhöhe die Strombegrenzung oder prüfe den Aufbau.']);
+  const html = out.map(([c, t]) => `<div class="msg ${c}">${t}</div>`).join('');
+  if (host.dataset.h !== html) { host.innerHTML = html; host.dataset.h = html; host.style.display = 'grid'; host.style.gap = '6px'; }
+}
+
+/* ================================================================ Simulationsschleife */
+let tPrev = performance.now(), flowOff = [];
+function tick(now) {
+  const dt = Math.min(0.1, (now - tPrev) / 1000); tPrev = now;
+  const c = ST.circ;
+  if (c) {
+    /* NTC-Temperatur */
+    const Tt = ST.heat === 'hand' ? 32 : ST.heat === 'foehn' ? 58 : 22;
+    ST.ntcT += (Tt - ST.ntcT) * Math.min(1, dt / 7);
+    const tv = $('#tval'); if (tv) { tv.textContent = ST.ntcT.toFixed(1) + ' °C'; $('#tbar').style.width = Math.max(0, Math.min(100, (ST.ntcT - 15) / 50 * 100)) + '%'; }
+    /* Stromkreis + Lampen thermisch */
+    const ex = meterExtras();
+    let r = solveCirc(c, ST, ex);
+    const L = c.lamps || (ST.circId === 'lampcold' ? [] : []);
+    L.forEach(i => {
+      const I = r.I['L' + i] || 0, Rl = ST.lampR[i], Pw = I * I * Rl, Rt = lampRss(PARTS.lamps[i], ST.lampOut[i] ? 0 : Pw);
+      const tau = Rt > Rl ? 0.09 : 0.35; ST.lampR[i] += (Rt - Rl) * Math.min(1, dt / tau);
+    });
+    if (!c.lamps) ST.lampR = ST.lampR.map((Rv, i) => Rv + (PARTS.lamps[i].Rc - Rv) * Math.min(1, dt / 0.35));
+    if (L.length) r = solveCirc(c, ST, ex);
+    r.I.SRC = r.Iout; r.I.wm1x = (r.I.L1 || 0) + (r.I.L2 || 0);
+    ST.last = r;
+    /* Sicherung: Kurzschluss über das Amperemeter */
+    const Iam = Math.abs(r.I._AM || 0) + (ST.am ? Math.abs(r.I['bp_' + ST.am] || 0) : 0);
+    const lim = fuseLimit();
+    ST.fuseHeat = Math.max(0, ST.fuseHeat + (Iam > lim ? dt * (Iam / lim) : -dt));
+    if (ST.fuse && ST.sock !== 'VO' && (Iam > 1.5 * lim || ST.fuseHeat > 0.6)) { ST.fuse = false; ST.fuseHeat = 0; ST.blown = ST.sock; ST.blownAt = now; }
+    /* Lampen glühen */
+    (c.lamps || []).forEach(i => {
+      const g = $('#glow' + i), b = $('#bulb' + i); if (!g) return;
+      const l = PARTS.lamps[i], tt = (ST.lampR[i] - l.Rc) / (l.Rh - l.Rc);
+      const br = ST.lampOut[i] ? 0 : Math.pow(Math.max(0, Math.min(1, (tt - 0.42) / 0.58)), 1.4);
+      g.setAttribute('opacity', br.toFixed(3)); g.setAttribute('r', (18 + 26 * br).toFixed(1));
+      const col = br <= 0 ? 'var(--panel)' : `rgb(255,${Math.round(110 + 135 * br)},${Math.round(40 + 160 * br * br)})`;
+      b.style.fill = col;
+    });
+    /* Stromfluss */
+    (c.flows || []).forEach((f, i) => {
+      const el = $('#fl' + i); if (!el) return;
+      const I = Array.isArray(f.br) ? f.br.reduce((s, k) => s + (r.I[k] || 0), 0) : (r.I[f.br] || 0);
+      const a = Math.abs(I);
+      if (a < 2e-5) { el.style.opacity = 0; return; }
+      const v = Math.min(160, 22 + 60 * Math.log10(1 + a / 1e-4));
+      flowOff[i] = ((flowOff[i] || 0) - Math.sign(I) * v * dt) % 1000;
+      el.style.opacity = 0.9; el.style.strokeDashoffset = flowOff[i].toFixed(1);
+    });
+    if (now - tDmm > 330) { tDmm = now; noise = Math.random() < .25 ? (Math.random() < .5 ? -1 : 1) : 0; updateDMM(); }
+    if (now - tPsu > 250) { tPsu = now; updatePSU(); }
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ================================================================ Arbeitsblatt: Werte, Abweichung, Prüfen */
+function devText(pid, mid) {
+  const p = pid.startsWith('#') ? Number(pid.slice(1)) : num(V(pid)), mm = num(V(mid));
+  if (isNaN(p) || isNaN(mm) || p === 0) return '';
+  const d = (mm - p) / Math.abs(p) * 100; const s = (d >= 0 ? '+' : '−') + Math.abs(d).toFixed(1) + ' %';
+  return s;
+}
+function refreshSheet() {
+  $$('[data-dev]').forEach(el => { const [p, mm] = el.dataset.dev.split('|'); el.textContent = devText(p, mm); });
+  $$('[data-auto]').forEach(el => {
+    const a = el.dataset.auto;
+    if (a.startsWith('sum:')) { const [ids, u] = a.slice(4).split('|'); const v = ids.split('+').map(x => num(V(x))); el.textContent = v.some(isNaN) ? '' : fmtN(v[0] + v[1], 2) + ' ' + u; }
+    if (a.startsWith('ratio:')) { const [x, y] = a.slice(6).split('/'); const q = num(V(x)) / num(V(y)); el.textContent = isFinite(q) ? fmtN(q, 1) : ''; }
+  });
+  if (CUR && !CUR.intro && !CUR.fazit) CUR.sheet().filter(b => b.t === 'kl').forEach(renderKL);
+}
+function setMark(id, cls, txt, title) { const mk = document.getElementById('mk-' + id); if (mk) { mk.className = 'mk ' + cls; mk.textContent = txt; mk.title = title || ''; mk.setAttribute('aria-label', title || ''); } }
+function checkPrep() {
+  let ok = 0, tot = 0;
+  Object.values(ALL).forEach(c => {
+    if (c.ans === undefined || (c.role === 'meas')) return;
+    const v = V(c.id); tot++;
+    if (v === undefined || v === '') { setMark(c.id, 'warn', '…', 'noch leer'); return; }
+    let good;
+    if (c.k === 'sel') good = v === c.ans;
+    else { const x = num(v); good = !isNaN(x) && Math.abs(x - c.ans) <= Math.max(Math.abs(c.ans) * (c.tol ?? .02), c.abs ?? 0.005); }
+    if (good) ok++;
+    setMark(c.id, good ? 'ok' : 'bad', good ? '✓' : '✗', good ? 'stimmt' : (c.k === 'num' ? 'Prüfe Rechnung und Einheit (' + (c.unit || '') + ').' : 'Überlege noch einmal.'));
+  });
+  const s = $('#score'); if (s) s.textContent = tot ? `${ok} von ${tot} Vorbereitungsfeldern richtig` : '';
+  hintList('prep');
+}
+function checkMeas() {
+  let ok = 0, tot = 0;
+  Object.values(ALL).forEach(c => {
+    if (c.k !== 'num' || typeof c.truth !== 'function') return;
+    const v = num(V(c.id)); tot++;
+    if (isNaN(v)) { setMark(c.id, 'warn', '…', 'noch leer'); return; }
+    const t = c.truth(); const tol = Math.max(Math.abs(t) * (c.tolT ?? .03), c.absT ?? 0.02);
+    const good = Math.abs(v - t) <= tol; if (good) ok++;
+    setMark(c.id, good ? 'ok' : 'warn', good ? '✓' : '?', good ? 'plausibel' : 'Weicht stark vom erwarteten Messwert ab. Prüfe Schaltung, Messbereich, Polung und Einheit.');
+  });
+  const s = $('#score'); if (s) s.textContent = tot ? `${ok} von ${tot} Messwerten plausibel` : 'Hier gibt es keine prüfbaren Messwerte.';
+  hintList('meas');
+}
+function labelOf(id) { const inp = document.getElementById('in-' + id); if (!inp) return id; const tr = inp.closest('tr'); if (tr) { const th = tr.closest('table').querySelectorAll('th')[[...tr.children].indexOf(inp.closest('td'))]; return tr.querySelector('td').textContent.trim() + (th ? ' (' + (th.innerText || th.textContent).trim().split(/\s+/)[0] + ')' : ''); } const ln = inp.closest('.line'); if (ln) return ln.querySelector('span').textContent.trim(); return 'Feld'; }
+function hintList(kind) { let host = $('#hints'); if (!host) { host = document.createElement('div'); host.id = 'hints'; host.className = 'hints'; $('#score').parentNode.after(host); }
+  const bad = $$('.mk.bad,.mk.warn').filter(m => m.textContent !== '…').map(m => `<span><b>${m.textContent}</b> ${esc(labelOf(m.id.slice(3)))}: ${esc(m.title)}</span>`);
+  host.innerHTML = bad.slice(0, 8).join('') + (bad.length > 8 ? `<span>… und ${bad.length - 8} weitere</span>` : ''); }
+
+/* Wert aus der Anzeige in die Einheit des Feldes umrechnen */
+const UNIT = {V: 1, mV: 1e-3, 'Ω': 1, 'kΩ': 1e3, 'MΩ': 1e6, A: 1, mA: 1e-3, W: 1};
+function takeReading() {
+  const id = ST.armed; const msg = $('#target');
+  if (!id || !ALL[id]) { msg.textContent = 'Erst ein grünes Feld anklicken.'; return; }
+  const mv = dmmShown; const c = ALL[id];
+  if (!mv || isNaN(mv.val)) { msg.textContent = mv && mv.ol ? 'OL: grösseren Bereich wählen.' : 'Die Anzeige zeigt keinen Wert.'; return; }
+  const R = RANGES[ST.dial];
+  const fu = c.unit; const si = mv.val; // in V, Ω oder A
+  const fam = {V: 'V', mV: 'V', 'Ω': 'O', 'kΩ': 'O', 'MΩ': 'O', A: 'A', mA: 'A'}[fu];
+  if (fam && fam !== R.f) { msg.textContent = `Das Feld erwartet ${fu}, das Messgerät misst gerade ${R.f === 'V' ? 'Spannung' : R.f === 'O' ? 'Widerstand' : 'Strom'}.`; return; }
+  const val = si / (UNIT[fu] || 1);
+  const dec = R.d - Math.round(Math.log10(UNIT[mv.unit] / (UNIT[fu] || 1)));
+  const s = val.toFixed(Math.max(0, dec));
+  SAVE.inputs[id] = s; persist();
+  const inp = $('#in-' + CSS.escape(id)); if (inp) inp.value = s;
+  msg.textContent = `Übernommen: ${s} ${fu}`;
+  refreshSheet(); setMark(id, '', '');
+}
+
+/* ================================================================ Ereignisse */
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,[data-node],[data-bridge],[data-dial],[data-lamp],[data-rule],a');
+  if (!t) return;
+  if (t.dataset.node) {
+    if (RANGES[ST.dial].f === 'A' && ST.sock !== 'VO' && ST.am) ST.am = null;
+    ST.touch = false; ST.probes[ST.next] = t.dataset.node; ST.am = null;
+    ST.next = ST.next === 'red' ? 'black' : 'red'; drawCirc(); syncTools(); updateDMM(); return;
+  }
+  if (t.dataset.bridge) { ST.open[t.dataset.bridge] = !ST.open[t.dataset.bridge]; drawCirc(); updateDMM(); return; }
+  if (t.dataset.lamp && ST.circ && ST.circ.supply) { const i = +t.dataset.lamp; ST.lampOut[i] = !ST.lampOut[i]; drawCirc(); return; }
+  if (t.dataset.dial) { ST.dial = t.dataset.dial; $('#dial').innerHTML = dialSVG(); drawCirc(); updateDMM(); return; }
+  if (t.dataset.sock) { if (t.dataset.sock !== 'COM') { ST.sock = t.dataset.sock; rebuildBench(); } return; }
+  if (t.dataset.rule) { SAVE.inputs['rule.' + t.dataset.rule] = t.dataset.opt; persist(); $('#rules').innerHTML = ['ohm', 'volt', 'amp'].map(rulesMini).join(''); return; }
+  if (t.dataset.var) { ST.variant = t.dataset.var; setCirc(CUR.variants.find(v => v.id === ST.variant).c); $$('[data-var]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.var === ST.variant))); rebuildBench(); return; }
+  if (t.dataset.single) { ST.single = t.dataset.single; setCirc('single'); syncTools(); return; }
+  if (t.classList.contains('probebtn')) { ST.next = t.dataset.c; syncTools(); return; }
+  if (t.dataset.c) return;
+  if (t.dataset.u) { ST.psu.U = Math.max(0, Math.min(30, Math.round((ST.psu.U + Number(t.dataset.u)) * 100) / 100)); $('#setU').value = ST.psu.U.toFixed(2); updatePSU(); return; }
+  if (t.dataset.i) { ST.psu.I = Math.max(0, Math.min(2, Math.round((ST.psu.I + Number(t.dataset.i)) * 1000) / 1000)); $('#setI').value = ST.psu.I.toFixed(3); updatePSU(); return; }
+  if (t.dataset.model) { const mdl = $('#model-' + CSS.escape(t.dataset.model)); const v = V(t.dataset.model) || ''; if (v.trim().length < 8 && mdl.hidden) { t.textContent = 'Erst selbst eine Antwort schreiben'; setTimeout(() => t.textContent = 'Musterantwort vergleichen', 1800); return; } mdl.hidden = !mdl.hidden; return; }
+  if (t.dataset.check) { t.dataset.check === 'prep' ? checkPrep() : checkMeas(); return; }
+  if (t.dataset.klpt) { klTake(t.dataset.klpt); return; }
+  if (t.dataset.klclr) { SAVE.inputs['kl.' + t.dataset.klclr] = []; persist(); refreshSheet(); return; }
+  switch (t.id) {
+    case 'psuOn': ST.psu.on = !ST.psu.on; updatePSU(); return;
+    case 'unprobe': ST.probes = {red: null, black: null}; ST.next = 'red'; ST.am = null; ST.touch = false; drawCirc(); syncTools(); updateDMM(); return;
+    case 'touch': ST.touch = !ST.touch; if (ST.touch) { ST.probes = {red: null, black: null}; ST.am = null; } drawCirc(); syncTools(); updateDMM(); return;
+    case 'finger': ST.finger = !ST.finger; syncTools(); updateDMM(); return;
+    case 'hand': ST.heat = ST.heat === 'hand' ? 'none' : 'hand'; syncTools(); return;
+    case 'foehn': ST.heat = ST.heat === 'foehn' ? 'none' : 'foehn'; syncTools(); return;
+    case 'load': ST.load = !ST.load; drawCirc(); syncTools(); return;
+    case 'take': takeReading(); return;
+    case 'fusefix': ST.fuse = true; ST.fuseHeat = 0; ST.blownAt = 0; ST.probes = {red: null, black: null}; ST.sock = 'VO'; rebuildBench(); return;
+    case 'newset': SAVE.set = 1 + Math.floor(Math.random() * 899); persist(); makeParts(SAVE.set); ST.lampR = PARTS.lamps.map(l => l.Rc); $('#setno').textContent = SAVE.set; show(ST.view); return;
+    case 'copy': copyProtocol(); return;
+    case 'reset': $('#resetbox').innerHTML = '<span class="small">Wirklich alle Einträge löschen?</span><button type="button" class="btn primary" id="reset2">Ja, löschen</button><button type="button" class="btn" id="reset0">Abbrechen</button>'; return;
+    case 'reset2': SAVE.inputs = {}; persist(); show('fazit'); return;
+    case 'reset0': show('fazit'); return;
+  }
+});
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-dial],[data-rule],[data-node],[data-lamp],[data-bridge]')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', {bubbles: true})); } });
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset && t.dataset.id) { SAVE.inputs[t.dataset.id] = t.value; persist(); setMark(t.dataset.id, '', ''); refreshSheet(); if (t.id === 'in-fz.beob' || t.id === 'in-fz.erk' || t.id === 'in-fz.fra') progress(); return; }
+  if (t.id === 'pot') { ST.pot = Number(t.value) / 100; drawCirc(); syncTools(); return; }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'setU') { const v = num(t.value); if (!isNaN(v)) ST.psu.U = Math.max(0, Math.min(30, Math.round(v * 100) / 100)); t.value = ST.psu.U.toFixed(2); updatePSU(); }
+  if (t.id === 'setI') { const v = num(t.value); if (!isNaN(v)) ST.psu.I = Math.max(0, Math.min(2, Math.round(v * 1000) / 1000)); t.value = ST.psu.I.toFixed(3); updatePSU(); }
+});
+document.addEventListener('focusin', e => {
+  const t = e.target;
+  if (t.dataset && t.dataset.role === 'meas' && t.tagName === 'INPUT') {
+    $$('input.armed').forEach(x => x.classList.remove('armed')); t.classList.add('armed'); ST.armed = t.dataset.id;
+    const tg = $('#target'); if (tg) { const lab = t.closest('tr') ? t.closest('tr').querySelector('td').textContent : (t.closest('.line') ? t.closest('.line').querySelector('span').textContent : ''); tg.textContent = 'Ziel: ' + lab.trim().slice(0, 48); }
+  }
+});
+
+function klTake(id) {
+  const b = CUR.sheet().find(x => x.id === id); if (!b) return;
+  const say = t => { const m1 = $('#klmsg-' + id); if (m1) m1.textContent = t; const m2 = $('#psuState'); if (m2) m2.textContent = t; };
+  if (!ST.psu.on) { say('Schalte zuerst das Netzgerät ein.'); return; }
+  const us = b.U.find(u => Math.abs(u - ST.psu.U) < 0.005);
+  if (us === undefined) { say(`U auf einen Tabellenwert stellen (${b.U.join(', ')} V).`); return; }
+  const r = ST.last; const U = Math.round(r.U * 100) / 100, I = Math.round(r.Iout * 1000) / 1000;
+  const pts = klPoints(id).filter(p => p.us !== us); pts.push({us, U, I});
+  SAVE.inputs['kl.' + id] = pts; persist();
+  say(`Aufgenommen: ${U.toFixed(2)} V, ${Math.round(I * 1000)} mA${r.cc ? ' (Achtung CC: Strombegrenzung zu klein, Punkt unbrauchbar)' : ''}`);
+  refreshSheet();
+}
+
+/* ================================================================ Protokoll */
+function protocolText() {
+  const L = [`Messübung Widerstand, Spannung, Strom – virtuelles Labor`, `Name: ${V('fz.name') || '________'}   Bauteilsatz: ${SAVE.set}   Datum: ${new Date().toLocaleDateString('de-CH')}`, ''];
+  const save = CUR; const all = {};
+  POSTEN.forEach(p => {
+    if (p.intro || p.fazit) return;
+    L.push('== ' + p.title);
+    p.sheet().forEach(b => {
+      if (b.t === 'calc') b.items.forEach(it => { const v = V(it.id); if (v) L.push(`${it.l.replace(/<[^>]+>/g, '')} ${v} ${it.unit || ''}`); });
+      if (b.t === 'table') b.rows.forEach(r => {
+        const parts = r.cells.slice(1).map((c, i) => { if (!c) return ''; const h = b.cols[i + 1].h.replace(/<br>/g, ' ').replace(/<[^>]+>/g, '').replace(' ber.', ' berechnet').replace(' gem.', ' gemessen'); if (c.k === 'dev') { const d = devText(c.p, c.m); return d ? `${h}: ${d}` : ''; } if (c.k === 'giv') return ''; const v = V(c.id); return v ? `${h}: ${v}${c.unit ? ' ' + c.unit : ''}` : ''; }).filter(Boolean);
+        if (parts.length) L.push(`- ${r.l.replace(/<[^>]+>/g, '')}: ${parts.join(' | ')}`);
+      });
+      if (b.t === 'kl') { const pts = klPoints(b.id).slice().sort((x, y) => x.us - y.us); if (pts.length) L.push('Kennlinie: ' + pts.map(p => `${p.U.toFixed(2)} V / ${Math.round(p.I * 1000)} mA`).join('; ')); }
+      if (b.t === 'q') { const v = V(b.c.id); if (v) L.push(`${b.s.replace(/<[^>]+>/g, '')} ${v}`); }
+      if (b.t === 'sent') { const s = b.parts.map(x => typeof x === 'string' ? x : (V(x.id) || '___')).join(''); if (b.parts.some(x => typeof x !== 'string' && V(x.id))) L.push(s); }
+    });
+    L.push('');
+  });
+  L.push('== Fazit');
+  [['fz.beob', 'Beobachtungen und Überraschungen'], ['fz.erk', 'Erkenntnisse'], ['fz.fra', 'Neue offene Fragen']].forEach(([id, t]) => L.push(`${t}: ${V(id) || ''}`));
+  return L.join('\n');
+}
+function copyProtocol() {
+  const txtv = protocolText(), msg = $('#copymsg'), ta = $('#prot');
+  const fallback = () => { ta.hidden = false; ta.value = txtv; ta.focus(); ta.select(); msg.textContent = 'Kopieren wurde blockiert: Der Text ist markiert, kopiere ihn mit Strg+C.'; };
+  try { navigator.clipboard.writeText(txtv).then(() => { msg.textContent = 'Protokoll kopiert.'; ta.hidden = true; }, fallback); } catch (e) { fallback(); }
+}
+function progress() {
+  const el = $('#progress'); if (!el) return;
+  const filled = Object.entries(SAVE.inputs).filter(([k, v]) => !k.startsWith('kl.') && !k.startsWith('rule.') && v !== '' && v != null).length;
+  const pts = Object.keys(SAVE.inputs).filter(k => k.startsWith('kl.')).reduce((s, k) => s + (SAVE.inputs[k] || []).length, 0);
+  el.textContent = `Bisher: ${filled} ausgefüllte Felder und ${pts} Kennlinienpunkte.`;
+}
+
+/* ================================================================ Start */
+$('#setno').textContent = SAVE.set;
+function route() { const h = (location.hash || '#start').slice(1); show(POSTEN.some(p => p.id === h) ? h : 'start'); }
+window.addEventListener('hashchange', route);
+route();
+requestAnimationFrame(tick);
+</script>
+
+</body>
+</html>
