@@ -867,7 +867,7 @@ const txt = (id, model, ph) => ({k: 'txt', id, model, ph});
 
 const POSTEN = [
   {id: 'start', nav: 'Start', title: 'So funktioniert das virtuelle Labor', intro: true},
-  {id: 'p1a', nr: '1a', nav: 'Einzel & Serie', title: 'Posten 1a – Einzelwiderstände und Serieschaltung', sub: 'Ohmmeter · Netzgerät bleibt abgehängt',
+  {id: 'p1a', nr: '1a', nav: 'Einzel & Serie', title: 'Posten 1a – Einzelwiderstände und Reihenschaltung', sub: 'Ohmmeter · Netzgerät bleibt abgehängt',
     variants: [{id: 'single', lab: 'Einzelwiderstand', c: 'single'}, {id: 'r2', lab: 'R2: 1 kΩ + 3 kΩ', c: 'r2'}, {id: 'r3', lab: 'R3: 1 kΩ + 220 kΩ', c: 'r3'}], singleSel: true,
     tools: `<button type="button" class="btn" id="touch" aria-pressed="false">Messspitzen aneinander</button><button type="button" class="btn" id="finger" aria-pressed="false">Spitzen mit den Fingern halten</button>`,
     sheet: () => [
@@ -877,10 +877,10 @@ const POSTEN = [
       {t: 'table', cols: [{h: 'Baustein'}, {r: 'p', h: 'Vorbereitung<br>Messbereich'}, {r: 'm', h: 'Labor<br>gemessen'}, {r: 'm', h: 'Abweichung zum Aufdruck'}],
         rows: [['R1A', 1, '4k'], ['R1B', 1, '4k'], ['R3', 3, '4k'], ['R10', 10, '40k'], ['R15', 15, '40k'], ['R220', 220, '400k']].map(([k, nom, rg]) => ({l: NAMES[k], cells: [null, sel(`1a.${k}.p`, ['400', '4k', '40k', '400k'], rg), m(`1a.${k}.m`, 'kΩ', () => (PARTS[k] + PARTS.lead) / 1000), {k: 'dev', p: '#' + nom, m: `1a.${k}.m`}]}))},
       {t: 'table', cols: [{h: 'Fingerversuch (220 kΩ)'}, PREP, MEAS], rows: [{l: 'Beide Messspitzen mit den Fingern festhalten', cells: [null, txt('1a.fing.p', 'Der Wert wird kleiner: Der Körper (rund 1–2 MΩ) liegt parallel zum Widerstand.', 'Vermutung'), m('1a.fing.m', 'kΩ', () => (par2(PARTS.R220, 1.5e6) + PARTS.lead) / 1000)]}]},
-      {t: 'h', s: 'Serieschaltung'},
+      {t: 'h', s: 'Reihenschaltung'},
       {t: 'table', cols: STD, rows: [
         row('', 'R2 = 1 kΩ + 3 kΩ', n('1a.R2.p', 'kΩ', 4), m('1a.R2.m', 'kΩ', () => (PARTS.R1A + PARTS.R3 + PARTS.lead) / 1000)),
-        row('', 'R3 = 1 kΩ + 220 kΩ', n('1a.R3.p', 'kΩ', 221), m('1a.R3.m', 'kΩ', () => (PARTS.R1A + PARTS.R220) / 1000)),
+        row('', 'R3 = 1 kΩ + 220 kΩ', n('1a.R3s.p', 'kΩ', 221), m('1a.R3s.m', 'kΩ', () => (PARTS.R1A + PARTS.R220) / 1000)),
         row('', 'R3 − (220 kΩ einzeln)', n('1a.R3d.p', 'kΩ', 1, .05), m('1a.R3d.m', 'kΩ', () => PARTS.R1A / 1000, {tolT: .15})),
       ]},
       {t: 'sent', parts: ['In Serie ist der Gesamtwiderstand immer ', sel('1a.s1', ['grösser', 'kleiner', 'gleich'], 'grösser'), ' als der grösste Einzelwiderstand.']},
@@ -920,7 +920,7 @@ const POSTEN = [
       {t: 'sent', parts: ['Ein NTC leitet warm ', sel('1c.s1', ['besser', 'schlechter'], 'besser'), ' als kalt. Eine Glühlampe leitet warm ', sel('1c.s2', ['besser', 'schlechter'], 'schlechter'), ' als kalt.']},
       {t: 'check'},
     ]},
-  {id: 'p2a', nr: '2a', nav: 'Serie an 12 V', title: 'Posten 2a – Serieschaltung an 12 V', sub: 'Voltmeter · Strom ★ an Posten 5 · Netzgerät 12.00 V / 0.050 A',
+  {id: 'p2a', nr: '2a', nav: 'Serie an 12 V', title: 'Posten 2a – Reihenschaltung an 12 V', sub: 'Voltmeter · Strom ★ (im Labor: Demo an Posten 5) · Netzgerät 12.00 V / 0.050 A',
     variants: [{id: 'serie', lab: 'Serie', c: 'serie'}],
     sheet: () => [
       {t: 'steps', items: ['Netzgerät: <b>12.00 V</b>, Strombegrenzung <b>0.050 A</b>, dann einschalten.', 'Spannung: Drehschalter auf <b>V 40</b>, Spitzen links und rechts <b>neben</b> den Widerstand setzen (parallel).', '<span class="star">★</span> Strom: grüne Verbindung an der Messstelle anklicken (entfernen), Drehschalter auf <b>A 40m</b>, rotes Kabel in <b>µA mA</b>, dann die Spitzen auf die beiden Knoten der Lücke setzen. Das Amperemeter liegt jetzt in Serie.']},
@@ -936,7 +936,7 @@ const POSTEN = [
       {t: 'q', s: 'U₂ ist wie viel mal grösser als U₁? Warum?', c: txt('2a.q', '3-mal: Der Strom ist überall gleich, und U = R · I. Dreifacher Widerstand ergibt dreifache Spannung.')},
       {t: 'check'},
     ]},
-  {id: 'p2b', nr: '2b', nav: 'Parallel an 12 V', title: 'Posten 2b – Parallelschaltung an 12 V', sub: 'Voltmeter · Strom ★ an Posten 5 · Netzgerät 12.00 V / 0.050 A',
+  {id: 'p2b', nr: '2b', nav: 'Parallel an 12 V', title: 'Posten 2b – Parallelschaltung an 12 V', sub: 'Voltmeter · Strom ★ (im Labor: Demo an Posten 5) · Netzgerät 12.00 V / 0.050 A',
     variants: [{id: 'par', lab: 'Parallel', c: 'par'}],
     sheet: () => [
       {t: 'calc', items: [{k: 'num', id: '2b.R', unit: 'kΩ', ans: 6, tol: .01, l: 'Rechnung: R ='}, {k: 'num', id: '2b.I10', unit: 'mA', ans: 1.2, tol: .01, l: 'I₁₀ ='}, {k: 'num', id: '2b.I15', unit: 'mA', ans: 0.8, tol: .01, l: 'I₁₅ ='}, {k: 'num', id: '2b.I', unit: 'mA', ans: 2, tol: .01, l: 'I ='}]},
@@ -951,7 +951,7 @@ const POSTEN = [
       {t: 'q', s: 'Durch welchen Widerstand fliesst mehr Strom? Warum?', c: txt('2b.q', 'Durch den 10 kΩ: Beide haben die gleiche Spannung, der kleinere Widerstand lässt mehr Strom durch.')},
       {t: 'check'},
     ]},
-  {id: 'p2c', nr: '2c', nav: 'Gemischt an 12 V', title: 'Posten 2c – Gemischte Schaltung an 12 V', sub: 'Voltmeter · Strom ★ an Posten 5 · Netzgerät 12.00 V / 0.050 A',
+  {id: 'p2c', nr: '2c', nav: 'Gemischt an 12 V', title: 'Posten 2c – Gemischte Schaltung an 12 V', sub: 'Voltmeter · Strom ★ (im Labor: Demo an Posten 5) · Netzgerät 12.00 V / 0.050 A',
     variants: [{id: 'gem', lab: 'Gemischt', c: 'gem'}],
     sheet: () => [
       {t: 'calc', items: [
@@ -1099,7 +1099,6 @@ function fazitHTML() {
     ${f('fz.fra', 'Neue offene Fragen', 'Welche Frage ist beim Messen neu entstanden, die du noch nicht beantworten kannst?', '«Ich frage mich noch, …»   «Was passiert, wenn …?»')}
   </div><div style="display:grid;gap:12px">
     <div class="card" style="display:grid;gap:8px"><h3>Protokoll</h3><p class="small">«Protokoll kopieren» legt alle Einträge aller Posten als Text in die Zwischenablage. Füge ihn in Word, OneNote oder Teams ein und gib ihn ab.</p>
-      <label class="f" for="in-fz.name">Name:&nbsp;${(reg({k: 'num', id: 'fz.name', wide: true, aria: 'Name'}), cellHTML(ALL['fz.name'], 'prep').replace('inputmode="decimal"', '').replace('class="wide"', 'class="wide" style="text-align:left;width:220px;font-family:var(--f-body)"'))}</label>
       <div class="checkrow"><button type="button" class="btn primary" id="copy">Protokoll kopieren</button><span class="small" id="copymsg"></span></div>
       <textarea id="prot" rows="8" readonly hidden></textarea>
       <div class="small muted" id="progress"></div></div>
@@ -1424,7 +1423,7 @@ function klTake(id) {
 
 /* ================================================================ Protokoll */
 function protocolText() {
-  const L = [`Messübung Widerstand, Spannung, Strom – virtuelles Labor`, `Name: ${V('fz.name') || '________'}   Bauteilsatz: ${SAVE.set}   Datum: ${new Date().toLocaleDateString('de-CH')}`, ''];
+  const L = [`Messübung Widerstand, Spannung, Strom – virtuelles Labor`, `Name: ________   Bauteilsatz: ${SAVE.set}   Datum: ${new Date().toLocaleDateString('de-CH')}`, ''];
   const save = CUR; const all = {};
   POSTEN.forEach(p => {
     if (p.intro || p.fazit) return;

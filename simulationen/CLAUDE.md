@@ -32,9 +32,9 @@ Ordner gearbeitet wird. Die Regeln der Wurzel-`CLAUDE.md` gelten weiter; bei Wid
   `simulationen.html` (unter `lg6`) und Baustein in 6.2 `#messen` mit `target="_blank"`. Angepasst nur der Rahmen:
   HTML-Gerüst (Kopf aus dem Export aufgelöst, `<title>` und Stile in den `<head>`), `../schriften.css` statt Google Fonts
   (Saira Condensed und IBM Plex Sans → Source Sans 3, IBM Plex Mono → JetBrains Mono), SEO- und FUSS-Marken samt
-  `.site-footer`-Regel im `<style>`. Speichert Bauteilsatz und Eingaben (auch einen Namen) unter `velab-messuebung-v1` im
+  `.site-footer`-Regel im `<style>`. Speichert Bauteilsatz und Eingaben (keinen Namen; die Zeile «Name» im Protokoll bleibt leer) unter `velab-messuebung-v1` im
   `localStorage` — in `rechtliches.html` genannt. Der Pre-Flight zählt IDs nur ausserhalb von `<script>`, weil die Seite
-  ihr Markup aus JS-Vorlagen baut. Kein Selbsttest. **Bekannt, nicht geändert (Inhalt):** Auf Posten 1a tragen die
-  Bausteinzeile «3 kΩ» und die Serienzeile «R3 = 1 kΩ + 220 kΩ» dieselben Feld-IDs (`1a.R3.p`, `1a.R3.m`) und teilen sich
-  darum Eingabe und Speicher; «Serieschaltung» statt «Reihenschaltung»; Hinweis «Strom ★ an Posten 5», einen Posten 5
-  gibt es nicht.
+  ihr Markup aus JS-Vorlagen baut. Kein Selbsttest. **Auf Wunsch des Auftraggebers (01.11.2026) geändert:** Serienzeile
+  «R3 = 1 kΩ + 220 kΩ» auf Posten 1a mit eigenen Feld-IDs `1a.R3s.p`/`.m` (teilte sie vorher mit der Bausteinzeile
+  «3 kΩ»); «Reihenschaltung» statt «Serieschaltung» in Titeln und Überschriften («in Serie» bleibt, wie auf 6.2);
+  «Strom ★ (im Labor: Demo an Posten 5)» statt «Strom ★ an Posten 5»; Namensfeld entfernt, nichts Persönliches im Speicher.
