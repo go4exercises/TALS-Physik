@@ -25,7 +25,8 @@
         eigene Rechnung (python3); jeder pruefbare Messwert wird an
         seinem Posten wirklich gemessen, mit «Anzeige uebernehmen» ins
         Feld gelegt und muss bei «Messwerte pruefen» plausibel sein;
-        Feld-IDs eindeutig ueber alle Posten
+        Feld-IDs eindeutig ueber alle Posten; die Sollwerte haengen nicht
+        davon ab, ob noch eine Verbindung offen oder eine Lampe heraus ist
      7. Eingaben und Anzeigen: Komma und Punkt, kein Dezimalkomma, kein
         NaN/undefined im Markup, keine doppelten IDs im DOM
 
@@ -380,8 +381,10 @@ for (const satz of SAETZE) {
     const { gemessen, notiz } = messePosten(p.id, satz);
     notiz.forEach(n => F(false, `Satz ${satz} ${n}`));
     pruefbar.forEach(id => F(id in gemessen, `Satz ${satz}: ${id} hat im Test keinen Messweg`));
-    // pruefen wie mit «Messwerte pruefen»: Laborzustand zuerst aufgeraeumt
-    Object.assign(ST, { open: {}, lampOut: [false, false, false], load: false, pot: 0.5 });
+    // pruefen wie mit «Messwerte pruefen» — absichtlich mit unaufgeraeumtem Labor: alle Verbindungen
+    // offen (wie nach der Strommessung), eine Lampe herausgedreht; die Sollwerte duerfen davon nicht abhaengen
+    Object.assign(ST, { open: Object.fromEntries(Object.keys((ST.circ && ST.circ.bridges) || {}).map(k => [k, true])),
+      lampOut: [true, false, false] });
     L.checkMeas();
     for (const id of pruefbar) {
       if (!(id in gemessen)) continue;

@@ -849,8 +849,8 @@ function renderKL(b) {
 
 /* ================================================================ Sollwerte für die Plausibilitätsprüfung */
 function staticSolve(cid, extraSt = {}) {
-  const st = Object.assign({}, ST, {psu: {on: true, U: 12, I: 2}, am: null, probes: {}}, extraSt);
-  const save = ST.am; ST.am = null; const r = solveCirc(C[cid], st); ST.am = save; return r;
+  const st = Object.assign({}, ST, {psu: {on: true, U: 12, I: 2}, am: null, probes: {}, open: {}, lampOut: [false, false, false]}, extraSt);
+  const save = ST.am, saveOpen = ST.open; ST.am = null; ST.open = {}; const r = solveCirc(C[cid], st); ST.am = save; ST.open = saveOpen; return r;
 }
 const tU = (cid, a, b, ex) => () => { const r = staticSolve(cid, ex); return r.V[a] - r.V[b]; };
 const tI = (cid, el, ex) => () => staticSolve(cid, ex).I[el] * 1000;

@@ -39,9 +39,10 @@ Ordner gearbeitet wird. Die Regeln der Wurzel-`CLAUDE.md` gelten weiter; bei Wid
   Strombegrenzung, Multimeter (Bereiche, OL, Polung, falsche Buchse, Ohmmeter unter Spannung, Sicherung), NTC und
   Lampenmodell gegen python3, alle Musterlösungen gegen eigene Rechnung, jeder prüfbare Messwert an seinem Posten
   gemessen, übernommen und von «Messwerte prüfen» als plausibel bewertet, Protokoll und DOM ohne NaN, Komma, doppelte IDs.
-  `tick()` treibt der Test mit eigener Uhr, `Math.random` steht fest. Vor «Messwerte prüfen» räumt der Test den
-  Laborzustand auf (Verbindungen zu, Lampen drin): **Die Sollwerte rechnet `staticSolve` mit dem aktuellen `ST.open` und
-  `ST.lampOut`** — bleibt nach der Strommessung eine Verbindung offen, gelten richtige Werte als «?» (nicht behoben). **Auf Wunsch des Auftraggebers (01.11.2026) geändert:** Serienzeile
+  `tick()` treibt der Test mit eigener Uhr, `Math.random` steht fest. «Messwerte prüfen» ruft er absichtlich mit offenen
+  Verbindungen und herausgedrehter Lampe auf: `staticSolve` rechnet die Sollwerte seit dem 01.11.2026 mit geschlossenen
+  Verbindungen und allen Lampen (`lampOut` alle `false` in der Kopie; `ST.open` wird wie `ST.am` kurz zurückgesetzt, weil die Brücken den globalen Zustand lesen); vorher galten richtige Werte als «?», solange nach der
+  Strommessung eine Verbindung offen blieb. **Auf Wunsch des Auftraggebers (01.11.2026) geändert:** Serienzeile
   «R3 = 1 kΩ + 220 kΩ» auf Posten 1a mit eigenen Feld-IDs `1a.R3s.p`/`.m` (teilte sie vorher mit der Bausteinzeile
   «3 kΩ»); «Reihenschaltung» statt «Serieschaltung» in Titeln und Überschriften («in Serie» bleibt, wie auf 6.2);
   «Strom ★ (im Labor: Demo an Posten 5)» statt «Strom ★ an Posten 5»; Namensfeld entfernt, nichts Persönliches im Speicher.
