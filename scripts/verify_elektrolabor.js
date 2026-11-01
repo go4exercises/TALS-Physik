@@ -31,7 +31,8 @@
         NaN/undefined im Markup, keine doppelten IDs im DOM
 
    Aufruf vom Repo-Root:  node scripts/verify_elektrolabor.js [--gross]
-   --gross misst die Posten mit allen 899 Bauteilsaetzen statt mit 3.
+   --gross misst die Posten mit allen 899 Bauteilsaetzen statt mit 3,
+   --saetze=555,584 nur die genannten.
    Exit 0 = alles gruen, Exit 1 = mindestens ein Fehler.
    ───────────────────────────────────────────────────────────── */
 
@@ -301,7 +302,9 @@ function messePosten(pid, satz) {
   if (pid === 'p1c') {
     mess('1c.kab.m', 'single', { touch: true }, 'O');
     mess('1c.ntc0.m', 'ntc', { ntcT: 22, rot: 'A', schwarz: 'B' }, 'O');
-    mess('1c.lk.m', 'lampcold', { rot: 'A', schwarz: 'B', dauer: 5 }, 'O');
+    // «Kabel abziehen»: kalte Lampe minus Kabelwiderstand
+    aufbau('lampcold', { rot: 'A', schwarz: 'B', dauer: 5 }); ablesen('O');
+    setze('1c.lk.m', L.shown().val - gemessen['1c.kab.m'], 1);
     const w = netz('klL', { U: 12, I: 0.3 }); setze('1c.lb.m', w.U / w.I, 1);
     // NTC in der Hand: nach einer Minute kleiner als kalt
     aufbau('ntc', { ntcT: 22, heat: 'hand', rot: 'A', schwarz: 'B', dauer: 60 });
@@ -351,7 +354,8 @@ function messePosten(pid, satz) {
     let krumm = true; for (let i = 1; i < pts.length; i++) if (!(pts[i].U / pts[i].I > pts[i - 1].U / pts[i - 1].I)) krumm = false;
     F(krumm, `Satz ${satz}: Lampenwiderstand steigt nicht mit der Spannung`);
     const p12 = pts.find(q => q.us === 12); setze('3b.Rh', p12.U / p12.I, 1);
-    aufbau('lampcold', { rot: 'A', schwarz: 'B', dauer: 5 }); ablesen('O'); setze('3b.Rk', L.shown().val, 1);
+    aufbau('single', { touch: true }); ablesen('O'); const kabel = L.shown().val;
+    aufbau('lampcold', { rot: 'A', schwarz: 'B', dauer: 5 }); ablesen('O'); setze('3b.Rk', L.shown().val - kabel, 1);
   }
   if (pid === 'p4') {
     for (const [v, cid, knoten] of [['s', 'l3s', [['P', 'n1'], ['n1', 'n2'], ['n2', 'n3']]], ['p', 'l3p', [['p1', 'm1'], ['p2', 'm2'], ['p3', 'm3']]]]) {
@@ -371,7 +375,9 @@ function messePosten(pid, satz) {
   }
   return { gemessen, notiz };
 }
-const SAETZE = gross ? Array.from({ length: 899 }, (_, i) => i + 1) : [1, 450, 899];
+const wahl = process.argv.find(a => a.startsWith('--saetze='));
+const SAETZE = wahl ? wahl.slice(9).split(',').map(Number)
+  : gross ? Array.from({ length: 899 }, (_, i) => i + 1) : [1, 450, 899];
 for (const satz of SAETZE) {
   L.SAVE.set = satz; L.makeParts(satz); ST.lampR = L.parts().lamps.map(l => l.Rc);
   L.SAVE.inputs = {};
@@ -417,7 +423,7 @@ console.log('Virtuelles Elektrolabor: ' + faelle + ' Pruefungen, ' + SAETZE.leng
 W.close();
 if (fehler.length) {
   console.error('[FEHLER] ' + fehler.length + ' Testfaelle fehlgeschlagen:');
-  fehler.slice(0, 40).forEach(f => console.error('   - ' + f));
+  fehler.slice(0, gross ? 400 : 40).forEach(f => console.error('   - ' + f));
   process.exit(1);
 }
 console.log('SUMME: 0 Fehler');
