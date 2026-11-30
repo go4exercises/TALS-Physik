@@ -190,6 +190,11 @@ Im Abschnitt, zu dem die Präsentation gehört, am Ende vor ❓ und Mini-Check, 
 Nicht am Seitenanfang, nicht auf den Kacheln von `index.html`. Deckt der Foliensatz mehrere
 Themenseiten ab, bekommt jede ihren Baustein.
 
+**Leitprogramm:** in der Zeile «Mehr dazu» des passenden Kapitels (Bauskript `scripts/lp/<name>/seite.py`, danach
+neu bauen), als «Präsentation (neues Fenster): <a … target="_blank" rel="noopener">Teil</a>». Deckt ein Foliensatz
+mehrere Kapitel ab, springt jeder Verweis mit `#n` auf die erste Folie seines Teils (Wunsch des Auftraggebers,
+30.11.2026; Vorbild Leitprogramm Kinematik).
+
 ## 6 · Prüfen
 
 - **Pre-Flight** über die Präsentation und jede geänderte Themenseite. Skelett, Bibliothek und

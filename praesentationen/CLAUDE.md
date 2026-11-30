@@ -19,7 +19,7 @@ rechts aus `data-abschnitt` und `data-stichwort`; die frühere Kopfzeile mit den
   Fläche, drei Diagramme, Geschwindigkeit-Weg-Gesetz, Anhalteweg, Scheitel und Schnittpunkt), Fall und Wurf
   (Reaktionstest, senkrechter, horizontaler, schiefer Wurf), sieben typische Aufgaben mit Lösung Schritt für Schritt,
   Übersicht. Jede Folie verweist im Titel auf ihren Abschnitt in 4.1 (relativ, `target="_blank"`); verlinkt aus 4.1
-  `#zusammenfassung`. Alle Formeln schon im Original in MathJax, auch die SVG-Beschriftungen (`lab()`/`texAus()`).
+  `#zusammenfassung` und aus dem Leitprogramm Kinematik, Kapitel 1 bis 4 (Sprung auf Folie 2, 8, 5, 18). Alle Formeln schon im Original in MathJax, auch die SVG-Beschriftungen (`lab()`/`texAus()`).
   **Angepasst nur:** Google Fonts → `../schriften.css`; das eingebettete MathJax 3.2.2 (2.2 MB, mit Aufrufen an
   `cdn.jsdelivr.net`) → `../vendor/mathjax/tex-svg.js`; SEO- und FUSS-Marken, Footer im Folienrahmen (im Vollbild
   aus); `id="deck"` für den Selbsttest; «begreifbar.ch» in der Kopfzeile verlinkt auf https://physik.begreifbar.ch/;
@@ -41,7 +41,7 @@ rechts aus `data-abschnitt` und `data-stichwort`; die frühere Kopfzeile mit den
   `Kreisbewegung_Praesentation_v3.html`, gleiche Vorlage wie die Kinematik: Rahmen, CSS, Navigation und Hilfsfunktionen
   Zeichen für Zeichen gleich). 15 Folien: Titel mit Kacheln, Drehbank, Bogenmass, Winkelgeschwindigkeit, Karussell,
   Tennisball an der Schnur, Herleitung der Zentripetalbeschleunigung, \(a_\mathrm{Z}\) im Diagramm, ISS (Bahn mit
-  Runge-Kutta), fünf typische Aufgaben, Übersicht. Verlinkt aus 4.1 `#kreisbewegung` (Baustein vor dem Mini-Check).
+  Runge-Kutta), fünf typische Aufgaben, Übersicht. Verlinkt aus 4.1 `#kreisbewegung` (Baustein vor dem Mini-Check) und aus dem Leitprogramm Kinematik, Kapitel 5.
   **Angepasst wie bei der Kinematik:** Rahmen (Schriften, MathJax lokal statt eingebettet, SEO/FUSS, `id="deck"`, Marke
   verlinkt, 10 Rücklinks relativ), Flex-Legenden und Statuszeilen; Buch «Formeln» → «Formelsammlung», Kartennummern
   gestrichen, «Drücken Sie» → «Drücke» (Entscheid 30.11.2026). «Tempo» → «Geschwindigkeit», wo sich die Richtung dreht

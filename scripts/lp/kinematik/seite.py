@@ -653,7 +653,7 @@ k1 = kapitel(1, 'ort-und-geschwindigkeit', 'Ort, Bahn und Geschwindigkeit', 'K1 
     sim1, ('p4-1-lp-kontrolle-gleichfoermig', 'Kontrollfragen zu Ort und Geschwindigkeit', '0:37'),
     fest1, [uebung('ort', 'Ort bei konstanter Geschwindigkeit'), uebung('mittel', 'Durchschnittsgeschwindigkeit'),
             uebung('einholen', 'Einholen')],
-    auf1, f'<a href="{TS}#definition">Themenseite 4.1, Grundbegriffe</a> · <a href="{TS}#darstellungen">Geradlinig gleichförmige Bewegung</a> · Werkzeug: <a href="../werkzeuge/bewegungsdiagramme.html#aufgabe-zuordnen">s-t- und v-t-Diagramm zuordnen</a>, <a href="../werkzeuge/bewegungsdiagramme.html#aufgabe-worte">Bewegung in Worten als Diagramm</a>')
+    auf1, f'<a href="{TS}#definition">Themenseite 4.1, Grundbegriffe</a> · <a href="{TS}#darstellungen">Geradlinig gleichförmige Bewegung</a> · Werkzeug: <a href="../werkzeuge/bewegungsdiagramme.html#aufgabe-zuordnen">s-t- und v-t-Diagramm zuordnen</a>, <a href="../werkzeuge/bewegungsdiagramme.html#aufgabe-worte">Bewegung in Worten als Diagramm</a> · Präsentation (neues Fenster): <a href="../praesentationen/kinematik.html#2" target="_blank" rel="noopener">Gleichförmige Bewegung</a>')
 
 # ------------------------------------------------------------------ Kapitel 2: Beschleunigung
 sim2 = figur('sim2', 'Geschwindigkeit v über der Zeit t: Gerade mit der Beschleunigung a als Steigung, die Fläche darunter ist der Weg s', '-4 -4 308 268',
@@ -694,7 +694,7 @@ k2 = kapitel(2, 'beschleunigung', 'Beschleunigung und Bremsweg', 'K1 · K3', 55,
     sim2, ('p4-1-lp-kontrolle-beschleunigt', 'Kontrollfragen zur Beschleunigung', '0:35'),
     fest2, [uebung('beschl', 'Beschleunigung aus zwei Geschwindigkeiten'), uebung('endwerte', 'Geschwindigkeit und Weg nach der Zeit t'),
             uebung('bremsweg', 'Bremsweg')],
-    auf2, f'<a href="{TS}#definition">Themenseite 4.1, Grundbegriffe</a> · <a href="{TS}#theorie">Gleichmässig beschleunigte Bewegung</a> · Werkzeug: <a href="../werkzeuge/bewegungsdiagramme.html#aufgabe-ablesen">Steigung und Fläche ablesen</a>')
+    auf2, f'<a href="{TS}#definition">Themenseite 4.1, Grundbegriffe</a> · <a href="{TS}#theorie">Gleichmässig beschleunigte Bewegung</a> · Werkzeug: <a href="../werkzeuge/bewegungsdiagramme.html#aufgabe-ablesen">Steigung und Fläche ablesen</a> · Präsentation (neues Fenster): <a href="../praesentationen/kinematik.html#8" target="_blank" rel="noopener">Beschleunigte Bewegung</a>')
 
 # ------------------------------------------------------------------ Kapitel 3: Geschwindigkeit als Vektor (intern sim4, t4)
 sim4 = f'''      <figure class="sim sim-gross" id="sim4">
@@ -738,7 +738,7 @@ k4 = kapitel(3, 'vektoren', 'Geschwindigkeit als Vektor', 'K2', 50,
     sim4, ('p4-1-lp-kontrolle-vektor', 'Kontrollfragen zur Vektoraddition', '0:43'),
     fest4, [uebung('eindim', 'Relativ und gegenüber dem Boden'), uebung('quer', 'Quer zur Strömung: Betrag und Winkel'),
             uebung('fluss', 'Querzeit und Versatz')],
-    auf4, f'<a href="{TS}#relativbewegung">Themenseite 4.1, Vektoraddition — Relativbewegung</a>')
+    auf4, f'<a href="{TS}#relativbewegung">Themenseite 4.1, Vektoraddition — Relativbewegung</a> · Präsentation (neues Fenster): <a href="../praesentationen/kinematik.html#5" target="_blank" rel="noopener">Boot im Fluss</a>')
 
 # ------------------------------------------------------------------ Kapitel 4: Fall und Wurf (intern sim3, t3: der gespeicherte Fortschritt hängt an den Kennungen)
 sim3 = figur('sim3', 'Wurfbahn in der x-y-Ebene, Massstab 1:1: der Ort alle 0.25 s als Punkte, mit Abwurfhöhe, Abwurfgeschwindigkeit und Winkel', '-4 -4 308 220',
@@ -805,7 +805,7 @@ k3 = kapitel(4, 'fall-und-wurf', 'Freier Fall und Wurf', 'K3', 75,
     ('p4-1-lp-wurf', 'Bewegung sehen: Fall und Wurf in zwei Richtungen', '3:08'),
     sim3, ('p4-1-lp-kontrolle-wurf', 'Kontrollfragen zu Fall und Wurf', '0:46'),
     fest3, [uebung('fall', 'Freier Fall'), uebung('senkrecht', 'Senkrechter Wurf'), uebung('waagrecht', 'Waagrechter Wurf'), uebung('schief', 'Schiefer Wurf vom Boden')],
-    auf3, f'<a href="{TS}#freier-fall">Themenseite 4.1, Freier Fall</a> · <a href="{TS}#wurfparabel">Parabolische Bewegung</a> · Werkzeug: <a href="../werkzeuge/fall-und-wurf.html#aufgabe-zuordnen">Diagramme zu Fall und Wurf zuordnen</a>, <a href="../werkzeuge/fall-und-wurf.html#aufgabe-stellen">Scheitel und Aufprall finden</a>, <a href="../werkzeuge/fall-und-wurf.html#aufgabe-ablesen">Werte ablesen und rechnen</a>')
+    auf3, f'<a href="{TS}#freier-fall">Themenseite 4.1, Freier Fall</a> · <a href="{TS}#wurfparabel">Parabolische Bewegung</a> · Werkzeug: <a href="../werkzeuge/fall-und-wurf.html#aufgabe-zuordnen">Diagramme zu Fall und Wurf zuordnen</a>, <a href="../werkzeuge/fall-und-wurf.html#aufgabe-stellen">Scheitel und Aufprall finden</a>, <a href="../werkzeuge/fall-und-wurf.html#aufgabe-ablesen">Werte ablesen und rechnen</a> · Präsentation (neues Fenster): <a href="../praesentationen/kinematik.html#18" target="_blank" rel="noopener">Fall und Wurf</a>')
 
 # ------------------------------------------------------------------ Kapitel 5: Kreisbewegung
 sim5 = figur('sim5', 'Kreisbahn von oben: Körper mit Geschwindigkeitspfeil tangential und Zentripetalbeschleunigung zur Mitte', '0 0 300 296',
@@ -863,7 +863,7 @@ k5 = kapitel(5, 'kreisbewegung', 'Gleichförmige Kreisbewegung', 'K4 · K1', 50,
     sim5, ('p4-1-lp-kontrolle-kreis', 'Kontrollfragen zur Kreisbewegung', '0:41'),
     fest5, [uebung('umlauf', 'Frequenz und Winkelgeschwindigkeit'), uebung('bahn', 'Bahngeschwindigkeit und Zentripetalbeschleunigung'),
             uebung('zentripetal', 'Kurvenfahrt')],
-    auf5, f'<a href="{TS}#kreisbewegung">Themenseite 4.1, Gleichförmige Kreisbewegung</a>')
+    auf5, f'<a href="{TS}#kreisbewegung">Themenseite 4.1, Gleichförmige Kreisbewegung</a> · Präsentation (neues Fenster): <a href="../praesentationen/kreisbewegung.html" target="_blank" rel="noopener">Kreisbewegungen in bewegten Bildern</a>')
 
 # ------------------------------------------------------------------ Gesamttest
 PDF = '../downloads/leitprogramme/kinematik/'
