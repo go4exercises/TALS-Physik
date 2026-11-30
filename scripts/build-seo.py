@@ -385,6 +385,12 @@ SEITEN = {
    titel='Kinematik in bewegten Bildern — Präsentation: Bewegung, Fall und Wurf',
    beschreibung='Foliensatz zur Kinematik: Momentangeschwindigkeit, Galileis Rinne, Bewegungsgesetze, Anhalteweg, freier Fall und Würfe in bewegten Bildern, mit typischen Aufgaben.',
    themen=['Kinematik', 'Geschwindigkeit', 'Beschleunigung', 'Bewegungsdiagramme', 'Anhalteweg', 'Freier Fall', 'Wurf', 'Präsentation']),
+ 'praesentationen/kreisbewegung.html': dict(
+   ort='Präsentationen · Kreisbewegungen in bewegten Bildern',
+   typ='article', lrt='Präsentation',
+   titel='Kreisbewegungen in bewegten Bildern — Präsentation: Drehzahl, Winkelgeschwindigkeit, Zentripetalbeschleunigung',
+   beschreibung='Foliensatz zur Kreisbewegung: Drehzahl, Bogenmass, Winkelgeschwindigkeit, Zentripetalbeschleunigung und die Bahn der ISS in bewegten Bildern, mit typischen Aufgaben.',
+   themen=['Kreisbewegung', 'Drehzahl', 'Bogenmass', 'Winkelgeschwindigkeit', 'Zentripetalbeschleunigung', 'Satellit', 'Präsentation']),
  'werkzeuge.html': dict(
    ort='Nachschlagen · Werkzeuge',
    typ='article', lrt='Werkzeug',

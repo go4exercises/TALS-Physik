@@ -34,3 +34,24 @@ kein `nav.js`, und öffnen sich in einem neuen Fenster (Kachel in `praesentation
   Uhr, senkrechter Wurf, Aufschlag, schiefer Wurf) und vergleicht die Anzeigen mit Sollwerten aus python3 auf anderem
   Weg (Zeitschritt-Simulation, Halbierung, Abtasten); Gegenprobe mit \(g\) +1 %, Abdrift +1 % und Komma als
   Trennzeichen schlägt an. Werte in `setzeTeX`-Feldern erst nach einer Runde der Ereignisschleife lesen.
+- `praesentationen/kreisbewegung.html` — «Kreisbewegungen in bewegten Bildern» (4.1, seit 30.11.2026, Vorlage
+  `Kreisbewegung_Praesentation_v3.html`, gleiche Vorlage wie die Kinematik: Rahmen, CSS, Navigation und Hilfsfunktionen
+  Zeichen für Zeichen gleich). 15 Folien: Titel mit Kacheln, Drehbank, Bogenmass, Winkelgeschwindigkeit, Karussell,
+  Tennisball an der Schnur, Herleitung der Zentripetalbeschleunigung, \(a_\mathrm{Z}\) im Diagramm, ISS (Bahn mit
+  Runge-Kutta), fünf typische Aufgaben, Übersicht. Verlinkt aus 4.1 `#kreisbewegung` (Baustein vor dem Mini-Check).
+  **Angepasst wie bei der Kinematik:** Rahmen (Schriften, MathJax lokal statt eingebettet, SEO/FUSS, `id="deck"`, Marke
+  verlinkt, 10 Rücklinks relativ), Flex-Legenden und Statuszeilen; Buch «Formeln» → «Formelsammlung», Kartennummern
+  gestrichen, «Drücken Sie» → «Drücke» (Entscheid 30.11.2026). «Tempo» → «Geschwindigkeit», wo sich die Richtung dreht
+  aber «Betrag der Geschwindigkeit» bzw. «gleich schnell» («konstante Geschwindigkeit» wäre auf der Kreisbahn falsch).
+  **Zusätzlich:** Aufgabe 1 «Plausibel?» \(382\cdot 1.67 = 637\) (ergibt 637.9) → \(\frac{382}{0.6} = 637\); Strichpunkt
+  statt Komma in den Beschriftungen «Δφ = …°; |Δv| = …» (Herleitung) und «v = ω·r; a_Z = …» (Übersichtsbild); Wert
+  der Schnittgeschwindigkeit (`#k1w3`) darf umbrechen, sonst drückte er nach «Abdrehen» die Wertspalte aus dem Rahmen;
+  Kapitelnummern «9.1», «9.2» einer fremden Gliederung aus zwei HTML-Kommentaren entfernt.
+  **Bewusst belassen:** \(a_\mathrm{Z}\) statt \(a_z\) wie auf 4.1 (in der Kinematik-Präsentation ist \(z\) die senkrechte
+  Achse; Entscheid 30.11.2026); Farben wie die Kinematik; \(g = 8.70\) m/s² in 400 km Höhe (genau 8.69, Ergebnisse gleich);
+  «Animation 5» im Titel als fester Text; bei kleinstem \(\Delta t\) liegen die Beschriftungen \(\vec v_1\), \(\vec v_2\)
+  übereinander. Am Handy nicht lesbar.
+  Selbsttest `scripts/verify_kreisbewegung.js` im Pre-Flight (158 Prüfungen): Sollwerte aus python3 auf anderem Weg —
+  Bogen als Polygonsumme, Winkel aufsummiert, \(|\Delta\vec v|/\Delta t\) aus Vektoren, Absturzpunkt der ISS-Szene
+  analytisch aus der Kepler-Ellipse (1381 km; Seite integriert numerisch, darum 1 % Toleranz). Gegenprobe mit \(g\)
+  +1 %, \(|\Delta\vec v|\) +1 % und Komma als Trennzeichen schlägt an.

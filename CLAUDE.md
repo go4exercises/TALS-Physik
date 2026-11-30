@@ -42,8 +42,9 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
   (Tabelle `WEITERLEITUNGEN`) — keine Hilfsseiten an der alten Stelle.
 - `praesentationen/` — dritte Rubrik (Foliensätze für den Beamer, extern gebaut, eigenes Aussehen, öffnet in neuem
   Fenster), seit 30.11.2026, Übersicht `praesentationen.html` (Menü «Nachschlagen», Kachel auf der Startseite).
-  Bisher eine: `praesentationen/kinematik.html` (4.1, verlinkt aus `#zusammenfassung`). Selbsttests
-  `scripts/verify_praesentationen.js` (alle, gleich wie in Mathe) und `scripts/verify_kinematik.js`. Anleitung
+  Bisher zwei, beide 4.1: `praesentationen/kinematik.html` (verlinkt aus `#zusammenfassung`) und
+  `praesentationen/kreisbewegung.html` (aus `#kreisbewegung`). Selbsttests `scripts/verify_praesentationen.js` (alle,
+  gleich wie in Mathe), `scripts/verify_kinematik.js` und `scripts/verify_kreisbewegung.js`. Anleitung
   `HOWTO-praesentationen.md`, Einbau mit `/einbau`, Details je Präsentation in `praesentationen/CLAUDE.md`.
 - `simulationen/bungee-sprung.html` und `simulationen/schiefe-ebene.html` — Simulationen Bungee-Jumping und Schiefe Ebene (Fassungen des Auftraggebers, Texte wörtlich). `simulationen/virtuelles-elektrolabor.html` — extern gebaut, fast unverändert, eigenes Aussehen ohne Menü, öffnet in neuem Fenster. Details: `simulationen/CLAUDE.md`.
 - `werkzeuge/` — sechs Trainer (Einheitentrainer, Freischneiden, Bewegungsdiagramme, Fall und Wurf, Formeln umstellen,
