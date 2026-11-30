@@ -163,3 +163,16 @@ Vorbild: der Umzug vom 10.10.2026 (`sonnenfinsternis-12-08-2026.html` →
 - [ ] Baustein «🧪 Simulation: …» im Abschnitt der Themenseite.
 - [ ] Pre-Flight `ALLE CHECKS BESTANDEN`, ohne `[WARN]` aus `check_sim_wz`.
 - [ ] Render-Check 1280/360 px, Bilder angesehen.
+
+## 9 · Extern gebaute Datei übernehmen
+
+Wie bei Werkzeugen: **`HOWTO-werkzeuge.md` §9** gilt unverändert, samt Skill `/einbau`. Die Datei
+behält ihr Aussehen und folgt sonst den Regeln der Site. Ohne `style.css` und `nav.js` öffnet sie
+sich in einem neuen Fenster. Vorbild: `simulationen/virtuelles-elektrolabor.html`. Zwei Unterschiede:
+
+- Übersicht ist `simulationen.html`, Baustein «🧪 Simulation:», Link «Zur Simulation (neues Fenster) →»,
+  Absatz in `simulationen/CLAUDE.md`.
+- 👁/💡 bleiben Pflicht (§3). Ohne `style.css` greift `anim-hinweise.js` nicht, denn das
+  Aussehen der Hinweise steht in `style.css`. Darum stehen «Worauf achten?» und «Erkenntnis»
+  zu jedem Schritt im Aussehen der Datei, etwa als aufklappbare Zeile. Ausnahme nur auf Wunsch
+  des Auftraggebers (Schiefe Ebene: ohne, weil sie neuer Inhalt wären).

@@ -199,3 +199,98 @@ Vorbild: der Umzug vom 10.10.2026 (`themen/p0-4-einheitentrainer.html` →
 - [ ] Baustein «🛠 Werkzeug: …» im Abschnitt der Themenseite.
 - [ ] Pre-Flight `ALLE CHECKS BESTANDEN`, ohne `[WARN]` aus `check_sim_wz`.
 - [ ] Render-Check 1280/360 px, Bilder angesehen.
+
+## 9 · Extern gebaute Datei übernehmen
+
+Den ganzen Ablauf (einordnen, Entscheide fragen, umbauen, prüfen, einhängen) führt der Skill **`/einbau`**
+(`.claude/skills/einbau/SKILL.md`, in Physik und Mathe dieselbe Datei) Schritt für Schritt durch.
+
+**Gilt seit 30.11.2026, auch für Simulationen** (`HOWTO-simulationen.md` §9 verweist hierher; aus
+Mathe übernommen, dort seit 23.11.2026). Eine Seite, die ausserhalb des Repos gebaut wurde (Chat,
+eigene Vorlage), wird so **wenig wie möglich** umgebaut. Sie behält ihr eigenes Aussehen, **muss
+aber den Regeln der Site weitgehend folgen**. Vorbild: `simulationen/virtuelles-elektrolabor.html`
+(Absatz in `simulationen/CLAUDE.md`). Eine Fassung des Auftraggebers bleibt im Wortlaut; angepasst
+wird nur, was Hausregeln verlangen.
+
+**Was nicht gilt — das Aussehen:**
+
+- kein `../style.css`, kein Trainer-Rahmen (`trainer.css`/`trainer.js`), keine Klassen aus
+  `style.css`, keine Regel «Ein Trainer, ein Bildschirm» (§3). Das eigene `<style>` der Datei
+  bleibt, wie es ist.
+- kein `nav.js` und kein Kopf `.page-titel`/`.pt-bereich`, denn beides braucht `style.css`.
+- Im Pre-Flight ist dafür nichts einzutragen: Skelett, Bibliotheks-Einbindung und Ressourcen
+  prüft er nur auf `themen/`. Alle anderen Prüfungen laufen auch hier (Tag-Bilanz, IDs, ß,
+  Dezimalkomma, HTML im LaTeX, fremde Hosts). (Mathe braucht dafür die Liste `EIGENES_SKELETT`.)
+
+**Neues Fenster statt Navigation.** Eine Seite ohne `nav.js` hat keinen Weg zurück zur Site. Sie
+öffnet sich darum **in einem neuen Fenster**, und die Themenseite bleibt dahinter offen. Das gilt
+für jeden Link auf die Seite, nämlich den Baustein auf der Themenseite und die Kachel in der
+Übersicht:
+
+```html
+<a href="../werkzeuge/<name>.html" target="_blank" rel="noopener">Zum Werkzeug (neues Fenster) →</a>
+<a href="werkzeuge/<name>.html" class="karte" target="_blank" rel="noopener"
+   aria-label="Werkzeug <Titel> (öffnet in neuem Fenster)"></a>
+```
+
+Übernimmt die Datei dagegen `style.css` und `nav.js` (wie `simulationen/bungee-sprung.html` und
+`simulationen/schiefe-ebene.html`, eigene Stile per `:where(.wrap)` gegen `style.css` geschützt),
+ist sie eine gewöhnliche Seite nach §3 und öffnet sich im selben Fenster.
+
+**Was gilt — alles andere:**
+
+1. **Zuerst ganz lesen.** Die Datei ist fremder Code. Mit `grep -n 'http'` jede Adresse
+   suchen: Schriften, CDN, Bilder, `fetch`, Analytics, `iframe`. Nichts davon darf bleiben.
+2. **Kein fremder Host** (der Pre-Flight meldet ihn als `[FEHLER]`):
+   - Google Fonts durch `<link rel="stylesheet" href="../schriften.css">` ersetzen.
+     Vorhanden sind Source Sans 3, Source Serif 4 und JetBrains Mono. Eine andere Familie
+     wird durch die nächstliegende ersetzt (im Elektrolabor Saira Condensed und IBM Plex Sans
+     durch Source Sans 3, IBM Plex Mono durch JetBrains Mono).
+   - MathJax-CDN durch `../vendor/mathjax/tex-svg.js` ersetzen.
+   - Eine fremde Bibliothek nur lokal unter `vendor/` einbinden, mit Lizenz.
+3. **Gerüst:** `<!DOCTYPE html>`, `<html lang="de-CH">`, `charset`, `viewport`. SEO- und
+   FUSS-Marken wörtlich aus dem Vorbild kopieren (§3). Weil `style.css` fehlt, kommen die zwei
+   Zeilen `.site-footer` aus dem Vorbild ins eigene `<style>`.
+4. **Sprache und Notation** wie überall (CLAUDE.md, STYLEGUIDE §2):
+   - Schweizer Hochdeutsch, kein ß.
+   - Dezimalpunkt auch in Live-Anzeigen und Messwerten. Also kein
+     `toLocaleString('de')`/`'de-DE'` und keine Ausgabe mit `','`.
+   - MathJax-Konfiguration nur mit `\(…\)` und `\[…\]`. Ein `$…$` in der Konfiguration oder im
+     Text wird umgestellt.
+   - Formelzeichen, Einheiten und Begriffe wie auf den Themenseiten (SI, Liter klein,
+     «Reihenschaltung»). Abweichungen nur auf ausdrücklichen Wunsch des Auftraggebers, und
+     dann mit Angabe in `werkzeuge/CLAUDE.md` bzw. `simulationen/CLAUDE.md`.
+5. **Didaktische Farben behalten ihre Bedeutung** (STYLEGUIDE): grün für richtig und Lösung,
+   rot für Fehler; Vektorfarben wie auf der Themenseite, wenn die Datei Kräfte zeichnet. Die
+   Farbtöne der Datei bleiben. Nur eine *umgedeutete* Farbe wird getauscht.
+6. **Rücklink** auf den Abschnitt der Themenseite (mit Anker) als ein Satz im Kopf der Datei,
+   im Aussehen der Datei. `check_sim_wz` prüft den Anker.
+7. **Selbsttest** `scripts/verify_<name>.js` mit Gegenrechnung in `python3`, wie in §3/§6.
+   Muster: `scripts/verify_elektrolabor.js` (lädt die ganze Seite in jsdom, eigene Uhr für
+   `tick()`, `Math.random` fest). Bei fremder Logik ist der Selbsttest besonders wichtig, denn
+   niemand hier hat die Rechnung geschrieben. In `preflight.py` in die Liste der Selbsttests.
+8. **Gespeicherter Stand** nach §3: eigener Schlüssel `tals-physik-<name>-v1`, `try/catch`,
+   Knopf zum Zurücksetzen, Absatz in `rechtliches.html`, Schlüssel in der Wurzel-`CLAUDE.md`.
+   Bringt die Datei einen eigenen Schlüssel mit, wird er umbenannt, solange sie noch nicht
+   veröffentlicht ist (das Elektrolabor behielt `velab-messuebung-v1`).
+9. **Bei 360 px kein seitliches Scrollen.** Fehlt das in der Datei, kommt eine CSS-Zeile ins
+   eigene `<style>`. Mehr wird am Aussehen nicht geändert.
+10. **Eintragen und verlinken** nach §4 und §5 (Übersicht, `build-seo.py`, `build-suchindex.py`,
+    Baustein, Absatz in `werkzeuge/CLAUDE.md`), nur mit `target="_blank"` wie oben. Im Absatz
+    steht ausdrücklich «bewusste Ausnahme vom Trainer-Rahmen» und was angepasst wurde.
+11. **Prüfen** nach §6: Pre-Flight, Selbsttest, Render-Check 1280/360 mit Bildern ansehen.
+
+**Commit:** Die Nachricht zählt auf, was angepasst wurde, und sagt, dass sonst nichts geändert
+wurde. Am einfachsten ist das mit einem `diff` gegen die Originaldatei, die dafür im
+Scratchpad liegt und nicht im Repo.
+
+### Checkliste extern
+
+- [ ] Datei ganz gelesen, jede `http`-Adresse entfernt oder lokal ersetzt
+- [ ] `../schriften.css`, `../vendor/mathjax/tex-svg.js`, Schriftfamilien aus `schriften.css`
+- [ ] `lang="de-CH"`, SEO- und FUSS-Marken wörtlich, `.site-footer` im eigenen `<style>`
+- [ ] kein ß, Dezimalpunkt (auch im JS), `\(…\)`, Notation der Themenseiten oder Abweichung vermerkt
+- [ ] Farbbedeutungen wie auf der Site, Rücklink mit Anker
+- [ ] `scripts/verify_<name>.js` mit `python3`-Gegenrechnung, im Pre-Flight eingetragen
+- [ ] alle Links auf die Seite mit `target="_blank" rel="noopener"` und «(neues Fenster)»
+- [ ] §4/§5 erledigt, Absatz in `CLAUDE.md` des Ordners, Pre-Flight und Render-Check bestanden

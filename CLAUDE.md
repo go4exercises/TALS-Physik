@@ -35,7 +35,9 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
   wird aus dem **Abschnitt** der Themenseite, in den der Inhalt gehört (Baustein
   `.block-tipp` «🧪 Simulation: …» / «🛠 Werkzeug: …») — nicht am Seitenanfang, nicht
   auf den Kacheln von `index.html`. Die Seite verweist im Kopf per Anker zurück.
-  Anleitung: `HOWTO-simulationen.md`, `HOWTO-werkzeuge.md`; der Pre-Flight prüft die
+  Anleitung: `HOWTO-simulationen.md`, `HOWTO-werkzeuge.md`; eine **extern gebaute Datei** nach
+  `HOWTO-werkzeuge.md` §9 mit dem Skill `/einbau` (in Physik und Mathe dieselbe Datei,
+  `scripts/abgleich.py` führt sie als `GLEICH`); der Pre-Flight prüft die
   Verknüpfung (`check_sim_wz`). Umgezogene Adressen leitet `404.html` weiter
   (Tabelle `WEITERLEITUNGEN`) — keine Hilfsseiten an der alten Stelle.
 - `simulationen/bungee-sprung.html` und `simulationen/schiefe-ebene.html` — Simulationen Bungee-Jumping und Schiefe Ebene (Fassungen des Auftraggebers, Texte wörtlich). `simulationen/virtuelles-elektrolabor.html` — extern gebaut, fast unverändert, eigenes Aussehen ohne Menü, öffnet in neuem Fenster. Details: `simulationen/CLAUDE.md`.
