@@ -142,8 +142,6 @@ OFFEN = [
          wie='Den ID-Check in Physiks preflight.py uebernehmen (eine Zeile, unabhaengig von Praesentationen). Ob Physik die Rubrik will, entscheidet der Auftraggeber; wenn ja: Ordner in check_sim_wz und in der Skelett-Ausnahme, verify_praesentationen.js unveraendert (liest praesentationen/*.html), nav.js und index.html wie in Mathe. Danach diesen Eintrag streichen und die Datei hierher uebernehmen.'),
     dict(quelle='Mathe', was='Kopfzeile der Site: Symbol von begreifbar.ch (Inline-SVG, dunkles Quadrat mit blauem und bernsteinfarbenem Balken) als Ruecklink auf https://begreifbar.ch/ vor dem Fachnamen, nur das Symbol ist Link (24.11.2026)',
          wie='In Physiks nav.js vor <a href="${indexHref}" class="logo"> denselben <a class="logo-hub">-Block einfuegen, in style.css die drei Zeilen .logo-hub aus Mathe (vor .logo-pill). SVG aus ~/begreifbar/favicon.svg. Danach diesen Eintrag streichen und die Datei hierher uebernehmen.'),
-    dict(quelle='Physik', was='Skill /einbau fuer beide Faecher: .claude/skills/einbau/SKILL.md erkennt das Fach (physiklib.js/mathlib.js), Unterschiede in einer Tabelle (Schritt 0), steht jetzt in GLEICH (30.11.2026). Dazu in Physik HOWTO-werkzeuge §9 und HOWTO-simulationen §9 nach Mathes Vorlage; Mathe-Eintrag dazu abgearbeitet',
-         wie='In Mathe: .claude/skills/einbau/SKILL.md aus Physik uebernehmen (Mathe-Zeilen der Tabelle pruefen: Vorbilder, EIGENES_SKELETT, ZUSATZSEITEN, CHANGELOG, verify_parabeltrainer.js), in HOWTO-werkzeuge.md §9 den Satz zum Skill um «in Physik und Mathe dieselbe Datei» ergaenzen. Danach diesen Eintrag streichen und diese Datei uebernehmen.'),
 ]
 FACH = {
     'scripts/clips_bibliothek.py': 'Bibliothek in drei Spalten; Lerngebiete, Farben und REIHEN_VORN je Fach.',
