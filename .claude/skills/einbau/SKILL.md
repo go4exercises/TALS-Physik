@@ -27,7 +27,7 @@ test -f physiklib.js && echo Physik; test -f mathlib.js && echo Mathe
 | Bibliothek | `physiklib.js` | `mathlib.js` |
 | Adresse | `physik.begreifbar.ch` | `mathe.begreifbar.ch` |
 | Speicher-Schlüssel | `tals-physik-<name>-v1` | `tals-mathe-<name>-v1` |
-| Rubriken | Werkzeug, Simulation, Präsentation (vorbereitet; die erste schaltet die Rubrik frei, `HOWTO-praesentationen.md` §4a) | Werkzeug, Simulation, Präsentation |
+| Rubriken | Werkzeug, Simulation, Präsentation | Werkzeug, Simulation, Präsentation |
 | Vorbild extern, eigenes Aussehen | `simulationen/virtuelles-elektrolabor.html` | `werkzeuge/schraegbild-werkstatt.html`, `werkzeuge/parabeltrainer.html` |
 | Vorbild extern, mit `style.css`/`nav.js` | `simulationen/bungee-sprung.html`, `simulationen/schiefe-ebene.html` (Fassungen des Auftraggebers, Texte wörtlich) | `simulationen/standardabweichung.html` |
 | Selbsttest-Muster | `scripts/verify_elektrolabor.js` (ganze Seite in jsdom) | `scripts/verify_parabeltrainer.js` (KERN in `node:vm`) |
@@ -36,9 +36,8 @@ test -f physiklib.js && echo Physik; test -f mathlib.js && echo Mathe
 | Änderungsnotiz | nur die Commit-Message (kein CHANGELOG) | CHANGELOG-Zeile |
 | Notation | SI (STYLEGUIDE §2), Liter klein, Vektorfarben wie auf der Themenseite | STYLEGUIDE §2, leere Menge `\{\,\}` |
 
-Physik hat die Rubrik Präsentationen seit dem 30.11.2026, aber noch ohne Präsentation: Menüpunkt, Startseite und
-`praesentationen.html` fehlen bewusst. Die erste Präsentation schaltet sie frei (`HOWTO-praesentationen.md` §4a);
-die Vorbilder liegen bis dahin in Mathe (nur lesen).
+Präsentationen haben in beiden Fächern dieselbe Rubrik (Physik seit dem 30.11.2026, Vorbild dort
+`praesentationen/kinematik.html`).
 
 Vorbilder, je nach Art (Pfade gelten in beiden Repos, die Vorbilder aus der Tabelle):
 
@@ -46,7 +45,7 @@ Vorbilder, je nach Art (Pfade gelten in beiden Repos, die Vorbilder aus der Tabe
 |---|---|---|
 | Werkzeug | `HOWTO-werkzeuge.md` §9 | `werkzeuge/CLAUDE.md` |
 | Simulation | `HOWTO-simulationen.md` §9 → §9 Werkzeuge | `simulationen/CLAUDE.md` |
-| Präsentation | `HOWTO-praesentationen.md`; Vorbild `praesentationen/sinussatz-cosinussatz.html` (Folien), `einheitskreis.html` (Themenwahl), in Mathe | `praesentationen/CLAUDE.md` |
+| Präsentation | `HOWTO-praesentationen.md`; Vorbild Mathe `praesentationen/sinussatz-cosinussatz.html` (Folien), `einheitskreis.html` (Themenwahl); Physik `praesentationen/kinematik.html` | `praesentationen/CLAUDE.md` |
 
 ## 1 · Lesen und sichern
 
@@ -115,8 +114,9 @@ Nur diese Eingriffe, je mit einem Python-Skript, das jede Ersetzung mit `assert 
   eine fehlende durch die nächstliegende ersetzen); MathJax nur `../vendor/mathjax/tex-svg.js`. Systemschriften dürfen bleiben.
 - **Dezimalpunkt** auch in Live-Anzeigen und JS-Ausgaben (kein `toLocaleString('de')`, kein `','` in Zahlen), kein ß.
 - **Rücklink** auf den Abschnitt der Themenseite (mit Anker), im Aussehen der Datei: Titelfolie, Kopfzeile oder Marke.
-  Präsentationen zusätzlich: Fusszeile «· <Adresse>» als absoluter Link. Die erste Präsentation in Physik: §4a
-  von `HOWTO-praesentationen.md` (Übersicht, Menü, Startseite, SEO) gleich mit erledigen.
+  Präsentationen zusätzlich: Fusszeile «· <Adresse>» als absoluter Link (hat die Datei keine Fusszeile: die Marke
+  in der Kopfzeile verlinken). Der Foliensatz braucht `id="deck"`, sonst liest `verify_praesentationen.js` den
+  Skripttext mit.
 - Kein Karoraster auf Präsentationsfolien.
 - Speicher-Schlüssel nach der Tabelle (solange unveröffentlicht), Absatz in `rechtliches.html`,
   der genau sagt, was gespeichert wird — vorher im Code nachweisen, dass nichts übermittelt wird.
@@ -139,6 +139,9 @@ Nur diese Eingriffe, je mit einem Python-Skript, das jede Ersetzung mit `assert 
 - **CSS des Originals** trifft auch MathJax-SVGs: `.fig svg`, `.karte svg` → `.fig>svg`, `.karte>svg`. Formeln in
   Flex-Leisten mit `gap` in ein `<span>` fassen.
 - **Skript sucht ohne Einschränkung** (`querySelectorAll('svg')`): jedes zusätzliche SVG verschiebt die Zuordnung.
+- **Text mit Formeln in Flex-Containern** (Legenden, Statuszeilen mit `display:flex`): Formel und Text werden
+  eigene Flex-Elemente, Leerzeichen fallen weg oder `gap` reisst Lücken («\(s(t)\) , Parabel»). Text in ein `<span>`
+  fassen oder den Container auf Fliesstext stellen; im Browser ansehen, die Prüfer sehen es nicht.
 - **Markup aus JS-Vorlagen**: IDs in `${…}`-Vorlagen sind keine doppelten IDs; der Pre-Flight zählt IDs nur
   ausserhalb von `<script>` (Elektrolabor).
 

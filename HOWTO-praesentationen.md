@@ -10,14 +10,11 @@ Ablauf als Skill: **`/einbau ../<Datei>.html`** (`.claude/skills/einbau/SKILL.md
 Präsentationen werden **extern gebaut** und hier mit wenig Eingriff übernommen, nach dem Grundsatz von
 `HOWTO-werkzeuge.md` §9: eigenes Aussehen, sonst die Regeln der Site.
 
-**Stand:** Physik hat noch keine Präsentation. Die Rubrik ist vorbereitet (Pre-Flight, Selbsttest,
-Suchindex), aber **unsichtbar**: Menüpunkt, Kachel auf der Startseite und Übersichtsseite entstehen mit
-der ersten Präsentation (§4a; Entscheid des Auftraggebers, 30.11.2026 — keine leere Rubrik).
-
-**Vorbilder** liegen in Mathe (nur lesen, nie dort schreiben): `../tals-mathe/praesentationen/sinussatz-cosinussatz.html`
-(mit Rechenkern und Selbsttest), `rechtwinkliges-dreieck.html` (feste Aufgaben, Farbmakros in MathJax),
-`einheitskreis.html` und `planimetrie.html` (Themenwahl über eine Auswahlliste). Mit der ersten
-Physik-Präsentation tritt sie hier an ihre Stelle.
+**Vorbild:** `praesentationen/kinematik.html` (seit 30.11.2026, die erste Physik-Präsentation; Formeln schon
+im Original in MathJax, auch in den SVG-Beschriftungen; Selbsttest `scripts/verify_kinematik.js` gegen python3).
+Weitere Vorbilder in Mathe (nur lesen, nie dort schreiben): `../tals-mathe/praesentationen/sinussatz-cosinussatz.html`
+(Rechenkern zwischen KERN-Marken), `rechtwinkliges-dreieck.html` (Farbmakros in MathJax, `mjHTML`),
+`einheitskreis.html` und `planimetrie.html` (Themenwahl über eine Auswahlliste).
 
 ---
 
@@ -27,7 +24,7 @@ Physik-Präsentation tritt sie hier an ihre Stelle.
 |---|---|---|---|
 | **Simulation** | die Lernenden beobachten und verändern einen Vorgang | `simulationen/` | Bungee-Sprung |
 | **Werkzeug** | die Lernenden üben oder rechnen mit eigenen Aufgaben und Messwerten | `werkzeuge/` | Einheitentrainer |
-| **Präsentation** | die Lehrperson führt Folie für Folie durch ein Thema | `praesentationen/` | (noch keine) |
+| **Präsentation** | die Lehrperson führt Folie für Folie durch ein Thema | `praesentationen/` | Kinematik in bewegten Bildern |
 
 Kennzeichen einer Präsentation: feste Folien im Format 16:9, Schritte mit Pfeiltaste oder Leertaste,
 Vollbild, gedacht für den Beamer. Interaktive Teile (Punkt ziehen, Regler) dürfen vorkommen. Sie
@@ -129,7 +126,8 @@ Angepasst werden nur die Punkte hier.
 
 ### 4a · Erste Präsentation: Rubrik freischalten
 
-Einmalig, zusammen mit der ersten Präsentation (Vorbild jeweils der Eintrag «Werkzeuge»; die Stellen
+Erledigt am 30.11.2026 mit `praesentationen/kinematik.html`; steht hier als Protokoll, falls die Rubrik je neu
+aufgebaut werden muss. Einmalig, zusammen mit der ersten Präsentation (Vorbild jeweils der Eintrag «Werkzeuge»; die Stellen
 in Mathe zeigt `git show 17a39e2b` im Mathe-Repo, nur lesen):
 
 1. **`praesentationen.html`** im Root, Gerüst von `werkzeuge.html` kopieren: `buildNav({ id:'praesentationen' })`,

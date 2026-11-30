@@ -373,6 +373,18 @@ SEITEN = {
    titel='Simulationen — Physik zum Beobachten und Verändern',
    beschreibung='Simulationen der Physik-Berufsmaturität auf eigenen Seiten: Vorgänge beobachten, Grössen verändern und die Wirkung sehen — je verlinkt aus dem passenden Abschnitt.',
    themen=['Physik', 'Simulation', 'Interaktiv', 'Berufsmaturität']),
+ 'praesentationen.html': dict(
+   ort='Nachschlagen · Präsentationen',
+   typ='article', lrt='Präsentation',
+   titel='Präsentationen — Foliensätze für den Physikunterricht',
+   beschreibung='Präsentationen der Physik-Berufsmaturität: Foliensätze für den Beamer mit bewegten Bildern, Reglern und typischen Aufgaben, verlinkt aus dem passenden Abschnitt.',
+   themen=['Physik', 'Präsentation', 'Unterricht', 'Berufsmaturität']),
+ 'praesentationen/kinematik.html': dict(
+   ort='Präsentationen · Kinematik in bewegten Bildern',
+   typ='article', lrt='Präsentation',
+   titel='Kinematik in bewegten Bildern — Präsentation: Bewegung, Fall und Wurf',
+   beschreibung='Foliensatz zur Kinematik: Momentangeschwindigkeit, Galileis Rinne, Bewegungsgesetze, Anhalteweg, freier Fall und Würfe in bewegten Bildern, mit typischen Aufgaben.',
+   themen=['Kinematik', 'Geschwindigkeit', 'Beschleunigung', 'Bewegungsdiagramme', 'Anhalteweg', 'Freier Fall', 'Wurf', 'Präsentation']),
  'werkzeuge.html': dict(
    ort='Nachschlagen · Werkzeuge',
    typ='article', lrt='Werkzeug',

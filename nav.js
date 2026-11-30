@@ -93,11 +93,13 @@ function buildNav(cfg) {
     // verlinkt aus dem Abschnitt der Themenseite (HOWTO-simulationen.md, HOWTO-werkzeuge.md)
     { href:`${prefix}simulationen.html`,    nr:'SIM', tit:'Simulationen',                 cur:(cfg.id==='simulationen') },
     { href:`${prefix}werkzeuge.html`,       nr:'WZ',  tit:'Werkzeuge',                    cur:(cfg.id==='werkzeuge') },
+    // Präsentationen: Foliensätze für den Beamer (HOWTO-praesentationen.md), seit 30.11.2026
+    { href:`${prefix}praesentationen.html`, nr:'PRÄ', tit:'Präsentationen',               cur:(cfg.id==='praesentationen') },
     { href:`${prefix}TALS-Physik-Formelsammlung.pdf`, nr:'PDF',
       tit:'Formelsammlung illustriert — zum Herunterladen und Drucken', extern:true },
   ];
   // Auf den Nachschlagen-Seiten startet im Mobilmenü «Nachschlagen» offen statt «Themen».
-  const refAktiv = ['glossar', 'formeln', 'leitprogramme', 'simulationen', 'werkzeuge', 'clips'].includes(cfg.id);
+  const refAktiv = ['glossar', 'formeln', 'leitprogramme', 'simulationen', 'werkzeuge', 'praesentationen', 'clips'].includes(cfg.id);
   function renderRefDropdown() {
     const intern = refItems.map(r =>
       `<a href="${r.href}" class="${r.cur?'dd-aktiv':''}"${r.extern?' target="_blank" rel="noopener"':''}>

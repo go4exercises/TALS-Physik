@@ -9,7 +9,7 @@ Zwei Stufen:
 2. Orchestrierung der vorhandenen, autoritativen Repo-Skripte in scripts/:
    - verify_mathjax.js     (echte MathJax-Render-Prüfung; braucht node_modules/mathjax-full)
    - verify_js_runtime.js  (JS-Laufzeit in jsdom; braucht node_modules/jsdom)
-   - verify_einheitentrainer.js, verify_freischneiden.js, verify_schaltungen.js, verify_bewegungsdiagramme.js, verify_formeln.js, verify_fall_und_wurf.js, verify_bungee.js, verify_schiefe_ebene.js, verify_elektrolabor.js (Selbsttests der Werkzeuge und der Simulationen Bungee-Sprung, Schiefe Ebene und Elektrolabor; brauchen jsdom), verify_praesentationen.js (alle Praesentationen, sobald es praesentationen/ gibt)
+   - verify_einheitentrainer.js, verify_freischneiden.js, verify_schaltungen.js, verify_bewegungsdiagramme.js, verify_formeln.js, verify_fall_und_wurf.js, verify_bungee.js, verify_schiefe_ebene.js, verify_elektrolabor.js (Selbsttests der Werkzeuge und der Simulationen Bungee-Sprung, Schiefe Ebene und Elektrolabor; brauchen jsdom), verify_praesentationen.js (alle Praesentationen, sobald es praesentationen/ gibt), verify_kinematik.js (Praesentation Kinematik)
    - check_identifier_collisions.py (falls vorhanden; ohne npm)
    - check_clips (Clip-Ablage gegen clips/clips.json und nav.js)
    - check_sim_wz (simulationen/, werkzeuge/, praesentationen/: Uebersicht, Verweise, Ruecklink-Anker)
@@ -351,7 +351,7 @@ def run_deep(file_args, rep):
     # verify_praesentationen.js prueft alle Praesentationen (Laufzeit, Formelsatz der Skript-Texte)
     # und laeuft erst, wenn es praesentationen/ gibt (HOWTO-praesentationen.md)
     for name in ("einheitentrainer", "freischneiden", "schaltungen", "bewegungsdiagramme", "formeln", "fall_und_wurf", "bungee", "schiefe_ebene", "elektrolabor",
-                 "praesentationen"):
+                 "praesentationen", "kinematik"):
         et = scripts / f"verify_{name}.js"
         if not et.is_file():
             continue

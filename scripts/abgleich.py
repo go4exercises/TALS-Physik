@@ -102,8 +102,6 @@ GRUNDLINIE = {
     '.claude/tools/scan-live.mjs': 0.761,
     '.claude/tools/render-check.mjs': 0.968,
     '.claude/tools/build-bilder.mjs': 0.753,
-    '.claude/skills/preflight/preflight.py': 0.880,   # 0.849 -> 0.870 nach check_sim_wz in beiden Repos; -> 0.880 Werkzeug-Selbsttests wie Physik (10.10.2026)
-    '.claude/skills/preflight/SKILL.md': 0.710,   # 0.680 -> 0.710: Physik ordnet die Stufe-2-Liste wie Mathe (10.10.2026)
     '.claude/settings.json': 0.509,
 }
 
@@ -125,11 +123,6 @@ BAUSTELLE = {
         'Die Projektdaten (SEITEN, Lerngebiete) misst DATEN seit dem 07.10.2026 nicht '
         'mehr mit. Was bleibt, ist bewusst: Mathe leitet Fach und Lerngebiet aus dem '
         'Dateinamen ab (fach_lg) und hat darum eine Brotkrume mehr.',
-    '.claude/skills/preflight/preflight.py':
-        'Alle Pruefungen geteilt (check_html_in_math seit 13.09.2026, '
-        'check_clips seit 26.09.2026 in beiden). Verschieden bleiben Ordner und '
-        'Bibliotheksname, dazu Einzelheiten: Slot-Limits nur in Physik, '
-        'Skelett-Ausnahmen (EIGENES_SKELETT) nur in Mathe.',
     '.claude/settings.json':
         'Erlaubnislisten verschieden lang. Die deny-Listen sind seit dem '
         '13.09.2026 deckungsgleich; das ist der Teil, auf den es ankommt.',
@@ -139,10 +132,15 @@ BAUSTELLE = {
 # liegt; abgearbeitet wird im jeweils anderen. Wer einen Eintrag erledigt,
 # streicht ihn hier und uebernimmt die Datei ins eigene Repo.
 OFFEN = [
-    dict(quelle='Physik', was='Rubrik Praesentationen in Physik vorbereitet (30.11.2026): HOWTO-praesentationen.md, check_sim_wz, ID-Check mit ${...}-Filter, verify_praesentationen.js (jetzt GLEICH), Suchindex; Menue/Startseite/Uebersicht erst mit der ersten Praesentation. Mathe-Eintrag dazu abgearbeitet. Skill /einbau entsprechend nachgefuehrt (Tabelle Schritt 0, Absatz unter der Tabelle, Vorbilder, Schritt 3 und 4)',
-         wie='In Mathe: .claude/skills/einbau/SKILL.md aus Physik uebernehmen (GLEICH; inhaltlich fuer Mathe unveraendert, nur die Physik-Zeilen sind neu). Danach diesen Eintrag streichen und diese Datei uebernehmen.'),
+    dict(quelle='Physik', was='Erste Physik-Praesentation eingebaut (praesentationen/kinematik.html, 30.11.2026). Dabei: (1) verify_praesentationen.js meldete s_{0,2} als Dezimalkomma; jetzt nimmt es Index-/Hochzahlgruppen vor der Pruefung heraus wie check_decimal_comma_in_math im Pre-Flight. (2) Skill /einbau: Physik-Zeilen nachgefuehrt (Rubrik freigeschaltet, Vorbild kinematik.html), dazu fuer beide: id="deck" fuer den Selbsttest, Fusszeilen-Link ueber die Kopfmarke, neue Falle «Text mit Formeln in Flex-Containern».',
+         wie='In Mathe: scripts/verify_praesentationen.js und .claude/skills/einbau/SKILL.md aus Physik uebernehmen (beide GLEICH), dann node scripts/verify_praesentationen.js laufen lassen. Danach diesen Eintrag streichen und diese Datei uebernehmen.'),
 ]
 FACH = {
+    '.claude/skills/preflight/preflight.py': 'Seit 30.11.2026 FACH (vorher KERN, Grundlinie 0.880): Ordner, Bibliothek, '
+        'Skelett-Ausnahmen, Slot-Limits, Animationsnummern und die Selbsttests sind je Fach verschieden. Eine neue Pruefung, '
+        'die beide brauchen, wird weiterhin per OFFEN uebertragen; check_duplicate_ids ist seit 30.11.2026 in beiden gleich.',
+    '.claude/skills/preflight/SKILL.md': 'Seit 30.11.2026 FACH (vorher KERN, Grundlinie 0.710): beschreibt den Pre-Flight des '
+        'jeweiligen Fachs.',
     'scripts/clips_bibliothek.py': 'Bibliothek in drei Spalten; Lerngebiete, Farben und REIHEN_VORN je Fach.',
     'nav.js': 'Seitenbaum und Lerngebiete — je Fach ein anderer.',
     'style.css': 'Leitfarbe Bernstein gegen Blau, eigene Bausteine je Fach.',

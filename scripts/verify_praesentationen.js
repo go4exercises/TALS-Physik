@@ -64,7 +64,8 @@ for (const datei of dateien) {
       const tex = m[1];
       if (geprueft.has(tex)) continue;
       geprueft.add(tex);
-      if (/\d\{,\}\d|\d,\d/.test(tex)) melde('Dezimalkomma in einer Formel', tex);
+      // Index- und Hochzahlgruppen wie s_{0,2} sind kein Dezimalkomma (dieselbe Regel wie im Pre-Flight)
+      if (/\d\{,\}\d|\d,\d/.test(tex.replace(/[_^]\s*\{[^{}]*\}/g, ''))) melde('Dezimalkomma in einer Formel', tex);
       try {
         const out = adaptor.outerHTML(doc.convert(tex, { display: false }));
         if (out.includes('data-mjx-error') || out.includes('merror')) {
