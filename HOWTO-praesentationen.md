@@ -119,7 +119,9 @@ Angepasst werden nur die Punkte hier.
   `<a href="https://physik.begreifbar.ch/">physik.begreifbar.ch</a>` und rechts «n / N»; kein Name, kein Datum, keine
   Marke. Unten die Leiste: ‹ Zurück · Folie n / N · Weiter › · Index · Vollbild · Präsentationen (Link auf
   `../praesentationen.html`). Rechts der **Folienindex**, nach Abschnitten gegliedert, Klick springt zur Folie, die Taste
-  «Index» blendet ihn aus (unter 700 px immer aus). Keine Folienpunkte, der Index ersetzt sie.
+  «Index» blendet ihn aus (unter 700 px immer aus). Keine Folienpunkte, der Index ersetzt sie. Ist der Index aus
+  (etwa im Vollbild), steht rechts neben «Präsentationen» eine Auswahlliste der Folien (`#wahl`, nach Abschnitten,
+  «n · Stichwort»), die immer die aktuelle Folie zeigt (Wunsch des Auftraggebers, 30.11.2026).
   Sind die Folien in `rem` gesetzt (Vorlage der Kinematik), setzt das Navigationsskript die Schriftgrösse aus der
   Blatthöhe (`1 rem = 0.02 · Höhe`), so skaliert der Inhalt mit wie die Bühne 1600 × 900 in Mathe.
 - **Abschnitt und Stichwort je Folie:** Jede `<section class="folie">` trägt `data-abschnitt="…"` (Kopfzeile des Blatts,

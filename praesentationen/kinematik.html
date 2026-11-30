@@ -244,7 +244,12 @@
   #index button:focus-visible{outline:3px solid #ffd24d;outline-offset:-3px}
   #index .nr{min-width:1.6em;color:#8d97ad;font-variant-numeric:tabular-nums}
   body.ohne-index #index{display:none}
-  @media (max-width:700px){#bar{flex-wrap:wrap;height:auto;padding:6px 8px;gap:8px} #index{display:none}}
+  /* Auswahlliste der Folien rechts neben «Präsentationen» (30.11.2026): nur ohne Index sichtbar, zeigt die aktuelle Folie */
+  #wahl{display:none;font:600 15px var(--sans);color:#fff;background:#3d4864;border:0;border-radius:5px;height:30px;padding:0 8px;max-width:340px;cursor:pointer}
+  #wahl:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+  #wahl option,#wahl optgroup{color:#1f2a44;background:#fff}
+  body.ohne-index #wahl{display:inline-block}
+  @media (max-width:700px){#bar{flex-wrap:wrap;height:auto;padding:6px 8px;gap:8px} #index{display:none} #wahl{display:inline-block;max-width:100%}}
   .site-footer{flex:none;color:#9aa3b8;font-size:.72rem;line-height:1.5;text-align:center;padding:.1rem 1rem .3rem}
   .site-footer p{display:inline;margin:0 .45em}.site-footer a{color:inherit}
   html:fullscreen .site-footer{display:none}
@@ -851,7 +856,7 @@
   </div>
   <div class="blattfuss"><a href="https://physik.begreifbar.ch/">physik.begreifbar.ch</a><span id="nr"></span></div>
   </div></div><nav id="index" aria-label="Folienindex"></nav></div>
-  <nav id="bar" aria-label="Navigation"><button id="zurueck" type="button" title="Zurück (Pfeil links, Bild auf)">‹ Zurück</button><span id="zaehler"></span><button id="vor" type="button" title="Weiter (Pfeil rechts, Bild ab)">Weiter ›</button><button id="idx" type="button" aria-pressed="true" title="Folienindex ein- und ausblenden">Index</button><button id="voll" type="button" title="Vollbild (Taste F)">Vollbild</button><a id="praes" href="../praesentationen.html">Präsentationen</a></nav>
+  <nav id="bar" aria-label="Navigation"><button id="zurueck" type="button" title="Zurück (Pfeil links, Bild auf)">‹ Zurück</button><span id="zaehler"></span><button id="vor" type="button" title="Weiter (Pfeil rechts, Bild ab)">Weiter ›</button><button id="idx" type="button" aria-pressed="true" title="Folienindex ein- und ausblenden">Index</button><button id="voll" type="button" title="Vollbild (Taste F)">Vollbild</button><a id="praes" href="../praesentationen.html">Präsentationen</a><select id="wahl" aria-label="Folie wählen" title="Folie wählen"></select></nav>
 <!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
 <footer class="site-footer">
   <p><strong>Physik begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
@@ -1947,10 +1952,12 @@
 <script>
 (function () {
   // Navigation wie die Mathe-Präsentationen: Leiste unten, Folienindex rechts (Abschnitt und Stichwort jeder Folie)
-  var folien = [].slice.call(document.querySelectorAll('.folie')), idx = document.getElementById('index'), eintraege = [], i = -1, sek = '';
+  var folien = [].slice.call(document.querySelectorAll('.folie')), idx = document.getElementById('index'), wahl = document.getElementById('wahl'), gruppe = null, eintraege = [], i = -1, sek = '';
   folien.forEach(function (f, k) {
     var s = f.getAttribute('data-abschnitt') || '';
-    if (s !== sek) { sek = s; var h = document.createElement('div'); h.className = 'sek'; h.textContent = s; idx.appendChild(h); }
+    if (s !== sek) { sek = s; var h = document.createElement('div'); h.className = 'sek'; h.textContent = s; idx.appendChild(h);
+      gruppe = document.createElement('optgroup'); gruppe.label = s; wahl.appendChild(gruppe); }
+    var o = document.createElement('option'); o.value = k; o.textContent = (k + 1) + ' · ' + (f.getAttribute('data-stichwort') || 'Folie ' + (k + 1)); gruppe.appendChild(o);
     var b = document.createElement('button'); b.type = 'button';
     var nr = document.createElement('span'); nr.className = 'nr'; nr.textContent = k + 1;
     var tx = document.createElement('span'); tx.textContent = f.getAttribute('data-stichwort') || 'Folie ' + (k + 1);
@@ -1966,6 +1973,7 @@
       else b.removeAttribute('aria-current');
     });
     document.getElementById('zaehler').textContent = 'Folie ' + (k + 1) + ' / ' + folien.length;
+    wahl.value = String(k);
     document.getElementById('nr').textContent = (k + 1) + ' / ' + folien.length;
     document.getElementById('abschnitt').textContent = folien[k].getAttribute('data-abschnitt') || '';
     try { history.replaceState(null, '', '#' + (k + 1)); } catch (e) {}
@@ -1983,6 +1991,7 @@
   window.addEventListener('resize', passe);
   document.addEventListener('fullscreenchange', passe);
   document.getElementById('vor').addEventListener('click', function () { zeige(i + 1); });
+  wahl.addEventListener('change', function () { zeige(+wahl.value); wahl.blur(); });
   document.getElementById('zurueck').addEventListener('click', function () { zeige(i - 1); });
   document.getElementById('idx').addEventListener('click', function () {
     var aus = document.body.classList.toggle('ohne-index'); this.setAttribute('aria-pressed', String(!aus)); passe();

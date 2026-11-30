@@ -8,7 +8,7 @@ Alle sind extern gebaut und mit wenig Eingriff übernommen. Sie haben ihr eigene
 kein `nav.js`, und öffnen sich in einem neuen Fenster (Kachel in `praesentationen.html`, Baustein
 «📽 Präsentation:» auf der Themenseite, beide mit `target="_blank"`). Selbsttest für alle:
 `scripts/verify_praesentationen.js` (sucht den Foliensatz unter `#deck`). Seit 30.11.2026 haben beide den **Rahmen der
-Mathe-Präsentationen** (HOWTO §3): Blatt 16:9 auf dunklem Rand, Leiste unten mit Taste «Präsentationen», Folienindex
+Mathe-Präsentationen** (HOWTO §3): Blatt 16:9 auf dunklem Rand, Leiste unten mit Taste «Präsentationen» und, wenn der Index aus ist, einer Auswahlliste der Folien, Folienindex
 rechts aus `data-abschnitt` und `data-stichwort`; die frühere Kopfzeile mit den Folienpunkten ist weg (ihre CSS-Regeln
 `.kopf` stehen noch, ungenutzt). Das Navigationsskript ist in beiden gleich; wer es ändert, ändert es in beiden.
 
