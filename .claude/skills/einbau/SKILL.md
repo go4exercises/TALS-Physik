@@ -1,6 +1,6 @@
 ---
 name: einbau
-description: Eine extern gebaute HTML-Datei (Simulation, Werkzeug/Trainer oder — nur Mathe — Präsentation/Foliensatz) prüfen und in die Site einbinden — einordnen, offene Entscheide gebündelt fragen, nach HOWTO-werkzeuge §9 bzw. HOWTO-praesentationen umbauen, Zahlen in python3 nachrechnen, Selbsttest mit Gegenprobe, im Browser ansehen, an allen Stellen einhängen, Pre-Flight und Commit. Gilt in Physik und Mathe (erkennt das Fach selbst). Aufruf mit dem Pfad der Datei, z. B. /einbau ../Schraegbild-Werkstatt.html. Auch für «prüfe … und binde es ein» oder «als was würdest du … einbinden?».
+description: Eine extern gebaute HTML-Datei (Simulation, Werkzeug/Trainer oder Präsentation/Foliensatz) prüfen und in die Site einbinden — einordnen, offene Entscheide gebündelt fragen, nach HOWTO-werkzeuge §9 bzw. HOWTO-praesentationen umbauen, Zahlen in python3 nachrechnen, Selbsttest mit Gegenprobe, im Browser ansehen, an allen Stellen einhängen, Pre-Flight und Commit. Gilt in Physik und Mathe (erkennt das Fach selbst). Aufruf mit dem Pfad der Datei, z. B. /einbau ../Schraegbild-Werkstatt.html. Auch für «prüfe … und binde es ein» oder «als was würdest du … einbinden?».
 ---
 
 # Extern gebaute Datei einbinden
@@ -27,7 +27,7 @@ test -f physiklib.js && echo Physik; test -f mathlib.js && echo Mathe
 | Bibliothek | `physiklib.js` | `mathlib.js` |
 | Adresse | `physik.begreifbar.ch` | `mathe.begreifbar.ch` |
 | Speicher-Schlüssel | `tals-physik-<name>-v1` | `tals-mathe-<name>-v1` |
-| Rubriken | Werkzeug, Simulation | Werkzeug, Simulation, Präsentation |
+| Rubriken | Werkzeug, Simulation, Präsentation (vorbereitet; die erste schaltet die Rubrik frei, `HOWTO-praesentationen.md` §4a) | Werkzeug, Simulation, Präsentation |
 | Vorbild extern, eigenes Aussehen | `simulationen/virtuelles-elektrolabor.html` | `werkzeuge/schraegbild-werkstatt.html`, `werkzeuge/parabeltrainer.html` |
 | Vorbild extern, mit `style.css`/`nav.js` | `simulationen/bungee-sprung.html`, `simulationen/schiefe-ebene.html` (Fassungen des Auftraggebers, Texte wörtlich) | `simulationen/standardabweichung.html` |
 | Selbsttest-Muster | `scripts/verify_elektrolabor.js` (ganze Seite in jsdom) | `scripts/verify_parabeltrainer.js` (KERN in `node:vm`) |
@@ -36,8 +36,9 @@ test -f physiklib.js && echo Physik; test -f mathlib.js && echo Mathe
 | Änderungsnotiz | nur die Commit-Message (kein CHANGELOG) | CHANGELOG-Zeile |
 | Notation | SI (STYLEGUIDE §2), Liter klein, Vektorfarben wie auf der Themenseite | STYLEGUIDE §2, leere Menge `\{\,\}` |
 
-Präsentationen gibt es nur in Mathe. Ist in Physik eine Datei eine Präsentation, das in Schritt 2 sagen;
-ob Physik die Rubrik bekommt, entscheidet der Auftraggeber (Übertrag dazu in `scripts/abgleich.py`, `OFFEN`).
+Physik hat die Rubrik Präsentationen seit dem 30.11.2026, aber noch ohne Präsentation: Menüpunkt, Startseite und
+`praesentationen.html` fehlen bewusst. Die erste Präsentation schaltet sie frei (`HOWTO-praesentationen.md` §4a);
+die Vorbilder liegen bis dahin in Mathe (nur lesen).
 
 Vorbilder, je nach Art (Pfade gelten in beiden Repos, die Vorbilder aus der Tabelle):
 
@@ -45,7 +46,7 @@ Vorbilder, je nach Art (Pfade gelten in beiden Repos, die Vorbilder aus der Tabe
 |---|---|---|
 | Werkzeug | `HOWTO-werkzeuge.md` §9 | `werkzeuge/CLAUDE.md` |
 | Simulation | `HOWTO-simulationen.md` §9 → §9 Werkzeuge | `simulationen/CLAUDE.md` |
-| Präsentation (Mathe) | `HOWTO-praesentationen.md`; Vorbild `praesentationen/sinussatz-cosinussatz.html` (Folien), `einheitskreis.html` (Themenwahl) | `praesentationen/CLAUDE.md` |
+| Präsentation | `HOWTO-praesentationen.md`; Vorbild `praesentationen/sinussatz-cosinussatz.html` (Folien), `einheitskreis.html` (Themenwahl), in Mathe | `praesentationen/CLAUDE.md` |
 
 ## 1 · Lesen und sichern
 
@@ -114,7 +115,8 @@ Nur diese Eingriffe, je mit einem Python-Skript, das jede Ersetzung mit `assert 
   eine fehlende durch die nächstliegende ersetzen); MathJax nur `../vendor/mathjax/tex-svg.js`. Systemschriften dürfen bleiben.
 - **Dezimalpunkt** auch in Live-Anzeigen und JS-Ausgaben (kein `toLocaleString('de')`, kein `','` in Zahlen), kein ß.
 - **Rücklink** auf den Abschnitt der Themenseite (mit Anker), im Aussehen der Datei: Titelfolie, Kopfzeile oder Marke.
-  Präsentationen zusätzlich: Fusszeile «· <Adresse>» als absoluter Link.
+  Präsentationen zusätzlich: Fusszeile «· <Adresse>» als absoluter Link. Die erste Präsentation in Physik: §4a
+  von `HOWTO-praesentationen.md` (Übersicht, Menü, Startseite, SEO) gleich mit erledigen.
 - Kein Karoraster auf Präsentationsfolien.
 - Speicher-Schlüssel nach der Tabelle (solange unveröffentlicht), Absatz in `rechtliches.html`,
   der genau sagt, was gespeichert wird — vorher im Code nachweisen, dass nichts übermittelt wird.
@@ -151,7 +153,7 @@ Nur diese Eingriffe, je mit einem Python-Skript, das jede Ersetzung mit `assert 
    (`for name in (…)`).
 3. **Gegenprobe**: zwei Fehler absichtlich einbauen (Prüfung immer «richtig», Rechnung um 1 % falsch), Test muss
    anschlagen, dann Original zurück (`cp … .bak` vorher).
-4. Präsentationen (Mathe): `node scripts/verify_praesentationen.js` (klickt jeden Knopf, jeden Regler, jede Option,
+4. Präsentationen: `node scripts/verify_praesentationen.js` (klickt jeden Knopf, jeden Regler, jede Option,
    setzt jede Formel).
 5. **Browser**: Server `python3 -m http.server 8899 --bind 127.0.0.1`, Playwright aus `node_modules`
    (Option `viewport`, nicht `viewportSize`; `window.innerWidth` mitmessen); 1280×800 (hell und, falls die Datei es

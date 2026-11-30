@@ -1063,7 +1063,12 @@ Hier nur, was für beide Arten nicht verhandelbar ist.
 - **Übersicht** `simulationen.html` / `werkzeuge.html` nach Lerngebiet, Seiten ohne
   Lerngebiet unter `<h2 id="ausserhalb">`. `buildNav({ id:'simulationen' })` bzw.
   `'werkzeuge'`, ohne `kapitelNr`, `prev`, `next`.
-- Alles Weitere: `HOWTO-simulationen.md`, `HOWTO-werkzeuge.md`.
+- **Präsentation** (seit 30.11.2026 vorbereitet, aus Mathe): Die Lehrperson führt am Beamer Folie für
+  Folie durch ein Thema (`praesentationen/`, Übersicht `praesentationen.html`, Baustein «📽 Präsentation:
+  Titel» … «Zur Präsentation (neues Fenster) →»). Extern gebaut, eigenes Aussehen ohne `style.css` und
+  `nav.js`, darum öffnet jeder Link darauf ein neues Fenster. Menüpunkt, Startseite und Übersicht
+  entstehen erst mit der ersten Präsentation.
+- Alles Weitere: `HOWTO-simulationen.md`, `HOWTO-werkzeuge.md`, `HOWTO-praesentationen.md`.
 
 ---
 

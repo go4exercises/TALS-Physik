@@ -320,6 +320,7 @@ def seiten_aus_navjs(root):
                                  ('leitprogramme.html', 'LP', 'Leitprogramme', 'thema'),
                                  ('simulationen.html', 'SIM', 'Simulationen', 'thema'),
                                  ('werkzeuge.html', 'WZ', 'Werkzeuge', 'thema'),
+                                 ('praesentationen.html', 'PRÄ', 'Präsentationen', 'thema'),
                                  ('clips.html', '▶', 'Clips', 'thema')]:
         if os.path.exists(os.path.join(root, url)):
             seiten.append({'nr': nr, 'titel': titel, 'url': url, 'mode': mode})
@@ -327,8 +328,10 @@ def seiten_aus_navjs(root):
     # Die Leitprogramme selbst: sie tragen den eigentlichen Lehrtext, die
     # Bibliotheksseite nur die Karten. Wer «Gay-Lussac» sucht, soll im
     # Leitprogramm landen und nicht bloss in der Uebersicht. Ebenso die
-    # Simulationen und Werkzeuge (eigene Ordner seit 10.10.2026).
-    for ordner, nr in (('leitprogramme', 'LP'), ('simulationen', 'SIM'), ('werkzeuge', 'WZ')):
+    # Simulationen und Werkzeuge (eigene Ordner seit 10.10.2026), dazu die
+    # Praesentationen (seit 30.11.2026; Ordner fehlt bis zur ersten).
+    for ordner, nr in (('leitprogramme', 'LP'), ('simulationen', 'SIM'), ('werkzeuge', 'WZ'),
+                       ('praesentationen', 'PRÄ')):
         lp = os.path.join(root, ordner)
         if not os.path.isdir(lp):
             continue

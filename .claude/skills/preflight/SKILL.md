@@ -38,6 +38,8 @@ und Slot-Limit (≤4 Links je Sektion).
   (`themen/`, `simulationen/`, `werkzeuge/`).
 - **verify_einheitentrainer.js**, **verify_freischneiden.js**, **verify_schaltungen.js** u. a. — Selbsttests
   der Werkzeuge in `werkzeuge/` und der Simulation Bungee-Sprung (`verify_bungee.js`). Braucht `node_modules/jsdom`.
+  **verify_praesentationen.js** prüft alle Präsentationen (Laufzeit, Knöpfe, Regler, Formelsatz der
+  Skript-Texte) und läuft erst, wenn es `praesentationen/` gibt.
 - **build-animationen.py --check** — Animationsnummern und Textverweise; Abweichung
   ist ein **[FEHLER]**.
 - **build-suchindex.py --check** und **build-seo.py --check** — veralteter Index
@@ -47,7 +49,7 @@ und Slot-Limit (≤4 Links je Sektion).
 - **check_todo_schwester** — liest `TODO-schwesterprojekt.md` im Schwesterrepo
   (Physik liest Mathes; Physik führt keine solche Datei, in Mathe schweigt der
   Check) und meldet offene Einträge unter «## Offen» als `[WARN]`. Schreibt nie.
-- **check_sim_wz** — Seiten in `simulationen/` und `werkzeuge/`: fehlt die Kachel in
+- **check_sim_wz** — Seiten in `simulationen/`, `werkzeuge/` und `praesentationen/`: fehlt die Kachel in
   der Übersicht, zeigt ein Rücklink-Anker ins Leere oder verlinkt eine Themenseite
   eine Datei, die es nicht gibt, ist das ein **[FEHLER]**; verlinkt keine Themenseite
   auf die Seite (und steht sie nicht unter «Ausserhalb der Lerngebiete»), ein `[WARN]`.

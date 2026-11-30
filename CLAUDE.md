@@ -40,6 +40,11 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
   `scripts/abgleich.py` führt sie als `GLEICH`); der Pre-Flight prüft die
   Verknüpfung (`check_sim_wz`). Umgezogene Adressen leitet `404.html` weiter
   (Tabelle `WEITERLEITUNGEN`) — keine Hilfsseiten an der alten Stelle.
+- `praesentationen/` — dritte Rubrik (Foliensätze für den Beamer, extern gebaut, eigenes Aussehen, öffnet in neuem
+  Fenster), **seit 30.11.2026 vorbereitet, noch ohne Präsentation**: Pre-Flight (`check_sim_wz`, Selbsttest
+  `scripts/verify_praesentationen.js`, gleich wie in Mathe) und Suchindex kennen sie schon; Menüpunkt, Startseite,
+  `praesentationen.html` und SEO-Eintrag kommen erst mit der ersten (Entscheid des Auftraggebers: keine leere Rubrik).
+  Anleitung `HOWTO-praesentationen.md` (§4a: Rubrik freischalten), Einbau mit `/einbau`.
 - `simulationen/bungee-sprung.html` und `simulationen/schiefe-ebene.html` — Simulationen Bungee-Jumping und Schiefe Ebene (Fassungen des Auftraggebers, Texte wörtlich). `simulationen/virtuelles-elektrolabor.html` — extern gebaut, fast unverändert, eigenes Aussehen ohne Menü, öffnet in neuem Fenster. Details: `simulationen/CLAUDE.md`.
 - `werkzeuge/` — sechs Trainer (Einheitentrainer, Freischneiden, Bewegungsdiagramme, Fall und Wurf, Formeln umstellen,
   Schaltungen zusammenfassen), je mit Selbsttest `scripts/verify_*.js` im Pre-Flight. **`localStorage` nutzen nur der

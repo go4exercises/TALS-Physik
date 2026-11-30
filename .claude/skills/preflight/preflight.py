@@ -9,10 +9,10 @@ Zwei Stufen:
 2. Orchestrierung der vorhandenen, autoritativen Repo-Skripte in scripts/:
    - verify_mathjax.js     (echte MathJax-Render-Prüfung; braucht node_modules/mathjax-full)
    - verify_js_runtime.js  (JS-Laufzeit in jsdom; braucht node_modules/jsdom)
-   - verify_einheitentrainer.js, verify_freischneiden.js, verify_schaltungen.js, verify_bewegungsdiagramme.js, verify_formeln.js, verify_fall_und_wurf.js, verify_bungee.js, verify_schiefe_ebene.js, verify_elektrolabor.js (Selbsttests der Werkzeuge und der Simulationen Bungee-Sprung, Schiefe Ebene und Elektrolabor; brauchen jsdom)
+   - verify_einheitentrainer.js, verify_freischneiden.js, verify_schaltungen.js, verify_bewegungsdiagramme.js, verify_formeln.js, verify_fall_und_wurf.js, verify_bungee.js, verify_schiefe_ebene.js, verify_elektrolabor.js (Selbsttests der Werkzeuge und der Simulationen Bungee-Sprung, Schiefe Ebene und Elektrolabor; brauchen jsdom), verify_praesentationen.js (alle Praesentationen, sobald es praesentationen/ gibt)
    - check_identifier_collisions.py (falls vorhanden; ohne npm)
    - check_clips (Clip-Ablage gegen clips/clips.json und nav.js)
-   - check_sim_wz (simulationen/ und werkzeuge/: Uebersicht, Verweise, Ruecklink-Anker)
+   - check_sim_wz (simulationen/, werkzeuge/, praesentationen/: Uebersicht, Verweise, Ruecklink-Anker)
    - check_todo_schwester (offene Eintraege in TODO-schwesterprojekt.md des
      Schwesterrepos; nur gelesen, WARN)
    Fehlt ein npm-Modul, wird der Tiefen-Check sauber als WARN übersprungen.
@@ -76,7 +76,8 @@ def check_tag_balance(text, fname, rep):
 def check_duplicate_ids(text, fname, rep):
     # IDs in Skripten (HTML-Vorlagen in JS, je Zweig eine) sind kein Markup
     ohne_skripte = re.sub(r"<script\b.*?</script>", "", text, flags=re.S)
-    ids = re.findall(r'\bid="([^"]+)"', ohne_skripte)
+    # Platzhalter in JS-Vorlagen (id="${id}") sind keine IDs im Dokument (aus Mathe)
+    ids = [i for i in re.findall(r'\bid="([^"]+)"', ohne_skripte) if "${" not in i]
     seen = {}
     for i in ids:
         seen[i] = seen.get(i, 0) + 1
@@ -346,10 +347,15 @@ def run_deep(file_args, rep):
             elif not m:
                 rep.warn("verify_js_runtime.js", "Summenzeile nicht erkannt")
 
-    # Selbsttests der Werkzeuge (werkzeuge/*.html), je ein scripts/verify_<name>.js
-    for name in ("einheitentrainer", "freischneiden", "schaltungen", "bewegungsdiagramme", "formeln", "fall_und_wurf", "bungee", "schiefe_ebene", "elektrolabor"):
+    # Selbsttests der Werkzeuge (werkzeuge/*.html), je ein scripts/verify_<name>.js;
+    # verify_praesentationen.js prueft alle Praesentationen (Laufzeit, Formelsatz der Skript-Texte)
+    # und laeuft erst, wenn es praesentationen/ gibt (HOWTO-praesentationen.md)
+    for name in ("einheitentrainer", "freischneiden", "schaltungen", "bewegungsdiagramme", "formeln", "fall_und_wurf", "bungee", "schiefe_ebene", "elektrolabor",
+                 "praesentationen"):
         et = scripts / f"verify_{name}.js"
         if not et.is_file():
+            continue
+        if name == "praesentationen" and not (scripts.parent / "praesentationen").is_dir():
             continue
         if not _dep_present("jsdom"):
             rep.warn(f"verify_{name}.js", "node_modules/jsdom fehlt — `npm install jsdom`")
@@ -409,7 +415,7 @@ def run_deep(file_args, rep):
 
 
 def check_sim_wz(wurzel, rep):
-    """Simulationen und Werkzeuge: eigene Seiten in simulationen/ und werkzeuge/.
+    """Simulationen, Werkzeuge, Praesentationen: eigene Seiten in simulationen/, werkzeuge/, praesentationen/.
 
     Sie haengen an drei Stellen zusammen, und keine faellt von selbst auf, wenn
     sie fehlt: die Kachel in der Uebersicht (simulationen.html / werkzeuge.html),
@@ -420,7 +426,7 @@ def check_sim_wz(wurzel, rep):
       [FEHLER] Themenseite verlinkt eine Simulation/ein Werkzeug, das es nicht gibt
       [WARN]   keine Themenseite verlinkt die Seite — ausser die Uebersicht fuehrt
                sie unter <h2 id="ausserhalb">
-    HOWTO-simulationen.md, HOWTO-werkzeuge.md.
+    HOWTO-simulationen.md, HOWTO-werkzeuge.md, HOWTO-praesentationen.md.
     """
     wurzel = Path(wurzel)
     themenordner = [d for d in ("themen", "grundlagen", "schwerpunkt") if (wurzel / d).is_dir()]
@@ -435,7 +441,7 @@ def check_sim_wz(wurzel, rep):
                               if pfad.is_file() else None)
         return ids_cache[rel] is not None and anker in ids_cache[rel]
 
-    for art in ("simulationen", "werkzeuge"):
+    for art in ("simulationen", "werkzeuge", "praesentationen"):
         ordner = wurzel / art
         uebersicht = wurzel / f"{art}.html"
         seiten = sorted(ordner.glob("*.html")) if ordner.is_dir() else []
