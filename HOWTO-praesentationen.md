@@ -113,6 +113,11 @@ Angepasst werden nur die Punkte hier.
   klein, `·` nur als Malpunkt in Wertanzeigen). Weicht die Notation sonst von der Themenseite ab
   (Formelzeichen, Begriffe), legt `/einbau` das dem Auftraggeber vor; der Entscheid steht in
   `praesentationen/CLAUDE.md`. Freigegebene Texte des Auftraggebers bleiben wörtlich.
+- **Stichwort je Folie** (Wunsch des Auftraggebers, 30.11.2026): Jede `<section class="folie">` trägt
+  `data-stichwort="…"`, ein kurzes Stichwort zum Inhalt (zwei bis fünf Wörter, ohne Formel: der Tooltip kann kein
+  MathJax; Aufgaben als «Aufgabe: …»). Die Navigationspunkte zeigen es beim Überfahren statt der Foliennummer
+  (`title` und `aria-label`). Im Navigationsskript keinen `//`-Kommentar ans Ende einer Zeile setzen, auf der weiterer
+  Code folgt: Die Skripte der Vorlage stehen teils einzeilig.
 - **Kein Karoraster** auf den Folien (Entscheid des Auftraggebers in Mathe, 23.11.2026, gilt für jede
   neue Präsentation): Die `background-image`-Zeilen mit dem Raster in `.stage` entfernen, die
   Papierfarbe bleibt.
