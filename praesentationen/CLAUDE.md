@@ -7,8 +7,10 @@ Präsentationen. Die Regeln der Wurzel-`CLAUDE.md` gelten weiter; bei Widerspruc
 Alle sind extern gebaut und mit wenig Eingriff übernommen. Sie haben ihr eigenes Aussehen, kein `style.css`,
 kein `nav.js`, und öffnen sich in einem neuen Fenster (Kachel in `praesentationen.html`, Baustein
 «📽 Präsentation:» auf der Themenseite, beide mit `target="_blank"`). Selbsttest für alle:
-`scripts/verify_praesentationen.js` (sucht den Foliensatz unter `#deck`). Jede Folie trägt `data-stichwort`; die
-Navigationspunkte zeigen es beim Überfahren statt der Nummer (seit 30.11.2026, beide Präsentationen).
+`scripts/verify_praesentationen.js` (sucht den Foliensatz unter `#deck`). Seit 30.11.2026 haben beide den **Rahmen der
+Mathe-Präsentationen** (HOWTO §3): Blatt 16:9 auf dunklem Rand, Leiste unten mit Taste «Präsentationen», Folienindex
+rechts aus `data-abschnitt` und `data-stichwort`; die frühere Kopfzeile mit den Folienpunkten ist weg (ihre CSS-Regeln
+`.kopf` stehen noch, ungenutzt). Das Navigationsskript ist in beiden gleich; wer es ändert, ändert es in beiden.
 
 - `praesentationen/kinematik.html` — «Kinematik in bewegten Bildern» (4.1, seit 30.11.2026, Vorlage
   `Kinematik_Praesentation_v6.html`, die erste Physik-Präsentation; sie hat die Rubrik freigeschaltet). 25 Folien:

@@ -113,11 +113,19 @@ Angepasst werden nur die Punkte hier.
   klein, `·` nur als Malpunkt in Wertanzeigen). Weicht die Notation sonst von der Themenseite ab
   (Formelzeichen, Begriffe), legt `/einbau` das dem Auftraggeber vor; der Entscheid steht in
   `praesentationen/CLAUDE.md`. Freigegebene Texte des Auftraggebers bleiben wörtlich.
-- **Stichwort je Folie** (Wunsch des Auftraggebers, 30.11.2026): Jede `<section class="folie">` trägt
-  `data-stichwort="…"`, ein kurzes Stichwort zum Inhalt (zwei bis fünf Wörter, ohne Formel: der Tooltip kann kein
-  MathJax; Aufgaben als «Aufgabe: …»). Die Navigationspunkte zeigen es beim Überfahren statt der Foliennummer
-  (`title` und `aria-label`). Im Navigationsskript keinen `//`-Kommentar ans Ende einer Zeile setzen, auf der weiterer
-  Code folgt: Die Skripte der Vorlage stehen teils einzeilig.
+- **Rahmen wie die Mathe-Präsentationen** (Wunsch des Auftraggebers, 30.11.2026; Vorbild Mathe
+  `praesentationen/rechtwinkliges-dreieck.html`, in Physik `praesentationen/kinematik.html`): dunkler Rand, die Folie als
+  Blatt 16:9 auf die freie Fläche eingepasst, im Blatt oben rechts der Abschnitt, unten links
+  `<a href="https://physik.begreifbar.ch/">physik.begreifbar.ch</a>` und rechts «n / N»; kein Name, kein Datum, keine
+  Marke. Unten die Leiste: ‹ Zurück · Folie n / N · Weiter › · Index · Vollbild · Präsentationen (Link auf
+  `../praesentationen.html`). Rechts der **Folienindex**, nach Abschnitten gegliedert, Klick springt zur Folie, die Taste
+  «Index» blendet ihn aus (unter 700 px immer aus). Keine Folienpunkte, der Index ersetzt sie.
+  Sind die Folien in `rem` gesetzt (Vorlage der Kinematik), setzt das Navigationsskript die Schriftgrösse aus der
+  Blatthöhe (`1 rem = 0.02 · Höhe`), so skaliert der Inhalt mit wie die Bühne 1600 × 900 in Mathe.
+- **Abschnitt und Stichwort je Folie:** Jede `<section class="folie">` trägt `data-abschnitt="…"` (Kopfzeile des Blatts,
+  Gruppe im Index) und `data-stichwort="…"` (Eintrag im Index; zwei bis fünf Wörter, ohne Formel, Aufgaben als
+  «Aufgabe: …», die erste Folie «Titelfolie»). Im Navigationsskript keinen `//`-Kommentar ans Ende einer Zeile setzen,
+  auf der weiterer Code folgt: Die Skripte der Vorlage stehen teils einzeilig.
 - **Kein Karoraster** auf den Folien (Entscheid des Auftraggebers in Mathe, 23.11.2026, gilt für jede
   neue Präsentation): Die `background-image`-Zeilen mit dem Raster in `.stage` entfernen, die
   Papierfarbe bleibt.

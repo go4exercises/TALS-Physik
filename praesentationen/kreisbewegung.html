@@ -108,7 +108,6 @@
   *{box-sizing:border-box}
   html{font-size:min(2.05vh,1.18vw)}
   body{margin:0;height:100vh;overflow:hidden;background:var(--bg);color:var(--tinte);font-family:var(--sans);line-height:1.4}
-  .deck{height:100vh;display:flex;flex-direction:column}
   .kopf{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.45rem 1.6rem;background:var(--tinte);color:#fff;font-size:.9rem}
   .kopf .marke{font-weight:600;letter-spacing:.02em}
   .kopf nav{display:flex;align-items:center;gap:.5rem}
@@ -217,8 +216,32 @@
   .flaeche.uebersicht .tabelle{font-size:1.02rem}
   .flaeche.uebersicht .tabelle td{padding:.45rem .7rem}
 .folie h2 small a,.tasten a{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}.folie h2 small a:hover,.tasten a:hover{color:#1f5fae}
-  .kopf a.marke{color:inherit;text-decoration:none}.kopf a.marke:hover{text-decoration:underline}
-  .site-footer{flex:none;color:var(--hell);font-size:.72rem;line-height:1.5;text-align:center;padding:.1rem 1rem .3rem}
+  /* Rahmen wie die Mathe-Präsentationen (30.11.2026): dunkler Rand, Blatt 16:9, Leiste unten, Folienindex rechts.
+     Die Schriftgrösse (rem) setzt das Navigationsskript aus der Höhe des Blatts, so skaliert der ganze Inhalt mit. */
+  .deck{height:100vh;display:flex;flex-direction:column;background:#2a3247}
+  #buehne{flex:1;min-height:0;display:flex}
+  #flaeche{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .blatt{position:relative;display:flex;flex-direction:column;background:var(--bg);width:100%;height:100%;overflow:hidden}
+  .blattkopf,.blattfuss{flex:none;display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--grau);padding:.4rem 1.6rem 0}
+  .blattfuss{padding:0 1.6rem .4rem}
+  .blattfuss a{color:inherit}
+  #bar{flex:none;height:46px;display:flex;align-items:center;justify-content:center;gap:14px;color:#cfd6e4;font:15px var(--sans);padding:0 16px}
+  #bar button,#bar #praes{font:600 15px var(--sans);color:#fff;background:#3d4864;border:0;border-radius:5px;height:30px;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+  #bar button:hover,#bar #praes:hover{background:#4a5675}
+  #bar button:focus-visible,#bar #praes:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+  #zaehler{min-width:110px;text-align:center;font-variant-numeric:tabular-nums}
+  #idx[aria-pressed=true]{background:#56627f}
+  #index{flex:none;width:250px;overflow-y:auto;padding:10px 10px 12px 2px;font:15px/1.3 var(--sans);color:#cfd6e4;scrollbar-width:thin}
+  #index .sek{font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#8d97ad;margin:14px 8px 4px}
+  #index .sek:first-child{margin-top:4px}
+  #index button{display:flex;gap:8px;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;color:inherit;font:inherit;padding:5px 8px;border-radius:0 5px 5px 0;cursor:pointer}
+  #index button:hover{background:#353f58}
+  #index button[aria-current=true]{background:#3d4864;border-left-color:#ffd24d;color:#fff}
+  #index button:focus-visible{outline:3px solid #ffd24d;outline-offset:-3px}
+  #index .nr{min-width:1.6em;color:#8d97ad;font-variant-numeric:tabular-nums}
+  body.ohne-index #index{display:none}
+  @media (max-width:700px){#bar{flex-wrap:wrap;height:auto;padding:6px 8px;gap:8px} #index{display:none}}
+  .site-footer{flex:none;color:#9aa3b8;font-size:.72rem;line-height:1.5;text-align:center;padding:.1rem 1rem .3rem}
   .site-footer p{display:inline;margin:0 .45em}.site-footer a{color:inherit}
   html:fullscreen .site-footer{display:none}
   @media print{.site-footer{display:none}}
@@ -226,9 +249,10 @@
 </head>
 <body>
 <div class="deck" id="deck">
-  <div class="kopf"><span><a class="marke" href="https://physik.begreifbar.ch/">begreifbar.ch</a> · Physik · 4.1 Kinematik · Kreisbewegungen</span><nav><button id="zurueck" type="button" title="Zurück (Pfeil links, Bild auf)">←</button><span class="punkte"></span><span id="zaehler"></span><button id="vor" type="button" title="Weiter (Pfeil rechts, Bild ab)">→</button><button id="voll" type="button" title="Vollbild (Taste F)">Vollbild</button></nav></div>
+  <div id="buehne"><div id="flaeche"><div class="blatt" id="blatt">
+  <div class="blattkopf"><span></span><span id="abschnitt"></span></div>
   <div class="rahmen">
-<section class="folie" data-stichwort="Start" data-szene="">
+<section class="folie" data-abschnitt="Kreisbewegung" data-stichwort="Titelfolie" data-szene="">
 <div class="mitte">
 <h1 class="titel1">Kreisbewegungen in bewegten Bildern</h1>
 <p class="unter">4.1 Kinematik · Drehzahl, Winkelgeschwindigkeit und Zentripetalbeschleunigung verstehen, herleiten und berechnen</p>
@@ -246,7 +270,7 @@
 </section>
 
 <!-- ============================================================ Drehbank -->
-<section class="folie" data-stichwort="Drehbank" data-szene="k1">
+<section class="folie" data-abschnitt="Umfangs- und Winkelgeschwindigkeit" data-stichwort="Drehbank" data-szene="k1">
 <h2>Die Drehbank: Umfangsgeschwindigkeit und Drehzahl <small><a href="../themen/p4-1-kinematik.html#kreisbewegung" target="_blank" rel="noopener">physik.begreifbar.ch 4.1 · Kreisbewegung</a></small><span class="tags"><span class="tag all">Alltag</span><span class="tag ver">Verständnis</span><span class="tag dia">Diagramme</span></span></h2>
 <p class="frage">Beim Drehen soll der Meissel das Werkstück immer gleich schnell bearbeiten: mit 40 bis 120 m/min (Gusseisen). Das Werkstück wird beim Abdrehen dünner. Was muss man an der Drehzahl ändern?</p>
 <div class="flaeche">
@@ -274,7 +298,7 @@
 </section>
 
 <!-- ============================================================ Bogenmass -->
-<section class="folie" data-stichwort="Bogenmass" data-szene="k2">
+<section class="folie" data-abschnitt="Umfangs- und Winkelgeschwindigkeit" data-stichwort="Bogenmass" data-szene="k2">
 <h2>Das Bogenmass: Winkel als Verhältnis <small><a href="../themen/p4-1-kinematik.html#kreisbewegung" target="_blank" rel="noopener">physik.begreifbar.ch 4.1 · Kreisbewegung</a></small><span class="tags"><span class="tag ver">Verständnis</span><span class="tag her">Herleitung</span></span></h2>
 <p class="frage">Ein Winkel lässt sich auch durch eine Länge ausdrücken: Wie viele Radien passen auf den Kreisbogen? Hängt das vom Radius ab?</p>
 <div class="flaeche">
@@ -305,7 +329,7 @@
 </section>
 
 <!-- ============================================================ Winkelgeschwindigkeit -->
-<section class="folie" data-stichwort="Winkelgeschwindigkeit" data-szene="k3">
+<section class="folie" data-abschnitt="Umfangs- und Winkelgeschwindigkeit" data-stichwort="Winkelgeschwindigkeit" data-szene="k3">
 <h2>Drehzahl, Frequenz, Winkelgeschwindigkeit <small><a href="../themen/p4-1-kinematik.html#anim-gleichfoermige-kreisbewegung" target="_blank" rel="noopener">physik.begreifbar.ch 4.1 · Animation 5</a></small><span class="tags"><span class="tag her">Herleitung</span><span class="tag dia">Diagramme</span></span></h2>
 <p class="frage">Ein Zeiger dreht gleichmässig. Wie schnell sich der Winkel ändert, beschreibt die Winkelgeschwindigkeit \(\omega\). Wie hängt sie mit Drehzahl, Frequenz und Umlaufzeit zusammen, und wo sieht man sie im Diagramm?</p>
 <div class="flaeche">
@@ -334,7 +358,7 @@
   <p class="merke">Im \(\varphi\)-t-Diagramm ist die gleichförmige Drehung eine Gerade, ihre Steigung ist \(\omega\), genau wie \(v\) die Steigung im s-t-Diagramm ist. Nach jeder Umlaufzeit \(T\) kommen \(2\pi\) dazu. \(\omega\) gibt man in rad/s an, nie in Hz: so bleibt sie von der Frequenz unterscheidbar.</p>
 </section>
 
-<section class="folie" data-stichwort="Karussell" data-szene="d1">
+<section class="folie" data-abschnitt="Umfangs- und Winkelgeschwindigkeit" data-stichwort="Karussell" data-szene="d1">
 <h2>Gleichförmige Kreisbewegung: Karussell <small><a href="../themen/p4-1-kinematik.html#kreisbewegung" target="_blank" rel="noopener">physik.begreifbar.ch 4.1 · Kreisbewegung</a></small><span class="tags"><span class="tag ver">Verständnis</span><span class="tag all">Alltag</span><span class="tag her">Herleitung</span></span></h2>
 <p class="frage">Zwei Kinder sitzen auf einem Karussell, eines innen, eines aussen. Beide brauchen gleich lang für eine Runde. Sind sie gleich schnell?</p>
 <div class="flaeche">
@@ -364,7 +388,7 @@
 </section>
 
 <!-- ============================================================ Aufgabe Drehbank -->
-<section class="folie" data-stichwort="Aufgabe: Drehbank" data-szene="">
+<section class="folie" data-abschnitt="Umfangs- und Winkelgeschwindigkeit" data-stichwort="Aufgabe: Drehbank" data-szene="">
 <h2>Typische Aufgabe 1: Drehbank<span class="tags"><span class="tag auf">Aufgabe</span></span></h2>
 <div class="aufgabenfolie">
 <div class="aufgabe">Ein Werkstück aus Gusseisen hat einen Durchmesser von 10 cm und soll mit einer Schnittgeschwindigkeit von 120 m/min bearbeitet werden.
@@ -384,7 +408,7 @@
 </div>
 </section>
 
-<section class="folie" data-stichwort="Aufgabe: Velorad" data-szene="">
+<section class="folie" data-abschnitt="Umfangs- und Winkelgeschwindigkeit" data-stichwort="Aufgabe: Velorad" data-szene="">
 <h2>Typische Aufgabe 2: Velorad<span class="tags"><span class="tag auf">Aufgabe</span></span></h2>
 <div class="aufgabenfolie">
 <div class="aufgabe">Ein Velo fährt mit 25 km/h. Seine Räder haben einen Durchmesser von 0.70 m.
@@ -404,7 +428,7 @@
 </section>
 
 <!-- ============================================================ Tennisball -->
-<section class="folie" data-stichwort="Tennisball an der Schnur" data-szene="k4">
+<section class="folie" data-abschnitt="Zentripetalbeschleunigung" data-stichwort="Tennisball an der Schnur" data-szene="k4">
 <h2>Der Tennisball an der Schnur <small><a href="../themen/p4-1-kinematik.html#kreisbewegung" target="_blank" rel="noopener">physik.begreifbar.ch 4.1 · Kreisbewegung</a></small><span class="tags"><span class="tag ver">Verständnis</span><span class="tag all">Alltag</span></span></h2>
 <p class="frage">Ein Tennisball wird an einer Schnur im Kreis geschwungen. Was passiert, wenn man die Schnur loslässt: Fliegt er nach aussen weg, im Bogen weiter oder geradeaus?</p>
 <div class="flaeche">
@@ -429,7 +453,7 @@
   <p class="merke">Der Ball fliegt <b>tangential</b> weiter, in Richtung der Geschwindigkeit im Moment des Loslassens, und nicht nach aussen. Nach aussen gezogen wird er nie: Die Schnur zieht ihn nur dauernd zur Mitte. So fliegen auch die Funken am Schleifstein und der Hammer beim Hammerwurf.</p>
 </section>
 
-<section class="folie" data-stichwort="Herleitung der Zentripetalbeschleunigung" data-szene="d2">
+<section class="folie" data-abschnitt="Zentripetalbeschleunigung" data-stichwort="Herleitung der Zentripetalbeschleunigung" data-szene="d2">
 <h2>Herleitung: Zentripetalbeschleunigung <small><a href="../themen/p4-1-kinematik.html#clip-p4-1-kreisbewegung" target="_blank" rel="noopener">physik.begreifbar.ch 4.1 · Clip Kreisbewegung</a></small><span class="tags"><span class="tag her">Herleitung</span><span class="tag ver">Verständnis</span><span class="tag all">Alltag</span></span></h2>
 <p class="frage">Ein Auto fährt mit gleichbleibendem Betrag der Geschwindigkeit durch einen Kreisel. Der Tacho bleibt stehen, trotzdem ist das Auto beschleunigt. Warum, und wohin zeigt die Beschleunigung?</p>
 <div class="flaeche">
@@ -459,7 +483,7 @@
 </section>
 
 <!-- ============================================================ aZ in Diagrammen -->
-<section class="folie" data-stichwort="Zentripetalbeschleunigung im Diagramm" data-szene="k5">
+<section class="folie" data-abschnitt="Zentripetalbeschleunigung" data-stichwort="Zentripetalbeschleunigung im Diagramm" data-szene="k5">
 <h2>\(a_\mathrm{Z}\) im Diagramm: grösser oder kleiner bei grossem Radius? <small><a href="../themen/p4-1-kinematik.html#clip-p4-1-anim-kreis" target="_blank" rel="noopener">physik.begreifbar.ch 4.1 · Clip Kreisbahn</a></small><span class="tags"><span class="tag dia">Diagramme</span><span class="tag ver">Verständnis</span><span class="tag all">Alltag</span></span></h2>
 <p class="frage">\(a_\mathrm{Z} = \frac{v^2}{r}\) sagt: grosser Radius, kleine Beschleunigung. \(a_\mathrm{Z} = \omega^2\cdot r\) sagt: grosser Radius, grosse Beschleunigung. Was stimmt?</p>
 <div class="flaeche">
@@ -488,7 +512,7 @@
   <p class="merke">Beide Formeln stimmen, entscheidend ist, was festgehalten wird. Im Auto, das gleich schnell fährt, ist die enge Kurve gefährlicher. Auf dem Karussell, wo alle dieselbe Umlaufzeit haben, wird aussen am stärksten beschleunigt.</p>
 </section>
 
-<section class="folie" data-stichwort="Aufgabe: Kurvenfahrt" data-szene="">
+<section class="folie" data-abschnitt="Zentripetalbeschleunigung" data-stichwort="Aufgabe: Kurvenfahrt" data-szene="">
 <h2>Typische Aufgabe 3: Kurvenfahrt<span class="tags"><span class="tag auf">Aufgabe</span></span></h2>
 <div class="aufgabenfolie">
 <div class="aufgabe">Ein Auto fährt mit 54 km/h durch eine Kurve mit 50 m Radius.
@@ -508,7 +532,7 @@
 </section>
 
 <!-- ============================================================ Aufgabe Salatschleuder -->
-<section class="folie" data-stichwort="Aufgabe: Salatschleuder" data-szene="">
+<section class="folie" data-abschnitt="Zentripetalbeschleunigung" data-stichwort="Aufgabe: Salatschleuder" data-szene="">
 <h2>Typische Aufgabe 4: Salatschleuder<span class="tags"><span class="tag auf">Aufgabe</span></span></h2>
 <div class="aufgabenfolie">
 <div class="aufgabe">Der Korb einer Salatschleuder hat einen Radius von 12 cm und dreht mit 600 U/min.
@@ -528,7 +552,7 @@
 </section>
 
 <!-- ============================================================ Satellit -->
-<section class="folie" data-stichwort="ISS auf der Kreisbahn" data-szene="k6">
+<section class="folie" data-abschnitt="Satellit" data-stichwort="ISS auf der Kreisbahn" data-szene="k6">
 <h2>Warum fällt die ISS nicht herunter? <small><a href="../themen/p4-1-kinematik.html#kreisbewegung" target="_blank" rel="noopener">physik.begreifbar.ch 4.1 · Kreisbewegung</a></small><span class="tags"><span class="tag all">Alltag</span><span class="tag ver">Verständnis</span><span class="tag her">Herleitung</span></span></h2>
 <p class="frage">Auf 400 km Höhe wird die Raumstation ISS noch mit 8.70 m/s² zur Erde hin beschleunigt. Sie fällt also. Wie schnell muss sie waagrecht fliegen, damit sie dabei nie auf der Erde ankommt?</p>
 <div class="flaeche">
@@ -559,7 +583,7 @@
 </section>
 
 <!-- ============================================================ Aufgabe ISS -->
-<section class="folie" data-stichwort="Aufgabe: Raumstation ISS" data-szene="">
+<section class="folie" data-abschnitt="Satellit" data-stichwort="Aufgabe: Raumstation ISS" data-szene="">
 <h2>Typische Aufgabe 5: Raumstation ISS<span class="tags"><span class="tag auf">Aufgabe</span></span></h2>
 <div class="aufgabenfolie">
 <div class="aufgabe">Die ISS umkreist die Erde in 400 km Höhe. Dort beträgt die Fallbeschleunigung 8.70 m/s². Der Erdradius ist 6370 km.
@@ -579,7 +603,7 @@
 </section>
 
 <!-- ============================================================ Übersicht -->
-<section class="folie" data-stichwort="Übersicht" data-szene="">
+<section class="folie" data-abschnitt="Übersicht" data-stichwort="Übersicht" data-szene="">
 <h2>Übersicht: geradlinig und im Kreis <small><a href="../themen/p4-1-kinematik.html#zusammenfassung" target="_blank" rel="noopener">physik.begreifbar.ch 4.1 · Zusammenfassung</a></small><span class="tags"><span class="tag dia">Diagramme</span><span class="tag her">Herleitung</span></span></h2>
 <div class="flaeche uebersicht">
 <div class="buehne">
@@ -601,6 +625,9 @@
 </section>
 
   </div>
+  <div class="blattfuss"><a href="https://physik.begreifbar.ch/">physik.begreifbar.ch</a><span id="nr"></span></div>
+  </div></div><nav id="index" aria-label="Folienindex"></nav></div>
+  <nav id="bar" aria-label="Navigation"><button id="zurueck" type="button" title="Zurück (Pfeil links, Bild auf)">‹ Zurück</button><span id="zaehler"></span><button id="vor" type="button" title="Weiter (Pfeil rechts, Bild ab)">Weiter ›</button><button id="idx" type="button" aria-pressed="true" title="Folienindex ein- und ausblenden">Index</button><button id="voll" type="button" title="Vollbild (Taste F)">Vollbild</button><a id="praes" href="../praesentationen.html">Präsentationen</a></nav>
 <!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
 <footer class="site-footer">
   <p><strong>Physik begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
@@ -1214,19 +1241,47 @@
 </script>
 <script>
 (function () {
-  var folien = [].slice.call(document.querySelectorAll('.folie')), punkte = document.querySelector('.punkte'), i = -1;
-  folien.forEach(function (f, k) { var a = document.createElement('a'); a.title = f.getAttribute('data-stichwort') || 'Folie ' + (k + 1); a.setAttribute('aria-label', a.title); a.addEventListener('click', function () { zeige(k); }); punkte.appendChild(a); });
+  // Navigation wie die Mathe-Präsentationen: Leiste unten, Folienindex rechts (Abschnitt und Stichwort jeder Folie)
+  var folien = [].slice.call(document.querySelectorAll('.folie')), idx = document.getElementById('index'), eintraege = [], i = -1, sek = '';
+  folien.forEach(function (f, k) {
+    var s = f.getAttribute('data-abschnitt') || '';
+    if (s !== sek) { sek = s; var h = document.createElement('div'); h.className = 'sek'; h.textContent = s; idx.appendChild(h); }
+    var b = document.createElement('button'); b.type = 'button';
+    var nr = document.createElement('span'); nr.className = 'nr'; nr.textContent = k + 1;
+    var tx = document.createElement('span'); tx.textContent = f.getAttribute('data-stichwort') || 'Folie ' + (k + 1);
+    b.appendChild(nr); b.appendChild(tx);
+    b.addEventListener('click', function () { zeige(k); });
+    idx.appendChild(b); eintraege.push(b);
+  });
   function zeige(k) {
     k = Math.max(0, Math.min(folien.length - 1, k)); if (k === i) return; i = k;
     folien.forEach(function (f, j) { f.classList.toggle('aktiv', j === k); });
-    [].forEach.call(punkte.children, function (a, j) { a.classList.toggle('an', j === k); });
-    document.getElementById('zaehler').textContent = (k + 1) + ' / ' + folien.length;
+    eintraege.forEach(function (b, j) {
+      if (j === k) { b.setAttribute('aria-current', 'true'); if (b.scrollIntoView) b.scrollIntoView({block: 'nearest'}); }
+      else b.removeAttribute('aria-current');
+    });
+    document.getElementById('zaehler').textContent = 'Folie ' + (k + 1) + ' / ' + folien.length;
+    document.getElementById('nr').textContent = (k + 1) + ' / ' + folien.length;
+    document.getElementById('abschnitt').textContent = folien[k].getAttribute('data-abschnitt') || '';
     try { history.replaceState(null, '', '#' + (k + 1)); } catch (e) {}
     document.dispatchEvent(new CustomEvent('folie', {detail: folien[k].getAttribute('data-szene') || ''}));
   }
   window.zeigeFolie = zeige;
+  // Blatt 16:9 in die freie Fläche einpassen; rem aus der Blatthöhe, damit der Inhalt mitskaliert
+  function passe() {
+    var fl = document.getElementById('flaeche'), bl = document.getElementById('blatt');
+    var W = fl.clientWidth, H = fl.clientHeight; if (!W || !H) return;
+    var w = Math.min(W, H * 16 / 9), h = w * 9 / 16;
+    bl.style.width = w + 'px'; bl.style.height = h + 'px';
+    document.documentElement.style.fontSize = (h * 0.02) + 'px';
+  }
+  window.addEventListener('resize', passe);
+  document.addEventListener('fullscreenchange', passe);
   document.getElementById('vor').addEventListener('click', function () { zeige(i + 1); });
   document.getElementById('zurueck').addEventListener('click', function () { zeige(i - 1); });
+  document.getElementById('idx').addEventListener('click', function () {
+    var aus = document.body.classList.toggle('ohne-index'); this.setAttribute('aria-pressed', String(!aus)); passe();
+  });
   document.getElementById('voll').addEventListener('click', function () {
     if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
   });
@@ -1239,7 +1294,8 @@
   });
   document.querySelectorAll('[data-zu]').forEach(function (a) { a.addEventListener('click', function () { zeige(+a.getAttribute('data-zu')); }); });
   var h = parseInt(location.hash.slice(1), 10);
-  window.addEventListener('load', function () { zeige(h > 0 ? h - 1 : 0); });
+  passe();
+  window.addEventListener('load', function () { passe(); zeige(h > 0 ? h - 1 : 0); });
 })();
 </script>
 <script src="../vendor/mathjax/tex-svg.js"></script>

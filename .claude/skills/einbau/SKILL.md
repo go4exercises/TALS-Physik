@@ -114,8 +114,9 @@ Nur diese Eingriffe, je mit einem Python-Skript, das jede Ersetzung mit `assert 
   eine fehlende durch die nächstliegende ersetzen); MathJax nur `../vendor/mathjax/tex-svg.js`. Systemschriften dürfen bleiben.
 - **Dezimalpunkt** auch in Live-Anzeigen und JS-Ausgaben (kein `toLocaleString('de')`, kein `','` in Zahlen), kein ß.
 - **Rücklink** auf den Abschnitt der Themenseite (mit Anker), im Aussehen der Datei: Titelfolie, Kopfzeile oder Marke.
-  Präsentationen zusätzlich: Fusszeile «· <Adresse>» als absoluter Link (hat die Datei keine Fusszeile: die Marke
-  in der Kopfzeile verlinken). Der Foliensatz braucht `id="deck"`, sonst liest `verify_praesentationen.js` den
+  Präsentationen zusätzlich: auf den Folien kein Name, kein Datum, keine Marke im Folienkopf; Fusszeile nur mit der
+  Adresse als absolutem Link (hat die Datei keine Fusszeile: die Kopfzeile dafür nehmen), neben «Vollbild» die Taste
+  «Präsentationen» zur Übersicht. Der Foliensatz braucht `id="deck"`, sonst liest `verify_praesentationen.js` den
   Skripttext mit.
 - Kein Karoraster auf Präsentationsfolien.
 - Speicher-Schlüssel nach der Tabelle (solange unveröffentlicht), Absatz in `rechtliches.html`,

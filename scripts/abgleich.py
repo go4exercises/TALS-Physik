@@ -132,8 +132,6 @@ BAUSTELLE = {
 # liegt; abgearbeitet wird im jeweils anderen. Wer einen Eintrag erledigt,
 # streicht ihn hier und uebernimmt die Datei ins eigene Repo.
 OFFEN = [
-    dict(quelle='Physik', was='Erste Physik-Praesentation eingebaut (praesentationen/kinematik.html, 30.11.2026). Dabei: (1) verify_praesentationen.js meldete s_{0,2} als Dezimalkomma; jetzt nimmt es Index-/Hochzahlgruppen vor der Pruefung heraus wie check_decimal_comma_in_math im Pre-Flight. (2) Skill /einbau: Physik-Zeilen nachgefuehrt (Rubrik freigeschaltet, Vorbild kinematik.html), dazu fuer beide: id="deck" fuer den Selbsttest, Fusszeilen-Link ueber die Kopfmarke, neue Falle «Text mit Formeln in Flex-Containern».',
-         wie='In Mathe: scripts/verify_praesentationen.js und .claude/skills/einbau/SKILL.md aus Physik uebernehmen (beide GLEICH), dann node scripts/verify_praesentationen.js laufen lassen. Danach diesen Eintrag streichen und diese Datei uebernehmen.'),
 ]
 FACH = {
     '.claude/skills/preflight/preflight.py': 'Seit 30.11.2026 FACH (vorher KERN, Grundlinie 0.880): Ordner, Bibliothek, '
