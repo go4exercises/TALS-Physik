@@ -7,7 +7,7 @@
 %    4  Mechanik        (4.1 - 4.5)
 %    5  Thermodynamik   (5.1 - 5.3)
 %    6  Wellen und Elektrizitaet (6.1, 6.2)
-%    A  Anhang: Konstanten, Stoffwerte, Einheiten
+%    A  Anhang: Konstanten, Kennzahlen, Stoffwerte, Einheiten
 %
 %  Lizenz: CC BY-NC 4.0 · Haftungsausschluss am Dokumentende
 %  Konventionen: Schweizer Hochdeutsch (kein Eszett), Dezimalpunkt,
@@ -74,7 +74,7 @@
 \pagestyle{fancy}\fancyhf{}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{bernm}\leaders\hrule height \headrulewidth\hfill}}
-\fancyhead[L]{\footnotesize\color{bern}\href{\talsweb/}{\textbf{Physik begreifbar}} · Formelsammlung \color{hgrau}v1.0}
+\fancyhead[L]{\footnotesize\color{bern}\href{\talsweb/}{\textbf{Physik begreifbar}} · Formelsammlung \color{hgrau}v1.1}
 \makeatletter
 \newcounter{talsLG}
 \newcommand{\talsfresh}[1]{\expandafter\gdef\csname talsfresh@#1\endcsname{}}
@@ -112,7 +112,7 @@
 % Seite 1 hat keine Marke vom Seitenanfang -- dort direkt \leftmark verwenden.
 \fancypagestyle{talstitel}{%
   \fancyhf{}%
-  \fancyhead[L]{\footnotesize\color{bern}\href{\talsweb/}{\textbf{Physik begreifbar}} · Formelsammlung \color{hgrau}v1.0}%
+  \fancyhead[L]{\footnotesize\color{bern}\href{\talsweb/}{\textbf{Physik begreifbar}} · Formelsammlung \color{hgrau}v1.1}%
   \fancyhead[R]{\footnotesize\color{grau}\leftmark}%
   \fancyfoot[C]{\footnotesize\color{grau}\thepage}}
 
@@ -302,6 +302,8 @@ r & Radius, \(r=d/2\) & m
 \begin{minipage}[t]{0.44\linewidth}\vspace{0pt}
 \begin{leg}
 V & Volumen & m\(^3\)\\
+a,b,c & Kantenlängen & m\\
+r & Radius & m\\
 h & Höhe & m\\
 A_{\text{Grund}} & Grundfläche & m\(^2\)
 \end{leg}
@@ -396,6 +398,7 @@ die Umrechnungszahl wird mitquadriert bzw.\ hoch drei genommen.}
 \begin{leg}
 U & Umfang & m\\
 d & Durchmesser & m\\
+r & Radius & m\\
 \pi & Kreiszahl \(\approx 3.14159\) & --
 \end{leg}
 \end{minipage}
@@ -501,6 +504,7 @@ a,b,c & Seiten & m\\
 \ftitelD{Komponenten und Betrag}
 \[ F_x = F\cdot\cos\varphi \qquad F_y = F\cdot\sin\varphi \]
 \[ F = |\vec F| = \sqrt{F_x^{\,2}+F_y^{\,2}} \qquad \tan\varphi = \frac{F_y}{F_x} \]
+\hinweis{\(\varphi=\arctan(F_y/F_x)\) gilt nur für \(F_x>0\); bei \(F_x<0\) sind \(180^\circ\) zu addieren.}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.44\linewidth}\vspace{0pt}
 \begin{leg}
@@ -525,21 +529,21 @@ F_x,F_y & Komponenten in \(x\)- und \(y\)-Richtung & wie \(\vec F\)\\
 
 \begin{minipage}[t]{0.54\linewidth}\vspace{0pt}
 \ftitelD{Addition (Parallelogramm)}
-\[ \vec F_{\mathrm{R}} = \vec F_1 + \vec F_2 \qquad
-   F_{R,x}=F_{1,x}+F_{2,x},\quad F_{R,y}=F_{1,y}+F_{2,y} \]
+\[ \vec F_{\mathrm{res}} = \vec F_1 + \vec F_2 \qquad
+   F_{\mathrm{res},x}=F_{1,x}+F_{2,x},\quad F_{\mathrm{res},y}=F_{1,y}+F_{2,y} \]
 \zwiD{\textbf{Weg 1 -- über die Komponenten.} Die \(x\)-Achse \emph{entlang} \(\vec F_1\) legen; \(\delta\) ist der
-Winkel zwischen \(\vec F_1\) und \(\vec F_2\), \(\varphi\) derjenige zwischen \(\vec F_1\) und \(\vec F_{\mathrm{R}}\):}
-\[ F_{R,x}=F_1+F_2\cos\delta \qquad F_{R,y}=F_2\sin\delta \qquad
-   F_{\mathrm{R}} = \sqrt{F_{R,x}^{\,2}+F_{R,y}^{\,2}} \]
-\[ \varphi = \arccos\frac{F_1+F_2\cos\delta}{F_{\mathrm{R}}} \anm{eindeutig für \(0^\circ\le\varphi\le 180^\circ\)} \]
+Winkel zwischen \(\vec F_1\) und \(\vec F_2\), \(\varphi\) derjenige zwischen \(\vec F_1\) und \(\vec F_{\mathrm{res}}\):}
+\[ F_{\mathrm{res},x}=F_1+F_2\cos\delta \quad F_{\mathrm{res},y}=F_2\sin\delta \quad
+   F_{\mathrm{res}} = \sqrt{F_{\mathrm{res},x}^{\,2}+F_{\mathrm{res},y}^{\,2}} \]
+\[ \varphi = \arccos\frac{F_1+F_2\cos\delta}{F_{\mathrm{res}}} \anm{eindeutig für \(0^\circ\le\varphi\le 180^\circ\)} \]
 \zwiD{\textbf{Weg 2 -- über das Kräftedreieck.} Setzt man \(\vec F_2\) am Ende von \(\vec F_1\) an, ist der
 Innenwinkel dort \(180^\circ-\delta\). Darauf wendet man den Kosinussatz in seiner \emph{Originalform} an:}
-\[ F_{\mathrm{R}}^{\,2} = F_1^{\,2}+F_2^{\,2}-2\,F_1F_2\cos(180^\circ-\delta) \anm{Kosinussatz} \]
+\[ F_{\mathrm{res}}^{\,2} = F_1^{\,2}+F_2^{\,2}-2\,F_1F_2\cos(180^\circ-\delta) \anm{Kosinussatz} \]
 \hinweisD{Mit \(\cos(180^\circ-\delta) = -\cos\delta\) wird daraus:}
-\[ F_{\mathrm{R}} = \sqrt{F_1^{\,2}+F_2^{\,2}+2\,F_1F_2\cos\delta} \]
-\hinweisD{\textbf{!}\ Der Sinussatz liefert zwar \(\sin\varphi = F_2\sin\delta / F_{\mathrm{R}}\), aber daraus folgt \(\varphi\)
+\[ F_{\mathrm{res}} = \sqrt{F_1^{\,2}+F_2^{\,2}+2\,F_1F_2\cos\delta} \]
+\hinweisD{\textbf{!}\ Der Sinussatz liefert zwar \(\sin\varphi = F_2\sin\delta / F_{\mathrm{res}}\), aber daraus folgt \(\varphi\)
 \emph{nicht} eindeutig: \(\sin\varphi = \sin(180^\circ-\varphi)\). Den Winkel deshalb immer über die
-\(\arccos\)-Form aus Weg 1 bestimmen -- oder, falls eingeführt, über \(\varphi = \operatorname{atan2}(F_{R,y},\,F_{R,x})\).}
+\(\arccos\)-Form aus Weg 1 bestimmen -- oder, falls eingeführt, über \(\varphi = \operatorname{atan2}(F_{\mathrm{res},y},\,F_{\mathrm{res},x})\).}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.44\linewidth}\vspace{0pt}
 {\centering\tikzfont
@@ -549,7 +553,7 @@ Innenwinkel dort \(180^\circ-\delta\). Darauf wendet man den Kosinussatz in sein
   \draw[hilf] (2.30,0)--(3.15,1.55);
   \draw[hilf] (0.85,1.55)--(3.15,1.55);
   \draw[bernm,line width=1pt,-{Latex[length=2mm]}] (0,0)--(3.15,1.55);
-  \node[bernm,above,inner sep=2pt] at (2.90,1.52) {$\vec F_{\mathrm{R}}$};
+  \node[bernm,above,inner sep=2pt] at (2.90,1.52) {$\vec F_{\mathrm{res}}$};
   % phi zwischen F1 und FR
   \draw[grau,line width=0.45pt] (0.70,0) arc (0:26.2:0.70);
   \node[grau] at (0.88,0.20) {$\varphi$};
@@ -564,9 +568,9 @@ Innenwinkel dort \(180^\circ-\delta\). Darauf wendet man den Kosinussatz in sein
 \par}
 \hinweisD{Sonderfälle:}
 \[ \begin{array}{@{}l@{\ \ }l@{}}
-   \delta = 0^\circ   & F_{\mathrm{R}} = F_1 + F_2\\[0.7ex]
-   \delta = 90^\circ  & F_{\mathrm{R}} = \sqrt{F_1^{\,2}+F_2^{\,2}}\\[0.7ex]
-   \delta = 180^\circ & F_{\mathrm{R}} = |F_1 - F_2|
+   \delta = 0^\circ   & F_{\mathrm{res}} = F_1 + F_2\\[0.7ex]
+   \delta = 90^\circ  & F_{\mathrm{res}} = \sqrt{F_1^{\,2}+F_2^{\,2}}\\[0.7ex]
+   \delta = 180^\circ & F_{\mathrm{res}} = |F_1 - F_2|
    \end{array} \]
 \hinweis{Vektoren werden \emph{nie} einfach als Zahlen addiert.}
 \end{minipage}
@@ -610,8 +614,8 @@ Hekto & h & \(10^{2}\) & Nano & n & \(10^{-9}\)\\
 
 \TG[https://physik.begreifbar.ch/themen/p0-1-vorwissen-mathematik.html]{0.7}{Gleichungen umstellen}\needspace{4\baselineskip}\ftitel{Waage-Prinzip}
 \hinweis{Man formt beide Seiten gleich um -- eine \textbf{Äquivalenzumformung}: \(+\,x\), \(-\,x\), \(\cdot\,x\), \(:\,x\) (mit \(x\neq 0\)),
-Quadrieren, Wurzelziehen. Der Wahrheitsgehalt der Gleichung bleibt dabei erhalten; Ziel ist, die gesuchte Grösse allein auf eine Seite zu bringen.}
-\warnD{Quadrieren ist nur dann eine Äquivalenzumformung, wenn beide Seiten dasselbe Vorzeichen haben.
+Quadrieren und Wurzelziehen (nur, wenn beide Seiten dasselbe Vorzeichen haben). Der Wahrheitsgehalt der Gleichung bleibt dabei erhalten; Ziel ist, die gesuchte Grösse allein auf eine Seite zu bringen.}
+\warnD{Quadrieren und Wurzelziehen sind nur dann Äquivalenzumformungen, wenn beide Seiten dasselbe Vorzeichen haben (Wurzelziehen: beide Seiten \(\ge 0\)); sonst Probe machen.
 Einheitenkontrolle: steht links Meter, muss rechts ebenfalls Meter herauskommen.}
 \[ v = \frac{s}{t}\ \ \xrightarrow{\ \cdot\,t\ }\ \ s = v\cdot t
    \ \ \xrightarrow{\ :\,v\ }\ \ t = \frac{s}{v} \]
@@ -646,9 +650,9 @@ Grössen sehr unterschiedlicher Genauigkeit, entscheidet diese Summe, denn dort 
    1\;\ME{m^2} = 10^{4}\;\ME{cm^2} & 1\;\ME{m^3} = 10^{6}\;\ME{cm^3} = 1000\;\ME{l}\\[1.1ex]
    1\;\ME{t} = 1000\;\ME{kg} & 1\;\ME{h} = 3600\;\ME{s}\\[1.1ex]
    1\;\ME{bar} = 10^{5}\;\ME{Pa} & 1\;\ME{kWh} = 3.6\;\ME{MJ}\\[1.1ex]
-   1\;\ME{Nm} = 1\;\ME{J} = 1\;\ME{Ws} & 1\;\ME{m/s^2} = 1\;\ME{N/kg}
+   1\;\ME{N\,m} = 1\;\ME{J} = 1\;\ME{W\,s} & 1\;\ME{m/s^2} = 1\;\ME{N/kg}
    \end{array} \]
-\warnD{Bei \emph{Arbeit und Energie} gilt \(1\;\ME{N\,m} = 1\;\ME{J}\). \emph{Drehmomente} werden trotz gleicher
+\warn{Bei \emph{Arbeit und Energie} gilt \(1\;\ME{N\,m} = 1\;\ME{J}\). \emph{Drehmomente} werden trotz gleicher
 Dimension in \(\ME{N\,m}\) angegeben, nicht in Joule.}
 \end{minipage}
 
@@ -662,7 +666,7 @@ zurückgelegte Strecke grösser als \(|\Delta s|\).}
 \hinweis{Der Querstrich kennzeichnet \textbf{Mittelwerte} über ein endliches Intervall \(\Delta t\).
 Die \textbf{Momentangeschwindigkeit} \(v\) ist der Wert zu einem Zeitpunkt -- im \(s\)-\(t\)-Diagramm die Steigung der Tangente,
 im Grenzfall sehr kleiner \(\Delta t\).}
-\hinweis{\(1\;\ME{m/s}=3.6\;\ME{km/h}\). Bremsen ist eine Beschleunigung mit \(a<0\) (Richtung gegen \(\vec v\)).}
+\hinweis{\(1\;\ME{m/s}=3.6\;\ME{km/h}\). Bremsen ist eine Beschleunigung: \(\vec a\) zeigt entgegen \(\vec v\) (bei \(v>0\) also \(a<0\)).}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.44\linewidth}\vspace{0pt}
 \begin{leg}
@@ -753,7 +757,7 @@ t & Fallzeit & s
 \[ t_{\mathrm{F}} = \frac{2\,v_0\sin\alpha}{g}\qquad
    s_x = \frac{v_0^{\,2}\sin(2\alpha)}{g}\qquad
    h_{\max} = \frac{(v_0\sin\alpha)^2}{2g} \]
-\gilt{ohne Luftwiderstand; Abwurf- und Landehöhe gleich.}
+\gilt{ohne Luftwiderstand; \(t_{\mathrm{F}}\), \(s_x\) und \(h_{\max}\) gelten für gleiche Abwurf- und Landehöhe, \(x(t)\), \(y(t)\) allgemein.}
 \hinweis{Überlagerung: waagrecht gleichförmig, senkrecht freier Fall.
 Nur unter diesen Bedingungen ist die Wurfweite bei \(\alpha=45^\circ\) maximal.}
 \end{minipage}\hfill
@@ -785,6 +789,37 @@ h_{\max} & Steighöhe & m
 \par\vspace{1.6mm}
 
 \begin{minipage}[t]{0.54\linewidth}\vspace{0pt}
+\ftitelD{Waagrechter Wurf}
+\[ x(t) = v_0\cdot t \qquad y(t) = h - \tfrac{1}{2}\,g\,t^{\,2} \]
+\[ t_{\mathrm{F}} = \sqrt{\frac{2h}{g}}\qquad s_x = v_0\sqrt{\frac{2h}{g}}\qquad v_{\text{Aufprall}} = \sqrt{v_0^{\,2}+2\,g\,h} \]
+\gilt{ohne Luftwiderstand; Abwurf waagrecht aus der Höhe \(h\) über dem Boden.}
+\hinweis{Sonderfall des schiefen Wurfs mit \(\alpha=0\): Die Fallzeit ist dieselbe wie beim freien Fall aus der Höhe \(h\),
+unabhängig von \(v_0\).}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\linewidth}\vspace{0pt}
+\begin{leg}
+h & Abwurfhöhe über dem Boden & m\\
+v_0 & waagrechte Abwurfgeschwindigkeit & m/s\\
+t_{\mathrm{F}} & Fallzeit \(=\) Flugdauer & s\\
+s_x & Wurfweite & m\\
+v_{\text{Aufprall}} & Betrag der Geschwindigkeit beim Aufprall & m/s
+\end{leg}
+{\centering\tikzfont
+\begin{tikzpicture}[scale=0.92]
+  \draw[ax] (0,0)--(3.4,0) node[below right]{$x$ [m]};
+  \draw[ax] (0,0)--(0,1.8) node[left]{$y$ [m]};
+  \draw[kurve,domain=0:2.9,samples=60,variable=\x] plot ({\x},{1.5-0.178*\x*\x});
+  \draw[vec] (0,1.5)--(0.9,1.5) node[above,pos=0.6]{$\vec v_0$};
+  \draw[hilf] (0,1.5)--(0,0);
+  \draw[<->,grau,line width=0.4pt] (-0.22,0)--(-0.22,1.5) node[midway,left]{$h$};
+  \draw[<->,grau,line width=0.4pt] (0,-0.42)--(2.9,-0.42) node[midway,below]{$s_x$};
+\end{tikzpicture}
+\fcap{Waagrechter Wurf aus der Höhe \(h\)}
+\par}
+\end{minipage}
+\par\vspace{1.6mm}
+
+\begin{minipage}[t]{0.54\linewidth}\vspace{0pt}
 \ftitelD{Gleichförmige Kreisbewegung}
 \[ f = \frac{1}{T}\qquad \omega = \frac{2\pi}{T} = 2\pi f\qquad v = \omega\cdot r \]
 \[ a_{\mathrm{z}} = \frac{v^{\,2}}{r} = \omega^{\,2}\cdot r \qquad F_{\mathrm{z}} = m\cdot a_{\mathrm{z}} = \frac{m\,v^{\,2}}{r} \]
@@ -796,6 +831,8 @@ T & Umlaufdauer (Periode) & s\\
 f & Drehfrequenz & Hz \(=1/\)s\\
 \omega & Winkelgeschwindigkeit & rad/s\\
 r & Bahnradius & m\\
+v & Bahngeschwindigkeit & m/s\\
+m & Masse & kg\\
 a_{\mathrm{z}} & Zentripetalbeschleunigung & m/s\(^2\)\\
 F_{\mathrm{z}} & Zentripetalkraft (zum Zentrum) & N
 \end{leg}
@@ -857,18 +894,20 @@ F_{\mathrm{z}} & Zentripetalkraft (zum Zentrum) & N
 \TG[https://physik.begreifbar.ch/themen/p4-2-dynamik.html]{4.2}{Dynamik}\begin{minipage}[t]{0.54\linewidth}\vspace{0pt}
 \ftitelD{Newtonsche Gesetze}
 \[ \begin{array}{@{}r@{\ \ }l@{\quad}l@{}}
-   \textbf{1.} & \vec F_{\text{ges}} = \vec 0 \ \Rightarrow\ \vec v = \mtxt{konstant} & \anm{Trägheitsgesetz}\\[0.9ex]
-   \textbf{2.} & \vec F_{\text{ges}} = m\cdot\vec a & \anm{Grundgesetz der Dynamik}\\[0.9ex]
+   \textbf{1.} & \vec F_{\mathrm{res}} = \vec 0 \ \Rightarrow\ \vec v = \mtxt{konstant} & \anm{Trägheitsgesetz}\\[0.9ex]
+   \textbf{2.} & \vec F_{\mathrm{res}} = m\cdot\vec a & \anm{Grundgesetz der Dynamik}\\[0.9ex]
    \textbf{3.} & \vec F_{12} = -\,\vec F_{21} & \anm{actio \(=\) reactio}
    \end{array} \]
-\warnD{Die beiden Kräfte des dritten Gesetzes wirken gleichzeitig auf \emph{verschiedene} Körper und dürfen
+\warn{Die beiden Kräfte des dritten Gesetzes wirken gleichzeitig auf \emph{verschiedene} Körper und dürfen
 deshalb nicht im selben Freikörperbild gegeneinander gekürzt werden.}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.44\linewidth}\vspace{0pt}
 \begin{leg}
-\vec F_{\text{ges}} & resultierende Kraft & N \(=\ME{kg\,m/s^2}\)\\
+\vec F_{\mathrm{res}} & resultierende Kraft & N \(=\ME{kg\,m/s^2}\)\\
 m & Masse & kg\\
-\vec a & Beschleunigung & m/s\(^2\)
+\vec a & Beschleunigung & m/s\(^2\)\\
+\vec F_{12} & Kraft von Körper 1 auf Körper 2 & N\\
+\vec F_{21} & Kraft von Körper 2 auf Körper 1 & N
 \end{leg}
 \end{minipage}
 \par\vspace{1.6mm}
@@ -891,20 +930,21 @@ g & Ortsfaktor, Erde \(9.81\) & m/s\(^2\) bzw.\ N/kg
 
 \begin{minipage}[t]{0.54\linewidth}\vspace{0pt}
 \ftitelD{Federkraft (Hookesches Gesetz)}
-\[ F = D\cdot s \]
+\[ F = D\cdot x \]
 \gilt{elastischer Bereich, bis zur Proportionalitätsgrenze der Feder.}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.44\linewidth}\vspace{0pt}
 \begin{leg}
+F & Federkraft & N\\
 D & Federkonstante & N/m\\
-s & Verlängerung / Stauchung & m
+x & Auslenkung (Verlängerung / Stauchung) & m
 \end{leg}
 {\centering\tikzfont
 \begin{tikzpicture}[scale=0.9]
-  \draw[ax] (0,0)--(2.9,0) node[below right]{$s$ [m]};
+  \draw[ax] (0,0)--(2.9,0) node[below right]{$x$ [m]};
   \draw[ax] (0,0)--(0,1.9) node[left]{$F$ [N]};
   \draw[kurve] (0,0)--(2.6,1.75);
-  \node[bern] at (1.15,1.62) {$F=D\cdot s$};
+  \node[bern] at (1.15,1.62) {$F=D\cdot x$};
   \node[grau] at (1.75,0.35) {Steigung $=D$};
 \end{tikzpicture}
 \fcap{Federkennlinie}
@@ -957,8 +997,8 @@ F_{\mathrm{N}} & Normalkraft (senkrecht zur Fläche) & N
 \gilt{vereinfachtes Reibungsmodell; \(a\) gilt für den hangabwärts gleitenden Körper.}
 \hinweis{Im statischen Fall passt sich \(F_{\mathrm{R}}\) an \(F_{\mathrm{H}}\) an -- nicht \(\mu_{\text{H}}F_{\mathrm{N}}\) einsetzen!
 Der \emph{Grenzwinkel} folgt aus dem Übergangsfall: \(\alpha_{\max} = \arctan\mu_{\text{H}}\).
-Gleitet der Körper \emph{hangaufwärts}, wirkt die Reibung ebenfalls hangabwärts:
-\(a = -g\,(\sin\alpha + \mu_{\text{G}}\cos\alpha)\).}
+Gleitet der Körper \emph{hangaufwärts}, wirken Hangabtrieb und Reibung beide hangabwärts: \(a = g\,(\sin\alpha + \mu_{\text{G}}\cos\alpha)\),
+hangabwärts gerichtet -- der Körper wird abgebremst (bezogen auf die Bewegungsrichtung hangaufwärts: \(a=-g(\sin\alpha + \mu_{\text{G}}\cos\alpha)\)).}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.44\linewidth}\vspace{0pt}
 \begin{leg}
@@ -987,20 +1027,21 @@ a & Beschleunigung hangabwärts & m/s\(^2\)
   \node[bern!55,right,inner sep=2pt] at (2.58,0.95) {$\vec F_{\mathrm{G},\perp}$};
   \draw[hilf] (2.306,0.338)--(1.886,1.178);
   \draw[hilf] (2.306,0.338)--(2.726,0.548);
-  % --- Gegenkräfte: kräftig ---
+  % --- Reaktionen der Unterlage: kräftig ---
   \draw[vecg,line width=0.9pt] (C)--(1.886,2.228);
   \node[bernm,above left,inner sep=1pt] at (1.90,2.21) {$\vec F_{\mathrm{N}}$};
   \draw[vecg,line width=0.9pt] (C)--(2.726,1.598);
   \node[bernm,above right,inner sep=1pt] at (2.72,1.60) {$\vec F_{\mathrm{R}}$};
 \end{tikzpicture}
-\fcap{matt: Ursache \(\vec F_{\mathrm{G}}\) und ihre Komponenten -- kräftig: die beiden Gegenkräfte}
+\fcap{matt: Ursache \(\vec F_{\mathrm{G}}\) und ihre Komponenten -- kräftig: die beiden Reaktionen der Unterlage}
 \par}
 \hinweis{\textbf{Zur Skizze:} \(\vec F_{\mathrm{G}}\) ist die \emph{Ursache} und deshalb matt gezeichnet.
 Sie zerfällt in \(\vec F_{\mathrm{H}}\) längs der Ebene und \(\vec F_{\mathrm{G},\perp}\) senkrecht dazu.
-Kräftig gezeichnet sind die beiden \emph{Gegenkräfte}: \(\vec F_{\mathrm{N}}\) hebt \(\vec F_{\mathrm{G},\perp}\) auf
+Kräftig gezeichnet sind die beiden \emph{Reaktionen der Unterlage}: \(\vec F_{\mathrm{N}}\) hält \(\vec F_{\mathrm{G},\perp}\) das Gleichgewicht
 (die Unterlage drückt zurück, \(F_{\mathrm{N}} = F_{\mathrm{G},\perp}\)), \(\vec F_{\mathrm{R}}\) wirkt \(\vec F_{\mathrm{H}}\) entgegen.
+Das sind Gleichgewichtskräfte am \emph{selben} Körper -- keine Gegenkräfte im Sinn des 3.\ Gesetzes.
 Übrig bleibt längs der Ebene \(F_{\mathrm{H}} - F_{\mathrm{R}}\) -- genau die Grundgleichung.}
-\warnD{\(\vec F_{\mathrm{G}}\) und seine Komponenten \(\vec F_{\mathrm{H}}\), \(\vec F_{\mathrm{G},\perp}\) niemals
+\warn{\(\vec F_{\mathrm{G}}\) und seine Komponenten \(\vec F_{\mathrm{H}}\), \(\vec F_{\mathrm{G},\perp}\) niemals
 gleichzeitig in derselben Kraftsumme verwenden -- entweder die Gewichtskraft oder ihre Zerlegung.}
 \end{minipage}
 \par\vspace{1.6mm}
@@ -1072,7 +1113,7 @@ a & Betrag der Kabinenbeschleunigung & m/s\(^2\)
   \begin{scope}[xshift=3.30cm]
     \draw[koerper] (0.30,0.55) rectangle (0.90,1.15);
     \node at (0.60,0.85) {$m$};
-    \draw[vecg,line width=0.9pt] (0.60,1.15)--(0.60,1.90);
+    \draw[vecg,line width=0.9pt] (0.60,1.15)--(0.60,2.05);
     \node[bernm,right,inner sep=2pt] at (0.66,1.58) {$F_{\mathrm{N}}$};
     \draw[vec,line width=0.9pt] (0.60,0.55)--(0.60,0.02);
     \node[bern,right,inner sep=2pt] at (0.66,0.24) {$F_{\mathrm{G}}$};
@@ -1093,7 +1134,7 @@ Bei veränderlicher Kraft ist \(W\) die Fläche unter dem \(F\)-\(s\)-Diagramm.}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.44\linewidth}\vspace{0pt}
 \begin{leg}
-W & Arbeit & J \(=\ME{Nm}\)\\
+W & Arbeit & J \(=\ME{N\,m}\)\\
 F & Betrag der Kraft & N\\
 s & Weg & m\\
 \alpha & Winkel zwischen \(\vec F\) und \(\vec s\) & \(^\circ\)
@@ -1117,7 +1158,7 @@ s & Weg & m\\
 \begin{minipage}[t]{0.54\linewidth}\vspace{0pt}
 \ftitelD{Energieformen}
 \[ E_{\text{pot}} = m\,g\,h \qquad E_{\text{kin}} = \tfrac{1}{2}\,m\,v^{\,2}\qquad
-   E_{\text{sp}} = \tfrac{1}{2}\,D\,s^{\,2} \]
+   E_{\text{sp}} = \tfrac{1}{2}\,D\,x^{\,2} \]
 \hinweis{\(E_{\text{kin}}\) wächst \emph{quadratisch} mit \(v\): doppeltes Tempo, vierfache Energie (Bremsweg!).}
 \merk{\textbf{Energie oder Arbeit?} \(E\) ist eine \textbf{Zustandsgrösse}: sie sagt, wie viel ein Körper
 \emph{gespeichert hat} (Lage, Bewegung, Spannung). \(W\) ist eine \textbf{Prozessgrösse}: sie sagt, wie viel Energie beim
@@ -1131,16 +1172,20 @@ dessen Gesamtenergie verändern -- das ist aber nicht dasselbe wie die Arbeit ei
 E_{\text{pot}} & Höhenenergie & J\\
 h & Höhe über frei wählbarem Nullniveau & m\\
 E_{\text{kin}} & Bewegungsenergie & J\\
-E_{\text{sp}} & Spannenergie der Feder & J
+m & Masse & kg\\
+v & Geschwindigkeit & m/s\\
+E_{\text{sp}} & Spannenergie der Feder & J\\
+D & Federkonstante & N/m\\
+x & Federauslenkung & m
 \end{leg}
 {\centering\tikzfont
 \begin{tikzpicture}[scale=0.9]
-  \draw[ax] (0,0)--(2.9,0) node[below right]{$s$ [m]};
+  \draw[ax] (0,0)--(2.9,0) node[below right]{$x$ [m]};
   \draw[ax] (0,0)--(0,1.9) node[left]{$F$ [N]};
   \fill[bernl] (0,0)--(2.2,1.5)--(2.2,0)--cycle;
   \draw[kurve] (0,0)--(2.6,1.77);
-  \node[grau] at (1.72,0.33) {$W=\tfrac{1}{2}Ds^2$};
-  \node[below] at (2.2,0) {$s$};
+  \node[grau] at (1.72,0.33) {$W=\tfrac{1}{2}Dx^2$};
+  \node[below] at (2.2,0) {$x$};
 \end{tikzpicture}
 \fcap{Spannarbeit: Federkraft wächst, Fläche \(=\) Dreieck}
 \vspace{2mm}
@@ -1161,7 +1206,7 @@ E_{\text{sp}} & Spannenergie der Feder & J
 
 \ftitelD{Energieerhaltung (ohne Reibung)}
 \[ E_{\text{kin}} + E_{\text{pot}} + E_{\text{sp}} = \mtxt{konstant} \]
-\gilt{reibungsfrei, geschlossenes System.}
+\gilt{reibungsfrei, abgeschlossenes System (keine Arbeit von aussen).}
 \hinweis{\textbf{Bungee-Sprung} als Beispiel für alle drei Formen: oben nur \(E_{\text{pot}}\) -- im freien Fall wandelt sie
 sich in \(E_{\text{kin}}\) -- beim Dehnen des Seils geht beides in \(E_{\text{sp}}\) über. Die \emph{Summe} bleibt gleich.}
 \zwiD{\textbf{Spezialfall} -- Start aus der Ruhe, nur Höhenverlust \(h\), keine Feder:}
@@ -1216,11 +1261,11 @@ E_{\text{zu}} & zugeführte Energie & J
 \TG[https://physik.begreifbar.ch/themen/p4-4-statik.html]{4.4}{Statik von Festkörpern}\begin{minipage}[t]{0.54\linewidth}\vspace{0pt}
 \ftitelD{Kräftezerlegung und Resultierende}
 \[ F_x = F\cos\varphi\qquad F_y = F\sin\varphi \]
-\[ \vec F_{\mathrm{R}} = \sum_i \vec F_i \]
+\[ \vec F_{\mathrm{res}} = \sum_i \vec F_i \]
 \end{minipage}\hfill
 \begin{minipage}[t]{0.44\linewidth}\vspace{0pt}
 \begin{leg}
-\vec F_{\mathrm{R}} & Resultierende aller Kräfte & N\\
+\vec F_{\mathrm{res}} & Resultierende aller Kräfte & N\\
 \varphi & Winkel zur \(x\)-Achse & \(^\circ\)
 \end{leg}
 \end{minipage}
@@ -1238,7 +1283,7 @@ Drehrichtung durch das Vorzeichen unterscheiden.}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.44\linewidth}\vspace{0pt}
 \begin{leg}
-M & Drehmoment & Nm\\
+M & Drehmoment & N\,m\\
 F & Kraft & N\\
 r & Hebelarm (Abstand Drehachse--Wirkungslinie) & m\\
 l & Abstand Drehachse--Angriffspunkt & m\\
@@ -1314,7 +1359,7 @@ l & Abstand Drehachse--Angriffspunkt & m\\
     \node[bernm,below,inner sep=2pt] at (0.15,-0.80) {$F_{\mathrm{A}}$};
     \draw[vecg] (2.45,-0.78)--(2.45,-0.06);
     \node[bernm,below,inner sep=2pt] at (2.45,-0.80) {$F_{\mathrm{B}}$};
-    \node[grau] at (1.30,-1.12) {Freikörperbild};
+    \node[grau] at (1.30,-1.40) {Freikörperbild};
   \end{scope}
 \end{tikzpicture}
 \fcap{Auflager durch ihre Kräfte ersetzen -- danach nur noch Vektoren}
@@ -1370,8 +1415,9 @@ l & Stützweite & m
 \hinweisD{\textbf{3. Ergebnis} -- mit \(\sin\alpha\cos\beta+\cos\alpha\sin\beta = \sin(\alpha+\beta)\):}
 \[ F_{\mathrm{S1}} = F_{\mathrm{G}}\cdot\frac{\cos\beta}{\sin(\alpha+\beta)}\qquad
    F_{\mathrm{S2}} = F_{\mathrm{G}}\cdot\frac{\cos\alpha}{\sin(\alpha+\beta)} \]
-\hinweis{Das flachere Seil trägt mehr: bei \(\alpha\to 0\) wächst \(F_{\mathrm{S1}}\) stark an.
-Hängt die Last mittig, ist \(\alpha=\beta\) und beide Seilkräfte sind gleich.}
+\hinweis{Das steilere Seil trägt mehr: \(F_{\mathrm{S1}}/F_{\mathrm{S2}} = \cos\beta/\cos\alpha\). Je flacher \emph{beide} Seile hängen
+(\(\alpha+\beta\) klein), desto grösser werden beide Seilkräfte. Hängt die Last mittig, ist \(\alpha=\beta\) und beide Seilkräfte
+sind gleich: \(F_{\mathrm{S}} = F_{\mathrm{G}}/(2\sin\alpha)\).}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.44\linewidth}\vspace{0pt}
 \begin{leg}
@@ -1565,17 +1611,19 @@ V_{\mathrm{e}} & verdrängtes (eingetauchtes) Volumen & m\(^3\)
 
 \begin{minipage}[t]{0.54\linewidth}\vspace{0pt}
 \ftitelD{Schwimmen, Schweben, Sinken}
-\[ \frac{V_{\mathrm{e}}}{V_{\mathrm{K}}} = \frac{\rho_{\mathrm{K}}}{\rho_{\text{Fl}}}\qquad
-   \begin{cases}
-     \rho_{\mathrm{K}} < \rho_{\text{Fl}} & \mtxt{schwimmt}\\
-     \rho_{\mathrm{K}} = \rho_{\text{Fl}} & \mtxt{schwebt}\\
-     \rho_{\mathrm{K}} > \rho_{\text{Fl}} & \mtxt{sinkt}
-   \end{cases} \]
+\[ \begin{array}{@{}l@{\ \ }l@{}}
+     \rho_{\mathrm{K}} < \rho_{\text{Fl}} & \mtxt{schwimmt (taucht teilweise ein, \(V_{\mathrm{e}}<V_{\mathrm{K}}\))}\\[0.5ex]
+     \rho_{\mathrm{K}} = \rho_{\text{Fl}} & \mtxt{schwebt (\(V_{\mathrm{e}}=V_{\mathrm{K}}\), \(F_{\mathrm{A}}=F_{\mathrm{G}}\))}\\[0.5ex]
+     \rho_{\mathrm{K}} > \rho_{\text{Fl}} & \mtxt{sinkt (\(V_{\mathrm{e}}=V_{\mathrm{K}}\), \(F_{\mathrm{A}}<F_{\mathrm{G}}\))}
+   \end{array} \]
+\[ \mtxt{Schwimmen (\(F_{\mathrm{A}}=F_{\mathrm{G}}\)):}\quad \frac{V_{\mathrm{e}}}{V_{\mathrm{K}}} = \frac{\rho_{\mathrm{K}}}{\rho_{\text{Fl}}} \]
 % ======================================================================
 \end{minipage}\hfill
 \begin{minipage}[t]{0.44\linewidth}\vspace{0pt}
 \begin{leg}
-V_{\mathrm{K}},\rho_{\mathrm{K}} & Volumen und Dichte des Körpers & m\(^3\), kg/m\(^3\)
+V_{\mathrm{K}},\rho_{\mathrm{K}} & Volumen und Dichte des Körpers & m\(^3\), kg/m\(^3\)\\
+V_{\mathrm{e}} & eingetauchtes Volumen & m\(^3\)\\
+\rho_{\text{Fl}} & Dichte der Flüssigkeit & kg/m\(^3\)
 \end{leg}
 \end{minipage}
 \par\vspace{1.6mm}
@@ -1618,7 +1666,7 @@ Im einfachen Teilchenmodell bzw.\ beim idealen Gas hängt die Temperatur mit der
 der Teilchen zusammen.}
 
 \needspace{4\baselineskip}\ftitelD{Fahrenheit (Praxis)}
-\[ \vartheta_F = \tfrac{9}{5}\,\vartheta + 32 \qquad \vartheta = \tfrac{5}{9}\,(\vartheta_F - 32) \]
+\[ \vartheta_{\mathrm{F}} = \tfrac{9}{5}\,\vartheta + 32 \qquad \vartheta = \tfrac{5}{9}\,(\vartheta_{\mathrm{F}} - 32) \]
 
 \TG[https://physik.begreifbar.ch/themen/p5-2-waerme.html]{5.2}{Wärme}\begin{minipage}[t]{0.54\linewidth}\vspace{0pt}
 \ftitelD{Wärmemenge beim Erwärmen}
@@ -1667,16 +1715,16 @@ L_{\text{v}} & spezifische Verdampfungswärme & J/kg
 \begin{tikzpicture}[scale=0.92]
   \draw[ax] (0,0)--(4.0,0) node[below right]{$Q$ [J]};
   \draw[ax] (0,0)--(0,2.3) node[left]{$\vartheta$ [$^\circ$C]};
-  \draw[kurve] (0,0.25)--(0.55,0.85)--(1.75,0.85)--(2.35,1.65)--(3.35,1.65)--(3.8,2.1);
+  \draw[kurve] (0,0.25)--(0.40,0.85)--(1.15,0.85)--(1.85,1.65)--(3.40,1.65)--(3.75,2.15);
   \draw[hilf] (0,0.85)--(3.8,0.85);
   \draw[hilf] (0,1.65)--(3.8,1.65);
   \node[left,grau] at (0,0.85) {$\vartheta_{\text{s}}$};
   \node[left,grau] at (0,1.65) {$\vartheta_{\text{v}}$};
-  \draw[<->,bernm,line width=0.5pt] (0.55,0.65)--(1.75,0.65) node[midway,below]{$m\,L_{\text{f}}$};
-  \draw[<->,bernm,line width=0.5pt] (2.35,1.45)--(3.35,1.45) node[midway,below]{$m\,L_{\text{v}}$};
+  \draw[<->,bernm,line width=0.5pt] (0.40,0.65)--(1.15,0.65) node[midway,below]{$m\,L_{\text{f}}$};
+  \draw[<->,bernm,line width=0.5pt] (1.85,1.45)--(3.40,1.45) node[midway,below]{$m\,L_{\text{v}}$};
   \node[grau] at (2.1,2.15) {Steigung $=\dfrac{1}{m\,c}$};
 \end{tikzpicture}
-\fcap{Heizkurve: schräg \(=\) erwärmen, waagrecht \(=\) Phasenwechsel}
+\fcap{Heizkurve (nicht massstäblich): schräg \(=\) erwärmen, waagrecht \(=\) Phasenwechsel}
 \par}
 \end{minipage}
 \par\vspace{1.6mm}
@@ -1688,7 +1736,10 @@ L_{\text{v}} & spezifische Verdampfungswärme & J/kg
 \begin{minipage}[t]{0.44\linewidth}\vspace{0pt}
 \begin{leg}
 P & Leistung & W\\
-\eta & Wirkungsgrad & --
+E & umgesetzte Energie & J\\
+t & Zeit & s\\
+\eta & Wirkungsgrad & --\\
+E_{\text{nutz}},E_{\text{zu}} & Nutzenergie, zugeführte Energie & J
 \end{leg}
 \end{minipage}
 \par\vspace{1.6mm}
@@ -1705,7 +1756,9 @@ P & Leistung & W\\
 \begin{leg}
 \text{COP} & Leistungszahl & --\\
 \text{COP}_{\text{Carnot}} & idealer reversibler Grenzwert & --\\
-T & Temperaturen in Kelvin & K
+Q_{\text{warm}} & an die warme Seite abgegebene Wärme & J\\
+E_{\text{el}} & aufgewendete elektrische Energie & J\\
+T_{\text{warm}},T_{\text{kalt}} & absolute Temperaturen & K
 \end{leg}
 \end{minipage}
 \par\vspace{1.6mm}
@@ -1755,11 +1808,11 @@ das Gleichgewicht stellt sich bei \emph{höherer} Oberflächentemperatur ein.}
   \draw[koerper,line width=0.7pt] (0,0) rectangle (4.4,0.42);
   \node[grau] at (2.2,0.21) {Erdoberfläche};
   \draw[hgrau,dashed,line width=0.5pt] (0,2.10)--(4.4,2.10);
-  \node[hgrau,below right,inner sep=1.5pt] at (0.02,2.08) {Treibhausgase};
+  \node[hgrau,below left,inner sep=1.5pt] at (4.38,2.08) {Treibhausgase};
   \draw[vecg,line width=0.8pt] (0.35,2.95)--(0.90,0.50);
   \node[bernm,above] at (0.30,2.92) {kurzwellig};
-  \draw[vecg] (1.15,0.50)--(1.70,2.75);
-  \node[bernm,above] at (1.76,2.72) {reflektiert};
+  \draw[vecg] (1.15,0.50)--(1.60,2.55);
+  \node[bernm,above] at (1.60,2.55) {reflektiert};
   \draw[vec,line width=0.8pt] (2.75,0.50)--(2.75,2.75);
   \node[bern,above] at (2.75,2.75) {langwellig};
   \draw[vec] (3.85,2.00)--(3.85,0.52);
@@ -1773,7 +1826,7 @@ das Gleichgewicht stellt sich bei \emph{höherer} Oberflächentemperatur ein.}
 \TG[https://physik.begreifbar.ch/themen/p5-3-waermeausdehnung.html]{5.3}{Wärmeausdehnung}\begin{minipage}[t]{0.54\linewidth}\vspace{0pt}
 \ftitelD{Längenausdehnung}
 \[ \Delta l = \alpha\cdot l_0\cdot\Delta T \qquad l = l_0 + \Delta l = l_0\,(1+\alpha\,\Delta T) \]
-\hinweis{\(\alpha\) liegt bei Metallen in der Grössenordnung \(10^{-5}\;\ME{K^{-1}}\). Dehnungsfugen bei Brücken und Schienen.}
+\hinweis{\(\alpha\) liegt bei Metallen in der Grössenordnung \(10^{-5}\;\ME{1/K}\). Dehnungsfugen bei Brücken und Schienen.}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.44\linewidth}\vspace{0pt}
 \begin{leg}
@@ -2043,7 +2096,7 @@ absichtlich in Wärme umgewandelt, die Amplitude nimmt ab.}
 
 \begin{minipage}[t]{0.54\linewidth}\vspace{0pt}
 \ftitel{Emission und Absorption}
-\hinweis{Atome und Moleküle nehmen Energie nur in \emph{bestimmten Portionen} auf und geben sie so wieder ab.
+\hinweisD{Atome und Moleküle nehmen Energie nur in \emph{bestimmten Portionen} auf und geben sie so wieder ab.
 Beim Übergang in einen \emph{tieferen} Energiezustand wird ein Photon ausgesandt. Seine Energie entspricht der
 Energiedifferenz der beiden Zustände; sie bestimmt die Frequenz und bei sichtbarer Strahlung die Farbe:}
 \[ E = h\cdot f \]
@@ -2054,7 +2107,7 @@ in der Atmosphäre.}
 \begin{minipage}[t]{0.44\linewidth}\vspace{0pt}
 \begin{leg}
 E & Energie des Photons & J\\
-h & Planck-Konstante \(6.626\cdot10^{-34}\) & Js\\
+h & Planck-Konstante \(6.626\cdot10^{-34}\) & J\,s\\
 f & Frequenz & Hz
 \end{leg}
 \end{minipage}
@@ -2089,6 +2142,8 @@ der Permittivität des Mediums kleiner.}
 \begin{minipage}[t]{0.44\linewidth}\vspace{0pt}
 \begin{leg}
 F & \emph{Betrag} der Kraft zwischen zwei Ladungen & N\\
+Q_1,Q_2 & Ladungen & C\\
+k & Coulomb-Konstante \(8.99\cdot10^{9}\) & N\,m\(^2\)/C\(^2\)\\
 r & Abstand der Ladungen & m
 \end{leg}
 \end{minipage}
@@ -2221,7 +2276,7 @@ teilt sich die Spannung im Verhältnis der Widerstände auf -- \emph{Spannungste
 
 \begin{minipage}[t]{0.54\linewidth}\vspace{0pt}
 \ftitelD{Parallelschaltung}
-\[ \frac{1}{R_{\text{ges}}} = \frac{1}{R_1}+\frac{1}{R_2}+\ldots \qquad U = \mtxt{überall gleich} \]
+\[ \frac{1}{R_{\text{ges}}} = \frac{1}{R_1}+\frac{1}{R_2}+\ldots \qquad U_1 = U_2 = \ldots = U \]
 \[ I = I_1 + I_2 + \ldots \qquad \frac{I_1}{I_2}=\frac{R_2}{R_1}
    \qquad R_{\text{ges}} = \frac{R_1 R_2}{R_1+R_2} \]
 \zwiD{Ohmsches Gesetz in jedem einzelnen Zweig:}
@@ -2293,47 +2348,268 @@ E & elektrische Energie & J bzw.\ kWh
 \textbf{Schutzkleinspannung (SELV)} -- besonders niedrige Spannung zur deutlichen Verringerung des Risikos eines elektrischen Schlags.\ \
 \textbf{Intakte Isolation} -- beschädigte Kabel und Stecker sofort ersetzen.}
 
-\LG{A}{Anhang: Konstanten, Stoffwerte und Einheiten}
+\clearpage
+\LG{A}{Anhang: Konstanten, Kennzahlen, Stoffwerte und Einheiten}
+\newcommand{\Ta}{\footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.05}}
+\newcommand{\E}[1]{\cdot10^{#1}}
 
-\begin{minipage}[t]{0.46\linewidth}\vspace{0pt}
-\ftitel{Konstanten}
-{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
-\begin{tabular}[t]{@{}l l l@{}}
-\rowcolor{bernl} Grösse & Symbol & Wert\\
-Fallbeschleunigung (Erde) & \(g\) & \(9.81\;\ME{m/s^2}\)\\
-Schallgeschw.\ (Luft, \(20\,^\circ\)C) & \(c_{\mathrm{S}}\) & \(343\;\ME{m/s}\)\\
-Lichtgeschw.\ (Vakuum) & \(c\) & \(3.00\cdot10^{8}\;\ME{m/s}\)\\
-Absoluter Nullpunkt & \(0\;\ME{K}\) & \(-273.15\,^\circ\ME{C}\)\\
-Elementarladung & \(e\) & \(1.602\cdot10^{-19}\;\ME{C}\)\\
-Planck-Konstante & \(h\) & \(6.626\cdot10^{-34}\;\ME{Js}\)\\
-Coulomb-Konstante & \(k\) & \(8.99\cdot10^{9}\;\ME{Nm^2/C^2}\)\\
-Kreiszahl & \(\pi\) & \(3.14159\ldots\)\\
-Normluftdruck & \(p_0\) & \(1013\;\ME{hPa}\)\\
-\end{tabular}}
-
-\vspace{1.2mm}\ftitel{Stoffwerte (Richtwerte)}
-{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\begin{minipage}[t]{0.585\linewidth}\vspace{0pt}
+\ftitel{A.1 Physikalische Konstanten (CODATA 2018, gerundet)}
+{\Ta
 \begin{tabular}[t]{@{}l l l l@{}}
-\rowcolor{bernl} Stoff & \(\rho\) [kg/m\(^3\)] & \(c\) [kJ/(kg\,K)] & \(\alpha\) [\(10^{-6}\)/K]\\
-Wasser\(^{\ast}\) & 1000 & 4.19 & --\\
-Eis & 917 & 2.1 & --\\
-Luft (\(20\,^\circ\)C) & 1.20 & 1.0 & --\\
-Aluminium & 2700 & 0.90 & 23\\
-Eisen / Stahl & 7860 & 0.45 & 12\\
-Kupfer & 8930 & 0.38 & 17\\
-Beton & 2400 & 0.88 & 12\\
-Holz (Fichte) & 500 & 2.1 & 5\\
+\rowcolor{bernl} Grösse & Symbol & Wert & Einheit\\
+Normfallbeschleunigung & \(g_{\mathrm{n}}\) & \(9.806\,65\) & m/s\(^2\)\\
+Gravitationskonstante & \(G\) & \(6.674\E{-11}\) & N\,m\(^2\)/kg\(^2\)\\
+Lichtgeschwindigkeit (Vakuum) & \(c\) & \(2.998\E{8}\) & m/s\\
+Elementarladung & \(e\) & \(1.602\E{-19}\) & C\\
+Planck-Konstante & \(h\) & \(6.626\E{-34}\) & J\,s\\
+Boltzmann-Konstante & \(k_{\mathrm{B}}\) & \(1.381\E{-23}\) & J/K\\
+Avogadro-Konstante & \(N_{\mathrm{A}}\) & \(6.022\E{23}\) & 1/mol\\
+Universelle Gaskonstante & \(R\) & \(8.314\) & J/(mol\,K)\\
+Stefan-Boltzmann-Konstante & \(\sigma\) & \(5.670\E{-8}\) & W/(m\(^2\)\,K\(^4\))\\
+Elektrische Feldkonstante & \(\varepsilon_0\) & \(8.854\E{-12}\) & C\(^2\)/(N\,m\(^2\))\\
+Coulomb-Konstante & \(k=1/(4\pi\varepsilon_0)\) & \(8.988\E{9}\) & N\,m\(^2\)/C\(^2\)\\
+Magnetische Feldkonstante & \(\mu_0\) & \(1.257\E{-6}\) & N/A\(^2\)\\
+Elektronenmasse & \(m_{\mathrm{e}}\) & \(9.109\E{-31}\) & kg\\
+Protonenmasse & \(m_{\mathrm{p}}\) & \(1.673\E{-27}\) & kg\\
+Atomare Masseneinheit & \(u\) & \(1.661\E{-27}\) & kg\\
+Absoluter Nullpunkt & \(0\;\ME{K}\) & \(-273.15\) & \(^\circ\)C\\
+Normluftdruck & \(p_0\) & \(1013.25\) & hPa\\
+Molares Normvolumen (\(0\,^\circ\)C, \(p_0\)) & \(V_{\mathrm{m}}\) & \(22.4\) & l/mol\\
+Kreiszahl & \(\pi\) & \(3.141\,59\ldots\) & --\\
 \end{tabular}}
-\hinweis{\(^{\ast}\)\,Wasser: \(\rho\) gilt bei \(4\,^\circ\)C (Dichtemaximum); \(c\) ist ein schulischer Richtwert
-nahe \(20\,^\circ\)C.}
-\hinweis{Wasser: \(L_{\text{f}} = 334\;\ME{kJ/kg}\) (bei \(0\,^\circ\)C), \(L_{\text{v}} = 2256\;\ME{kJ/kg}\) (bei \(100\,^\circ\)C, \(1013\;\ME{hPa}\)).}
-\hinweis{\textbf{Zu den Werten:} Richtwerte bei \(20\,^\circ\)C und Normaldruck, sofern nicht anders angegeben.
-Es sind gerundete \emph{schulische} Richtwerte; sie können je nach Quelle, Materialzusammensetzung und Bedingungen
-abweichen -- besonders bei Legierungen, Beton und Holz. Für Berechnungen gelten die Angaben des Lehrmittels.}
+\hinweis{Rechenwerte in dieser Formelsammlung: \(g = 9.81\;\ME{m/s^2}\), \(c = 3.00\E{8}\;\ME{m/s}\), \(k = 8.99\E{9}\;\ME{N\,m^2/C^2}\).}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\linewidth}\vspace{0pt}
+\ftitel{A.2 Kennzahlen Erde, Mond, Sonne}
+{\Ta
+\begin{tabular}[t]{@{}l l@{}}
+\rowcolor{bernl} Grösse & Wert\\
+Masse der Erde \(m_{\text{Erde}}\) & \(5.97\E{24}\;\ME{kg}\)\\
+Mittlerer Erdradius \(r_{\text{Erde}}\) & \(6371\;\ME{km}\) (Äquator 6378)\\
+Fallbeschleunigung Erde & \(9.81\;\ME{m/s^2}\) (Mittelwert)\\
+\quad Pol / Äquator & \(9.83\) / \(9.78\;\ME{m/s^2}\)\\
+Masse des Mondes \(m_{\text{Mond}}\) & \(7.35\E{22}\;\ME{kg}\)\\
+Mondradius \(r_{\text{Mond}}\) & \(1737\;\ME{km}\)\\
+Fallbeschleunigung Mond & \(1.62\;\ME{m/s^2}\)\\
+Abstand Erde--Mond (mittel) & \(384\,400\;\ME{km}\)\\
+Masse der Sonne \(m_{\text{Sonne}}\) & \(1.989\E{30}\;\ME{kg}\)\\
+Abstand Erde--Sonne (1 AE) & \(1.496\E{11}\;\ME{m}\)\\
+Solarkonstante & \(1361\;\ME{W/m^2}\)\\
+Siderischer Tag / Jahr & \(86\,164\;\ME{s}\) / \(365.25\;\ME{d}\)\\
+\end{tabular}}
+
+\vspace{1.6mm}\ftitel{A.3 Praxiseinheiten und Umrechnungen}
+{\footnotesize\setlength{\baselineskip}{1.25\baselineskip}
+\(1\;\ME{bar}=10^{5}\;\ME{Pa}=1000\;\ME{hPa}\)\quad \(1\;\ME{atm}=1013.25\;\ME{hPa}\)\\
+\(1\;\ME{mmHg}=133.3\;\ME{Pa}\)\quad \(1\;\ME{mWS}=9.81\;\ME{kPa}\)\\
+\(1\;\ME{kWh}=3.6\;\ME{MJ}\)\quad \(1\;\ME{Wh}=3600\;\ME{J}\)\quad \(1\;\ME{cal}=4.186\;\ME{J}\)\\
+\(1\;\ME{eV}=1.602\E{-19}\;\ME{J}\)\quad \(1\;\ME{PS}=735.5\;\ME{W}\)\\
+\(1\;\ME{km/h}=\tfrac{1}{3.6}\;\ME{m/s}\)\quad \(1\;\ME{kn}=1.852\;\ME{km/h}\)\\
+\(1\;\ME{t}=1000\;\ME{kg}\)\quad \(1\;\ME{l}=1\;\ME{dm^3}=10^{-3}\;\ME{m^3}\)\\
+\(1\;\ME{N\,m}=1\;\ME{J}=1\;\ME{W\,s}\)\quad \(1\;\ME{Ah}=3600\;\ME{C}\)\\
+\(\vartheta\,[^\circ\ME{C}]+273.15=T\,[\ME{K}]\)\quad \(\vartheta_{\mathrm{F}}=1.8\,\vartheta+32\)\\
+Hörbereich \(16\;\ME{Hz}\) -- \(20\;\ME{kHz}\); sichtbares Licht 380--780\,nm\\
+Wasser: Dichtemaximum bei \(4\,^\circ\)C; Tripelpunkt \(0.01\,^\circ\)C, \(611\;\ME{Pa}\)\par}
+\end{minipage}
+\par\vspace{2mm}
+
+\needspace{12\baselineskip}
+\ftitel{A.4 Stoffwerte Festkörper (\(20\,^\circ\)C)}
+{\footnotesize \(\rho\) Dichte, \(c\) spez.\ Wärmekapazität, \(\alpha\) Längenausdehnungskoeffizient, \(\vartheta_{\mathrm{f}}\) Schmelztemperatur,
+\(L_{\mathrm{f}}\) spez.\ Schmelzwärme, \(\vartheta_{\mathrm{v}}\) Siedetemperatur, \(L_{\mathrm{v}}\) spez.\ Verdampfungswärme, \(\lambda\) Wärmeleitfähigkeit.
+Gerundete schulische Richtwerte; für Prüfungen gelten die Angaben des Lehrmittels.\par}
+\vspace{0.8mm}
+{\Ta
+\begin{tabular}[t]{@{}l r r r r r r r r@{}}
+\rowcolor{bernl} Stoff & \(\rho\) & \(c\) & \(\alpha\) & \(\vartheta_{\mathrm{f}}\) & \(L_{\mathrm{f}}\) & \(\vartheta_{\mathrm{v}}\) & \(L_{\mathrm{v}}\) & \(\lambda\)\\
+\rowcolor{bernl} & kg/m\(^3\) & kJ/(kg\,K) & \(10^{-6}\)/K & \(^\circ\)C & kJ/kg & \(^\circ\)C & MJ/kg & W/(m\,K)\\
+Aluminium & 2700 & 0.90 & 23 & 660 & 397 & 2470 & 10.9 & 237\\
+Blei & 11\,340 & 0.13 & 29 & 327 & 23 & 1750 & 0.86 & 35\\
+Eisen (rein) & 7870 & 0.45 & 12 & 1535 & 277 & 2750 & 6.3 & 80\\
+Stahl (unlegiert) & 7850 & 0.47 & 12 & \(\approx 1500\) & -- & -- & -- & 50\\
+Chromnickelstahl & 7900 & 0.50 & 16 & \(\approx 1450\) & -- & -- & -- & 15\\
+Gold & 19\,300 & 0.13 & 14 & 1064 & 64 & 2860 & 1.65 & 310\\
+Kupfer & 8930 & 0.385 & 17 & 1083 & 205 & 2570 & 4.8 & 390\\
+Messing & 8500 & 0.38 & 19 & \(\approx 900\) & -- & -- & -- & 110\\
+Silber & 10\,500 & 0.235 & 19 & 962 & 105 & 2210 & 2.3 & 430\\
+Silizium & 2330 & 0.70 & 2.6 & 1414 & 1790 & 2355 & 12.8 & 150\\
+Wolfram & 19\,300 & 0.13 & 4.5 & 3420 & 192 & 5600 & 4.4 & 170\\
+Zink & 7140 & 0.385 & 29 & 420 & 101 & 907 & 1.8 & 110\\
+Zinn & 7290 & 0.23 & 27 & 232 & 59 & 2600 & 2.4 & 65\\
+\rowcolor{bernl!50} Eis (\(0\,^\circ\)C) & 917 & 2.1 & 51 & 0 & 334 & -- & -- & 2.2\\
+Glas (Fenster) & 2500 & 0.80 & 8.5 & -- & -- & -- & -- & 1.0\\
+Beton & 2400 & 0.88 & 12 & -- & -- & -- & -- & 1.5\\
+Ziegel & 1800 & 0.84 & 6 & -- & -- & -- & -- & 0.6\\
+Granit & 2700 & 0.80 & 8 & -- & -- & -- & -- & 2.8\\
+Holz, Fichte (längs der Faser) & 500 & 2.1 & 5 & -- & -- & -- & -- & 0.13\\
+Holz, Buche & 700 & 2.1 & 5 & -- & -- & -- & -- & 0.17\\
+Kork & 200 & 1.7 & -- & -- & -- & -- & -- & 0.045\\
+Polystyrol (expandiert) & 20 & 1.5 & 70 & -- & -- & -- & -- & 0.035\\
+Paraffin & 900 & 2.9 & -- & \(\approx 55\) & 150 & -- & -- & 0.25\\
+\end{tabular}}
+\hinweis{Holz ist anisotrop: quer zur Faser ist \(\alpha\approx 30\)--\(60\E{-6}\)/K.}
+\par\vspace{2mm}
+
+\needspace{16\baselineskip}
+\ftitel{A.5 Stoffwerte Flüssigkeiten (\(20\,^\circ\)C)}
+{\footnotesize \(\gamma\) Volumenausdehnungskoeffizient; übrige Symbole wie in A.4.\par}
+\vspace{0.8mm}
+{\Ta
+\begin{tabular}[t]{@{}l r r r r r r r@{}}
+\rowcolor{bernl} Stoff & \(\rho\) & \(c\) & \(\gamma\) & \(\vartheta_{\mathrm{f}}\) & \(\vartheta_{\mathrm{v}}\) & \(L_{\mathrm{v}}\) & \(\lambda\)\\
+\rowcolor{bernl} & kg/m\(^3\) & kJ/(kg\,K) & \(10^{-3}\)/K & \(^\circ\)C & \(^\circ\)C & MJ/kg & W/(m\,K)\\
+Wasser & 998 (1000 bei \(4\,^\circ\)C) & 4.19 & 0.21 & 0 & 100 & 2.256 & 0.60\\
+Meerwasser & 1025 & 3.9 & 0.3 & \(-2\) & 101 & -- & 0.6\\
+Ethanol & 790 & 2.43 & 1.10 & \(-114\) & 78 & 0.84 & 0.17\\
+Methanol & 790 & 2.5 & 1.2 & \(-98\) & 65 & 1.10 & 0.20\\
+Benzin & 740 & 2.0 & 1.0 & -- & 30--200 & 0.4 & 0.13\\
+Diesel / Heizöl & 840 & 2.0 & 0.9 & -- & 200--350 & 0.25 & 0.14\\
+Glycerin & 1260 & 2.4 & 0.5 & 18 & 290 & 0.85 & 0.29\\
+Olivenöl & 920 & 2.0 & 0.7 & -- & -- & -- & 0.17\\
+Quecksilber & 13\,550 & 0.139 & 0.18 & \(-39\) & 357 & 0.285 & 8.2\\
+Aceton & 790 & 2.16 & 1.5 & \(-95\) & 56 & 0.52 & 0.16\\
+\end{tabular}}
+\hinweis{Wasser: \(L_{\text{f}} = 334\;\ME{kJ/kg}\) (bei \(0\,^\circ\)C), \(L_{\text{v}} = 2256\;\ME{kJ/kg}\) (bei \(100\,^\circ\)C, \(1013\;\ME{hPa}\)).
+Flüssigkeiten dehnen sich rund 10-mal stärker aus als Festkörper (\(\gamma\) in \(10^{-3}\)/K gegenüber \(\alpha\) in \(10^{-6}\)/K).}
+\par\vspace{2mm}
+
+\needspace{14\baselineskip}
+\ftitel{A.6 Stoffwerte Gase (\(0\,^\circ\)C, \(1013\;\ME{hPa}\); \(c_p\) bei konstantem Druck)}
+{\Ta
+\begin{tabular}[t]{@{}l r r r r r r@{}}
+\rowcolor{bernl} Gas & \(\rho\) & \(c_p\) & \(\vartheta_{\mathrm{f}}\) & \(\vartheta_{\mathrm{v}}\) & \(L_{\mathrm{v}}\) & \(\lambda\)\\
+\rowcolor{bernl} & kg/m\(^3\) & kJ/(kg\,K) & \(^\circ\)C & \(^\circ\)C & MJ/kg & W/(m\,K)\\
+Luft (trocken) & 1.29 (1.20 bei \(20\,^\circ\)C) & 1.005 & -- & \(-191\) & 0.20 & 0.024\\
+Wasserdampf (\(100\,^\circ\)C) & 0.60 & 2.0 & -- & -- & -- & 0.025\\
+Wasserstoff & 0.090 & 14.3 & \(-259\) & \(-253\) & 0.45 & 0.17\\
+Helium & 0.179 & 5.19 & nur unter Druck & \(-269\) & 0.021 & 0.14\\
+Stickstoff & 1.25 & 1.04 & \(-210\) & \(-196\) & 0.20 & 0.024\\
+Sauerstoff & 1.43 & 0.92 & \(-219\) & \(-183\) & 0.21 & 0.025\\
+Kohlendioxid & 1.98 & 0.84 & subl.\ \(-78.5\) & -- & 0.57 (Sublimation) & 0.015\\
+Methan (Erdgas) & 0.72 & 2.2 & \(-182\) & \(-162\) & 0.51 & 0.030\\
+Propan & 2.0 & 1.6 & \(-188\) & \(-42\) & 0.43 & 0.018\\
+\end{tabular}}
+\hinweis{Für die Ausdehnung von Gasen gilt das allgemeine Gasgesetz; \(\gamma\approx 1/273\;\ME{1/K}\) bei konstantem Druck.}
+\par\vspace{2mm}
+
+\needspace{22\baselineskip}
+\begin{minipage}[t]{0.47\linewidth}\vspace{0pt}
+\ftitel{A.7 Reibungszahlen (Richtwerte, trocken)}
+{\Ta
+\begin{tabular}[t]{@{}l r r@{}}
+\rowcolor{bernl} Stoffpaar & \(\mu_{\text{H}}\) & \(\mu_{\text{G}}\)\\
+Stahl auf Stahl & 0.15 & 0.10\\
+Stahl auf Stahl, geschmiert & 0.10 & 0.05\\
+Stahl auf Eis & 0.03 & 0.015\\
+Stahl auf Teflon & 0.04 & 0.04\\
+Holz auf Holz & 0.5 & 0.3\\
+Holz auf Stahl & 0.6 & 0.4\\
+Holz auf Stein & 0.7 & 0.4\\
+Leder auf Holz & 0.5 & 0.3\\
+Gummi auf Asphalt, trocken & 0.9 & 0.8\\
+Gummi auf Asphalt, nass & 0.5 & 0.3\\
+Gummi auf Eis & 0.2 & 0.15\\
+Ski auf Schnee & 0.10 & 0.05\\
+Gelenk (Knorpel, Synovia) & 0.01 & 0.003\\
+\end{tabular}}
+
+\vspace{1.2mm}
+{\Ta
+\begin{tabular}[t]{@{}l r@{}}
+\rowcolor{bernl} Rollwiderstand & \(\mu_{\text{R}}\)\\
+Stahlrad auf Schiene & 0.001--0.002\\
+Fahrradreifen auf Asphalt & 0.004--0.008\\
+Autoreifen auf Asphalt & 0.010--0.015\\
+Autoreifen auf Schotter & 0.02--0.03\\
+Kugellager (bezogen auf Wellenradius) & 0.001--0.002\\
+\end{tabular}}
+\hinweis{\(F_{\mathrm{R}} = \mu_{\text{R}}\cdot F_{\mathrm{N}}\) gilt für den Rollwiderstand wie für die Gleitreibung.
+Haft- und Gleitreibungszahlen streuen je nach Oberfläche stark (\(\pm 30\,\%\)).}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.50\linewidth}\vspace{0pt}
-\ftitel{SI-Basiseinheiten}
-{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\ftitel{A.8 Spezifischer elektrischer Widerstand (\(20\,^\circ\)C)}
+{\Ta
+\begin{tabular}[t]{@{}l r r@{}}
+\rowcolor{bernl} Leiter & \(\rho_{\mathrm{el}}\) [\(\Omega\,\ME{mm^2/m}\)] & \(\alpha_{20}\) [\(10^{-3}\)/K]\\
+Silber & 0.016 & 3.8\\
+Kupfer & 0.0175 & 3.9\\
+Gold & 0.022 & 3.4\\
+Aluminium & 0.028 & 4.0\\
+Wolfram & 0.055 & 4.5\\
+Messing & 0.07 & 1.5\\
+Eisen & 0.10 & 5.6\\
+Zinn & 0.11 & 4.4\\
+Blei & 0.21 & 4.0\\
+Konstantan (CuNi) & 0.50 & \(\pm 0.01\)\\
+Chromnickel (Heizdraht) & 1.1 & 0.1\\
+Kohle (Graphit) & 35 & \(-0.5\)\\
+\end{tabular}}
+
+\vspace{1.2mm}
+{\Ta
+\begin{tabular}[t]{@{}l r@{}}
+\rowcolor{bernl} Nichtleiter / Halbleiter & \(\rho_{\mathrm{el}}\) [\(\Omega\,\ME{m}\)]\\
+Germanium (rein) & 0.46\\
+Silizium (rein) & \(2.3\E{3}\)\\
+Trinkwasser & \(\approx 20\)\\
+Glas & \(10^{10}\)--\(10^{14}\)\\
+PVC, Gummi & \(10^{13}\)--\(10^{15}\)\\
+Porzellan & \(10^{12}\)\\
+\end{tabular}}
+\hinweis{\(1\;\Omega\,\ME{mm^2/m} = 10^{-6}\;\Omega\,\ME{m}\). Widerstand eines Drahts: \(R = \rho_{\mathrm{el}}\,l/A\);
+Temperaturabhängigkeit: \(R(\vartheta) = R_{20}\,[1 + \alpha_{20}(\vartheta - 20\,^\circ\ME{C})]\).}
+\end{minipage}
+\par\vspace{2mm}
+
+\needspace{12\baselineskip}
+\ftitel{A.9 Heizwerte und Brennwerte}
+{\Ta
+\begin{tabular}[t]{@{}l l l l@{}}
+\rowcolor{bernl} Brennstoff & Heizwert \(H_{\mathrm{i}}\) & Brennwert \(H_{\mathrm{s}}\) & Bemerkung\\
+Benzin & 43 MJ/kg & 46 MJ/kg & \(\rho = 0.74\;\ME{kg/l}\), also \(\approx 32\;\ME{MJ/l}\)\\
+Diesel, Heizöl & 42.6 MJ/kg & 45.4 MJ/kg & \(\rho = 0.84\;\ME{kg/l}\), also \(\approx 36\;\ME{MJ/l}\)\\
+Ethanol & 26.8 MJ/kg & 29.7 MJ/kg & \\
+Methanol & 19.9 MJ/kg & 22.7 MJ/kg & \\
+Erdgas (Methan) & 36 MJ/m\(^3\) (\(\approx 47\) MJ/kg) & 40 MJ/m\(^3\) & volumenbezogen bei \(0\,^\circ\)C, \(1013\;\ME{hPa}\)\\
+Propan / Butan & 46.4 / 45.7 MJ/kg & 50.4 / 49.5 MJ/kg & Flüssiggas\\
+Wasserstoff & 120 MJ/kg (10.8 MJ/m\(^3\)) & 142 MJ/kg & \\
+Steinkohle & 29 MJ/kg & 30 MJ/kg & \\
+Braunkohle & 10 MJ/kg & 11 MJ/kg & Briketts \(\approx 19\) MJ/kg\\
+Holz, lufttrocken (15\,\% Feuchte) & 15 MJ/kg & 16 MJ/kg & Holzart unerheblich; frisch (50\,\%) \(\approx 8\) MJ/kg\\
+Holzpellets & 17 MJ/kg & 18 MJ/kg & \\
+Papier, Karton & 15 MJ/kg & -- & \\
+\end{tabular}}
+\hinweis{Der Heizwert \(H_{\mathrm{i}}\) zählt die Verbrennungswärme ohne Kondensation des Wasserdampfs, der Brennwert \(H_{\mathrm{s}}\) mit ihr.
+Bei Gasen auf das Normvolumen (\(0\,^\circ\)C, \(1013\;\ME{hPa}\)) beziehen: \(E = V\cdot H\).}
+\par\vspace{2mm}
+
+\begin{minipage}[t]{0.29\linewidth}\vspace{0pt}
+\ftitel{A.10 Ausbreitungsgeschwindigkeiten}
+{\Ta
+\begin{tabular}[t]{@{}l r@{}}
+\rowcolor{bernl} Schall in (\(20\,^\circ\)C) & m/s\\
+Luft (\(0\,^\circ\)C / \(20\,^\circ\)C) & 331 / 343\\
+Helium & 1000\\
+Wasser & 1480\\
+Beton & 3700\\
+Holz (längs) & 4000\\
+Glas & 5300\\
+Stahl (längs) & 5900\\
+\end{tabular}
+
+\vspace{1.2mm}
+\begin{tabular}[t]{@{}l r@{}}
+\rowcolor{bernl} Licht in & m/s\\
+Vakuum, Luft & \(3.00\E{8}\)\\
+Wasser (\(n=1.33\)) & \(2.25\E{8}\)\\
+Glas (\(n\approx 1.5\)) & \(2.0\E{8}\)\\
+Diamant (\(n=2.42\)) & \(1.24\E{8}\)\\
+\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.27\linewidth}\vspace{0pt}
+\ftitel{A.11 SI-Basiseinheiten}
+{\Ta
 \begin{tabular}[t]{@{}l l l@{}}
 \rowcolor{bernl} Grösse & Symbol & Einheit\\
 Länge & \(l,s,h\) & Meter (m)\\
@@ -2344,14 +2620,15 @@ Temperatur & \(T\) & Kelvin (K)\\
 Stoffmenge & \(n\) & Mol (mol)\\
 Lichtstärke & \(I_v\) & Candela (cd)\\
 \end{tabular}}
-
-\vspace{1.2mm}\ftitel{Abgeleitete Einheiten}
-{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.43\linewidth}\vspace{0pt}
+\ftitel{A.12 Abgeleitete Einheiten}
+{\Ta
 \begin{tabular}[t]{@{}l l l@{}}
 \rowcolor{bernl} Grösse & Einheit & in Basiseinheiten\\
 Kraft & Newton (N) & \(\ME{kg\,m/s^2}\)\\
 Druck & Pascal (Pa) & \(\ME{N/m^2}=\ME{kg/(m\,s^2)}\)\\
-Energie, Arbeit & Joule (J) & \(\ME{N\,m}=\ME{kg\,m^2/s^2}\)\\
+Energie, Arbeit, Wärme & Joule (J) & \(\ME{N\,m}=\ME{kg\,m^2/s^2}\)\\
 Leistung & Watt (W) & \(\ME{J/s}\)\\
 Frequenz & Hertz (Hz) & \(1/\ME{s}\)\\
 Ladung & Coulomb (C) & \(\ME{A\,s}\)\\
@@ -2359,38 +2636,32 @@ Spannung & Volt (V) & \(\ME{J/C}=\ME{W/A}\)\\
 Widerstand & Ohm (\(\Omega\)) & \(\ME{V/A}\)\\
 Winkel & Radiant (rad) & \(\ME{m/m}\) (dimensionslos)\\
 \end{tabular}}
-
-\vspace{1.2mm}\ftitel{Praxiseinheiten mit Umrechnung}
-{\footnotesize
-\(1\;\ME{Pa}=1\;\ME{N/m^2}\)\quad
-\(1\;\ME{kPa}=1000\;\ME{Pa}\)\quad
-\(1\;\ME{hPa}=100\;\ME{Pa}\)\quad
-\(1\;\ME{bar}=10^{5}\;\ME{Pa}\)\\
-\(1\;\ME{Wh}=3600\;\ME{J}\)\quad
-\(1\;\ME{kWh}=3.6\;\ME{MJ}\)\quad
-\(1\;\ME{km/h}=\tfrac{1}{3.6}\;\ME{m/s}\)\\
-\(1\;\ME{t}=1000\;\ME{kg}\)\quad
-\(1\;\ME{l}=1\;\ME{dm^3}=10^{-3}\;\ME{m^3}\)\quad
-\(\vartheta\,[^\circ\ME{C}] + 273.15 = T\,[\ME{K}]\)\par}
 \end{minipage}
+\hinweis{\textbf{Zu den Werten im Anhang:} Richtwerte bei \(20\,^\circ\)C und Normaldruck, sofern nicht anders angegeben -- gerundete \emph{schulische} Werte,
+die je nach Quelle, Material und Bedingungen abweichen können (Legierungen, Beton, Holz, Brennstoffe). Für Berechnungen gelten die Angaben des Lehrmittels.}
 
-\par\vspace{2.5mm}
-\par\vspace{1.5mm}\noindent{\color{bern}\bfseries\normalsize Symbolverzeichnis -- mehrfach verwendete Zeichen}%
+
+\par\vspace{1.5mm}
+\par\vspace{1mm}\noindent{\color{bern}\bfseries\normalsize Symbolverzeichnis -- mehrfach verwendete Zeichen}%
 \par\vspace{-1.4mm}{\color{bernm}\rule{\linewidth}{0.8pt}}\par\vspace{1.2mm}
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.05}
 \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}
 \begin{tabular}[t]{@{}>{$}l<{$}@{\ \ }l l@{}}
 \rowcolor{bernl} \mathrm{Zeichen} & Bedeutung & Einheit\\
 a & Beschleunigung & m/s\(^2\)\\
-\alpha & Längenausdehnungskoeffizient & \(\ME{K^{-1}}\)\\
+A & Fläche & m\(^2\)\\
+A & Amplitude (Kap.\ 6) & m\\
+\alpha & Winkel (Neigung, Abwurf, Hebel) & \(^\circ\)\\
+\alpha & Längenausdehnungskoeffizient (Kap.\ 5) & 1/K\\
 c & Ausbreitungsgeschw.\ einer Welle & m/s\\
 c & spezifische Wärmekapazität (Kap.\ 5) & J/(kg\,K)\\
 c_{\mathrm{S}} & Schallgeschwindigkeit & m/s\\
+k & Proportionalitätsfaktor (Kap.\ 0) & --\\
+k & Coulomb-Konstante (Kap.\ 6) & N\,m\(^2\)/C\(^2\)\\
+l & Länge, Hebelarm, Stützweite, Leiterlänge & m\\
 s & Weg, Strecke & m\\
-s & Verlängerung einer Feder (Hooke) & m\\
+x & Auslenkung einer Feder (Hooke) & m\\
 s_{\mathrm{b}} & Bogenlänge & m\\
-\rho & Dichte & kg/m\(^3\)\\
-\rho_{\mathrm{el}} & spezifischer Widerstand & \(\Omega\,\)m\\
 \end{tabular}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}
@@ -2399,6 +2670,10 @@ s_{\mathrm{b}} & Bogenlänge & m\\
 T & absolute Temperatur & K\\
 T & Schwingungsdauer (Kap.\ 6) & s\\
 \vartheta & Celsius-Temperatur & \(^\circ\)C\\
+h & Höhe, Tiefe & m\\
+h & Planck-Konstante (Kap.\ 6) & J\,s\\
+\varphi & Winkel & \(^\circ\)\\
+\varphi & Phasenkonstante (Kap.\ 6) & rad\\
 Q & Wärme (Kap.\ 5) & J\\
 Q & elektrische Ladung (Kap.\ 6) & C\\
 L & latente Wärme \(L_{\text{f}},L_{\text{v}}\) & J/kg\\
@@ -2406,38 +2681,40 @@ L & Länge der Saite (Kap.\ 6) & m\\
 p & Druck & Pa\\
 P & Leistung & W\\
 \eta & Wirkungsgrad & --\\
+\rho & Dichte & kg/m\(^3\)\\
+\rho_{\mathrm{el}} & spezifischer Widerstand & \(\Omega\,\)m\\
 \end{tabular}
 \end{minipage}
 \par}
 \hinweis{Aufrechte Indizes stehen für \emph{Abkürzungen} (\(F_{\mathrm{G}}\) Gewichtskraft), kursive für \emph{Variablen und Richtungen}
 (\(F_x\), \(\lambda_n\)). Welche Bedeutung gilt, zeigt das Kapitel.}
 
-\vspace{2.5mm}
+\vspace{0.5mm}
 {\color{bernm}\rule{\linewidth}{0.8pt}}
-\vspace{1mm}
+\vspace{0.5mm}
 
 \noindent
-\begin{minipage}[t]{0.645\linewidth}\vspace{0pt}
+\begin{minipage}[t]{0.70\linewidth}\vspace{0pt}
 {\footnotesize\color{grau}
-\textbf{Physik begreifbar -- Formelsammlung.} Version 1.0 \ ·\ 1.~August 2026 \ ·\ Autor und Herausgeber: Raphael Arnold Kohler.
+\textbf{Physik begreifbar -- Formelsammlung.} Version 1.1 \ ·\ 30.~November 2026 \ ·\ Autor und Herausgeber: Raphael Arnold Kohler.
 Formelsammlung zum Lehrmittel für die Berufsmaturität Technik, Architektur, Life Sciences (RLP-BM 2030).
 Aufbau und Notation folgen den Themenseiten von
 \href{https://physik.begreifbar.ch}{\nolinkurl{physik.begreifbar.ch}}.
-Für Prüfungen gelten die von Schule, Kanton oder Prüfungsleitung festgelegten Hilfsmittel.\\[0.8mm]
+Für Prüfungen gelten die von Schule, Kanton oder Prüfungsleitung festgelegten Hilfsmittel.\\[0.3mm]
 Lizenz: \textbf{CC BY-NC 4.0} (Namensnennung -- nicht kommerziell), \url{https://creativecommons.org/licenses/by-nc/4.0/}\\[0.2mm]
-Namensnennung bitte in der Form: \emph{Raphael Arnold Kohler: Physik begreifbar -- Formelsammlung, Version 1.0, CC BY-NC 4.0, physik.begreifbar.ch}\\[0.2mm]
-Fehler und Rückmeldungen: \url{https://physik.begreifbar.ch/feedback.html}\\[0.4mm]
+Namensnennung bitte in der Form: \emph{Raphael Arnold Kohler: Physik begreifbar -- Formelsammlung, Version 1.1, CC BY-NC 4.0, physik.begreifbar.ch}\\[0.2mm]
+Fehler und Rückmeldungen: \url{https://physik.begreifbar.ch/feedback.html}\\[0.2mm]
 \textbf{Haftungsausschluss:} Alle Formeln, Werte und Darstellungen wurden sorgfältig erstellt und geprüft.
 Dennoch wird keine Gewähr für Richtigkeit, Vollständigkeit und Aktualität übernommen.
 Die Benutzung erfolgt auf eigene Verantwortung. Eine Haftung für Schäden aus der Verwendung dieser Unterlagen
 wird im gesetzlich zulässigen Umfang ausgeschlossen. Zwingende gesetzliche Haftungsbestimmungen bleiben vorbehalten.\par}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.335\linewidth}\vspace{0pt}
+\begin{minipage}[t]{0.29\linewidth}\vspace{0pt}
 \centering\color{grau}\qrset{level=L,padding}
 \begin{tabular}{@{}c@{\hspace{0.8mm}}c@{\hspace{0.8mm}}c@{}}
-\qrcode[height=15mm]{https://physik.begreifbar.ch} &
-\qrcode[height=15mm]{https://creativecommons.org/licenses/by-nc/4.0/} &
-\qrcode[height=15mm]{https://physik.begreifbar.ch/feedback.html}\\[-0.6mm]
+\qrcode[height=13mm]{https://physik.begreifbar.ch} &
+\qrcode[height=13mm]{https://creativecommons.org/licenses/by-nc/4.0/} &
+\qrcode[height=13mm]{https://physik.begreifbar.ch/feedback.html}\\[-0.6mm]
 {\tiny Website} & {\tiny Lizenz} & {\tiny Feedback}
 \end{tabular}
 \end{minipage}\par
