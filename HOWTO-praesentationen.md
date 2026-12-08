@@ -121,7 +121,9 @@ Angepasst werden nur die Punkte hier.
   `../praesentationen.html`). Rechts der **Folienindex**, nach Abschnitten gegliedert, Klick springt zur Folie, die Taste
   «Index» blendet ihn aus (unter 700 px immer aus). Keine Folienpunkte, der Index ersetzt sie. Ist der Index aus
   (etwa im Vollbild), steht rechts neben «Präsentationen» eine Auswahlliste der Folien (`#wahl`, nach Abschnitten,
-  «n · Stichwort»), die immer die aktuelle Folie zeigt (Wunsch des Auftraggebers, 30.11.2026).
+  «n · Stichwort»), die immer die aktuelle Folie zeigt (Wunsch des Auftraggebers, 30.11.2026). Beim Wechsel ins
+  Vollbild blendet sich der Index aus (grösseres Blatt, lesbarer am Beamer), beim Verlassen kommt der vorige Zustand
+  zurück; ein Anker `#n` springt auch bei offener Präsentation (`hashchange`) (check-quali, 08.12.2026).
   Sind die Folien in `rem` gesetzt (Vorlage der Kinematik), setzt das Navigationsskript die Schriftgrösse aus der
   Blatthöhe (`1 rem = 0.02 · Höhe`), so skaliert der Inhalt mit wie die Bühne 1600 × 900 in Mathe.
 - **Abschnitt und Stichwort je Folie:** Jede `<section class="folie">` trägt `data-abschnitt="…"` (Kopfzeile des Blatts,

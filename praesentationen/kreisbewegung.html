@@ -270,7 +270,7 @@
 <a data-zu="14"><b>Übersicht</b><span>geradlinig und im Kreis: die Grössen im Vergleich</span></a>
 </div>
 <p class="kompetenzen"><span class="tag ver">Verständnis</span> was passiert und warum <span class="tag all">Alltag</span> wo es uns begegnet <span class="tag her">Herleitung</span> woher die Formel kommt <span class="tag dia">Diagramme</span> wie Formel und Graph zusammenhängen <span class="tag auf">Aufgabe</span> typische Prüfungsaufgabe</p>
-<p class="tasten">Weiter mit Pfeil rechts oder Bild ab, zurück mit Pfeil links oder Bild auf, Vollbild mit F. Formeln und Formelzeichen wie in der Formelsammlung. Theorie, Animationen, Clips und Aufgaben: <a href="../themen/p4-1-kinematik.html" target="_blank" rel="noopener">physik.begreifbar.ch, 4.1 Kinematik</a>.</p>
+<p class="tasten">Weiter mit Pfeil rechts oder Bild ab, zurück mit Pfeil links oder Bild auf, Vollbild mit F. Theorie, Animationen, Clips und Aufgaben: <a href="../themen/p4-1-kinematik.html" target="_blank" rel="noopener">physik.begreifbar.ch, 4.1 Kinematik</a>.</p>
 </div>
 </section>
 
@@ -616,9 +616,9 @@
 </div>
 <div class="seite">
 <table class="tabelle gross">
-<tr><th>Grösse</th><th>Gesetz wie in der Formelsammlung</th><th>Bemerkung</th></tr>
+<tr><th>Grösse</th><th>Gesetz</th><th>Bemerkung</th></tr>
 <tr><td>Bogen und Winkel</td><td>\(\Delta\varphi = \dfrac{\Delta b}{r}\)</td><td>Bogenmass in rad, \(2\pi = 360^\circ\)</td></tr>
-<tr><td>Frequenz, Umlaufzeit</td><td>\(f = \dfrac1T\)</td><td>\(f\) in Hz, Drehzahl in U/min \(= 60\cdot f\)</td></tr>
+<tr><td>Frequenz, Umlaufzeit</td><td>\(f = \dfrac1T\)</td><td>\(f\) in Hz, Drehzahl in U/min \(= 60\,\mathrm{s}\cdot f\)</td></tr>
 <tr><td>Umfangsgeschwindigkeit</td><td>\(v = \dfrac{\Delta b}{\Delta t} = \dfrac{2\pi\cdot r}{T}\)</td><td>wie \(v = \frac{\Delta s}{\Delta t}\); Richtung tangential</td></tr>
 <tr><td>Winkelgeschwindigkeit</td><td>\(\omega = \dfrac{\Delta\varphi}{\Delta t} = \dfrac{2\pi}{T} = 2\pi\cdot f\)</td><td>in rad/s; Steigung im \(\varphi\)-t-Diagramm</td></tr>
 <tr><td>Zusammenhang</td><td>\(v = \omega\cdot r\)</td><td>gleiches \(\omega\), aussen grösseres \(v\)</td></tr>
@@ -1284,7 +1284,14 @@
     document.documentElement.style.fontSize = (h * 0.02) + 'px';
   }
   window.addEventListener('resize', passe);
-  document.addEventListener('fullscreenchange', passe);
+  var indexVorher = null;      // im Vollbild Index aus: grösseres Blatt, Auswahlliste sichtbar; danach wie vorher
+  document.addEventListener('fullscreenchange', function () {
+    var b = document.body, knopf = document.getElementById('idx');
+    if (document.fullscreenElement) { indexVorher = !b.classList.contains('ohne-index'); b.classList.add('ohne-index'); }
+    else if (indexVorher !== null) { b.classList.toggle('ohne-index', !indexVorher); indexVorher = null; }
+    knopf.setAttribute('aria-pressed', String(!b.classList.contains('ohne-index')));
+    passe();
+  });
   document.getElementById('vor').addEventListener('click', function () { zeige(i + 1); });
   wahl.addEventListener('change', function () { zeige(+wahl.value); wahl.blur(); });
   document.getElementById('zurueck').addEventListener('click', function () { zeige(i - 1); });
@@ -1303,6 +1310,7 @@
   });
   document.querySelectorAll('[data-zu]').forEach(function (a) { a.addEventListener('click', function () { zeige(+a.getAttribute('data-zu')); }); });
   var h = parseInt(location.hash.slice(1), 10);
+  window.addEventListener('hashchange', function () { var n = parseInt(location.hash.slice(1), 10); if (n > 0) zeige(n - 1); });   // Sprung über die Adresse auch bei offener Präsentation
   passe();
   window.addEventListener('load', function () { passe(); zeige(h > 0 ? h - 1 : 0); });
 })();

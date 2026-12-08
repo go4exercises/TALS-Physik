@@ -11,6 +11,11 @@ kein `nav.js`, und öffnen sich in einem neuen Fenster (Kachel in `praesentation
 Mathe-Präsentationen** (HOWTO §3): Blatt 16:9 auf dunklem Rand, Leiste unten mit Taste «Präsentationen» und, wenn der Index aus ist, einer Auswahlliste der Folien, Folienindex
 rechts aus `data-abschnitt` und `data-stichwort`; die frühere Kopfzeile mit den Folienpunkten ist weg (ihre CSS-Regeln
 `.kopf` stehen noch, ungenutzt). Das Navigationsskript ist in beiden gleich; wer es ändert, ändert es in beiden.
+**check-quali vom 08.12.2026:** Kinematik einheitlich \(z\), \(z_0\) für die senkrechte Koordinate (vorher auf drei
+Folien \(s_z\), \(s_{0,z}\)); der Satz «Formeln und Formelzeichen wie in der Formelsammlung» und die übrigen «wie in der
+Formelsammlung» gestrichen (die Formelsammlung der Site schreibt \(x\), \(y\), \(h\), \(a_\mathrm{z}\), die Aussage stimmte
+nicht); bei «Drei Diagramme» die Rundung \(a \approx -10\) m/s² genannt; Kreisbewegung, Übersicht: Drehzahl
+\(= 60\,\mathrm{s}\cdot f\) wie in Aufgabe 1.
 
 - `praesentationen/kinematik.html` — «Kinematik in bewegten Bildern» (4.1, seit 30.11.2026, Vorlage
   `Kinematik_Praesentation_v6.html`, die erste Physik-Präsentation; sie hat die Rubrik freigeschaltet). 25 Folien:
