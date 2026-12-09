@@ -15,7 +15,8 @@ rechts aus `data-abschnitt` und `data-stichwort`; die frühere Kopfzeile mit den
 Folien \(s_z\), \(s_{0,z}\)); der Satz «Formeln und Formelzeichen wie in der Formelsammlung» und die übrigen «wie in der
 Formelsammlung» gestrichen (die Formelsammlung der Site schreibt \(x\), \(y\), \(h\), \(a_\mathrm{z}\), die Aussage stimmte
 nicht); bei «Drei Diagramme» die Rundung \(a \approx -10\) m/s² genannt; Kreisbewegung, Übersicht: Drehzahl
-\(= 60\,\mathrm{s}\cdot f\) wie in Aufgabe 1.
+\(= 60\,\mathrm{s}\cdot f\) wie in Aufgabe 1. Seit 09.12.2026 «‹ Zurück» auf der ersten und «Weiter ›» auf der letzten
+Folie grau wie in Mathe; der Index im Vollbild ist für Mathe in `OFFEN` eingereiht.
 
 - `praesentationen/kinematik.html` — «Kinematik in bewegten Bildern» (4.1, seit 30.11.2026, Vorlage
   `Kinematik_Praesentation_v6.html`, die erste Physik-Präsentation; sie hat die Rubrik freigeschaltet). 25 Folien:

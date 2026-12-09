@@ -228,6 +228,7 @@
   #bar{flex:none;height:46px;display:flex;align-items:center;justify-content:center;gap:14px;color:#cfd6e4;font:15px var(--sans);padding:0 16px}
   #bar button,#bar #praes{font:600 15px var(--sans);color:#fff;background:#3d4864;border:0;border-radius:5px;height:30px;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
   #bar button:hover,#bar #praes:hover{background:#4a5675}
+  #bar button:disabled{opacity:.4;cursor:default;background:#3d4864}
   #bar button:focus-visible,#bar #praes:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
   #zaehler{min-width:110px;text-align:center;font-variant-numeric:tabular-nums}
   #idx[aria-pressed=true]{background:#56627f}
@@ -1268,6 +1269,8 @@
       else b.removeAttribute('aria-current');
     });
     document.getElementById('zaehler').textContent = 'Folie ' + (k + 1) + ' / ' + folien.length;
+    // wie in Mathe: «Zurück» auf der ersten, «Weiter» auf der letzten Folie grau (09.12.2026)
+    document.getElementById('zurueck').disabled = k === 0; document.getElementById('vor').disabled = k === folien.length - 1;
     wahl.value = String(k);
     document.getElementById('nr').textContent = (k + 1) + ' / ' + folien.length;
     document.getElementById('abschnitt').textContent = folien[k].getAttribute('data-abschnitt') || '';

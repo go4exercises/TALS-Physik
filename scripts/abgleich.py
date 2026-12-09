@@ -132,6 +132,16 @@ BAUSTELLE = {
 # liegt; abgearbeitet wird im jeweils anderen. Wer einen Eintrag erledigt,
 # streicht ihn hier und uebernimmt die Datei ins eigene Repo.
 OFFEN = [
+    dict(quelle='Physik', was='Praesentationen: Beim Wechsel ins Vollbild blendet sich der Folienindex aus (groesseres Blatt, lesbarer am Beamer; '
+         'dann erscheint die Auswahlliste der Folien), beim Verlassen kommt der vorige Zustand zurueck (check-quali Physik, 08.12.2026). '
+         'Physik: Listener auf fullscreenchange mit Merker indexVorher in praesentationen/kinematik.html und kreisbewegung.html. '
+         'Nachgezaehlt am 09.12.2026: alle vier Mathe-Praesentationen (einheitskreis, planimetrie, rechtwinkliges-dreieck, '
+         'sinussatz-cosinussatz) haben zeigeIndex(an) und keinen fullscreenchange-Listener.',
+         wie='In Mathe je Datei: var indexVorher=null; document.addEventListener("fullscreenchange",()=>{if(document.fullscreenElement)'
+         '{indexVorher=!document.body.classList.contains("ohne-index");zeigeIndex(false)}else if(indexVorher!==null){zeigeIndex(indexVorher);'
+         'indexVorher=null}}); (zeigeIndex ruft fit() selbst). HOWTO-praesentationen.md §Navigation nachfuehren. Der Sprung per hashchange '
+         'aus Physik entfaellt: Mathe-Folien haben keinen Anker #n (nur planimetrie #thema=n beim Laden). Danach diesen Eintrag streichen '
+         'und diese Datei uebernehmen.'),
 ]
 FACH = {
     '.claude/skills/preflight/preflight.py': 'Seit 30.11.2026 FACH (vorher KERN, Grundlinie 0.880): Ordner, Bibliothek, '
