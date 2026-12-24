@@ -7,8 +7,14 @@
    Modell von aussen (die Seite selbst bleibt unveraendert):
      - atmosphaere(h): Standardatmosphaere gegen die Tabellenwerte der ISA
        (0, 5, 11, 20, 30, 32, 47 km; in python3 aus den Formeln unabhaengig
-       nachgerechnet) und gegen eine eigene Rechnung im Test (Schichtformeln
-       und numerische Integration von dp/dh = -rho g)
+       nachgerechnet), gegen abgelesene Zeilen der gedruckten Tabelle I der
+       U.S. Standard Atmosphere 1976 und gegen eine eigene Rechnung im Test
+       (Schichtformeln und numerische Integration von dp/dh = -rho g)
+     - Troposphaere an die Bodenwerte angepasst (gleichmaessig bis 216.65 K
+       auf 11 km), Stratosphaere unabhaengig von der Bodentemperatur;
+       geopotentielle gegen geometrische Hoehe
+     - belegte Richtwerte der Voreinstellung (Startdurchmesser, Platzhoehe
+       gegen Herstellerangabe und Payerne)
      - Druck streng monoton fallend, Temperaturgradienten je Schicht,
        Kelvin-Umrechnung, Dichte aus der Normdichte
      - model(p): p V / T konstant entlang des ganzen Aufstiegs,
@@ -65,10 +71,12 @@ const t0 = Date.now();
 
 /* ── unabhaengige Rechnung im Test ─────────────────────────── */
 const G0 = 9.80665, RS = 287.053, TN = 273.15, PN = 1013.25, RHO_L = 1.293, RHO_HE = 0.179;
-const LAY = [[11000, -0.0065], [20000, 0], [32000, 0.001], [47000, 0.0028]];
+const LAY0 = [[11000, -0.0065], [20000, 0], [32000, 0.001], [47000, 0.0028]];
+// Troposphaere: gleichmaessig von der Bodentemperatur auf 216.65 K in 11 km
+const lay = b => [[11000, (216.65 - b.TB) / (11000 - b.hS)], LAY0[1], LAY0[2], LAY0[3]];
 function ref(h, b) {            // geschlossene Schichtformeln
   let T = b.TB, p = b.pB, hb = b.hS; h = Math.min(47000, Math.max(b.hS, h));
-  for (const [top, L] of LAY) {
+  for (const [top, L] of lay(b)) {
     if (top <= hb) continue;
     const ho = Math.min(h, top), dh = ho - hb;
     if (L === 0) p *= Math.exp(-G0 * dh / (RS * T));
@@ -79,7 +87,7 @@ function ref(h, b) {            // geschlossene Schichtformeln
 }
 function refT(h, b) {           // nur der Temperaturverlauf
   let T = b.TB, hb = b.hS;
-  for (const [top, L] of LAY) { if (top <= hb) continue; const ho = Math.min(h, top); T += L * (ho - hb); hb = ho; if (h <= top) break; }
+  for (const [top, L] of lay(b)) { if (top <= hb) continue; const ho = Math.min(h, top); T += L * (ho - hb); hb = ho; if (h <= top) break; }
   return T;
 }
 function refNum(h, b) {         // Hydrostatik numerisch: dp/dh = -p g / (R T), Simpson
@@ -103,6 +111,22 @@ for (const [h, p, T] of TAB) {
   F(rel(a.rho, RHO_L * (a.p / PN) * (TN / a.T)) < 1e-12, `ISA ${h} m: Dichte`);
 }
 F(rel(atmosphaere(0, ISA).rho, 1.2257) < 1e-3, 'Dichte der Luft bei 15 °C und 1013.25 hPa');
+// Zeilen der gedruckten Tabelle I (Geopotential Altitude, Metric Units) der U.S. Standard Atmosphere 1976,
+// im Scan abgelesen: H in m, P in mb (fuenf Ziffern), T in K, dazu die geometrische Hoehe Z in m
+for (const [h, p, T, Z] of [[500, 954.60, 284.900, 500], [11000, 226.32, 216.650, 11019], [19000, 64.100, 216.650, 19057],
+  [28000, 15.862, 224.650, 28124], [30000, 11.718, 226.650, 30142]]) {
+  const a = atmosphaere(h, ISA);
+  F(rel(a.p, p) < 6e-5 && Math.abs(a.T - T) < 1e-6, `Tabelle I, H = ${h} m: p = ${a.p}, T = ${a.T}`);
+  F(Math.abs(6356766 * h / (6356766 - h) - Z) < 1, `geometrische Hoehe zu H = ${h} m`);
+}
+// Tabelle 4 der Norm: mit den Normwerten am Boden ist der Gradient der Troposphaere genau -6.5 K/km
+F(Math.abs(lay(ISA)[0][1] + 0.0065) < 1e-15, 'Normgradient der Troposphaere');
+F(Math.abs((atmosphaere(8000, ISA).T - atmosphaere(3000, ISA).T) / 5 + 6.5) < 1e-9, 'Troposphaere der Norm: -6.5 K je km');
+// Unterschied geopotentiell/geometrisch, wie auf der Seite genannt: 12 m auf dem Everest, 0.14 km auf 30 km
+F(Math.abs(6356766 * 8849 / (6356766 - 8849) - 8849 - 12.3) < 0.1 && Math.abs(6356766 * 30000 / (6356766 - 30000) - 30000 - 142.3) < 0.1, 'Hoehenunterschied geopotentiell/geometrisch');
+// Normdichten aus den Molmassen der Norm (Tabelle 3: Luft 28.9644, Helium 4.0026 kg/kmol; R* = 8314.32)
+F(Math.abs(101325 * 28.9644 / (8314.32 * 273.15) - RHO_L) < 1.5e-3 && Math.abs(101325 * 4.0026 / (8314.32 * 273.15) - RHO_HE) < 1e-3, 'Normdichten gegen die Molmassen');
+F(Math.abs(8314.32 / 28.9644 - RS) < 1e-3, 'Gaskonstante der Luft');
 F(rel(atmosphaere(0, { hS: 0, TB: 273.15, pB: 1013.25 }).rho, 1.293) < 1e-12, 'Normdichte der Luft');
 
 /* ── 2. Atmosphaere ueber ein Raster von Boeden ────────────── */
@@ -116,8 +140,13 @@ for (const hS of [0, 500, 2000]) for (const th of [-20, 12, 35]) for (const pB o
     if (!Number.isFinite(a.p) || !Number.isFinite(a.T) || !Number.isFinite(a.rho) || a.p <= 0 || a.T <= 0) ok = false;
     if (h % 5000 === 0 && h > hS && rel(a.p, refNum(h, b)) > 1e-6) okNum = false;
   }
-  for (const [lo, hi, L] of [[Math.max(hS, 0), 11000, -0.0065], [11000, 20000, 0], [20000, 32000, 0.001], [32000, 47000, 0.0028]])
+  for (const [lo, hi, L] of [[11000, 20000, 0], [20000, 32000, 0.001], [32000, 47000, 0.0028]])
     if (Math.abs((atmosphaere(hi, b).T - atmosphaere(lo, b).T) - L * (hi - lo)) > 1e-9) okGrad = false;
+  // Troposphaere: linear von der Bodentemperatur auf 216.65 K in 11 km; Stratosphaere wie in der Norm
+  const hm = (hS + 11000) / 2;
+  if (Math.abs(atmosphaere(hm, b).T - (b.TB + 216.65) / 2) > 1e-9 || atmosphaere(11000, b).T !== 216.65) okGrad = false;
+  for (const h of [11000, 15000, 20000, 26000, 32000, 40000, 47000]) if (Math.abs(atmosphaere(h, b).T - atmosphaere(h, ISA).T) > 1e-9) okGrad = false;
+  if (!(atmosphaere(5000, b).T < b.TB) || !(atmosphaere(9000, b).T < atmosphaere(5000, b).T)) okGrad = false;
   F(mono, w + ': Druck nicht streng monoton fallend');
   F(ok, w + ': Atmosphaere weicht von der Schichtformel ab oder ist nicht endlich');
   F(okNum, w + ': Druck passt nicht zur numerisch integrierten Hydrostatik');
@@ -230,10 +259,10 @@ for (const hS of [0, 500, 2000]) for (const dP of [4, 7, 8]) for (const wv of [3
 /* ── 4. Kennwerte der Voreinstellungen gegen python3 ───────── */
 // [Platzhoehe m, Verdopplung m, V(11 km) m3, d(11 km) m, p_Platz hPa, T_Platz K, Tragkraft N, t_Auf min, t_Ab min]
 const SOLL = {
-  std:    [32137, 7093, 6.407, 2.304, 8.5515, 229.285, 19.73, 105.5, 46.0],
-  prall:  [23290, 7093, 25.630, 3.658, 32.849, 220.190, 78.93, 76.0, 41.5],
-  sommer: [34377, 7510, 5.922, 2.245, 8.8952, 253.555, 18.56, 112.9, 49.0],
-  winter: [29574, 6631, 7.097, 2.384, 8.2816, 206.474, 21.22, 96.9, 42.6]
+  std:    [32116, 7097, 6.405, 2.304, 8.5400, 228.975, 19.73, 105.4, 46.0],
+  prall:  [23278, 7097, 25.621, 3.658, 32.810, 219.928, 78.93, 75.9, 41.5],
+  sommer: [32780, 7775, 5.757, 2.224, 8.0981, 230.834, 18.56, 107.6, 48.0],
+  winter: [31290, 6396, 7.281, 2.405, 9.1426, 227.940, 21.22, 102.6, 43.7]
 };
 F(SZENARIEN.length === 4, 'vier Voreinstellungen erwartet');
 for (const s of SZENARIEN) {
@@ -248,13 +277,24 @@ for (const s of SZENARIEN) {
 }
 // Zahlen aus den Fragen (Standard): 20 km und das Beispiel aus dem Clip
 { const S = model(SZENARIEN[0].w), z = S.zustand((20000 - 500) / 5);
-  F(Math.abs(z.p - 54.94) < 0.01 && Math.abs(z.V - 26.444) < 0.002 && Math.abs(z.VB - 34.765) < 0.002 && Math.abs(z.rho - 0.0883) < 5e-5, 'Standard auf 20 km');
+  F(Math.abs(z.p - 54.807) < 0.01 && Math.abs(z.V - 26.478) < 0.002 && Math.abs(z.VB - 34.849) < 0.002 && Math.abs(z.rho - 0.0882) < 5e-5 && z.T === 216.65, 'Standard auf 20 km');
+  const z11 = S.zustand((11000 - 500) / 5), z7 = S.zustand((7100 - 500) / 5);
+  F(Math.abs(z11.p - 226.56) < 0.01 && Math.abs(z11.T - 216.65) < 1e-9 && Math.abs(z7.p - 405.25) < 0.02 && Math.abs(z7.T - 242.09) < 0.01, 'Standard auf 7.1 und 11 km');
+  F(Math.abs(S.LTropo * 1000 + 6.524) < 1e-3, 'Gradient der Troposphaere in der Voreinstellung: ' + S.LTropo);
+  // belegte Richtwerte: Startdurchmesser rund 1.5 m (NWS), Platzen in 30 bis 35 km (Payerne, AMT 2022),
+  // Aufstieg 90 bis 120 min; mit 3 m3 (schwerere Nutzlast) in der Herstellerspanne 27.4 bis 30.5 km (Totex 800 g)
+  F(Math.abs(S.d0 - 1.5) < 0.1 && S.hP > 30000 && S.hP < 35000 && S.tAuf / 60 > 90 && S.tAuf / 60 < 120, 'Voreinstellung passt nicht zu den belegten Richtwerten');
+  const K = model({ V0: 3, thB: 12, pB: 955, hS: 500, dP: 7, w: 5 });
+  F(K.hP > 27432 && K.hP < 30480, 'Totex 800 g mit 3 m3: Platzhoehe ' + K.hP);
+  // Sommer hoeher als Winter, Stratosphaere beide Male dieselbe
+  const So = model(SZENARIEN[2].w), Wi = model(SZENARIEN[3].w);
+  F(So.hP > S.hP && S.hP > Wi.hP && So.pP < Wi.pP && So.zustand((15000 - 500) / 5).T === 216.65 && Wi.zustand((15000 - 500) / 5).T === 216.65, 'Sommer-/Wintertag');
   const C = model({ V0: 5, thB: 15, pB: 1013, hS: 0, dP: 7, w: 5 }), zc = C.zustand(20000 / 5);
   F(Math.abs(zc.V - 69.57) < 0.01 && Math.abs(zc.p - 54.735) < 0.005 && Math.abs(zc.T - 216.65) < 1e-9, 'Beispiel aus dem Clip: ' + zc.V);
 }
 
 /* ── 5. Grenzfaelle ────────────────────────────────────────── */
-{ const S = model({ V0: 1, thB: 35, pB: 1040, hS: 2000, dP: 9.5, w: 5 });           // erreicht das Platzvolumen nie
+{ const S = model({ V0: 1, thB: 35, pB: 1040, hS: 2000, dP: 12, w: 5 });           // erreicht das Platzvolumen nie
   F(!S.platzt && S.hP === 47000 && S.zustand(S.tEnd).phase === 'grenze' && S.zustand(S.tEnd).V > 0 && Number.isFinite(S.tEnd), 'kein Platzen bis 47 km');
   const B = model({ V0: 10, thB: 12, pB: 955, hS: 500, dP: 2, w: 5 });              // Platzvolumen kleiner als Fuellung
   let nan = false; for (const arr of [B.t, B.h, B.p, B.T, B.V, B.d, B.rho, B.inv]) for (const v of arr) if (!Number.isFinite(v)) nan = true;

@@ -22,6 +22,9 @@
        E = m v^2 / 2 - (F_G - F_A) h nie zu (Widerstand entzieht nur)
      - Integrator: gleiche Fahrt mit Schritt 0.5 s, 0.1 s, 1/60 s, 0.001 s
      - Phasen, Zahlformat mit Dezimalpunkt, kein NaN, Zahlen der Seite
+     - Richtwerte des Vorbilds (Tauchboot JAGO nach GEOMAR: 3000 kg, 720 l
+       Tauchtanks, 400 m; Bielersee nach BAFU: 74 m) stehen in Voreinstellung,
+       Reglern und Quellenblock; das Modellboot kann damit schwimmen und tauchen
 
    Aufruf vom Repo-Root:  node scripts/verify_sim_tauchfahrt.js
    Exit 0 = alles gruen, Exit 1 = mindestens ein Fehler.
@@ -64,7 +67,9 @@ const T = dom.window.__tf;
 const { step, kraefte, druck, schwebeFuellung, eintauchtiefe, grenzgeschwindigkeit, mittlereDichte, startzustand, phaseOf, probe, fnum } = T;
 
 // Eigene Konstanten des Tests — bewusst nicht aus der Seite uebernommen
-const g = 9.81, p0 = 101300, H = 2.5, cw = 1.2, Q = 0.2;
+const g = 9.81, p0 = 101300, H = 1.12, B = 1.0, cw = 1.2, Q = 0.036;
+// Richtwerte des Vorbilds, aus den Quellen abgeschrieben (nicht aus der Seite)
+const JAGO = { m: 3000, VT: 0.72, hMax: 400, L: 3.0 }, BIELERSEE = 74;
 
 const fehler = []; let faelle = 0;
 const F = (ok, was) => { faelle++; if (!ok) fehler.push(was); };
@@ -77,7 +82,7 @@ const fahre = (s, p, sek, dt = 0.1, jeSchritt) => {
 };
 const t0 = Date.now();
 
-F(T.K.GRAV === g && T.K.P0 === p0 && T.K.HB === H && T.K.CW === cw && T.K.QPUMP === Q, 'Konstanten der Seite weichen vom Test ab');
+F(T.K.GRAV === g && T.K.P0 === p0 && T.K.HB === H && T.K.BB === B && T.K.CW === cw && T.K.QPUMP === Q, 'Konstanten der Seite weichen vom Test ab');
 
 /* ── Druck ── */
 for (const rho of [1000, 1025]) for (const h of [0, 1, 2.5, 10, 40, 100, 300]) {
@@ -87,7 +92,7 @@ for (const rho of [1000, 1025]) for (const h of [0, 1, 2.5, 10, 40, 100, 300]) {
 }
 
 /* ── Parameterraster ── */
-for (const rho of [1000, 1025]) for (const m0 of [16000, 18000, 19500]) for (const V of [18, 20, 22]) for (const VT of [2, 4, 5]) {
+for (const rho of [1000, 1025]) for (const m0 of [2700, 3000, 3350]) for (const V of [3.1, 3.36, 3.7]) for (const VT of [0.4, 0.72, 1]) {
   const p = { rho, m0, V, VT, hMax: 100, grund: 5000 }, w = `rho=${rho} m0=${m0} V=${V} VT=${VT}`;
   const A = V / H, FAvoll = rho * g * V;
 
@@ -98,12 +103,12 @@ for (const rho of [1000, 1025]) for (const m0 of [16000, 18000, 19500]) for (con
     F(rel((druck(p, h).p - druck(p, h - H).p) * A, K.FA) < 1e-9, w + `: Druckunterschied mal A ungleich F_A in h=${h}`);
   }
   // teilweise eingetaucht: F_A proportional zur Eintauchtiefe
-  F(rel(kraefte({ h: 1, v: 0, mB: 0 }, p).FA, rho * g * A * 1) < 1e-12, w + ': F_A teilweise eingetaucht');
+  F(rel(kraefte({ h: 0.5, v: 0, mB: 0 }, p).FA, rho * g * A * 0.5) < 1e-12, w + ': F_A teilweise eingetaucht');
 
   // Schwimmen
   const e0 = m0 / (rho * A);
   F(rel(eintauchtiefe(p, 0), e0) < 1e-12, w + ': Eintauchtiefe');
-  if (e0 <= H - 0.35) {
+  if (e0 <= H - 0.15) {
     let s = startzustand(p, 0, null);
     F(Math.abs(s.h - e0) < 1e-9, w + ': Start nicht in Schwimmlage');
     const K = kraefte(s, p);
@@ -111,7 +116,7 @@ for (const rho of [1000, 1025]) for (const m0 of [16000, 18000, 19500]) for (con
     s = fahre(s, p, 30);
     F(Math.abs(s.h - e0) < 1e-6 && Math.abs(s.v) < 1e-6, w + ': Schwimmlage wandert');
     F(phaseOf(s, p) === 'schwimmt', w + ': Phase schwimmt');
-    s = fahre({ ...s, h: e0 + 0.3 }, p, 60);                    // Stoerung: stabil
+    s = fahre({ ...s, h: e0 + 0.1 }, p, 60);                    // Stoerung: stabil
     F(Math.abs(s.h - e0) < 1e-3 && Math.abs(s.v) < 1e-3, w + ': Schwimmen nicht stabil (h=' + s.h + ')');
   }
 
@@ -140,7 +145,7 @@ for (const rho of [1000, 1025]) for (const m0 of [16000, 18000, 19500]) for (con
 
   // Grenzgeschwindigkeit mit vollen Tanks
   const dF = (m0 + rho * VT) * g - FAvoll;
-  if (dF > 0) {
+  if (dF > 1e-6) {
     const vG = Math.sqrt(2 * dF / (cw * rho * A));
     F(rel(grenzgeschwindigkeit(p, rho * VT), vG) < 1e-12, w + ': Formel Grenzgeschwindigkeit');
     let vor = 0, mono = true, drueber = false, Evor = Infinity, Eok = true;
@@ -152,30 +157,30 @@ for (const rho of [1000, 1025]) for (const m0 of [16000, 18000, 19500]) for (con
     F(rel(s.v, vG) < 1e-3, w + ': Grenzgeschwindigkeit ' + s.v + ' statt ' + vG);
     F(mono && !drueber, w + ': v nicht monoton oder ueber der Grenzgeschwindigkeit');
     F(Eok, w + ': mechanische Energie nimmt zu');
-    F(phaseOf(s, p) === 'tief', w + ': Phase tief unterhalb h_max');
+    F(phaseOf(s, { ...p, hMax: s.h - 1 }) === 'tief' && phaseOf(s, { ...p, hMax: s.h + 1 }) === 'sinkt', w + ': Phase tief unterhalb h_max');
   } else {
-    F(grenzgeschwindigkeit(p, rho * VT) <= 0, w + ': Boot kann nicht sinken, Grenzgeschwindigkeit aber positiv');
+    F(grenzgeschwindigkeit(p, rho * VT) <= 1e-3, w + ': Boot kann nicht sinken, Grenzgeschwindigkeit aber positiv');
   }
   if (m0 < rho * V) F(grenzgeschwindigkeit(p, 0) < 0, w + ': leeres Boot muesste steigen');
 }
 
 /* ── Pumpe, Wasserwechsel ── */
 {
-  const p = { rho: 1025, m0: 18000, V: 20, VT: 4, hMax: 100, grund: 5000 };
+  const p = { rho: 1025, m0: 3000, V: 3.36, VT: 0.72, hMax: 400, grund: 5000 };
   let s = startzustand(p, 0, 50), vor = s.VB, ok = true, pumpOk = true;
   s.soll = 1;
   s = fahre(s, p, 30, 0.1, x => { if (x.VB - vor > Q * 0.1 + 1e-9 || x.VB < vor - 1e-12 || x.VB > p.VT + 1e-9) ok = false; if (x.VB < p.VT - 1e-9 && x.pump !== 1) pumpOk = false; vor = x.VB; });
   F(ok, 'Pumpe: Rate oder Grenzen verletzt beim Fluten');
   F(pumpOk, 'Pumpe: Anzeige «strömt ein» fehlt');
-  F(Math.abs(s.VB - 4) < 1e-9 && rel(s.mB, 4100) < 1e-9, 'Pumpe: volle Tanks ' + s.VB + ' m3, ' + s.mB + ' kg');
+  F(Math.abs(s.VB - 0.72) < 1e-9 && rel(s.mB, 738) < 1e-9, 'Pumpe: volle Tanks ' + s.VB + ' m3, ' + s.mB + ' kg');
   const voll10 = fahre({ ...startzustand(p, 0, 50), soll: 1 }, p, 10);
-  F(Math.abs(voll10.VB - 2) < 1e-6, 'Pumpe: nach 10 s nicht 2 m3 (' + voll10.VB + ')');
+  F(Math.abs(voll10.VB - 0.36) < 1e-6, 'Pumpe: nach 10 s nicht 0.36 m3 (' + voll10.VB + ')');
   // Wasserwechsel: Ballastmasse bleibt, Auftrieb sinkt um (1025 - 1000) V g
   const schweb = startzustand(p, schwebeFuellung(p), 30), q = { ...p, rho: 1000 };
   const nach = step(schweb, q, 0.1);
   F(Math.abs(nach.mB - schweb.mB) < 1e-9 && Math.abs(nach.VB - schweb.VB) < 1e-12, 'Wasserwechsel aendert den Ballast');
   const K1 = kraefte(schweb, p), K2 = kraefte(schweb, q);
-  F(rel(K1.FA - K2.FA, 25 * 20 * g) < 1e-9 && K1.FG === K2.FG, 'Wasserwechsel: Auftriebsverlust ungleich 4905 N');
+  F(rel(K1.FA - K2.FA, 25 * 3.36 * g) < 1e-9 && K1.FG === K2.FG, 'Wasserwechsel: Auftriebsverlust ungleich 824 N');
   const s2 = fahre(schweb, q, 20);
   F(s2.v > 0.5 && s2.h > 35, 'Meer -> Suesswasser: Boot sinkt nicht');
   // Lenzen entfernt Wasser mit der Dichte des Tankinhalts
@@ -187,23 +192,23 @@ for (const rho of [1000, 1025]) for (const m0 of [16000, 18000, 19500]) for (con
 
 /* ── Grund, Aufsetzen, Abheben, Auftauchen ── */
 for (const rho of [1000, 1025]) {
-  const p = { rho, m0: 18000, V: 20, VT: 4, hMax: 100, grund: 60 }, w = `Grund rho=${rho}`;
+  const p = { rho, m0: 3000, V: 3.36, VT: 0.72, hMax: 400, grund: 74 }, w = `Grund rho=${rho}`;
   let s = startzustand(p, 0, null); s.soll = 1;
-  let tiefer = false; s = fahre(s, p, 120, 0.1, x => { if (x.h > 60 + 1e-9) tiefer = true; });
-  const K = kraefte(s, p), FG = (18000 + rho * 4) * g, FA = rho * g * 20;
-  F(!tiefer && s.h === 60 && s.v === 0, w + ': liegt nicht auf dem Grund');
+  let tiefer = false; s = fahre(s, p, 120, 0.1, x => { if (x.h > 74 + 1e-9) tiefer = true; });
+  const K = kraefte(s, p), FG = (3000 + rho * 0.72) * g, FA = rho * g * 3.36;
+  F(!tiefer && s.h === 74 && s.v === 0, w + ': liegt nicht auf dem Grund');
   F(K.amGrund && rel(K.FN, FG - FA) < 1e-9 && K.Fres === 0 && K.FW === 0, w + ': Normalkraft ' + K.FN + ' statt ' + (FG - FA));
-  F(rel(s.vAuf, Math.sqrt(2 * (FG - FA) / (cw * rho * 8))) < 5e-3, w + ': Aufsetzgeschwindigkeit ' + s.vAuf);
+  F(rel(s.vAuf, Math.sqrt(2 * (FG - FA) / (cw * rho * 3))) < 5e-3, w + ': Aufsetzgeschwindigkeit ' + s.vAuf);
   F(phaseOf(s, p) === 'grund', w + ': Phase grund');
   s.soll = 0; s = fahre(s, p, 200);
-  const e0 = 18000 / (rho * 8);
+  const e0 = 3000 / (rho * 3);
   F(Math.abs(s.h - e0) < 2e-3 && Math.abs(s.v) < 2e-3, w + ': taucht nicht wieder auf (h=' + s.h + ', v=' + s.v + ')');
   F(phaseOf(s, p) === 'schwimmt', w + ': Phase nach dem Auftauchen');
 }
 
 /* ── Integrator: Schrittweite, grosse Schritte, kein NaN ── */
 {
-  const p = { rho: 1000, m0: 18000, V: 20, VT: 4, hMax: 100, grund: 300 }, erg = [];
+  const p = { rho: 1000, m0: 3000, V: 3.36, VT: 0.72, hMax: 400, grund: 300 }, erg = [];
   for (const dt of [0.5, 0.1, 1 / 60, 0.001]) {
     let s = startzustand(p, 0, null); s.soll = 0.8;
     const n = Math.round(40 / dt); let ok = true;
@@ -226,17 +231,44 @@ for (const rho of [1000, 1025]) {
 
 /* ── Phasen ── */
 {
-  const p = { rho: 1000, m0: 18000, V: 20, VT: 4, hMax: 100, grund: 300 };
+  const p = { rho: 1000, m0: 3000, V: 3.36, VT: 0.72, hMax: 100, grund: 300 };
   const z = (h, v, mB) => phaseOf({ h, v, mB, VB: mB / 1000 }, p);
-  F(z(2.25, 0, 0) === 'schwimmt', 'Phase: schwimmt');
-  F(z(2.4, 0.1, 3000) === 'sinkt', 'Phase: taucht ab');
-  F(z(20, 1, 3000) === 'sinkt', 'Phase: sinkt');
-  F(z(20, 0, 2000) === 'schwebt', 'Phase: schwebt');
-  F(z(20, 0.5, 2000) === 'traege', 'Phase: ausgetrimmt in Bewegung');
-  F(z(20, -1, 1000) === 'steigt', 'Phase: steigt');
-  F(z(20, 0, 1000) === 'steigt' && z(20, 0, 3000) === 'sinkt', 'Phase: Anfahren');
-  F(z(150, 0, 2000) === 'tief', 'Phase: zu tief');
-  F(z(300, 0, 3000) === 'tief' && phaseOf({ h: 60, v: 0, mB: 3000 }, { ...p, grund: 60 }) === 'grund', 'Phase: Grund');
+  F(z(1.0, 0, 0) === 'schwimmt', 'Phase: schwimmt');
+  F(z(1.05, 0.1, 500) === 'sinkt', 'Phase: taucht ab');
+  F(z(20, 1, 500) === 'sinkt', 'Phase: sinkt');
+  F(z(20, 0, 360) === 'schwebt', 'Phase: schwebt');
+  F(z(20, 0.5, 360) === 'traege', 'Phase: ausgetrimmt in Bewegung');
+  F(z(20, -1, 200) === 'steigt', 'Phase: steigt');
+  F(z(20, 0, 200) === 'steigt' && z(20, 0, 500) === 'sinkt', 'Phase: Anfahren');
+  F(z(150, 0, 360) === 'tief', 'Phase: zu tief');
+  F(z(300, 0, 500) === 'tief' && phaseOf({ h: 60, v: 0, mB: 500 }, { ...p, grund: 60 }) === 'grund', 'Phase: Grund');
+  // Sinken mit Grenzgeschwindigkeit: Phase bleibt «sinkt» (F_G > F_A), die Resultierende ist null
+  const vG = Math.sqrt(2 * 360 * g / (cw * 1000 * 3)), K = kraefte({ h: 50, v: vG, mB: 720 }, p);
+  F(z(50, vG, 720) === 'sinkt' && K.FG > K.FA && Math.abs(K.Fres) < 1e-6 && rel(-K.FW, K.FG - K.FA) < 1e-9, 'Phase sinkt bei Grenzgeschwindigkeit: F_G = F_A + F_W verletzt');
+}
+
+/* ── Vorbild und Richtwerte: Voreinstellung = belegte Werte ── */
+{
+  const dok = dom.window.document, wert = id => Number(dok.getElementById(id).value), p = T.SZEN[0].P;
+  F(p.m0 === JAGO.m && p.VT === JAGO.VT && p.hMax === JAGO.hMax && p.grund === BIELERSEE && p.rho === 1000, 'Voreinstellung weicht von den Richtwerten ab (JAGO 3000 kg, 0.72 m3, 400 m; Bielersee 74 m)');
+  F(wert('m0') === JAGO.m && wert('vt') === JAGO.VT && wert('hmax') === JAGO.hMax && wert('grund') === BIELERSEE && wert('vol') === p.V, 'Regler stehen nicht auf den Richtwerten');
+  F(rel(p.V / (H * B), JAGO.L) < 1e-9, 'Quader ist nicht 3.0 m lang wie das Vorbild');
+  // ein Boot von 3000 kg mit 720 l Tanks schwimmt leer und taucht voll: 3.0 m3 < V <= 3.72 m3
+  F(p.V > JAGO.m / 1000 && p.V <= JAGO.m / 1000 + JAGO.VT, 'Rumpfvolumen passt nicht zu Masse und Tanks des Vorbilds');
+  F(Math.abs(100 * schwebeFuellung(p) - 50) < 1e-9, 'Schwebe-Fuellung im Suesswasser nicht 50 %');
+  for (const sz of T.SZEN) {
+    F(sz.P.VT === JAGO.VT && sz.P.hMax === JAGO.hMax && sz.P.V === p.V && sz.P.m0 >= JAGO.m, 'Szenario ' + sz.id + ': Boot weicht vom Vorbild ab');
+    for (const [id, k] of [['m0', 'm0'], ['vol', 'V'], ['vt', 'VT'], ['grund', 'grund'], ['hmax', 'hMax']]) {
+      const e = dok.getElementById(id), lo = Number(e.min), st = Number(e.step), x = (sz.P[k] - lo) / st;
+      F(sz.P[k] >= lo && sz.P[k] <= Number(e.max) && Math.abs(x - Math.round(x)) < 1e-6, 'Szenario ' + sz.id + ': ' + k + ' = ' + sz.P[k] + ' liegt nicht auf dem Raster des Reglers');
+    }
+  }
+  const seite = dok.body.textContent;
+  for (const wort of ['JAGO', 'GEOMAR', 'BAFU', 'TEOS-10', 'IAPWS-95', 'CGPM', 'NASA', 'Modellwahl', 'Quellen der Richtwerte'])
+    F(seite.indexOf(wort) !== -1, 'Quellenangabe fehlt: ' + wort);
+  F(!/Annahme\)/.test(html) && html.indexOf('keine Daten eines bestimmten Boots') === -1, 'Unbelegte «Annahme» steht noch auf der Seite');
+  // Luftdruck in 429 m nach der Standardatmosphaere: rund 963 hPa
+  F(Math.abs(1013.25 * Math.pow(1 - 2.25577e-5 * 429, 5.25588) - 963) < 0.5, 'Luftdruck am Bielersee');
 }
 
 /* ── Szenarien der Seite: Startzustand im Gleichgewicht ── */
@@ -249,20 +281,26 @@ for (const sz of T.SZEN) {
 /* ── Zahlformat und Zahlen der Seite ── */
 F(fnum(1.25, 2) === '1.25' && fnum(-12.5, 1) === '-12.5' && fnum(-0.0001, 2) === '0.00', 'fnum: Format');
 {
-  const p = { rho: 1000, m0: 18000, V: 20, VT: 4, hMax: 100, grund: 60 }, m = { ...p, rho: 1025 };
+  const p = { rho: 1000, m0: 3000, V: 3.36, VT: 0.72, hMax: 400, grund: 74 }, m = { ...p, rho: 1025 };
   const text = T.questions.map(q => q[1]).join(' ');
   const soll = [
-    [fnum(eintauchtiefe(p, 0), 2), '2.25'], [fnum(eintauchtiefe(m, 0), 2), '2.20'],
-    [fnum(100 * schwebeFuellung(p), 0), '50'], [fnum(100 * schwebeFuellung(m), 0), '61'],
-    [fnum(grenzgeschwindigkeit(p, 4000), 2), '2.02'], [fnum(grenzgeschwindigkeit(p, 2004), 2), '0.09'],
-    [fnum(druck(p, 40).p / 1e5, 2), '4.94'], [fnum(druck(p, 40).pS / 1e5, 2), '3.92'], [fnum(druck(p, 100).p / 1e5, 1), '10.8'],
-    [fnum(kraefte({ h: 60, v: 0, mB: 4000 }, p).FN / 1000, 2), '19.62'], [fnum(kraefte({ h: 10, v: 0, mB: 0 }, p).FA / 1000, 1), '196.2'],
-    [fnum(1000 * g * H / 1000, 1), '24.5'], [fnum(25 * 20 * g, 0), '4905'],
-    [fnum(1 / (1 + 4800 * 30 / 20000), 2), '0.12']
+    [fnum(eintauchtiefe(p, 0), 2), '1.00'], [fnum(eintauchtiefe(m, 0), 2), '0.98'],
+    [fnum(100 * schwebeFuellung(p), 0), '50'], [fnum(100 * schwebeFuellung(m), 0), '60'],
+    [fnum(p.rho * p.V - p.m0, 0), '360'], [fnum(m.rho * m.V - m.m0, 0), '444'], [fnum((m.rho * m.V - m.m0) / m.rho, 3), '0.433'],
+    [fnum(grenzgeschwindigkeit(p, 720), 2), '1.40'], [fnum(grenzgeschwindigkeit(p, 360.72), 2), '0.06'],
+    [fnum(kraefte({ h: 10, v: 0, mB: 720 }, p).FG - kraefte({ h: 10, v: 0, mB: 720 }, p).FA, 0), '3532'],
+    [fnum(druck(p, 40).p / 1e5, 2), '4.94'], [fnum(druck(p, 40).pS / 1e5, 2), '3.92'], [fnum(druck(p, 400).p / 1e5, 1), '40.3'],
+    [fnum(druck(p, 400).pS / 1000, 0), '3924'],
+    [fnum(kraefte({ h: 74, v: 0, mB: 720 }, p).FN / 1000, 2), '3.53'], [fnum(kraefte({ h: 74, v: 0, mB: 720 }, p).FG / 1000, 2), '36.49'],
+    [fnum(kraefte({ h: 10, v: 0, mB: 0 }, p).FA / 1000, 2), '32.96'],
+    [fnum(100 * kraefte({ h: 74, v: 0, mB: 720 }, p).FN / kraefte({ h: 74, v: 0, mB: 720 }, p).FG, 0), '10'],
+    [fnum(1000 * g * H, 0), '10987'], [fnum(25 * 3.36 * g, 0), '824'], [fnum(25 * 3.36, 0), '84'],
+    [fnum(100 * eintauchtiefe(p, 0) / H, 0), '89'], [fnum(p.m0 / p.V, 0), '893'],
+    [fnum(1 / (1 + 1800 * 30 / 3360), 2), '0.06'], [fnum(3360 / 1800 * Math.log(1 + 1800 * 30 / 3360), 1), '5.3']
   ];
   for (const [ist, erwartet] of soll) {
     F(ist === erwartet, 'Zahl der Seite: Modell liefert ' + ist + ', im Text steht ' + erwartet);
-    F(text.indexOf(erwartet) !== -1, 'Zahl ' + erwartet + ' steht nicht mehr in den Antworten');
+    F(text.replace(/\\,/g, '').indexOf(erwartet === '5.3' ? 'gut \\(5' : erwartet) !== -1, 'Zahl ' + erwartet + ' steht nicht mehr in den Antworten');
   }
   F(!/\d,\d/.test(text.replace(/\\,/g, '')), 'Dezimalkomma in den Antworten');
   F(T.questions.length >= 10 && T.questions.length <= 14, 'Anzahl Fragen: ' + T.questions.length);

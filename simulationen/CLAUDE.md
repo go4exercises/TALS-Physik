@@ -52,43 +52,71 @@ Ordner gearbeitet wird. Die Regeln der Wurzel-`CLAUDE.md` gelten weiter; bei Wid
 Sieben Simulationen, je eine für die Teilgebiete, die noch keine hatten. Form wie Schiefe Ebene und Bungee-Sprung
 (Phasenkarte, Szene, gekoppelte Diagramme, Regler, 14 Verständnisfragen, «Worauf achten?»/«Erkenntnis» im Kopf),
 dazu Szenarien und eine Vorhersage vor dem Start. Modell je in reinen Funktionen, Selbsttest von aussen
-`scripts/verify_sim_<name>.js` im Pre-Flight. Alle Geräte- und Richtwerte sind Annahmen und auf der Seite so
-bezeichnet. Kein `localStorage`, kein Leitprogramm verweist darauf.
+`scripts/verify_sim_<name>.js` im Pre-Flight. Kein `localStorage`, kein Leitprogramm verweist darauf.
+
+**Richtwerte sind belegt** (check-quali vom 24.12.2026, Entscheid des Auftraggebers: Richtwerte müssen verlässlich
+sein): Jede Seite trägt unter den Kennwerten einen aufklappbaren Block «Quellen der Richtwerte» mit Herausgeber,
+Titel und Jahr; verlinkt sind nur Adressen, die geöffnet wurden und stabil sind. «Richtwert» heisst nur, was dort
+belegt ist; freie Festlegungen (Reglerbereiche, Schwerpunktlagen, Pumpleistung, Würfelmasse …) heissen
+**«Modellwahl»**. Wer einen Wert ändert, führt Quellenblock, abhängige Zahlen in den Antworten und den Selbsttest
+nach (die Selbsttests prüfen die belegten Werte mit).
 
 - `anhalteweg.html` (4.1 `#theorie`) — Reaktionszeit gleichförmig, danach konstante Bremsbeschleunigung bis Stillstand
   oder Aufprall im Abstand \(d\) (\(v=\sqrt{v_0^2+2a\,\Delta s}\), Fallhöhen-Vergleich); Vergleichsfahrzeug B
-  unterscheidet sich in genau einer Grösse. Fahrbahn-Richtwerte −8.0 / −5.0 / −2.5 m/s² wie in der Präsentation
-  Kinematik, Eis −1.0 neu. Szenario «Ball im Quartier» ist das Lehrmittelbeispiel (K07); die Seite rechnet
-  ungerundet (Bremsweg 12.06 m statt 12.0 m). Kurven entstehen erst beim Abspielen (Chip «Ganze Kurven vorab
-  zeigen»), Kennwerte in einem `<details>` — damit die Vorhersage nicht verraten wird.
+  unterscheidet sich in genau einer Grösse. Fahrbahnwerte −9.8 / −7.4 m/s² (BFU-Faktenblatt Anhaltewege 2022,
+  Reibungszahl 1.00 / 0.75), −3.3 (TCS-Winterreifentest 2026), −1.0 (Eis, Reibungszahl rund 0.1; schwächste Quelle);
+  Reaktionszeit 1.0 s (ADAC 0.8 bis 1.2 s; BFU rechnet mit 2 s). **Weicht bewusst ab** von Lehrmittel K07 und
+  `praesentationen/kinematik.html` (−8.0 / −5.0 / −2.5: vorsichtigere Rechenwerte) — der Quellenblock sagt es,
+  die Präsentation bleibt unverändert. Szenario «Ball im Quartier»: Bremsweg 9.84 m, Anhalteweg 23.73 m. Kurven
+  entstehen erst beim Abspielen, Kennwerte in einem `<details>`, die Wegachse im \(v(s)\)-Diagramm (`sAchse()`)
+  reicht bis zum Ende nur knapp hinter das Hindernis — alles, damit die Vorhersage nicht verraten wird.
 - `turmdrehkran.html` (4.4 `#auflager`) — starrer ebener Körper auf zwei Punktauflagern A/B, nur lotrechte Kräfte;
   Katzfahrt von 5 m bis zur Spitze oder bis zur Kippgrenze (\(F_A=0\)); Zustände `rueck`, `sicher`, `warn`, `kipp`;
-  Drehpunkt A/B umschaltbar; Traglastkurve als reine Kipp-Hyperbel. Einheiten t, kN, kNm; linksdrehend positiv
-  wie auf 4.4. **Bekannt:** \(F_A\) blau, \(F_B\) grün (auf 4.4 beide grün); Pfeile massstäblich, darum sind
-  einige sehr kurz; Szenario «Zu viel Gegengewicht» startet ohne Gleichgewicht.
+  Drehpunkt A/B umschaltbar. Krandaten nach Datenblatt **Potain MDT 98** (Manitowoc, EN 14439 C25-D25, 2009;
+  Konstanten `AUSLEGER`, `GEGENBALLAST`, `SPITZENLAST`, `HERSTELLER`): Ausleger 25 bis 55 m in 5-m-Schritten,
+  Gegengewicht 14.1 t, Stützweite 4.5 m, Katze mit Haken 0.55 t, Katzfahrt 79 m/min; Modellwahl sind
+  Schwerpunktlagen, Turmmasse 16 t, `xMin` 5 m. Sicherheitsfaktor als **Lastfaktor** nach ISO 4304 Fall I
+  (\(S=m_\text{Kipp}/m_L\), Kran muss mit 1.5-facher Last stehen). Die Traglastkurve ist eine reine Kippgrenze
+  (rund 3-mal über der Herstellerkurve, die gepunktet mitläuft, solange der Aufbau dem Datenblatt entspricht,
+  `wieDatenblatt`) — die Seite sagt das an vier Stellen. Szenarien «Baukran 2.15 t», «Höchstlast 6 t», «Ohne
+  Gegengewicht», «Zu viel Gegengewicht» (20 t, startet ohne Gleichgewicht). **Bekannt:** \(F_A\) blau, \(F_B\)
+  grün (auf 4.4 beide grün; Glossar begründet es); Pfeile massstäblich, darum einige sehr kurz.
 - `tauchfahrt.html` (4.5 `#schwimmen`) — U-Boot live gesteuert (`step(state, p, dt)`), Aufzeichnung der letzten
-  120 s, Zurückspulen mit Neuansatz. Rumpf als Quader gerechnet, Tiefe \(h\) = Rumpfunterseite; Ballast als Masse.
-  Weiterführend: \(F_W=\tfrac12 c_w\rho A v^2\), an der Oberfläche lineare Wellendämpfung. **Bekannt:** \(F_A\)
-  petrol, \(F_G\) Bernstein (Animation 5 in 4.5: rot/grün); \(F_\text{res}\), \(F_W\), \(F_N\) 10-fach vergrössert;
-  Druckpfeile: gemeinsamer Anteil gestaucht, nur der Zuwachs massstäblich (steht auf der Seite).
+  120 s, Zurückspulen mit Neuansatz, Tempo bis 8×. Boot nach dem Forschungstauchboot **JAGO** (GEOMAR: 3000 kg,
+  720 l Tauchtanks, 400 m), Voreinstellung Bielersee 74 m (BAFU 2016), Meerwasser 1025 kg/m³ wie 4.5. Modellwahl:
+  Quader 3.0 × 1.0 × 1.12 m (\(V\) = 3.36 m³), Pumpe 36 l/s, Wellendämpfung 7500 kg/s, \(c_w\) = 1.2 (Vergleich:
+  quer angeströmte Platte 1.28, NASA). Tiefe \(h\) = Rumpfunterseite; Ballast als Masse. Weiterführend:
+  \(F_W=\tfrac12 c_w\rho A v^2\). **Bekannt:** \(F_A\) petrol, \(F_G\) Bernstein (Animation 5 in 4.5: rot/grün;
+  die Legende sagt es); \(F_\text{res}\), \(F_W\), \(F_N\) 10-fach vergrössert; Druckpfeile: gemeinsamer Anteil
+  gestaucht, nur der Zuwachs massstäblich (10 kPa ≙ 10 px).
 - `temperaturausgleich.html` (5.1 `#teilchen`, 5.2 `#definition`) — echte 2D-Teilchensimulation (harte Scheiben,
-  Raster-Stosssuche, eigener Zufallsgenerator mit Seed; nm, ps, u). Trennwand = 20 Wandteilchen an Federn:
-  isolierend starr, wärmeleitend schwingend, entfernt. **Der Wandstoss wird auf den Berührzeitpunkt
-  zurückgerechnet — ohne das pumpt die Wand Energie zum leichteren Gas (nachgemessen, nicht vereinfachen).**
-  In 2D \(\bar E_\text{kin}=k_BT\) (auf der Seite «proportional»). Schwankungen sind gross (±45 K bei je 200
-  Teilchen) und Thema von Frage 9; «Gleichgewicht» rastet ein, sobald der geglättete Unterschied unter der halben
-  natürlichen Schwankung liegt.
+  Raster-Stosssuche, eigener Zufallsgenerator mit Seed; nm, ps, u). Konstanten nach BIPM/CODATA 2022 und
+  IUPAC/CIAAW 2024; Scheibenradien (He 0.13, Ne 0.14, Ar 0.17 nm) sind Modellwahl. Trennwand = 20 Wandteilchen an
+  Federn (schwingen nur quer, speichern je \(k_BT\)): isolierend starr, wärmeleitend schwingend, entfernt.
+  **Der Wandstoss wird auf den Berührzeitpunkt zurückgerechnet — ohne das pumpt die Wand Energie zum leichteren
+  Gas (nachgemessen, nicht vereinfachen).** In 2D \(\bar E_\text{kin}=k_BT\) (auf der Seite «proportional»).
+  Schwankungen sind gross (±45 K bei je 200 Teilchen; Frage 9 rechnet die \(1/\sqrt N\)-Regel vor), der Wärmepfeil
+  zeigt deshalb zeitweise zurück (Fragen 4 und 8); «Wärmestrom von 1 nach 2» zählt positiv von Kammer 1 nach 2.
 - `eis-im-getraenk.html` (5.2 `#heizkurve`) — `endzustand(p)` mit Fallunterscheidung (alles schmilzt / Resteis /
   Wasser friert an [weiterführend] / Metall) und `model(p)` (Enthalpien, Wärmestrom ∝ Würfeloberfläche ·
-  Temperaturunterschied). Stoffwerte wie 5.2 (4182, 2100, 334 kJ/kg, Eisen 450). Schmelzwasser bleibt bis zum Ende
-  des Schmelzens beim Eis (ergibt die prüfungsübliche Knick-Darstellung, Endzustand unabhängig davon).
-  **Bekannt:** Phase 1 dauert nur rund 1 % der Zeitachse; bei viel Eis liegt der Stapel am Boden auf.
-- `wetterballon.html` (5.3 `#gasgesetz`) — `atmosphaere(h, b)` (Standardatmosphäre schichtweise, setzt an den
-  Bodenwerten an; \(g_0=9.80665\), \(R=287.053\) wie in der Norm) und `model(p)`: Gasdruck = Luftdruck,
-  Gastemperatur = Lufttemperatur, konstante Steiggeschwindigkeit, Platzen bei \(V=\pi/6\cdot d^3\). \(p\)-\(V\)-Diagramm
-  mit drei Ansichten (Standard «Ausschnitt»). **Bekannt:** geopotentielle Höhe; Tropopause fest auf 11 km.
+  Temperaturunterschied). Stoffwerte wie 5.2 (4182, 2100, 334 kJ/kg; belegt an NIST und Tabellenwerk), Metall =
+  **Edelstahl** 500 J/(kg·K), 7900 kg/m³ (Datenblatt 1.4301, Formelsammlung A.4 «Chromnickelstahl»), −18 °C nach
+  Hygieneverordnung EDI. Modellwahl: Wärmeübergang 500 W/(m²·K) (im Bereich freier Konvektion nach Incropera),
+  Umgebung 0.3 W/K, Würfel 15 g. Schmelzwasser bleibt bis zum Ende des Schmelzens beim Eis (Rechenmodell, steht in
+  der Phasenkarte). Zeitraster am Anfang fein (`MODELL.NA`), Phase 1 beim Abspielen gedehnt (`sim.t1`); `lage()`
+  rechnet schwimmend oder aufliegend — aufliegend steigt der Spiegel beim Schmelzen (Frage 9).
+- `wetterballon.html` (5.3 `#gasgesetz`) — `atmosphaere(h, b)` und `model(p)`: Stratosphäre nach U.S. Standard
+  Atmosphere 1976 (\(g_0=9.80665\), \(R=287.053\)), Troposphäre gleichmässig von der Bodentemperatur auf 216.65 K
+  in 11 km (`tropoGradient(b)`; mit Normwerten genau −6.5 K/km). Gasdruck = Luftdruck, Gastemperatur =
+  Lufttemperatur, konstante Steiggeschwindigkeit, Platzen bei \(V=\pi/6\cdot d^3\). Voreinstellung = Totex 800 g
+  (Platzdurchmesser 7.0 m, 2 m³, 5 m/s; Kaymont, NWS), Payerne 491 m (MeteoSchweiz: zweimal täglich). Modellwahl:
+  Landung mit 5 m/s. \(p\)-\(V\)-Diagramm mit drei Ansichten (Standard «Ausschnitt»). **Bekannt:** Höhe ist die
+  geopotentielle (auf der Seite benannt: Everest +12 m, 30 km +0.14 km); Tropopause fest auf 11 km.
 - `wellenwanne.html` (6.1 `#wellengleichung`, 6.1a `#superposition`) — Blick von oben, Canvas 300 × 200 hochskaliert,
   SVG-Griffe (Sonde, Massband, Schnittlinie). Vier Reiter: eine Quelle, gerade Front, zwei Quellen, Spalt
   (weiterführend, Huygens mit Fresnel-Gewicht). Feld analytisch, vor der Front exakt null, \(A\sim1/\sqrt r\).
-  \(c\) = 15/20/30 cm/s als Richtwerte, ohne Dispersion, Ränder schlucken. Bild hinter dem Spalt aufgehellt
-  (steht unter dem Bild). Der Test gibt jsdom eine eigene `VirtualConsole` (kein Canvas in jsdom).
+  \(c\) = 18/22/25 cm/s bei etwa 3/5/7 mm, nachgerechnet mit der vollen Dispersionsbeziehung (Schwere und
+  Oberflächenspannung, \(\sigma\) nach IAPWS; bei 5 mm fast dispersionsfrei), im Modell je Tiefe fest — die Seite
+  nennt die Abweichung einer echten Wanne. Wanne 60 × 40 cm und 2 bis 10 Hz sind Modellwahl. Urteil an der Sonde ab
+  0.05 λ; Stoppuhr mit Viertelperioden-Fenster; Erregerkurve in \(y(t)\) zuschaltbar. Bild hinter dem Spalt
+  aufgehellt (steht unter dem Bild). Der Test gibt jsdom eine eigene `VirtualConsole` (kein Canvas in jsdom).

@@ -17,8 +17,13 @@
        s nie abnehmend und nie hinter dem Hindernis, a nur 0 oder -|a|,
        Stetigkeit von s und v an der Phasengrenze
      - zeitlose Gleichung: vVonS(s(t)) = v(t); tVonS kehrt s(t) um
-     - Lehrmittelbeispiel (50 km/h, 1.0 s, 8.0 m/s^2: 25.9 m; bei 20 m
-       Aufprall mit 35 km/h) und alle vier Szenarien der Seite
+     - Beispiel der Seite (50 km/h, 1.0 s, 9.8 m/s^2: 23.73 m; bei 20 m
+       Aufprall mit 31 km/h) und alle vier Szenarien der Seite
+     - Richtwerte gegen ihre Quellen: Tabelle der BFU («Bremsweg-
+       berechnungen», 2 s, Reibungszahl 1.00 / 0.75), Schneebremsweg des
+       TCS-Winterreifentests 2026, Reibungszahl 0.1 auf Eis; Regler-
+       bereiche, Quellenblock, Szenarien nur mit Fahrbahn-Richtwerten
+     - v(s)-Diagramm: die Wegachse verraet den Ausgang nicht vor dem Ende
      - Vergleichsfahrzeug unterscheidet sich in genau einer Groesse
      - Zahlformat mit Dezimalpunkt, kein NaN, kein «-0.00»
      - Seite nach dem Start: keine NaN/undefined/Dezimalkomma im DOM,
@@ -57,7 +62,7 @@ try {
   // Seitenskript laeuft im strikten Modus; seine Funktionen fuer den Test herausreichen
   dom.window.eval(skripte[0].textContent +
     '\n;window.__awModell = { model, zustand, bahn, vVonS, tVonS, vergleich, simulate, fnum, P, SZENARIEN, BAHNEN, questions,' +
-    ' lage: () => ({ tNow, playing }), setTime, rebuild };');
+    ' lage: () => ({ tNow, playing }), setTime, rebuild, sAchse, weit: () => sim.sWeit, ganz: x => { ganzOn = x; } };');
 } catch (e) {
   console.error('[FEHLER] Seitenskript laeuft nicht: ' + e.message);
   process.exit(1);
@@ -148,26 +153,73 @@ for (const aB of [1, 2.5, 5, 8, 10]) for (const d of [5, 13, 20, 30, 60, 110, 20
   F(zr.phase === 'reaktion' && rel(zr.v, v0) < 1e-12 && rel(zr.s, v0 * Math.min(tR, S.tEnd) / 2) < 1e-12, w + ': Reaktionsphase nicht gleichfoermig');
 }
 
-/* ── 2 · Lehrmittelbeispiel und Zahlen der Seite ── */
+/* ── 2 · Beispiel und Zahlen der Seite (Sollwerte unabhaengig mit python3 gerechnet) ── */
 {
-  const S = model({ v0kmh: 50, tR: 1, aB: 8, d: 30 });
-  F(Math.abs(S.sR - 13.889) < 1e-3 && Math.abs(S.sB - 12.056) < 1e-3 && Math.abs(S.sA - 25.945) < 1e-3, 'Beispiel 50 km/h: Wege');
-  F(!S.crash && Math.abs(S.rest - 4.055) < 1e-3, 'Beispiel 50 km/h: steht 4.06 m vor dem Ball');
-  const T = model({ v0kmh: 50, tR: 1, aB: 8, d: 20 });
-  F(T.crash && Math.abs(T.vHit - 9.753) < 1e-3 && Math.abs(T.vHit * 3.6 - 35.11) < 0.01, 'Beispiel 20 m: Aufprall mit 35 km/h');
-  F(Math.abs(T.hFall - 4.848) < 1e-3, 'Beispiel 20 m: Fallhoehe');
+  const S = model({ v0kmh: 50, tR: 1, aB: 9.8, d: 30 });
+  F(Math.abs(S.sR - 13.889) < 1e-3 && Math.abs(S.sB - 9.842) < 1e-3 && Math.abs(S.sA - 23.731) < 1e-3, 'Beispiel 50 km/h: Wege');
+  F(Math.abs(S.tB - 1.417) < 1e-3, 'Beispiel 50 km/h: Bremszeit 1.417 s (Frage 5)');
+  F(!S.crash && Math.abs(S.rest - 6.269) < 1e-3, 'Beispiel 50 km/h: steht 6.27 m vor dem Ball');
+  const T = model({ v0kmh: 50, tR: 1, aB: 9.8, d: 20 });
+  F(T.crash && Math.abs(T.vHit - 8.551) < 1e-3 && Math.abs(T.vHit * 3.6 - 30.78) < 0.01, 'Beispiel 20 m: Aufprall mit 31 km/h');
+  F(Math.abs(T.dsBrems - 6.111) < 1e-3 && Math.abs(T.hFall - 3.727) < 1e-3, 'Beispiel 20 m: Bremsstrecke und Fallhoehe');
+  F(Math.abs(model({ v0kmh: 100, tR: 1, aB: 9.8, d: 200 }).sB - 39.368) < 1e-3, 'Frage 3: Bremsweg bei 100 km/h');
+  // Frage 11: gleicher Bremsweg auf nass, Schnee, Eis
+  for (const [a, kmh] of [[7.4, 43.45], [3.3, 29.01], [1, 15.97]]) {
+    F(Math.abs(50 * Math.sqrt(a / 9.8) - kmh) < 0.01 && rel(model({ v0kmh: kmh, tR: 1, aB: a, d: 200 }).sB, S.sB) < 1e-3, 'Frage 11: ' + kmh + ' km/h bei ' + a + ' m/s^2');
+  }
+  // Frage 13: Fallhoehen 9.83 m und 3.54 m
+  F(Math.abs(model({ v0kmh: 50, tR: 1, aB: 9.8, d: 5 }).hFall - 9.832) < 1e-3 && Math.abs(model({ v0kmh: 30, tR: 1, aB: 9.8, d: 5 }).hFall - 3.539) < 1e-3, 'Frage 13: Fallhoehen');
   // Halber Bremsweg -> v0 / Wurzel 2
   F(rel(vVonS(S, S.sR + S.sB / 2), S.v0 / Math.SQRT2) < 1e-12, 'halber Bremsweg: v0 / Wurzel 2');
   // Faustformeln der Fahrschule: t_R = 1.08 s, |a| = 100 / (2 * 3.6^2)
   const aF = 100 / (2 * 3.6 * 3.6), Ff = model({ v0kmh: 50, tR: 1.08, aB: aF, d: 200 });
   F(Math.abs(Ff.sR - 15) < 1e-9 && Math.abs(Ff.sB - 25) < 1e-9 && Math.abs(aF - 3.858) < 1e-3, 'Faustformeln: 15 m + 25 m');
+  F(Math.abs(model({ v0kmh: 50, tR: 1.08, aB: 2 * aF, d: 200 }).sB - 12.5) < 1e-9 && Math.abs(2 * aF - 7.716) < 1e-3, 'Faustformel Gefahrenbremsung: 12.5 m, 7.72 m/s^2');
+}
+
+/* ── 2a · Richtwerte gegen ihre Quellen ── */
+{
+  // BFU, «Bremswegberechnungen» (2022), Werte zur Abbildung: Personenwagen, trocken, 2 s Reaktionszeit
+  const bfu = [[30, 16.7, 3.5, 20.2], [50, 27.8, 9.8, 37.6], [80, 44.4, 25.2, 69.6], [100, 55.6, 39.3, 94.9], [120, 66.7, 56.6, 123.3]];
+  const [trocken, nass, schnee, eis] = M.BAHNEN.map(b => b[1]);
+  for (const [kmh, sR, sB, sA] of bfu) {
+    const S = model({ v0kmh: kmh, tR: 2, aB: trocken, d: 500 });
+    F(Math.abs(S.sR - sR) < 0.06 && Math.abs(S.sB - sB) < 0.1 && Math.abs(S.sA - sA) < 0.1, 'BFU-Tabelle trocken bei ' + kmh + ' km/h');
+  }
+  // BFU, Tabelle 2: Bremsweg Personenwagen auf nasser Fahrbahn (Reibungszahl 0.75)
+  for (const [kmh, sB] of [[30, 4.7], [50, 13.1], [80, 33.6], [100, 52.4], [120, 75.5]]) {
+    F(rel(model({ v0kmh: kmh, tR: 2, aB: nass, d: 500 }).sB, sB) < 0.012, 'BFU-Tabelle nass bei ' + kmh + ' km/h');
+  }
+  F(Math.abs(trocken - 1.00 * g) < 0.05 && Math.abs(nass - 0.75 * g) < 0.05, 'trocken/nass ungleich Reibungszahl 1.00 / 0.75 mal g');
+  // TCS, «Winterreifen 2026»: Bremsweg auf Schnee aus 50 km/h 27.8 bis 30.6 m
+  const sSchnee = model({ v0kmh: 50, tR: 1, aB: schnee, d: 500 }).sB;
+  F(sSchnee >= 27.8 && sSchnee <= 30.6, 'Schnee: Bremsweg aus 50 km/h ausserhalb der TCS-Messung (' + sSchnee.toFixed(2) + ' m)');
+  // Eis: Reibungszahl rund 0.1 (SAE 960959); Bremsweg 5- bis 10-mal so lang wie trocken (Continental)
+  F(Math.abs(eis / g - 0.1) < 0.01 && trocken / eis >= 5 && trocken / eis <= 10, 'Eis: Reibungszahl 0.1');
+  // Voreinstellung, Reglerbereiche, Szenarien
+  const doc = dom.window.document, aB = doc.getElementById('aB'), tR = doc.getElementById('tR');
+  F(M.P.aB === trocken && Number(aB.value) === trocken, 'Voreinstellung ist nicht der Richtwert «trocken»');
+  F(Number(aB.min) === 1 && Number(aB.max) === 11 && Number(aB.step) === 0.1, 'Regler a: Bereich 1 bis 11, Schritt 0.1');
+  F(Number(tR.min) === 0.2 && Number(tR.max) === 3 && Number(tR.value) === 1, 'Regler tR');
+  F(Number(aB.max) >= 1.1 * g && Number(aB.min) <= eis, 'Regler a deckt die Richtwerte nicht ab');
+  const werte = M.BAHNEN.map(b => b[1]);
+  F(M.SZENARIEN.every(sz => werte.includes(sz.p.aB) && (sz.p.cmp !== 'a' || werte.includes(sz.p.cmpVal))), 'Szenario mit einer Bremsbeschleunigung, die kein Fahrbahn-Richtwert ist');
+  F(M.SZENARIEN.map(sz => sz.p.v0kmh).join() === '50,50,80,120' && M.SZENARIEN[1].p.cmpVal === 30, 'Szenarien: Hoechstgeschwindigkeiten 30/50/80/120');
+  const pillen = [...doc.querySelectorAll('#bahn button')];
+  F(pillen.length === 4 && pillen.every((b, i) => Number(b.dataset.a) === werte[i] && b.textContent.indexOf(fnum(-werte[i], 1)) >= 0), 'Fahrbahn-Knoepfe');
+  // Quellenblock
+  const q = doc.getElementById('quellen'), qt = q ? q.textContent : '';
+  F(!!q && q.querySelectorAll('p').length >= 6, 'Quellenblock fehlt oder ist unvollstaendig');
+  F(['BFU', 'TCS', 'ADAC', 'SAE', '\u22129.8', '\u22127.4', '\u22123.3', '\u22121.0', 'Modellwahl'].every(s => qt.indexOf(s) >= 0), 'Quellenblock: Wert oder Herausgeber fehlt');
+  F(!!q && [...q.querySelectorAll('a')].every(a => a.target === '_blank' && a.rel === 'noopener' && /^https:\/\//.test(a.getAttribute('href'))), 'Quellenblock: Link ohne target/rel');
+  F(!/Richtwert \(Annahme\)/.test(doc.querySelector('.wrap').textContent), '«Richtwert (Annahme)» steht noch auf der Seite');
 }
 /* Szenarien: erwartete Ausgaenge, unabhaengig gerechnet (python3) */
 const soll = [
-  { A: { crash: false, sA: 25.945 }, B: null },
-  { A: { crash: true, vHit: 13.889, inR: true }, B: { crash: false, sA: 12.674 } },
-  { A: { crash: false, sA: 53.086 }, B: { crash: true, vHit: 15.651 } },
-  { A: { crash: false, sA: 102.778 }, B: { crash: true, vHit: 18.559 } },
+  { A: { crash: false, sA: 23.731 }, B: null },
+  { A: { crash: true, vHit: 13.889, inR: true }, B: { crash: false, sA: 11.876 } },
+  { A: { crash: false, sA: 47.418 }, B: { crash: true, vHit: 13.746 } },
+  { A: { crash: false, sA: 90.023 }, B: { crash: true, vHit: 11.156 } },
 ];
 F(M.SZENARIEN.length === soll.length, 'Anzahl Szenarien');
 M.SZENARIEN.forEach((sz, i) => {
@@ -204,7 +256,7 @@ F(fnum(1.25, 2) === '1.25' && fnum(13.889, 1) === '13.9', 'fnum: Rundung');
 F(fnum(-8, 1) === '\u22128.0', 'fnum: Minuszeichen');
 F(fnum(-0.001, 2) === '0.00' && fnum(0, 1) === '0.0', 'fnum: negative Null');
 F([fnum(1234.5, 1), fnum(-12.5, 1), fnum(0.5, 2)].every(s => s.indexOf(',') < 0), 'fnum: Dezimalkomma');
-F(M.BAHNEN.map(b => b[1]).join() === '8,5,2.5,1', 'Fahrbahn-Richtwerte geaendert (8.0; 5.0; 2.5; 1.0)');
+F(M.BAHNEN.map(b => b[1]).join() === '9.8,7.4,3.3,1', 'Fahrbahn-Richtwerte geaendert (9.8; 7.4; 3.3; 1.0)');
 
 /* ── 5 · Seite nach dem Start ── */
 {
@@ -233,6 +285,19 @@ F(M.BAHNEN.map(b => b[1]).join() === '8,5,2.5,1', 'Fahrbahn-Richtwerte geaendert
     pruefe('Grenzstellung ' + JSON.stringify(p));
   }
   F(M.lage().playing === false, 'Spulen startet die Wiedergabe');
+  // v(s)-Diagramm: Wegachse vor dem Ende immer gleich weit, erst nach dem Aufprall (oder mit «Ganze Kurven») weiter
+  M.SZENARIEN.forEach(sz => {
+    Object.assign(M.P, sz.p); M.ganz(false); M.rebuild();
+    const R = simulate(sz.p), crash = R.cars.some(m => m.crash), w = 'Szenario «' + sz.name + '»: ';
+    F(Math.abs(M.sAchse() - sz.p.d * 1.06) < 1e-9, w + 'Wegachse verraet den Ausgang vor dem Start');
+    M.setTime(Math.min(...R.cars.map(m => m.tEnd)) * 0.9);
+    F(Math.abs(M.sAchse() - sz.p.d * 1.06) < 1e-9, w + 'Wegachse verraet den Ausgang vor dem Ende');
+    M.setTime(R.horizon);
+    F(Math.abs(M.sAchse() - M.weit() * 1.06) < 1e-9 && (crash ? M.sAchse() > sz.p.d * 1.06 : true), w + 'Wegachse nach dem Ende');
+    M.setTime(0); M.ganz(true);
+    F(Math.abs(M.sAchse() - M.weit() * 1.06) < 1e-9, w + 'Wegachse mit «Ganze Kurven vorab zeigen»');
+    M.ganz(false);
+  });
 }
 
 console.log('Anhalteweg: ' + faelle + ' Pruefungen in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s');

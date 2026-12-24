@@ -118,7 +118,7 @@ svg.diagram{width:100%;display:block;border:1px solid var(--border);border-radiu
 .qa{margin-top:0;padding:13px}.bottom-layout{display:grid;grid-template-columns:minmax(385px,44%) minmax(0,56%);gap:10px;margin-top:10px;align-items:start}.bottom-layout>.card{min-width:0}.qa .lead{font-size:12px;color:var(--muted);margin:0 0 10px}.qa details{border:1px solid var(--border);border-radius:7px;padding:8px 11px;margin-bottom:7px;background:#fff}.qa summary{font-weight:700;cursor:pointer;font-size:13px}.qa .answer{font-size:13px;margin-top:7px;overflow-x:auto;overflow-y:hidden}.qa .answer p{margin:4px 0 8px}.qa .weiter{font-weight:600;color:var(--akzent);font-size:11px;letter-spacing:.04em;text-transform:uppercase}
 svg.diagram text{font-family:"Source Sans 3",system-ui,sans-serif}mjx-container{margin:0!important}mjx-container svg{width:auto!important;height:auto!important;max-width:none!important;display:inline!important;overflow:visible!important;touch-action:auto!important}
 @media(max-width:1010px){.bottom-layout{grid-template-columns:1fr}.phase{height:auto;min-height:72px;grid-template-columns:1fr;grid-template-rows:auto;gap:3px}.phase .tag,.phase h2,.phase p,.phase .equation{grid-column:1;grid-row:auto}.phase .equation{justify-self:start;white-space:normal}.layout{grid-template-columns:1fr}#mainSvg{height:340px}.dia > svg.diagram{height:185px}}
-@media(max-width:600px){#mainSvg{height:270px}.wrap{padding:7px}.params,.legend{grid-template-columns:1fr}.readout{grid-template-columns:repeat(2,minmax(0,1fr))}.chart-grid{grid-template-columns:1fr}.headline{align-items:flex-start}.headline .hinweise{flex-wrap:wrap;gap:6px 14px}.time{margin-left:0}}
+@media(max-width:600px){.wrap .headline{position:relative}.wrap .headline .anim-hinweis{position:static}.wrap .headline .anim-hinweis .ah-pop{left:0;right:auto;width:min(440px,calc(100vw - 16px))}#mainSvg{height:270px}.wrap{padding:7px}.params,.legend{grid-template-columns:1fr}.readout{grid-template-columns:repeat(2,minmax(0,1fr))}.chart-grid{grid-template-columns:1fr}.headline{align-items:flex-start}.headline .hinweise{flex-wrap:wrap;gap:6px 14px}.time{margin-left:0}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -156,7 +156,7 @@ svg.diagram text{font-family:"Source Sans 3",system-ui,sans-serif}mjx-container{
   <section class="card"><div id="szeneChips" class="chips" role="group" aria-label="Grössen in der Szene ein- und ausschalten"></div><svg id="mainSvg" class="diagram" role="img" aria-label="Glas mit Getränk und Eiswürfeln, dazu je ein Thermometer für das Getränk und für das Eis"></svg>
    <div class="readout" id="readout"></div>
    <div class="controls"><button class="action" id="playBtn" type="button">▶ Abspielen</button><button class="action alt" id="resetBtn" type="button">⟲ Zurück</button><select id="speedSel" aria-label="Zeitraffer"><option value="60">Ablauf in 60 s</option><option value="30" selected>Ablauf in 30 s</option><option value="12">Ablauf in 12 s</option></select><span id="timeLabel" class="time">t = 0 s</span></div>
-   <input id="timeSlider" class="time-slider" aria-label="Zeitpunkt" type="range" min="0" max="100" step="0.1" value="0"><div class="hint">Zeitregler ziehen oder in einem Diagramm klicken und ziehen. Die Simulation läuft im Zeitraffer.</div>
+   <input id="timeSlider" class="time-slider" aria-label="Zeitpunkt" type="range" min="0" max="100" step="0.1" value="0"><div class="hint">Zeitregler ziehen oder in einem Diagramm klicken und ziehen. Die Simulation läuft im Zeitraffer; die sehr kurze Phase 1 wird beim Abspielen gedehnt.</div>
    <div class="vorhersage" id="vorhersage"><strong>Vorhersage:</strong> <label for="tippT">Endtemperatur</label><input id="tippT" type="number" step="0.5" min="-30" max="100" inputmode="decimal" aria-label="Vorhergesagte Endtemperatur in Grad Celsius"> °C <label for="tippEis">Schmilzt alles?</label><select id="tippEis"><option value="">–</option><option value="ja">ja</option><option value="nein">nein, Resteis</option></select><button class="action alt" id="tippBtn" type="button">Auflösen</button><output id="tippAus" aria-live="polite"></output></div>
   </section>
  </div>
@@ -165,17 +165,29 @@ svg.diagram text{font-family:"Source Sans 3",system-ui,sans-serif}mjx-container{
   <div class="dia"><div class="dtitle">\(\vartheta(Q)\) <span class="unit">| Temperatur über der ausgetauschten Wärme in kJ</span></div><svg id="qChart" class="diagram zeit" role="img" aria-label="Temperatur über der ausgetauschten Wärme"></svg></div>
   <div class="dia"><div class="dtitle">\(m(t)\) <span class="unit">| Masse in g</span><span class="leg" style="--cc:var(--eis)"><i></i><span id="legMasse">festes Eis</span></span><span class="leg" style="--cc:var(--q3)" id="legSchm"><i></i>Schmelzwasser</span></div><svg id="mChart" class="diagram zeit" role="img" aria-label="Masse des festen Eises über der Zeit"></svg></div>
   <div class="dia"><div class="dtitle">Energiekonto <span class="unit">| Wärme in kJ, abgegeben und aufgenommen</span></div><svg id="eChart" class="diagram" role="img" aria-label="Energiekonto als gestapelte Balken: abgegebene und aufgenommene Wärme"></svg></div>
- </div><p class="hint">Hintergrundfarben kennzeichnen die Phasen | Punkt = aktueller Zeitpunkt | Die Kurven entstehen beim Abspielen; «Ganze Kurven» zeigt sie sofort.</p></section></div>
+ </div><p class="hint">Hintergrundfarben kennzeichnen die Phasen | Punkt = aktueller Zeitpunkt | Die Kurven entstehen beim Abspielen; «Ganze Kurven» zeigt sie sofort. | Phase 1 ist auf der Zeitachse nur ein schmaler Streifen; im \(\vartheta(Q)\)-Diagramm ist sie gut zu sehen.</p></section></div>
 </div>
 <div class="bottom-layout">
   <section class="card parameters"><h3>Parameter der Simulation</h3><div class="params">
    <div class="param"><label for="pMW">Getränk: Masse \(m_\text{W}\) = <span id="pMWVal">300</span> g</label><input id="pMW" type="range" min="100" max="500" step="10" value="300"><div class="explain">Gerechnet wird mit Wasser; \(300\;\text{g}\) sind \(3\;\text{dl}\). Mehr Getränk kann mehr Wärme abgeben.</div></div>
    <div class="param"><label for="pTW">Getränk: Starttemperatur \(\vartheta_\text{W}\) = <span id="pTWVal">25</span> °C</label><input id="pTW" type="range" min="5" max="95" step="1" value="25"><div class="explain">Je wärmer das Getränk, desto mehr Wärme steht zum Schmelzen bereit.</div></div>
-   <div class="param"><label for="pN">Anzahl Würfel = <span id="pNVal">4</span> (zusammen <span id="pMEVal">60</span> g)</label><input id="pN" type="range" min="1" max="10" step="1" value="4"><div class="explain">Jeder Würfel hat \(15\;\text{g}\). Mehr Würfel haben mehr Oberfläche: Die Wärme fliesst schneller.</div></div>
-   <div class="param"><label for="pTE">Starttemperatur der Würfel = <span id="pTEVal">−18</span> °C</label><input id="pTE" type="range" min="-25" max="0" step="1" value="-18"><div class="explain">Ein Tiefkühler hat etwa \(-18\,^\circ\text{C}\). Bei \(0\,^\circ\text{C}\) entfällt die erste Phase.</div></div>
-   <div class="param"><span class="plabel" id="koerperLab">Würfel aus</span><div class="wahl" role="group" aria-labelledby="koerperLab"><button type="button" class="szene" id="kEis" aria-pressed="true">Eis</button><button type="button" class="szene" id="kMetall" aria-pressed="false">Metall (Eisen)</button></div><div class="explain">Metallwürfel gleicher Masse («Whisky-Steine») schmelzen nicht: Der Vergleich zeigt, was die Schmelzwärme ausmacht.</div></div>
-   <div class="param"><label class="schalter" for="pUmg"><input id="pUmg" type="checkbox"> Umgebung zuschalten (Glas nicht isoliert)</label><label for="pTU">Raumtemperatur \(\vartheta_\text{U}\) = <span id="pTUVal">25</span> °C</label><input id="pTU" type="range" min="10" max="35" step="1" value="25"><div class="explain">Reale Bedingungen: Durch die Glaswand fliesst Wärme. Voreinstellung ist das ideal isolierte Glas.</div></div>
+   <div class="param"><label for="pN">Anzahl Würfel = <span id="pNVal">4</span> (zusammen <span id="pMEVal">60</span> g)</label><input id="pN" type="range" min="1" max="10" step="1" value="4"><div class="explain">Jeder Würfel hat \(15\;\text{g}\) (Modellwahl: Kante rund \(2.5\;\text{cm}\)). Mehr Würfel haben mehr Oberfläche: Die Wärme fliesst schneller.</div></div>
+   <div class="param"><label for="pTE">Starttemperatur der Würfel = <span id="pTEVal">−18</span> °C</label><input id="pTE" type="range" min="-25" max="0" step="1" value="-18"><div class="explain">Tiefkühlgeräte halten \(-18\,^\circ\text{C}\) oder kälter. Bei \(0\,^\circ\text{C}\) entfällt die erste Phase.</div></div>
+   <div class="param"><span class="plabel" id="koerperLab">Würfel aus</span><div class="wahl" role="group" aria-labelledby="koerperLab"><button type="button" class="szene" id="kEis" aria-pressed="true">Eis</button><button type="button" class="szene" id="kMetall" aria-pressed="false">Metall (Edelstahl)</button></div><div class="explain">Würfel aus Edelstahl gleicher Masse (im Handel als «Whisky-Steine») schmelzen nicht: Der Vergleich zeigt, was die Schmelzwärme ausmacht.</div></div>
+   <div class="param"><label class="schalter" for="pUmg"><input id="pUmg" type="checkbox"> Umgebung zuschalten (Glas nicht isoliert)</label><label for="pTU">Raumtemperatur \(\vartheta_\text{U}\) = <span id="pTUVal">25</span> °C</label><input id="pTU" type="range" min="10" max="35" step="1" value="25"><div class="explain">Reale Bedingungen: Durch Glaswand und Oberfläche fliesst Wärme (ruhige Luft). Voreinstellung ist das ideal isolierte Glas.</div></div>
   </div><div class="foot" id="facts"></div>
+  <div class="foot" style="border-top:0;margin-top:0;padding-top:0"><details id="quellen"><summary>Quellen der Richtwerte und Modellwahlen</summary>
+   <p class="klein"><strong>Belegte Richtwerte</strong></p>
+   <p class="klein">\(c_\text{W}=4182\;\text{J/(kg·K)}\), \(\rho_\text{W}\approx 1000\;\text{kg/m}^3\): NIST Chemistry WebBook (SRD 69), <a href="https://webbook.nist.gov/chemistry/fluid/" target="_blank" rel="noopener">Thermophysical Properties of Fluid Systems</a>; Wasser bei \(1.013\;\text{bar}\): \(4184\;\text{J/(kg·K)}\) bei \(20\,^\circ\text{C}\), \(4181\;\text{J/(kg·K)}\) bei \(25\,^\circ\text{C}\), Dichte \(998\;\text{kg/m}^3\) bei \(20\,^\circ\text{C}\).</p>
+   <p class="klein">\(L_\text{f}=334\;\text{kJ/kg}\), \(c_\text{Eis}=2100\;\text{J/(kg·K)}\), \(\rho_\text{Eis}=917\;\text{kg/m}^3\): The Engineering ToolBox, Tabellen «Latent Heat of Melting» und «Ice – Thermal Properties»: \(334\;\text{kJ/kg}\); Eis bei \(0\,^\circ\text{C}\): \(916\;\text{kg/m}^3\) und \(2050\;\text{J/(kg·K)}\), bei \(-20\,^\circ\text{C}\): \(1943\;\text{J/(kg·K)}\). Gerechnet wird mit dem gerundeten Wert der Themenseite (\(2100\)); auf das Ergebnis wirkt sich der Unterschied kaum aus, weil das Erwärmen des Eises nur einen kleinen Teil der Wärme braucht.</p>
+   <p class="klein">Edelstahl \(c_\text{St}=500\;\text{J/(kg·K)}\), \(\rho_\text{St}=7900\;\text{kg/m}^3\): thyssenkrupp Materials Services, Werkstoffdatenblatt 1.4301 (X5CrNi18-10, Chromnickelstahl), Stand 03.2020; dieselben Werte stehen in der Formelsammlung, Tabelle A.4.</p>
+   <p class="klein">Tiefkühltemperatur \(-18\,^\circ\text{C}\): <a href="https://www.fedlex.admin.ch/eli/cc/2017/183/de" target="_blank" rel="noopener">Hygieneverordnung EDI (HyV, SR 817.024.1)</a> vom 16. Dezember 2016, Stand 1. Juli 2025, Art. 25 Abs. 3: «Tiefgefrorene Lebensmittel müssen bei −18 °C oder kälter gehalten werden.» Gleich in der Richtlinie 89/108/EWG des Rates vom 21. Dezember 1988, Art. 5.</p>
+   <p class="klein">Wärmeübergang: Incropera, DeWitt, Bergman, Lavine, «Fundamentals of Heat and Mass Transfer», 6. Auflage, Wiley 2007, Tabelle 1.1: freie Konvektion in Flüssigkeiten \(50\) bis \(1000\;\text{W/(m}^2\text{·K)}\), in Gasen \(2\) bis \(25\;\text{W/(m}^2\text{·K)}\).</p>
+   <p class="klein"><strong>Modellwahlen</strong> (frei gewählt, nicht gemessen)</p>
+   <p class="klein">Wärmeübergang Wasser–Würfel \(500\;\text{W/(m}^2\text{·K)}\): Mitte des belegten Bereichs für ruhendes Wasser. Damit ist ein Würfel in \(2.5\;\text{dl}\) Wasser von \(15\,^\circ\text{C}\) nach rund \(9\;\text{min}\) fast ganz geschmolzen; mit Glas, Thermometer und Stoppuhr lässt sich das nachprüfen. Mit Rühren geht es schneller.</p>
+   <p class="klein">Umgebung \(0.3\;\text{W/K}\): rund \(10\;\text{W/(m}^2\text{·K)}\) für ruhige Luft (freie Konvektion nach der Tabelle oben, dazu Wärmestrahlung) mal rund \(0.03\;\text{m}^2\) Glaswand, Boden und Oberfläche. Im Wind oder bei beschlagenem Glas fliesst mehr Wärme.</p>
+   <p class="klein">Würfel zu \(15\;\text{g}\) (Kante \(2.5\;\text{cm}\); viele Eiswürfelformen ergeben \(3\;\text{cm}\) und damit \(25\;\text{g}\)), Glas mit \(9\;\text{cm}\) Innendurchmesser, Würfel in Lagen zu höchstens vier, Getränkemengen und Temperaturen der Szenarien.</p>
+  </details></div>
   <div class="legend" id="glossary"></div></section>
 <section class="card qa"><h3>Verständnisfragen</h3><p class="lead">Zuerst selbst vorhersagen, dann mit den Szenarien und Reglern prüfen. Antworten einzeln aufklappen.</p><div id="questions"></div></section>
 </div>
@@ -200,12 +212,14 @@ buildNav({ id:'simulationen' });
 </script>
 <script>
 'use strict';
-/* ── Stoffwerte wie auf der Themenseite 5.2 und in der Formelsammlung ── */
-const STOFF={cW:4182,cEis:2100,Lf:334000,rhoW:1000,rhoEis:917,cFe:450,rhoFe:7870};
-/* ── Modellannahmen (Richtwerte, bestimmen nur den zeitlichen Ablauf) ──
-   h: Wärmeübergang Wasser–Würfel in W/(m²·K); kU: Wärmedurchgang Glas–Umgebung in W/K;
-   mWuerfel: Masse eines Würfels in g; dGlas: Innendurchmesser des Glases in cm */
-const MODELL={h:500,kU:0.6,mWuerfel:15,N:601,dGlas:9};
+/* ── Stoffwerte wie auf der Themenseite 5.2 und in der Formelsammlung (Tabelle A.4; St = Chromnickelstahl) ── */
+const STOFF={cW:4182,cEis:2100,Lf:334000,rhoW:1000,rhoEis:917,cSt:500,rhoSt:7900};
+/* ── Modellwahlen (bestimmen nur den zeitlichen Ablauf und das Bild, nicht den Endzustand) ──
+   h: Wärmeübergang Wasser–Würfel in W/(m²·K), freie Konvektion in Flüssigkeiten 50 bis 1000 (Incropera);
+   kU: Wärmedurchgang Getränk–Umgebung in W/K = rund 10 W/(m²·K) (ruhige Luft, mit Strahlung) · rund 0.03 m²;
+   mWuerfel: Masse eines Würfels in g (Kante rund 2.5 cm); dGlas: Innendurchmesser des Glases in cm;
+   proLage: Würfel je Lage im Stapel; NA: Stützstellen des fein aufgelösten Anfangs */
+const MODELL={h:500,kU:0.3,mWuerfel:15,N:601,NA:60,dGlas:9,proLage:4};
 const PHASEN=['warm','schmelz','ausgleich','ende','resteis','anfrieren','anfrierEnde','metall','umgebung'];
 
 function fnum(v,n=1){let s=Number(v).toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return s.replace('-','−');}
@@ -216,7 +230,7 @@ function endzustand(p){
  const mW=p.mW/1000,mE=p.n*MODELL.mWuerfel/1000,CW=STOFF.cW*mW;
  const QW0=CW*p.tW;                       // Wärme, die das Getränk bis 0 °C abgeben kann
  if(p.koerper==='metall'){
-  const CM=STOFF.cFe*mE,T=(CW*p.tW+CM*p.tE)/(CW+CM);
+  const CM=STOFF.cSt*mE,T=(CW*p.tW+CM*p.tE)/(CW+CM);
   return {fall:'metall',T,mEis:0,mSchmilzt:0,mGefriert:0,QW0,Q1max:CM*(0-p.tE),Q2max:0,Tnaiv:T,Q1:CM*(T-p.tE),Q2:0,Q3:0,Qab:CW*(p.tW-T),grenzfall:false};
  }
  const Q1max=STOFF.cEis*mE*(0-p.tE),Q2max=STOFF.Lf*mE;
@@ -234,13 +248,33 @@ function endzustand(p){
  return {fall:'alles',T,mEis:0,mSchmilzt:mE*1000,mGefriert:0,QW0,Q1max,Q2max,Tnaiv,Q1:Q1max,Q2:Q2max,Q3:STOFF.cW*mE*T,Qab:CW*(p.tW-T),grenzfall};
 }
 
+/* Lage der Eiswürfel und Flüssigkeitsspiegel, Längen in cm. mFl: Flüssigkeit in g, mFest: festes Eis in g, n Würfel.
+   Modellwahl: Die Würfel liegen in Lagen zu höchstens MODELL.proLage übereinander, die vollen Lagen unten.
+   Schwimmt der Stapel, verdrängt er Wasser seiner eigenen Masse (Archimedes): Der Spiegel hängt dann nicht davon ab,
+   wie viel schon geschmolzen ist. Reicht die Wassertiefe dafür nicht, liegt der Stapel auf dem Boden auf; dann
+   verdrängt er weniger, der Spiegel steht tiefer und steigt beim Schmelzen. */
+function lage(mFl,mFest,n){
+ const A=Math.PI*MODELL.dGlas*MODELL.dGlas/4,rW=STOFF.rhoW/1000,lagen=[];
+ for(let r=n;r>0;r-=MODELL.proLage)lagen.push(Math.min(MODELL.proLage,r));
+ const hSchwimm=(mFl+mFest)/rW/A;
+ if(!(mFest>1e-9))return {a:0,lagen,schwimmt:true,spiegel:hSchwimm,unten:hSchwimm};
+ const a=Math.cbrt(mFest/n/(STOFF.rhoEis/1000)),q=a*a;
+ let rest=mFest/rW,d=0;                    // Tauchtiefe des schwimmenden Stapels
+ for(const c of lagen){const v=c*q*a;if(rest<=v){d+=rest/(c*q);rest=0;break;}rest-=v;d+=a;}
+ if(d<=hSchwimm+1e-9)return {a,lagen,schwimmt:true,spiegel:hSchwimm,unten:Math.max(0,hSchwimm-d)};
+ let V=mFl/rW,h=0;                         // aufliegend: Glasfläche · h − eingetauchtes Eis = Flüssigkeit
+ for(const c of lagen){const frei=A-c*q;if(V<=frei*a){h+=V/frei;V=0;break;}V-=frei*a;h+=a;}
+ if(V>0)h+=V/A;
+ return {a,lagen,schwimmt:false,spiegel:h,unten:0};
+}
+
 /* Zeitlicher Ablauf. Zustand = Enthalpie der Würfel HB (0 = Eis von 0 °C) und des Getränks HW (0 = Wasser von 0 °C);
    Temperatur und Eismasse folgen daraus. Wärmestrom Q' = h · A · (ϑ_W − ϑ_Körper), A = Oberfläche der Würfel.
    Solange Eis da ist, bleibt das Schmelzwasser beim Eis (0 °C); danach gleicht es sich mit dem Getränk aus. */
 function model(p){
  const mW=p.mW/1000,n=p.n,mE=n*MODELL.mWuerfel/1000,metall=p.koerper==='metall';
- const cW=STOFF.cW,Lf=STOFF.Lf,CW=cW*mW,CE=STOFF.cEis*mE,CM=STOFF.cFe*mE,Q2=metall?0:Lf*mE;
- const rho=metall?STOFF.rhoFe:STOFF.rhoEis,A0=n*6*Math.pow(mE/n/rho,2/3);
+ const cW=STOFF.cW,Lf=STOFF.Lf,CW=cW*mW,CE=STOFF.cEis*mE,CM=STOFF.cSt*mE,Q2=metall?0:Lf*mE;
+ const rho=metall?STOFF.rhoSt:STOFF.rhoEis,A0=n*6*Math.pow(mE/n/rho,2/3);
  const HB0=(metall?CM:CE)*p.tE,HW0=CW*p.tW,end=endzustand(p);
  function zust(HB,HW){
   let TW,TB,mGefr=0,mSchm=0,ms;
@@ -258,9 +292,9 @@ function model(p){
   z[0]+=dt*b.Qd;z[1]+=dt*(ub-b.Qd);z[2]+=dt*ub;
  }
  // 1. Durchgang (isoliert): Zeit bis zum Gleichgewicht
- let tEq=3600;
+ let tEq=3600,t1=0;                          // t1: Dauer der Phase 1 (Eis erwärmen), 0 = es gibt sie nicht
  {const z=[HB0,HW0,0],dt=.25;
-  for(let i=1;i<=14400;i++){schritt(z,dt,false);const a=zust(z[0],z[1]);
+  for(let i=1;i<=14400;i++){schritt(z,dt,false);const a=zust(z[0],z[1]);if(!metall&&!t1&&HB0<0&&z[0]>=0)t1=i*dt;
    if(Math.abs(a.TW-end.T)<.02&&Math.abs(a.TB-end.T)<.02&&(metall||Math.abs(a.ms*1000-end.mEis)<.05)){tEq=i*dt;break;}}}
  let tUmg=0;                                // mit Umgebung: bis alles geschmolzen und der Rückweg zur Raumtemperatur gut sichtbar ist
  if(p.umgebung){const z=[HB0,HW0,0],dt=.5;let tief=p.tW;tUmg=7200;
@@ -270,12 +304,14 @@ function model(p){
  // 2. Durchgang: Zeitreihen
  const N=MODELL.N,F=()=>new Float64Array(N);
  const t=F(),TW=F(),TB=F(),ms=F(),mSchm=F(),Qauf=F(),Qab=F(),QU=F(),q1=F(),q2=F(),q3=F(),Qd=F(),QUd=F(),ph=new Uint8Array(N);
- const dtS=horizon/(N-1),sub=Math.max(1,Math.ceil(dtS/.25)),z=[HB0,HW0,0];
+ // Zeitraster: Die ersten NA Stützstellen lösen den Anfang fein auf (Phase 1 ist sehr kurz), der Rest ist gleichmässig
+ const NA=MODELL.NA,tA=t1?Math.min(NA/(N-1)*horizon,1.5*t1):NA/(N-1)*horizon,z=[HB0,HW0,0];
+ const zeit=i=>i<=NA?tA*i/NA:tA+(horizon-tA)*(i-NA)/(N-1-NA);
  let Emax=0,TWmin=p.tW;
  for(let i=0;i<N;i++){
-  if(i)for(let k=0;k<sub;k++)schritt(z,dtS/sub,!!p.umgebung);
+  if(i){const dtS=zeit(i)-zeit(i-1),sub=Math.max(1,Math.ceil(dtS/.25));for(let k=0;k<sub;k++)schritt(z,dtS/sub,!!p.umgebung);}
   const a=zust(z[0],z[1]);
-  t[i]=i*dtS;TW[i]=a.TW;TB[i]=a.TB;ms[i]=a.ms*1000;mSchm[i]=a.mSchm*1000;Qd[i]=a.Qd;QUd[i]=p.umgebung?MODELL.kU*(p.tU-a.TW):0;
+  t[i]=zeit(i);TW[i]=a.TW;TB[i]=a.TB;ms[i]=a.ms*1000;mSchm[i]=a.mSchm*1000;Qd[i]=a.Qd;QUd[i]=p.umgebung?MODELL.kU*(p.tU-a.TW):0;
   Qauf[i]=(z[0]-HB0)/1000;Qab[i]=(HW0-z[1])/1000;QU[i]=z[2]/1000;
   if(metall)q1[i]=Qauf[i];
   else{q1[i]=(Math.min(z[0],0)-HB0)/1000;q2[i]=Math.min(Math.max(z[0],0),Q2)/1000;q3[i]=Math.max(0,z[0]-Q2)/1000;}
@@ -290,7 +326,7 @@ function model(p){
   Emax=Math.max(Emax,Math.max(Qab[i],0)+Math.max(QU[i],0),Qauf[i]+Math.max(-Qab[i],0)+Math.max(-QU[i],0));
   TWmin=Math.min(TWmin,a.TW);
  }
- return {p:{...p},mW,mE,metall,A0,HB0,HW0,end,tEq,horizon,N,t,TW,TB,ms,mSchm,Qauf,Qab,QU,q1,q2,q3,Qd,QUd,ph,Emax,TWmin};
+ return {p:{...p},mW,mE,metall,A0,HB0,HW0,end,tEq,t1,horizon,N,t,TW,TB,ms,mSchm,Qauf,Qab,QU,q1,q2,q3,Qd,QUd,ph,Emax,TWmin};
 }
 
 /* ── Ab hier Darstellung ── */
@@ -311,7 +347,7 @@ const txt=(p,x,y,s,c='#5A5040',sz=11,anchor='start',weight=500)=>S('text',{x,y,f
 const line=(p,x1,y1,x2,y2,c,w=1,dash='')=>S('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,...(dash?{'stroke-dasharray':dash}:{})},p);
 function texText(p,x,y,sym,sub,suffix,c,anchor='start',sz=11,weight=650){const e=txt(p,x,y,'',c,sz,anchor,weight);S('tspan',{'font-style':'italic'},e,sym);if(sub)S('tspan',{'font-size':'75%',dy:3},e,sub);if(suffix)S('tspan',sub?{dy:-3}:{},e,suffix);return e;}
 function arrow(p,x1,y1,x2,y2,col,w=3,op=1){const dx=x2-x1,dy=y2-y1,d=Math.hypot(dx,dy);if(d<5)return false;const ux=dx/d,uy=dy/d,k=Math.max(7,w*2.6);const g=S('g',{opacity:op},p);line(g,x1,y1,x2-ux*k*.8,y2-uy*k*.8,col,w);S('path',{d:`M ${x2} ${y2} L ${x2-ux*k-uy*k*.55} ${y2-uy*k+ux*k*.55} L ${x2-ux*k+uy*k*.55} ${y2-uy*k-ux*k*.55} Z`,fill:col},g);return true;}
-const ix=()=>Math.max(0,Math.min(sim.N-1,Math.round(tNow/sim.horizon*(sim.N-1))));
+function ix(){const t=sim.t;let lo=0,hi=sim.N-1;while(lo<hi){const mi=(lo+hi)>>1;if(t[mi]<tNow)lo=mi+1;else hi=mi;}return lo>0&&tNow-t[lo-1]<t[lo]-tNow?lo-1:lo;}
 function mathjax(node){if(window.MathJax&&window.MathJax.typesetPromise)window.MathJax.typesetPromise([node]).catch(()=>{});}
 function tickweite(bereich,ziel){const roh=bereich/Math.max(1,ziel),z=Math.pow(10,Math.floor(Math.log10(roh))),f=roh/z;return (f<=1?1:f<=2?2:f<=5?5:10)*z;}
 const mix=(a,b,k)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join(',')+')';
@@ -336,27 +372,25 @@ function drawMain(){
  S('rect',{width:w,height:h,fill:'#F8F6F1'},root);
  const cm=Math.min((h-74)/11.8,w/23),GW=MODELL.dGlas*cm,GH=11.5*cm,gx=w/2-GW/2,gyU=h-26,gyO=gyU-GH;
  line(root,0,gyU+7,w,gyU+7,'#CFC6B8',2);
- // Flüssigkeit: Spiegelhöhe aus dem Volumen; schwimmendes Eis verdrängt Wasser seiner eigenen Masse
- const Aglas=Math.PI*MODELL.dGlas*MODELL.dGlas/4,Vcm3=p.mW+(sim.metall?sim.mE*1e6/STOFF.rhoFe:sim.mE*1000);
- const yS=gyU-Vcm3/Aglas*cm,k=Math.max(0,Math.min(1,(TW-2)/30));
+ // Flüssigkeitsspiegel und Lage der Würfel: Eis nach lage(); Metall liegt am Boden und verdrängt sein eigenes Volumen
+ const Aglas=Math.PI*MODELL.dGlas*MODELL.dGlas/4,mEg=sim.mE*1000;
+ const L0=sim.metall?null:lage(p.mW,mEg,p.n),Lg=sim.metall?null:lage(p.mW+mEg-msG,msG,p.n);
+ const hS=sim.metall?(p.mW+mEg/(STOFF.rhoSt/1000))/Aglas:Lg.spiegel,hS0=sim.metall?hS:L0.spiegel;
+ const yS=gyU-hS*cm,yS0=gyU-hS0*cm,k=Math.max(0,Math.min(1,(TW-2)/30));
  S('rect',{x:gx,y:yS,width:GW,height:gyU-yS,fill:mix([176,212,228],[226,170,84],k),opacity:.8},root);
  // Würfel
- const proReihe=sim.metall?5:(p.n>6?4:3),reihen=Math.ceil(p.n/proReihe);
- const kante0=Math.cbrt(sim.mE*1000/p.n/(sim.metall?STOFF.rhoFe/1000:STOFF.rhoEis/1000))*cm;
- const kante=sim.metall?kante0:Math.cbrt(msG/p.n/(STOFF.rhoEis/1000))*cm;
- let yStapel,boxO,boxU;
- if(sim.metall){yStapel=gyU-reihen*(kante+1);}
- else{yStapel=Math.min(yS-.083*reihen*kante,gyU-reihen*kante);}
- const y0=sim.metall?gyU-reihen*(kante0+1):Math.min(yS-.083*reihen*kante0,gyU-reihen*kante0);
- boxO=yStapel;boxU=sim.metall?gyU:yStapel+reihen*kante;
+ const proReihe=sim.metall?5:MODELL.proLage,reihen=Math.ceil(p.n/proReihe);
+ const kante0=(sim.metall?Math.cbrt(mEg/p.n/(STOFF.rhoSt/1000)):L0.a)*cm,kante=sim.metall?kante0:Lg.a*cm;
+ const boxU=sim.metall?gyU:gyU-Lg.unten*cm,boxO=sim.metall?gyU-reihen*(kante+1):boxU-reihen*kante;
+ const mitte0=sim.metall?gyU:gyU-(L0.unten+reihen*L0.a/2)*cm;   // Mitte des Stapels am Anfang
  if(!sim.metall&&sim.mSchm[j]>.05){              // Schmelzwasser bleibt zuerst beim Eis
   const st=Math.max(0,Math.min(1,(TW-TB)/4))*Math.min(1,sim.mSchm[j]/(sim.mE*1000)*1.6);
   if(st>.02){const cg=S('clipPath',{id:'glasClip'},defs);S('rect',{x:gx,y:yS,width:GW,height:gyU-yS},cg);
-   S('ellipse',{cx:w/2,cy:y0+reihen*kante0/2,rx:GW*.56,ry:Math.max(kante0*.9,reihen*kante0*.75),fill:'url(#haloGrad)',opacity:st,'clip-path':'url(#glasClip)'},root);}
+   S('ellipse',{cx:w/2,cy:mitte0,rx:GW*.56,ry:Math.max(kante0*.9,reihen*kante0*.75),fill:'url(#haloGrad)',opacity:st,'clip-path':'url(#glasClip)'},root);}
  }
  if(kante>.6)for(let i=0;i<p.n;i++){
   const rr=Math.floor(i/proReihe),inR=Math.min(proReihe,p.n-rr*proReihe),c=i-rr*proReihe;
-  const teil=GW/(sim.metall?5.4:proReihe+.15),cx=w/2+(c-(inR-1)/2)*teil+((i*37)%7-3)*.6,cy=sim.metall?gyU-(rr+.5)*(kante+1)-.5:yStapel+(rr+.5)*kante;
+  const teil=GW/(sim.metall?5.4:proReihe+.15),cx=w/2+(c-(inR-1)/2)*teil+((i*37)%7-3)*.6,cy=sim.metall?gyU-(rr+.5)*(kante+1)-.5:boxU-(rr+.5)*kante;
   const g=S('g',{transform:`translate(${cx.toFixed(1)},${cy.toFixed(1)}) rotate(${sim.metall?0:((i*53)%13-6)})`},root);
   if(sim.metall){S('rect',{x:-kante/2,y:-kante/2,width:kante,height:kante,rx:1.5,fill:'#8D949C',stroke:'#4B5158','stroke-width':1.2},g);line(g,-kante/2+2,-kante/2+2.2,kante/2-2,-kante/2+2.2,'#C9CED3',1.2);}
   else{S('rect',{x:-kante/2,y:-kante/2,width:kante,height:kante,rx:Math.min(4,kante*.18),fill:'#F1F8FD',stroke:'#5E93BF','stroke-width':1.3,opacity:.96},g);if(kante>9)S('path',{d:`M ${-kante*.3} ${-kante*.12} L ${-kante*.3} ${-kante*.3} L ${kante*.05} ${-kante*.3}`,stroke:'#B9D7EC','stroke-width':1.4,fill:'none'},g);}
@@ -365,7 +399,7 @@ function drawMain(){
  S('path',{d:`M ${gx-3} ${gyO} L ${gx-3} ${gyU+5} L ${gx+GW+3} ${gyU+5} L ${gx+GW+3} ${gyO}`,fill:'none',stroke:'#8C8273','stroke-width':3,'stroke-linejoin':'round'},root);
  line(root,gx+5,gyO+10,gx+5,gyU-8,'#ffffff',2).setAttribute('opacity','.55');
  line(root,gx,yS,gx+GW,yS,'#6E94A8',1.2);
- if(an.text){S('path',{d:`M ${gx+GW+5} ${yS} l 8 -4.5 l 0 9 Z`,fill:'#5A5040'},root);if(w>=420||!an.thermo)txt(root,gx+GW+15,yS,'Spiegel',color('--muted'),9.5);}
+ if(an.text){if(Math.abs(yS-yS0)>.75)S('path',{d:`M ${gx+GW+5} ${yS0} l 8 -4.5 l 0 9 Z`,fill:'none',stroke:'#5A5040','stroke-width':1},root);S('path',{d:`M ${gx+GW+5} ${yS} l 8 -4.5 l 0 9 Z`,fill:'#5A5040'},root);if(w>=420||!an.thermo)txt(root,gx+GW+15,yS,'Spiegel',color('--muted'),9.5);}
  // Wärmepfeile Getränk → Würfel
  const Qd=sim.Qd[j];
  if(an.pfeile&&Math.abs(Qd)>.4){
@@ -374,7 +408,7 @@ function drawMain(){
   if(sim.metall){for(const x of xs){const a=boxO-5-L,b=boxO-5;if(a>yS+2)Qd>0?arrow(root,x,a,x,b,cW,dick,.9):arrow(root,x,b,x,a,cW,dick,.9);}}
   else if(msG>.005){const unten=Math.min(boxU+5,gyU-5-L);for(const x of xs)Qd>0?arrow(root,x,unten+L,x,unten,cW,dick,.9):arrow(root,x,unten,x,unten+L,cW,dick,.9);
    if(an.text)texText(root,xs[2]+dick+5,unten+L*.6,'Q','','',cW,'start',12,700);}
-  else{const ym=Math.min(gyU-10,y0+reihen*kante0/2);for(const x of [gx+GW*.1,gx+GW*.9]){const zx=x<w/2?x+L:x-L;Qd>0?arrow(root,x,ym,zx,ym,cW,dick,.9):arrow(root,zx,ym,x,ym,cW,dick,.9);}
+  else{const ym=Math.min(gyU-10,mitte0);for(const x of [gx+GW*.1,gx+GW*.9]){const zx=x<w/2?x+L:x-L;Qd>0?arrow(root,x,ym,zx,ym,cW,dick,.9):arrow(root,zx,ym,x,ym,cW,dick,.9);}
    if(an.text)texText(root,w/2,ym+12,'Q','','',cW,'middle',12,700);}
   if(an.text&&sim.metall)texText(root,xs[2]+dick+5,boxO-5-L/2,'Q','','',cW,'start',12,700);
  }
@@ -397,7 +431,7 @@ function drawMain(){
  if(an.text){
   let s;
   if(sim.metall)s='Metallwürfel: '+fnum(sim.mE*1000,0)+' g (schmelzen nicht)';
-  else s='Eis: '+fnum(msG,1)+' g fest; '+fnum(sim.mSchm[j],1)+' g geschmolzen';
+  else s=(msG>.005&&!Lg.schwimmt?'Eis liegt auf: ':'Eis: ')+fnum(msG,1)+' g fest; '+fnum(sim.mSchm[j],1)+' g geschmolzen';
   txt(root,w/2,h-9,s,color('--ink'),11,'middle',600);
  }
 }
@@ -494,18 +528,18 @@ const R=String.raw;
 const STATES={
  warm:{title:'Phase 1: Das Eis erwärmt sich',txt:'Wärme fliesst von selbst vom wärmeren Getränk ins kältere Eis. Das Eis ist noch fest und wird wärmer, das Getränk kühler. Die Phase ist kurz, denn sie braucht wenig Wärme.',eq:R`Q_1=m_\text{Eis}\cdot c_\text{Eis}\cdot\Delta T`},
  schmelz:{title:'Phase 2: Das Eis schmilzt bei 0 °C',txt:'Das Eis nimmt weiter Wärme auf, seine Temperatur bleibt aber stehen: Die Energie löst die Teilchen aus dem Verband. Das Getränk kühlt weiter ab.',eq:R`Q_2=m\cdot L_\text{f}\quad|\quad\vartheta_\text{Eis}=0\,^\circ\text{C}`},
- ausgleich:{title:'Phase 3: Schmelzwasser und Getränk gleichen sich aus',txt:'Alles Eis ist geschmolzen. Das Schmelzwasser von 0 °C wird wärmer, das Getränk kühler, bis beide dieselbe Temperatur haben.',eq:R`Q_3=m_\text{Eis}\cdot c_\text{W}\cdot(\vartheta_\text{m}-0\,^\circ\text{C})`},
+ ausgleich:{title:'Phase 3: Schmelzwasser und Getränk gleichen sich aus',txt:'Alles Eis ist geschmolzen. Das Schmelzwasser von 0 °C wird wärmer, das Getränk kühler, bis beide dieselbe Temperatur haben. Rechenmodell: Das Schmelzwasser bleibt bis hierher beim Eis. In Wirklichkeit mischt es sich laufend; der Endzustand ist derselbe.',eq:R`Q_3=m_\text{Eis}\cdot c_\text{W}\cdot(\vartheta_\text{m}-0\,^\circ\text{C})`},
  ende:{title:'Thermisches Gleichgewicht: Mischtemperatur',txt:'Alle Teile haben dieselbe Temperatur, es fliesst keine Wärme mehr. Das Getränk hat genau so viel Wärme abgegeben, wie die Würfel aufgenommen haben.',eq:R`Q_\text{ab}=Q_1+Q_2+Q_3`},
- endeMetall:{title:'Thermisches Gleichgewicht: Mischtemperatur',txt:'Getränk und Metall haben dieselbe Temperatur, es fliesst keine Wärme mehr. Ohne Schmelzen hat das Metall nur wenig Wärme aufgenommen.',eq:R`Q_\text{ab}=Q_\text{auf}=m_\text{Fe}\cdot c_\text{Fe}\cdot\Delta T`},
+ endeMetall:{title:'Thermisches Gleichgewicht: Mischtemperatur',txt:'Getränk und Metall haben dieselbe Temperatur, es fliesst keine Wärme mehr. Ohne Schmelzen hat das Metall nur wenig Wärme aufgenommen.',eq:R`Q_\text{ab}=Q_\text{auf}=m_\text{St}\cdot c_\text{St}\cdot\Delta T`},
  resteis:{title:'Gleichgewicht bei 0 °C mit Resteis',txt:'Das Getränk hat 0 °C erreicht, bevor alles Eis geschmolzen ist. Ohne Temperaturunterschied fliesst keine Wärme mehr: Eis und Wasser bleiben nebeneinander bestehen.',eq:R`m_\text{W}\cdot c_\text{W}\cdot\Delta T\lt Q_1+m_\text{Eis}\cdot L_\text{f}`},
  anfrieren:{title:'Weiterführend: Wasser friert am Eis an',txt:'Das Getränk ist bei 0 °C, das Eis aber noch kälter. Es nimmt weiter Wärme auf: Ein Teil des Wassers erstarrt und gibt dabei Erstarrungswärme ab.',eq:R`Q=m\cdot L_\text{f}\quad\text{(Erstarren)}`},
  anfrierEnde:{title:'Gleichgewicht bei 0 °C mit mehr Eis',txt:'Eis und Wasser haben 0 °C. Die Wärme des Getränks hat nicht gereicht, um das Eis auf 0 °C zu erwärmen; darum ist Wasser angefroren.',eq:R`m_\text{W}\cdot c_\text{W}\cdot\Delta T\lt Q_1`},
- metall:{title:'Der Metallwürfel erwärmt sich, ohne zu schmelzen',txt:'Wärme fliesst vom Getränk ins Metall. Wegen der kleinen spezifischen Wärmekapazität ist das Metall rasch so warm wie das Getränk.',eq:R`Q=m_\text{Fe}\cdot c_\text{Fe}\cdot\Delta T`},
+ metall:{title:'Die Metallwürfel erwärmen sich, ohne zu schmelzen',txt:'Wärme fliesst vom Getränk ins Metall. Wegen der kleinen spezifischen Wärmekapazität ist das Metall rasch so warm wie das Getränk.',eq:R`Q=m_\text{St}\cdot c_\text{St}\cdot\Delta T`},
  umgebung:{title:'Reale Bedingungen: Austausch mit der Umgebung',txt:'Das Glas ist nicht isoliert. Durch die Wand fliesst Wärme, bis das Getränk die Raumtemperatur erreicht hat. Die Temperatur ändert sich darum weiter.',eq:R`\vartheta\rightarrow\vartheta_\text{U}`}
 };
 function phaseId(){const f=PHASEN[sim.ph[ix()]];return f==='ende'&&sim.metall?'endeMetall':f;}
 let phaseKey='';
-function phaseDraw(){const id=phaseId();if(phaseKey===id)return;phaseKey=id;const q=STATES[id];$('phase').style.background=BANDFARBE[sim.ph[ix()]];$('phaseTag').textContent='AKTUELLE PHASE';$('phaseTitle').textContent=q.title;$('phaseText').textContent=q.txt;$('phaseEq').textContent='\\('+q.eq+'\\)';mathjax($('phaseEq'));}
+function phaseDraw(){const id=phaseId();if(phaseKey===id)return;phaseKey=id;const q=STATES[id];$('phase').style.background=BANDFARBE[sim.ph[ix()]];$('phaseTag').textContent='AKTUELLE PHASE';$('phaseTitle').textContent=q.title;$('phaseText').textContent=q.txt+(id==='warm'&&sim.t1?' Hier dauert sie nur rund '+fnum(sim.t1,0)+' s.':'');$('phaseEq').textContent='\\('+q.eq+'\\)';mathjax($('phaseEq'));}
 
 /* ── Momentanwerte ── */
 const RD=[['Getränk ϑ','--getraenk'],['Eis ϑ','--eis'],['festes Eis m','--eis'],['abgegeben Q (Getränk)','--getraenk'],['aufgenommen Q (Würfel)','--q2'],['Wärmestrom zu den Würfeln','--waerme']];
@@ -517,7 +551,7 @@ function readings(){const j=ix();
 /* ── Vorhersage ── */
 function tippText(){
  const e=sim.end,roh=$('tippT').value.trim(),v=roh===''?NaN:Number(roh),wahl=$('tippEis').value,teile=[];
- if(sim.p.umgebung){teile.push('Mit Umgebung gibt es keinen bleibenden Endzustand unter der Raumtemperatur: Am Ende hat alles '+fnum(sim.p.tU,0)+' °C. Tiefste Temperatur des Getränks: '+fnum(sim.TWmin,1)+' °C.');
+ if(sim.p.umgebung){teile.push('Mit Umgebung ist der einzige bleibende Endzustand die Raumtemperatur: Am Ende hat alles '+fnum(sim.p.tU,0)+' °C. '+(sim.TWmin<sim.p.tW-.05?'Tiefste Temperatur des Getränks: '+fnum(sim.TWmin,1)+' °C nach '+fnum(sim.t[sim.TW.indexOf(sim.TWmin)]/60,0)+' min.':'Kälter als am Anfang wird das Getränk nicht.'));
   if(Number.isFinite(v))teile.push('Deine Vorhersage: '+fnum(v,1)+' °C.');return teile.join(' ');}
  teile.push('Endtemperatur: '+fnum(e.T,1)+' °C.');
  if(Number.isFinite(v)){const d=Math.abs(v-e.T);teile.push('Deine Vorhersage: '+fnum(v,1)+' °C ('+(d<=.5?'sehr gut getroffen':d<=2?'nahe dran':'Abweichung '+fnum(d,1)+' K')+').');}
@@ -541,7 +575,7 @@ function fakten(){
  z.push('<strong>Aktuelle Kennwerte</strong> (Wärmebilanz für das isolierte Glas)');
  Z(R`Das Getränk kann bis \(0\,^\circ\text{C}\) höchstens abgeben: \(Q_{\text{W},0}=m_\text{W}\cdot c_\text{W}\cdot\Delta T=`+kg(p.mW)+R`\cdot 4182`+EINH_C+R`\cdot `+fnum(p.tW,0)+R`\;\text{K}=`+kJ(e.QW0)+R`\)`);
  if(sim.metall){
-  Z(R`Metall (Eisen): \(c_\text{Fe}=450`+EINH_C+R`\), kein Schmelzen. Wärmekapazität der Würfel: \(m_\text{Fe}\cdot c_\text{Fe}=`+kg(mEg)+R`\cdot 450`+EINH_C+'='+fnum(sim.mE*STOFF.cFe,1)+R`\;\text{J/K}\); Getränk: \(m_\text{W}\cdot c_\text{W}=`+fnum(sim.mW*STOFF.cW,0)+R`\;\text{J/K}\)`);
+  Z(R`Metall (Edelstahl): \(c_\text{St}=500`+EINH_C+R`\), kein Schmelzen. Wärmekapazität der Würfel: \(m_\text{St}\cdot c_\text{St}=`+kg(mEg)+R`\cdot 500`+EINH_C+'='+fnum(sim.mE*STOFF.cSt,1)+R`\;\text{J/K}\); Getränk: \(m_\text{W}\cdot c_\text{W}=`+fnum(sim.mW*STOFF.cW,0)+R`\;\text{J/K}\)`);
  }else{
   Z(R`Eis auf \(0\,^\circ\text{C}\) erwärmen: \(Q_1=m_\text{Eis}\cdot c_\text{Eis}\cdot\Delta T=`+kg(mEg)+R`\cdot 2100`+EINH_C+R`\cdot `+fnum(-p.tE,0).replace('−','')+R`\;\text{K}=`+kJ(e.Q1max)+R`\)`);
   Z(R`Alles Eis schmelzen: \(Q_2=m_\text{Eis}\cdot L_\text{f}=`+kg(mEg)+R`\cdot 334\;\text{kJ/kg}=`+kJ(e.Q2max)+R`\)`);
@@ -549,14 +583,14 @@ function fakten(){
  const a=[];const A=s=>a.push('<div class="zeile">'+s+'</div>');
  const andere=endzustand({...p,koerper:sim.metall?'eis':'metall'});
  if(e.fall==='metall'){
-  A(R`Mischtemperatur ohne Zustandsänderung: \(\vartheta_\text{m}=\dfrac{m_\text{W}\cdot c_\text{W}\cdot\vartheta_\text{W}+m_\text{Fe}\cdot c_\text{Fe}\cdot\vartheta_\text{Fe}}{m_\text{W}\cdot c_\text{W}+m_\text{Fe}\cdot c_\text{Fe}}=`+grad(e.T)+R`\)`);
+  A(R`Mischtemperatur ohne Zustandsänderung: \(\vartheta_\text{m}=\dfrac{m_\text{W}\cdot c_\text{W}\cdot\vartheta_\text{W}+m_\text{St}\cdot c_\text{St}\cdot\vartheta_\text{St}}{m_\text{W}\cdot c_\text{W}+m_\text{St}\cdot c_\text{St}}=`+grad(e.T)+R`\)`);
   A(R`Das Getränk kühlt nur um \(`+fnum(p.tW-e.T,1)+R`\;\text{K}\) ab; das Metall nimmt \(`+kJ(e.Q1)+R`\) auf.`);
   A('Zum Vergleich: Gleich viel Eis ergäbe '+(andere.fall==='alles'?R`\(`+grad(andere.T)+R`\).`:R`\(0\,^\circ\text{C}\) mit `+fnum(andere.mEis,1)+' g Eis.'));
  }else if(e.fall==='alles'){
   A(R`Fallunterscheidung: \(Q_{\text{W},0}`+(e.grenzfall?'=':R`\gt `)+R`Q_1+Q_2=`+kJ(e.Q1max+e.Q2max)+R`\). Die Wärme des Getränks reicht: Alles Eis schmilzt.`);
   A(R`Mischtemperatur aus der Bilanz: \(\vartheta_\text{m}=\dfrac{Q_{\text{W},0}-Q_1-Q_2}{(m_\text{W}+m_\text{Eis})\cdot c_\text{W}}=\dfrac{`+kJ(e.QW0-e.Q1max-e.Q2max)+'}{'+kg(p.mW+mEg)+R`\cdot 4182`+EINH_C+'}='+grad(e.T)+R`\)`);
   A('Von der aufgenommenen Wärme entfallen '+fnum(100*e.Q1/e.Qab,0)+' % auf das Erwärmen des Eises, '+fnum(100*e.Q2/e.Qab,0)+' % auf das Schmelzen und '+fnum(100*e.Q3/e.Qab,0)+' % auf das Erwärmen des Schmelzwassers.');
-  A(R`Zum Vergleich: Gleich viel Metall (Eisen) ergäbe nur \(`+grad(andere.T)+R`\).`);
+  A(R`Zum Vergleich: Gleich viel Metall (Edelstahl) ergäbe nur \(`+grad(andere.T)+R`\).`);
  }else if(e.fall==='resteis'){
   A(R`Fallunterscheidung: \(Q_1\lt Q_{\text{W},0}\lt Q_1+Q_2=`+kJ(e.Q1max+e.Q2max)+R`\). Die Wärme des Getränks reicht nicht für alles Eis: Endtemperatur \(0\,^\circ\text{C}\) mit Resteis.`);
   A(R`Geschmolzen: \(m=\dfrac{Q_{\text{W},0}-Q_1}{L_\text{f}}=\dfrac{`+kJ(e.QW0-e.Q1max)+R`}{334\;\text{kJ/kg}}=`+fnum(e.mSchmilzt,1)+R`\;\text{g}\); es bleiben \(`+fnum(e.mEis,1)+R`\;\text{g}\) Eis.`);
@@ -567,13 +601,13 @@ function fakten(){
  }
  if(p.umgebung)A('Mit zugeschalteter Umgebung wird dieser Zustand nur ungefähr erreicht; danach nähert sich alles der Raumtemperatur.');
  z.push('<details'+(aufgeloest?' open':'')+'><summary>Endzustand (Auflösung)</summary>'+a.join('')+'</details>');
- z.push(R`<p class="klein">Stoffwerte wie auf der Themenseite: \(c_\text{W}=4182\;\text{J/(kg·K)}\), \(c_\text{Eis}=2100\;\text{J/(kg·K)}\), \(L_\text{f}=334\;\text{kJ/kg}\), \(c_\text{Fe}=450\;\text{J/(kg·K)}\); Dichten \(917\;\text{kg/m}^3\) (Eis) und \(7870\;\text{kg/m}^3\) (Eisen). Modellannahmen für den zeitlichen Ablauf (Richtwerte, weiterführend): Wärmeübergang Wasser–Würfel \(500\;\text{W/(m}^2\text{·K)}\) mal Würfeloberfläche, Glaswand \(0.6\;\text{W/K}\). Das Schmelzwasser bleibt im Modell beim Eis, bis alles geschmolzen ist; in Wirklichkeit mischt es sich laufend. Das Getränk hat überall dieselbe Temperatur (gut gerührt). Glas, Verdunstung und die Luft über dem Getränk werden vernachlässigt. Gleichgewicht nach etwa `+fnum(sim.tEq,0)+R` s.</p>`);
+ z.push(R`<p class="klein">Stoffwerte wie auf der Themenseite und in der Formelsammlung: \(c_\text{W}=4182\;\text{J/(kg·K)}\), \(c_\text{Eis}=2100\;\text{J/(kg·K)}\), \(L_\text{f}=334\;\text{kJ/kg}\), \(c_\text{St}=500\;\text{J/(kg·K)}\) (Edelstahl); Dichten \(917\;\text{kg/m}^3\) (Eis) und \(7900\;\text{kg/m}^3\) (Edelstahl). Modellwahlen für den zeitlichen Ablauf (weiterführend; im isolierten Glas ändern sie den Endzustand nicht): Wärmeübergang Wasser–Würfel \(500\;\text{W/(m}^2\text{·K)}\) mal Würfeloberfläche, Umgebung \(0.3\;\text{W/K}\). Jeder Würfel und das Getränk haben je überall dieselbe Temperatur. Das Schmelzwasser bleibt im Modell beim Eis, bis alles geschmolzen ist; in Wirklichkeit mischt es sich laufend, und das Getränk ist während des Schmelzens etwas kälter als hier gezeigt. Glas, Verdunstung und Kondenswasser werden vernachlässigt. Gleichgewicht nach etwa `+fnum(sim.tEq,0)+R` s (`+fnum(sim.tEq/60,0)+R` min). Herkunft der Werte: «Quellen der Richtwerte und Modellwahlen» unten.</p>`);
  $('facts').innerHTML=z.join('');
  clearTimeout(faktenTimer);faktenTimer=setTimeout(()=>mathjax($('facts')),140);
 }
 
 /* ── Ablauf ── */
-function render(){if(!sim)return;drawMain();tC.draw();qC.draw();mC.draw();drawEnergie();phaseDraw();readings();$('timeLabel').textContent='t = '+fnum(tNow,0)+' s';$('timeSlider').value=tNow;
+function render(){if(!sim)return;drawMain();tC.draw();qC.draw();mC.draw();drawEnergie();phaseDraw();readings();$('timeLabel').textContent='t = '+fnum(tNow,0)+' s'+(tNow>=120?' ('+fnum(tNow/60,1)+' min)':'');$('timeSlider').value=tNow;
  if(!aufgeloest&&tNow>=sim.horizon-1e-6){tippZeigen();const d=$('facts').querySelector('details');if(d)d.open=true;}}
 function setTime(t){tNow=Math.max(0,Math.min(sim.horizon,t));render();}
 function pause(){playing=false;$('playBtn').textContent='▶ Abspielen';}
@@ -581,7 +615,7 @@ function alleNeu(){tC.invalidate();qC.invalidate();mC.invalidate();}
 function rebuild(){sim=model(P);rev++;phaseKey='';alleNeu();aufgeloest=false;$('tippAus').textContent='';
  $('timeSlider').max=sim.horizon;$('timeSlider').step=sim.horizon/(sim.N-1);
  $('legKoerper').textContent=sim.metall?'Metall':'Eis, Schmelzwasser';$('legMasse').textContent=sim.metall?'Metall':'festes Eis';$('legSchm').style.display=sim.metall?'none':'';
- $('mainSvg').setAttribute('aria-label',sim.metall?'Glas mit Getränk und Metallwürfeln am Boden, dazu je ein Thermometer für das Getränk und für das Metall':'Glas mit Getränk und schwimmenden Eiswürfeln, dazu je ein Thermometer für das Getränk und für das Eis');
+ $('mainSvg').setAttribute('aria-label',sim.metall?'Glas mit Getränk und Metallwürfeln am Boden, dazu je ein Thermometer für das Getränk und für das Metall':'Glas mit Getränk und Eiswürfeln, dazu je ein Thermometer für das Getränk und für das Eis');
  fakten();tNow=0;pause();render();}
 function reglerZeigen(){
  $('pMW').value=P.mW;$('pMWVal').textContent=fnum(P.mW,0);$('pTW').value=P.tW;$('pTWVal').textContent=fnum(P.tW,0);
@@ -605,12 +639,12 @@ const questions=[
 ['Eistee im Sommer: Welche Endtemperatur stellt sich ein, und schmilzt alles Eis?',R`<p>Zuerst die Fallunterscheidung. Das Getränk kann bis \(0\,^\circ\text{C}\) höchstens \(Q_{\text{W},0}=m_\text{W}\cdot c_\text{W}\cdot\Delta T=0.300\;\text{kg}\cdot 4182\;\text{J/(kg·K)}\cdot 25\;\text{K}=31.4\;\text{kJ}\) abgeben.</p><p>Das Eis braucht bis \(0\,^\circ\text{C}\) die Wärme \(Q_1=m_\text{Eis}\cdot c_\text{Eis}\cdot\Delta T=0.060\;\text{kg}\cdot 2100\;\text{J/(kg·K)}\cdot 18\;\text{K}=2.27\;\text{kJ}\) und zum Schmelzen \(Q_2=m_\text{Eis}\cdot L_\text{f}=0.060\;\text{kg}\cdot 334\;\text{kJ/kg}=20.04\;\text{kJ}\). Zusammen sind das \(22.3\;\text{kJ}\), weniger als \(31.4\;\text{kJ}\): Alles schmilzt.</p><p>Bilanz \(Q_\text{ab}=Q_\text{auf}\): \(m_\text{W}\cdot c_\text{W}\cdot(\vartheta_\text{W}-\vartheta_\text{m})=Q_1+Q_2+m_\text{Eis}\cdot c_\text{W}\cdot(\vartheta_\text{m}-0\,^\circ\text{C})\).</p><p>Aufgelöst: \(\vartheta_\text{m}=\dfrac{Q_{\text{W},0}-Q_1-Q_2}{(m_\text{W}+m_\text{Eis})\cdot c_\text{W}}=\dfrac{9.06\;\text{kJ}}{0.360\;\text{kg}\cdot 4182\;\text{J/(kg·K)}}=6.0\,^\circ\text{C}\).</p>`],
 ['Warum bleibt das Eis beim Schmelzen bei 0 °C, obwohl dauernd Wärme hineinfliesst?',R`<p>Die zugeführte Wärme macht die Teilchen nicht schneller, sie löst sie aus ihrem festen Verband. Diese latente Wärme \(Q=m\cdot L_\text{f}\) ändert den Zustand, nicht die Temperatur. Im \(\vartheta(t)\)-Diagramm zeigt sich das als Plateau der blauen Kurve, während die rote Kurve des Getränks weiter fällt.</p><p>Typischer Fehler: «Wenn Wärme zufliesst, muss die Temperatur steigen.» Das gilt nur ohne Zustandsänderung.</p>`],
 ['Was kühlt das Getränk stärker: dass das Eis −18 °C kalt ist oder dass es schmilzt?',R`<p>Vergleich der beiden Wärmen für \(60\;\text{g}\) Eis: Erwärmen auf \(0\,^\circ\text{C}\) braucht \(Q_1=m_\text{Eis}\cdot c_\text{Eis}\cdot\Delta T=2.27\;\text{kJ}\), Schmelzen \(Q_2=m_\text{Eis}\cdot L_\text{f}=20.04\;\text{kJ}\).</p><p>Das Schmelzen nimmt rund neunmal so viel Wärme auf (\(20.04\;\text{kJ}:2.27\;\text{kJ}\approx 8.8\)). Die Schmelzwärme von \(1\;\text{kg}\) Eis würde dasselbe Eis rechnerisch um \(\dfrac{L_\text{f}}{c_\text{Eis}}=\dfrac{334\;\text{kJ/kg}}{2.1\;\text{kJ/(kg·K)}}\approx 159\;\text{K}\) erwärmen. Im Energiekonto ist der violette Teil darum der Löwenanteil.</p>`],
-['Metallwürfel statt Eis, gleiche Masse und Temperatur: Wie stark kühlen sie?',R`<p>Ohne Zustandsänderung gilt die Mischformel: \(\vartheta_\text{m}=\dfrac{m_\text{W}\cdot c_\text{W}\cdot\vartheta_\text{W}+m_\text{Fe}\cdot c_\text{Fe}\cdot\vartheta_\text{Fe}}{m_\text{W}\cdot c_\text{W}+m_\text{Fe}\cdot c_\text{Fe}}\).</p><p>Mit \(m_\text{W}\cdot c_\text{W}=0.300\;\text{kg}\cdot 4182\;\text{J/(kg·K)}=1254.6\;\text{J/K}\) und \(m_\text{Fe}\cdot c_\text{Fe}=0.060\;\text{kg}\cdot 450\;\text{J/(kg·K)}=27.0\;\text{J/K}\): \(\vartheta_\text{m}=\dfrac{1254.6\;\text{J/K}\cdot 25\,^\circ\text{C}+27.0\;\text{J/K}\cdot(-18\,^\circ\text{C})}{1281.6\;\text{J/K}}=24.1\,^\circ\text{C}\).</p><p>Das Getränk wird nur um \(0.9\;\text{K}\) kälter, mit Eis um \(19.0\;\text{K}\). Dem Metall fehlt die Schmelzwärme, und seine spezifische Wärmekapazität ist erst noch rund neunmal kleiner als die von Wasser.</p>`],
+['Metallwürfel statt Eis, gleiche Masse und Temperatur: Wie stark kühlen sie?',R`<p>Ohne Zustandsänderung gilt die Mischformel: \(\vartheta_\text{m}=\dfrac{m_\text{W}\cdot c_\text{W}\cdot\vartheta_\text{W}+m_\text{St}\cdot c_\text{St}\cdot\vartheta_\text{St}}{m_\text{W}\cdot c_\text{W}+m_\text{St}\cdot c_\text{St}}\).</p><p>Mit \(m_\text{W}\cdot c_\text{W}=0.300\;\text{kg}\cdot 4182\;\text{J/(kg·K)}=1254.6\;\text{J/K}\) und \(m_\text{St}\cdot c_\text{St}=0.060\;\text{kg}\cdot 500\;\text{J/(kg·K)}=30.0\;\text{J/K}\) für Edelstahl: \(\vartheta_\text{m}=\dfrac{1254.6\;\text{J/K}\cdot 25\,^\circ\text{C}+30.0\;\text{J/K}\cdot(-18\,^\circ\text{C})}{1284.6\;\text{J/K}}=24.0\,^\circ\text{C}\).</p><p>Das Getränk wird nur um \(1.0\;\text{K}\) kälter, mit Eis um \(19.0\;\text{K}\). Dem Metall fehlt die Schmelzwärme, und seine spezifische Wärmekapazität ist erst noch rund achtmal kleiner als die von Wasser. Solche Würfel verwässern das Getränk nicht, kühlen aber kaum.</p>`],
 ['«Zu viel Eis»: Was liefert die Mischformel, wenn man die Fallunterscheidung vergisst?',R`<p>Mit \(200\;\text{g}\) Getränk von \(20\,^\circ\text{C}\) und \(120\;\text{g}\) Eis von \(-18\,^\circ\text{C}\): \(Q_{\text{W},0}=0.200\;\text{kg}\cdot 4182\;\text{J/(kg·K)}\cdot 20\;\text{K}=16.73\;\text{kJ}\), \(Q_1=0.120\;\text{kg}\cdot 2100\;\text{J/(kg·K)}\cdot 18\;\text{K}=4.54\;\text{kJ}\), \(Q_2=0.120\;\text{kg}\cdot 334\;\text{kJ/kg}=40.08\;\text{kJ}\).</p><p>Die Formel für «alles schmilzt» ergäbe \(\vartheta_\text{m}=\dfrac{Q_{\text{W},0}-Q_1-Q_2}{(m_\text{W}+m_\text{Eis})\cdot c_\text{W}}=\dfrac{-27.89\;\text{kJ}}{0.320\;\text{kg}\cdot 4182\;\text{J/(kg·K)}}=-20.8\,^\circ\text{C}\).</p><p>Das ist unmöglich: Flüssiges Wasser wäre kälter als das Eis am Anfang. Das negative Resultat zeigt, dass die Annahme «alles schmilzt» falsch war. Richtig ist: Endtemperatur \(0\,^\circ\text{C}\), es bleibt Eis.</p>`],
 ['«Zu viel Eis»: Wie viel Eis bleibt übrig?',R`<p>Nach dem Erwärmen des Eises bleibt vom Getränk die Wärme \(Q_{\text{W},0}-Q_1\) zum Schmelzen: \(m=\dfrac{Q_{\text{W},0}-Q_1}{L_\text{f}}=\dfrac{16.73\;\text{kJ}-4.54\;\text{kJ}}{334\;\text{kJ/kg}}=0.0365\;\text{kg}=36.5\;\text{g}\).</p><p>Es bleiben \(120\;\text{g}-36.5\;\text{g}=83.5\;\text{g}\) Eis. Getränk, Schmelzwasser und Resteis haben alle \(0\,^\circ\text{C}\).</p>`],
 ['Das Eis hat während des Schmelzens 0 °C, das Getränk wird trotzdem immer kälter. Ist das kein Widerspruch?',R`<p>Nein. Wärme und Temperatur sind verschiedene Grössen. Wärme \(Q\) ist die Energie, die wegen eines Temperaturunterschieds übertragen wird; sie fliesst, solange das Getränk wärmer ist als das Eis. Das Getränk gibt sie ab und kühlt nach \(Q=m\cdot c\cdot\Delta T\) ab. Das Eis nimmt sie auf, ohne wärmer zu werden, weil es schmilzt.</p><p>Auch «Kälte» fliesst nicht vom Eis ins Getränk: Übertragen wird immer Wärme, und zwar vom wärmeren zum kälteren Körper.</p>`],
-['Was bedeuten im ϑ(Q)-Diagramm die Steigungen und das waagrechte Stück?',R`<p>Aus \(Q=m\cdot c\cdot\Delta T\) folgt \(\dfrac{\Delta T}{Q}=\dfrac{1}{m\cdot c}\): Die Steigung ist der Kehrwert von Masse mal spezifischer Wärmekapazität. Das Eis hat wenig Masse und nur das halbe \(c\) von Wasser, seine Gerade ist steil. Die Gerade des Getränks fällt flach.</p><p>Das waagrechte Stück ist das Schmelzen; seine Länge ist die latente Wärme \(Q_2=m_\text{Eis}\cdot L_\text{f}\). Danach steigt die Gerade des Schmelzwassers mit \(\dfrac{1}{m_\text{Eis}\cdot c_\text{W}}\), also halb so steil wie beim Eis. Wo sich beide Kurven treffen, liegt die Mischtemperatur.</p>`],
-['Steigt der Flüssigkeitsspiegel, wenn schwimmende Eiswürfel schmelzen?',R`<p>Nein. Nach dem Gesetz von Archimedes (Themenseite 4.5) verdrängt ein schwimmender Körper so viel Wasser, wie er selbst wiegt: \(V_\text{verdrängt}=\dfrac{m_\text{Eis}}{\rho_\text{W}}\). Das Schmelzwasser hat dieselbe Masse und füllt genau dieses Volumen: Für \(60\;\text{g}\) Eis sind das \(\dfrac{0.060\;\text{kg}}{1000\;\text{kg/m}^3}=60\;\text{cm}^3\).</p><p>In der Szene bleibt die Marke am Flüssigkeitsspiegel (Dreieck rechts am Glas) darum stehen. Das gilt, solange die Würfel frei schwimmen und nicht auf dem Boden aufliegen. Dass Wasser je nach Temperatur eine leicht andere Dichte hat, ist dabei vernachlässigt.</p>`],
+['Was bedeuten im ϑ(Q)-Diagramm die Steigungen und das waagrechte Stück?',R`<p>Aus \(Q=m\cdot c\cdot\Delta T\) folgt \(\dfrac{\Delta T}{Q}=\dfrac{1}{m\cdot c}\): Die Steigung ist der Kehrwert von Masse mal spezifischer Wärmekapazität. Das Eis hat wenig Masse und nur das halbe \(c\) von Wasser, seine Gerade ist steil. Die Gerade des Getränks fällt flach.</p><p>Das waagrechte Stück ist das Schmelzen; seine Länge ist die latente Wärme \(Q_2=m_\text{Eis}\cdot L_\text{f}\). Danach steigt die Gerade des Schmelzwassers mit \(\dfrac{1}{m_\text{Eis}\cdot c_\text{W}}\), also halb so steil wie beim Eis. Wo sich beide Kurven treffen, liegt die Mischtemperatur.</p><p>Auf der \(Q\)-Achse steht die Wärme \(Q_\text{auf}\), die die Würfel bis zu diesem Zeitpunkt aufgenommen haben. Im isolierten Glas ist das zugleich die Wärme \(Q_\text{ab}\), die das Getränk abgegeben hat; darum dürfen beide Kurven über derselben Achse stehen.</p>`],
+['Steigt der Flüssigkeitsspiegel, wenn schwimmende Eiswürfel schmelzen?',R`<p>Nein. Nach dem Gesetz von Archimedes (Themenseite 4.5) verdrängt ein schwimmender Körper so viel Wasser, wie er selbst wiegt: \(V_\text{verdrängt}=\dfrac{m_\text{Eis}}{\rho_\text{W}}\). Das Schmelzwasser hat dieselbe Masse und füllt genau dieses Volumen: Für \(60\;\text{g}\) Eis sind das \(\dfrac{0.060\;\text{kg}}{1000\;\text{kg/m}^3}=60\;\text{cm}^3\).</p><p>In der Szene bleibt die Marke am Flüssigkeitsspiegel (Dreieck rechts am Glas) darum stehen. Dass Wasser je nach Temperatur eine leicht andere Dichte hat, ist dabei vernachlässigt; in einem Getränk mit anderer Dichte als Wasser (Sirup, Salzwasser) stimmt die Aussage nicht genau.</p><p>Sie gilt nur, solange die Würfel frei schwimmen. Liegt der Stapel auf dem Boden auf, verdrängt er weniger Wasser, als er wiegt, und der Spiegel steigt beim Schmelzen. Prüfe es mit \(100\;\text{g}\) Getränk von \(60\,^\circ\text{C}\) und zehn Würfeln: Das leere Dreieck zeigt den Spiegel am Anfang. Die Metallwürfel liegen immer am Boden; sie schmelzen nicht, der Spiegel bleibt.</p>`],
 ['Ändert sich die Endtemperatur, wenn die Wärme schneller fliesst, zum Beispiel mit zerstossenem Eis?',R`<p>Im isolierten Glas nicht. Der Endzustand folgt allein aus der Bilanz \(Q_\text{ab}=Q_\text{auf}\), und darin kommen nur Massen, Stoffwerte und Anfangstemperaturen vor. Mehr Oberfläche lässt die Wärme schneller fliessen: Das Gleichgewicht ist früher erreicht, aber es ist dasselbe.</p><p>Prüfe es: Im \(\vartheta(Q)\)-Diagramm kommt die Zeit gar nicht vor. Aus demselben Grund spielt es für das Ergebnis keine Rolle, dass das Schmelzwasser im Modell zuerst beim Eis bleibt.</p>`],
 ['Doppelt so viel Eis: Wird der Eistee doppelt so stark gekühlt?',R`<p>Nein. Mit vier Würfeln sinkt die Temperatur von \(25\,^\circ\text{C}\) auf \(6.0\,^\circ\text{C}\). Acht Würfel (\(120\;\text{g}\)) bräuchten \(Q_1+Q_2=4.54\;\text{kJ}+40.08\;\text{kJ}=44.6\;\text{kJ}\), das Getränk kann bis \(0\,^\circ\text{C}\) aber nur \(31.4\;\text{kJ}\) abgeben.</p><p>Also Fall «Resteis»: Endtemperatur \(0\,^\circ\text{C}\); geschmolzen sind \(m=\dfrac{Q_{\text{W},0}-Q_1}{L_\text{f}}=\dfrac{31.37\;\text{kJ}-4.54\;\text{kJ}}{334\;\text{kJ/kg}}=80.3\;\text{g}\), es bleiben \(39.7\;\text{g}\) Eis. Kälter als \(0\,^\circ\text{C}\) wird das Getränk nicht, solange es flüssig ist.</p>`],
 ['Wie viel Eis von −18 °C braucht es, um 3 dl von 25 °C auf 10 °C zu kühlen?',R`<p>Bilanz \(Q_\text{ab}=Q_\text{auf}\) mit der Endtemperatur \(10\,^\circ\text{C}\): \(m_\text{W}\cdot c_\text{W}\cdot 15\;\text{K}=m_\text{Eis}\cdot(c_\text{Eis}\cdot 18\;\text{K}+L_\text{f}+c_\text{W}\cdot 10\;\text{K})\).</p><p>Aufgelöst: \(m_\text{Eis}=\dfrac{m_\text{W}\cdot c_\text{W}\cdot 15\;\text{K}}{c_\text{Eis}\cdot 18\;\text{K}+L_\text{f}+c_\text{W}\cdot 10\;\text{K}}\).</p><p>Eingesetzt: \(m_\text{Eis}=\dfrac{0.300\;\text{kg}\cdot 4182\;\text{J/(kg·K)}\cdot 15\;\text{K}}{37.8\;\text{kJ/kg}+334\;\text{kJ/kg}+41.82\;\text{kJ/kg}}=\dfrac{18.82\;\text{kJ}}{413.62\;\text{kJ/kg}}=0.0455\;\text{kg}\).</p><p>Das sind rund \(45\;\text{g}\), also drei Würfel. Stelle drei Würfel ein: Die Simulation endet bei \(10.1\,^\circ\text{C}\).</p>`],
@@ -623,12 +657,12 @@ function startup(){
  for(const [id,name,cc] of [['pfeile','Wärmepfeile','--waerme'],['thermo','Thermometer','--getraenk'],['text','Beschriftung','--muted']]){const b=document.createElement('button');b.type='button';b.className='chip';b.style.setProperty('--cc',color(cc));b.innerHTML='<span class="punkt"></span>'+name;b.setAttribute('aria-pressed','true');b.onclick=()=>{an[id]=!an[id];b.setAttribute('aria-pressed',String(an[id]));render();};ch.append(b);}
  const ga=document.createElement('button');ga.type='button';ga.className='chip';ga.id='ganzBtn';ga.textContent='Ganze Kurven';ga.title='Kurven sofort ganz zeigen statt mitlaufend';ga.style.marginLeft='auto';ga.setAttribute('aria-pressed','false');ga.onclick=()=>{zeigeAlles=!zeigeAlles;ga.setAttribute('aria-pressed',String(zeigeAlles));render();};ch.append(ga);
  const rd=$('readout');for(let i=0;i<6;i++){const e=document.createElement('div');e.className='value';e.id='rd'+i;e.innerHTML='<div class="name"></div><div class="num"></div>';e.querySelector('.num').style.color=color(RD[i][1]);rd.append(e);}
- const glossary=[[R`\(\vartheta_\text{W},\;m_\text{W}\)`,'Temperatur und Masse des Getränks (Wasser)'],[R`\(\vartheta_\text{Eis},\;m_\text{Eis}\)`,'Temperatur und Masse des Eises'],[R`\(c_\text{W},\;c_\text{Eis},\;c_\text{Fe}\)`,'spezifische Wärmekapazität von Wasser, Eis und Eisen'],[R`\(L_\text{f}\)`,'spezifische Schmelzwärme (latente Wärme beim Schmelzen)'],[R`\(Q_\text{ab}\)`,'vom Getränk abgegebene Wärme'],[R`\(Q_\text{auf}\)`,'von den Würfeln aufgenommene Wärme'],[R`\(Q_1,\;Q_2,\;Q_3\)`,'Eis erwärmen, schmelzen, Schmelzwasser erwärmen'],[R`\(Q_{\text{W},0}\)`,'Wärme, die das Getränk bis 0 °C abgeben kann'],[R`\(\vartheta_\text{m}\)`,'Mischtemperatur im thermischen Gleichgewicht'],[R`\(\vartheta_\text{U}\)`,'Temperatur der Umgebung (Raumtemperatur)'],[R`\(\Delta T\)`,'Temperaturunterschied in K; 1 K entspricht einem Schritt von 1 °C']];
+ const glossary=[[R`\(\vartheta_\text{W},\;m_\text{W}\)`,'Temperatur und Masse des Getränks (Wasser)'],[R`\(\vartheta_\text{Eis},\;m_\text{Eis}\)`,'Temperatur und Masse des Eises'],[R`\(c_\text{W},\;c_\text{Eis},\;c_\text{St}\)`,'spezifische Wärmekapazität von Wasser, Eis und Edelstahl (Chromnickelstahl)'],[R`\(L_\text{f}\)`,'spezifische Schmelzwärme (latente Wärme beim Schmelzen)'],[R`\(Q_\text{ab}\)`,'vom Getränk abgegebene Wärme'],[R`\(Q_\text{auf}\)`,'von den Würfeln aufgenommene Wärme'],[R`\(Q_1,\;Q_2,\;Q_3\)`,'Eis erwärmen, schmelzen, Schmelzwasser erwärmen'],[R`\(Q_{\text{W},0}\)`,'Wärme, die das Getränk bis 0 °C abgeben kann'],[R`\(\vartheta_\text{m}\)`,'Mischtemperatur im thermischen Gleichgewicht'],[R`\(\vartheta_\text{U}\)`,'Temperatur der Umgebung (Raumtemperatur)'],[R`\(\Delta T\)`,'Temperaturunterschied in K; 1 K entspricht einem Schritt von 1 °C']];
  $('glossary').innerHTML=glossary.map(([a,b])=>`<div class="entry"><strong>${a}</strong><p>${b}</p></div>`).join('');
  $('questions').innerHTML=questions.map(([q,a],i)=>`<details><summary>${i+1}. ${q}</summary><div class="answer">${a}</div></details>`).join('');
  reglerZeigen();rebuild();mathjax($('glossary'));mathjax($('questions'));requestAnimationFrame(tick);
 }
-function tick(stamp){if(lastStamp!==null&&playing){tNow+=Math.min(.08,(stamp-lastStamp)/1000)*sim.horizon/dauer;if(tNow>=sim.horizon){tNow=sim.horizon;pause();}render();}lastStamp=stamp;requestAnimationFrame(tick);}
+function tick(stamp){if(lastStamp!==null&&playing){tNow+=Math.min(.08,(stamp-lastStamp)/1000)*(sim.t1&&tNow<sim.t1?Math.min(sim.horizon/dauer,sim.t1/2.5):sim.horizon/dauer);if(tNow>=sim.horizon){tNow=sim.horizon;pause();}render();}lastStamp=stamp;requestAnimationFrame(tick);}
 startup();
 </script>
 </body>

@@ -19,6 +19,14 @@
      - Mit Umgebung: Temperatur naehert sich der Raumtemperatur.
      - Kein NaN, Zahlformat mit Punkt, kein «-0».
      - Die Zahlen der Szenarien und der Verstaendnisfragen.
+     - Richtwerte und Modellwahlen: Stoffwerte wie Themenseite und
+       Formelsammlung (Edelstahl 500 J/(kg K), 7900 kg/m3), Waermeuebergang
+       im belegten Bereich, Umgebung 0.3 W/K.
+     - Zeitraster: streng wachsend, Anfang fein aufgeloest, Dauer der
+       Phase 1 gegen eine Naeherung von Hand.
+     - Lage der Wuerfel und Fluessigkeitsspiegel (lage): schwimmend haengt
+       der Spiegel nicht vom Schmelzen ab; aufliegend steht er tiefer und
+       steigt; Volumenbilanz unabhaengig nachgerechnet.
 
    Aufruf vom Repo-Root:  node scripts/verify_sim_eis_im_getraenk.js
    Exit 0 = alles gruen, Exit 1 = mindestens ein Fehler.
@@ -50,21 +58,29 @@ if (!skripte.length) {
   process.exit(1);
 }
 try {
-  dom.window.eval(skripte[0].textContent + '\n;window.__eisModell = { model, endzustand, fnum, STOFF, MODELL, SZENARIEN, PHASEN };');
+  dom.window.eval(skripte[0].textContent + '\n;window.__eisModell = { model, endzustand, lage, fnum, STOFF, MODELL, SZENARIEN, PHASEN };');
 } catch (e) {
   console.error('[FEHLER] Seitenskript laeuft nicht: ' + e.message);
   process.exit(1);
 }
-const { model, endzustand, fnum, STOFF, MODELL, SZENARIEN, PHASEN } = dom.window.__eisModell;
+const { model, endzustand, lage, fnum, STOFF, MODELL, SZENARIEN, PHASEN } = dom.window.__eisModell;
 
 const fehler = []; let faelle = 0;
 const F = (ok, was) => { faelle++; if (!ok) fehler.push(was); };
 const t0 = Date.now();
 
 /* Stoffwerte unabhaengig von der Seite (Themenseite 5.2 / Formelsammlung) */
-const cW = 4182, cE = 2100, Lf = 334000, cFe = 450, mWuerfel = 0.015;
-F(STOFF.cW === cW && STOFF.cEis === cE && STOFF.Lf === Lf && STOFF.cFe === cFe, 'Stoffwerte weichen von der Themenseite ab');
+const cW = 4182, cE = 2100, Lf = 334000, cFe = 500, mWuerfel = 0.015;      // cFe: Metall = Chromnickelstahl (Formelsammlung A.4)
+F(STOFF.cW === cW && STOFF.cEis === cE && STOFF.Lf === Lf && STOFF.cSt === cFe, 'Stoffwerte weichen von der Themenseite ab');
+F(STOFF.rhoSt === 7900 && STOFF.rhoEis === 917 && STOFF.rhoW === 1000, 'Dichten weichen von der Formelsammlung ab');
 F(MODELL.mWuerfel === 15, 'Wuerfelmasse ist nicht 15 g');
+F(MODELL.h >= 50 && MODELL.h <= 1000, 'Waermeuebergang ausserhalb des belegten Bereichs fuer freie Konvektion in Fluessigkeiten');
+F(MODELL.kU === 0.3, 'Umgebung ist nicht 0.3 W/K (10 W/(m2 K) mal 0.03 m2)');
+{ // Herleitung der 0.03 m2: benetzte Wand, Boden und Oberflaeche beim Eistee (360 cm3 im Glas mit 9 cm Durchmesser)
+  const d = MODELL.dGlas / 100, A = Math.PI * d * d / 4, hoehe = 360e-6 / A, flaeche = Math.PI * d * hoehe + 2 * A;
+  F(Math.abs(flaeche - 0.03) < 0.003 && Math.abs(10 * flaeche - MODELL.kU) < 0.03, 'Umgebung: Flaeche ' + flaeche + ' m2 passt nicht zu ' + MODELL.kU + ' W/K');
+  F(Math.abs(Math.cbrt(15 / 0.917) - 2.5) < 0.05, 'Wuerfelkante ist nicht rund 2.5 cm');
+}
 
 /* Unabhaengige Rechnung: Gesamtenthalpie H (Nullpunkt: alles Wasser fluessig bei 0 °C,
    Eis fest bei 0 °C = -Lf je kg) als Funktion der gemeinsamen Temperatur; Gleichgewicht per Bisektion. */
@@ -131,6 +147,8 @@ function pruefe(p, w) {
   F(plateau, w + ': kein Plateau bei 0 °C waehrend des Schmelzens');
   F(!twNeg, w + ': Getraenk unter 0 °C');
   F(mono, w + ': Monotonie verletzt (isoliert)');
+  { let waechst = true; for (let i = 1; i < N; i++) if (!(S.t[i] > S.t[i - 1])) waechst = false;
+    F(waechst, w + ': Zeitraster waechst nicht streng'); }
   F(S.t[0] === 0 && Math.abs(S.t[N - 1] - S.horizon) < 1e-9 && Math.abs(S.TW[0] - p.tW) < 1e-9 && Math.abs(S.TB[0] - p.tE) < 1e-9, w + ': Startwerte oder Zeitachse');
   F(PHASEN[S.ph[0]] !== undefined && Array.from(S.ph).every(x => x < PHASEN.length), w + ': Phasenkennung');
   if (!p.umgebung) {
@@ -194,7 +212,8 @@ const nah = (a, b, tol) => Math.abs(a - b) <= tol;
   e = endzustand(sz.zuviel);
   F(e.fall === 'resteis' && nah(e.mSchmilzt, 36.5, 0.05) && nah(e.mEis, 83.5, 0.05) && nah(e.Tnaiv, -20.84, 0.01), 'Zu viel Eis: ' + JSON.stringify(e));
   e = endzustand(sz.metall);
-  F(e.fall === 'metall' && nah(e.T, 24.094, 0.002), 'Metall: ' + JSON.stringify(e));
+  F(e.fall === 'metall' && nah(e.T, 23.996, 0.002) && nah(25 - e.T, 1.0, 0.05), 'Metall: ' + JSON.stringify(e));
+  F(nah((1254.6 * 25 + 30.0 * -18) / 1284.6, 24.0, 0.05), 'Frage Metall: Mischtemperatur');
   e = endzustand({ mW: 300, tW: 25, n: 8, tE: -18, koerper: 'eis' });
   F(e.fall === 'resteis' && nah(e.mSchmilzt, 80.3, 0.05) && nah(e.mEis, 39.7, 0.05), 'Frage doppelt so viel Eis');
   e = endzustand({ mW: 300, tW: 25, n: 3, tE: -18, koerper: 'eis' });
@@ -204,6 +223,50 @@ const nah = (a, b, tol) => Math.abs(a - b) <= tol;
   F(e.fall === 'gefriert' && nah(e.mGefriert, 17.3, 0.05), 'Frage Anfrieren: ' + JSON.stringify(e));
   const S = model(sz.sonne);
   F(S.TWmin < 12 && S.TW[S.N - 1] > S.TWmin + 8 && S.ms[S.N - 1] === 0, 'Gartentisch: Temperatur steigt nach dem Schmelzen nicht wieder');
+  F(S.TWmin > 6.016 && S.TWmin > 8 && S.TWmin < 10, 'Gartentisch: tiefste Temperatur ' + S.TWmin + ' (erwartet rund 8.9 °C, ueber den 6.0 °C des isolierten Glases)');
+}
+
+/* Zeitraster und Dauer der Phase 1. Naeherung von Hand: Getraenk bleibt fast auf seiner Temperatur,
+   tau = m c_Eis / (h A), t1 = tau ln((tW - tE) / tW); die wahre Dauer ist etwas laenger, weil das Getraenk abkuehlt. */
+{
+  const S = model({ mW: 300, tW: 25, n: 4, tE: -18, koerper: 'eis', umgebung: false, tU: 25 });
+  const A = 4 * 6 * Math.pow(mWuerfel / 917, 2 / 3), tau = 4 * mWuerfel * cE / (MODELL.h * A), naeherung = tau * Math.log(43 / 25);
+  F(S.t1 > naeherung && S.t1 < 1.15 * naeherung + 0.5, 'Phase 1 dauert ' + S.t1 + ' s, Naeherung ' + naeherung + ' s');
+  F(S.t[MODELL.NA] > S.t1 && S.t[MODELL.NA] <= 1.5 * S.t1 + 1e-9 && S.t[1] < 0.5, 'Anfang nicht fein aufgeloest: t[NA] = ' + S.t[MODELL.NA]);
+  let iEnde = 0; while (S.ph[iEnde] === 0) iEnde++;
+  F(iEnde > 20 && Math.abs(S.t[iEnde] - S.t1) < 0.5, 'Phase 1 hat nur ' + iEnde + ' Stuetzstellen');
+  F(model({ mW: 300, tW: 25, n: 4, tE: 0, koerper: 'eis', umgebung: false, tU: 25 }).t1 === 0 && model({ mW: 300, tW: 25, n: 4, tE: -18, koerper: 'metall', umgebung: false, tU: 25 }).t1 === 0, 't1 ohne Phase 1 nicht 0');
+  // Ein Wuerfel in 2.5 dl Wasser von 15 °C (Angabe im Quellenblock): nach rund 9 min fast ganz geschmolzen
+  const E = model({ mW: 250, tW: 15, n: 1, tE: -18, koerper: 'eis', umgebung: false, tU: 25 });
+  let i98 = 0; while (E.ms[i98] > 0.3) i98++;
+  F(E.t[i98] > 450 && E.t[i98] < 600, 'Ein Wuerfel in 2.5 dl: 98 % geschmolzen nach ' + E.t[i98] + ' s statt rund 9 min');
+}
+
+/* Lage der Wuerfel und Fluessigkeitsspiegel */
+{
+  const A = Math.PI * 81 / 4;
+  // eingetauchtes Eisvolumen unabhaengig aus der zurueckgegebenen Geometrie
+  const tauch = (L, h) => L.lagen.reduce((s, c, k) => s + c * L.a * L.a * Math.max(0, Math.min(L.a, h - L.unten - k * L.a)), 0);
+  for (const [mFl, mFest, n] of [[300, 60, 4], [330, 30, 4], [359, 1, 4], [200, 120, 8], [100, 60, 4], [500, 150, 10]]) {
+    const L = lage(mFl, mFest, n), w = 'lage(' + mFl + ', ' + mFest + ', ' + n + ')';
+    F(L.schwimmt && nah(L.spiegel, (mFl + mFest) / A, 1e-9), w + ': schwimmt nicht oder Spiegel falsch');
+    F(nah(tauch(L, L.spiegel), mFest, 1e-6), w + ': verdraengt nicht Wasser der eigenen Masse (' + tauch(L, L.spiegel) + ')');
+    F(L.unten >= 0 && nah(L.a, Math.cbrt(mFest / n / 0.917), 1e-9), w + ': Kante oder Lage');
+  }
+  F(nah(lage(300, 60, 4).spiegel, lage(345, 15, 4).spiegel, 1e-9) && nah(lage(300, 60, 4).spiegel, lage(360, 0, 4).spiegel, 1e-9), 'Spiegel aendert sich beim Schmelzen schwimmender Wuerfel');
+  let vorher = 0;
+  for (const mFest of [150, 120, 92, 60]) {            // 100 g Getraenk, zehn Wuerfel: liegt auf, Spiegel steigt beim Schmelzen
+    const mFl = 250 - mFest, L = lage(mFl, mFest, 10), w = 'lage(' + mFl + ', ' + mFest + ', 10)';
+    if (!L.schwimmt) {
+      F(L.unten === 0 && L.spiegel < 250 / A - 1e-6, w + ': aufliegend, aber Spiegel nicht tiefer als schwimmend');
+      F(nah(A * L.spiegel - tauch(L, L.spiegel), mFl, 1e-6), w + ': Volumenbilanz');
+      F(tauch(L, L.spiegel) < mFest, w + ': aufliegend, verdraengt aber sein ganzes Gewicht');
+    }
+    F(L.spiegel > vorher, w + ': Spiegel steigt nicht');
+    vorher = L.spiegel;
+  }
+  F(!lage(100, 150, 10).schwimmt && nah(lage(100, 150, 10).spiegel, 2.64, 0.01) && nah(lage(158.1, 91.9, 10).spiegel, 3.51, 0.01), 'Beispiel der Frage zum Spiegel (100 g, zehn Wuerfel)');
+  F(lage(100, 150, 10).lagen.join() === '4,4,2' && lage(300, 60, 4).lagen.join() === '4', 'Lagen');
 }
 
 /* Zahlformat */
@@ -212,11 +275,15 @@ F([fnum(1234.5, 1), fnum(-0.04, 2), fnum(0.5, 0)].every(s => s.indexOf(',') < 0)
 
 /* Seite nach dem Start: kein NaN, kein Dezimalkomma in den Anzeigen */
 {
-  const d = dom.window.document, texte = ['readout', 'facts', 'timeLabel', 'phase'].map(id => d.getElementById(id).textContent).join(' | ');
+  const d = dom.window.document, texte = ['readout', 'facts', 'timeLabel', 'phase', 'quellen'].map(id => d.getElementById(id).textContent).join(' | ');
   F(!/NaN|undefined|Infinity/.test(texte), 'Anzeige enthaelt NaN/undefined');
   F(!/\d,\d/.test(texte), 'Anzeige enthaelt Dezimalkomma');
   F(d.querySelectorAll('#questions details').length >= 10 && d.querySelectorAll('#questions details').length <= 14, 'Anzahl Verstaendnisfragen');
   F(d.querySelectorAll('#szenen button').length === 4, 'Szenario-Knoepfe');
+  const alles = d.body.textContent;
+  F(!/Eisen|c_\\text\{Fe\}|7870/.test(html) && /Edelstahl/.test(alles), 'Metall ist nicht durchgehend Edelstahl');
+  F(/817\.024\.1/.test(alles) && /Incropera/.test(alles) && /NIST/.test(alles) && /1\.4301/.test(alles), 'Quellenblock unvollstaendig');
+  F(!/Richtwerte \(Annahme|Richtwerte, weiterf/.test(alles), 'Modellwahl noch als Richtwert bezeichnet');
 }
 
 console.log('Eis im Getraenk: ' + faelle + ' Pruefungen in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s (Faelle: ' + JSON.stringify(gesehen) + ')');

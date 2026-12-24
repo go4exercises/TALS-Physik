@@ -16,6 +16,8 @@
        Waerme von heiss nach kalt, Endtemperaturen innerhalb der
        statistischen Toleranz bei T_m, Phasenfolge 0 -> 1 -> 2
      - gleiche Temperatur, Helium/Argon: kein Nettofluss, Tempoverhaeltnis
+     - belegte Zahlenwerte (CODATA 2022, IUPAC 2024), Zahlen der Antworten,
+       Quellenblock; Wandenergie im Gleichgewicht = S k T
      - Wand entfernt: Teilchen wechseln die Seite, Energie bleibt, Q ruht
      - Sichern/Laden: Zurueckspulen rechnet exakt denselben Verlauf
      - kein NaN nach langer Laufzeit; Seite: 10 bis 14 Fragen, Steuerung
@@ -54,7 +56,7 @@ try {
   // In einer Funktion ausgefuehrt (schnellere Variablenzugriffe); Modell und Steuerung herausreichen
   dom.window.eval('(function(){' + skripte[0].textContent +
     '\n;window.__ta = { init, step, setzeWand, temperatur, temperaturArt, energie, impuls, tempoMittel, histogramm, messung, lauf, sichern, laden,' +
-    ' kelvinZuCelsius, celsiusZuKelvin, mischtemperatur, schwelle, tempoMittelTheorie, fnum, KB, EJ, GEO, DT, RECN, ARTEN, SZENARIEN,' +
+    ' kelvinZuCelsius, celsiusZuKelvin, mischtemperatur, schwelle, tempoMittelTheorie, fnum, KB, EJ, GEO, DT, RECN, ARTEN, SZENARIEN, questions,' +
     ' vor, spule, wandSetzen, render, zustand: () => ({ st, rec, ereignisse }) };})()');
 } catch (e) {
   console.error('[FEHLER] Seitenskript laeuft nicht: ' + e.message);
@@ -80,6 +82,49 @@ F(Math.abs(M.mischtemperatur({ N1: 40, N2: 200, T1: 900, T2: 300 }) - 400) < 1e-
 F(M.fnum(1.25, 2) === '1.25' && M.fnum(-12.5, 1).indexOf(',') < 0 && M.fnum(-0.0001, 1) === '0.0', 'fnum: Dezimalpunkt, kein -0');
 F(rel(M.tempoMittelTheorie(300, ARTEN.ne.m) * 1000, Math.sqrt(Math.PI * kB * 300 / (2 * ARTEN.ne.m * u))) < 1e-4, 'mittleres Tempo (2D) gegen SI-Rechnung');
 for (const s of M.SZENARIEN) F(s.p.N1 >= 20 && s.p.N2 <= 200 && s.p.T1 >= 100 && s.p.T1 <= 900 && s.p.T2 >= 100 && ARTEN[s.p.art1] && ARTEN[s.p.art2], 'Szenario ausserhalb der Regler: ' + s.name);
+
+// ── Belegte Zahlenwerte (Quellen stehen auf der Seite im Block «Quellen der Zahlenwerte und Modellwahl») ──
+{
+  // CODATA 2022: k_B exakt, u = 1.66053906892e-27 kg; IUPAC/CIAAW 2024: He 4.0026, Ne 20.180, Ar 39.95, C 12.011
+  const uCodata = 1.66053906892e-27;
+  F(Math.abs(KB - kB / (uCodata * 1e6)) < 5e-9, 'KB weicht von k_B/u (CODATA 2022) ab');
+  F(Math.abs(EJ - uCodata * 1e27) < 5e-6, 'EJ weicht von u (CODATA 2022) ab');
+  for (const [k, m] of [['he', 4.0026], ['ne', 20.180], ['ar', 39.95]]) F(Math.abs(ARTEN[k].m - m) < 6e-4, 'Atommasse ' + k + ' nicht wie IUPAC 2024');
+  F(GEO.M === 12.011, 'Masse der Wandteilchen nicht wie Kohlenstoff (IUPAC 2024)');
+  // Scheibenradien = halbe kinetische Durchmesser 0.26 / 0.275 / 0.34 nm, auf 0.01 nm gerundet
+  for (const [k, d] of [['he', .26], ['ne', .275], ['ar', .34]]) F(Math.abs(ARTEN[k].r - d / 2) < .0051, 'Scheibenradius ' + k + ' passt nicht zum kinetischen Durchmesser');
+  // Die Auswahlfelder nennen dieselben Massen, mit denen gerechnet wird
+  const d = dom.window.document;
+  for (const id of ['art1', 'art2']) for (const o of d.getElementById(id).options) {
+    const z = Number((o.textContent.match(/\(([\d.]+) u/) || [])[1]);
+    F(Math.abs(z - ARTEN[o.value].m) < .006, 'Auswahlfeld ' + id + ': ' + o.textContent + ' passt nicht zu ' + ARTEN[o.value].m + ' u');
+  }
+  // Mittleres Tempo: ebenes Modell gegen den Raum, «rund ein Viertel hoeher» = 4/pi
+  const v2 = M.tempoMittelTheorie(300, ARTEN.ne.m) * 1000, v3 = Math.sqrt(8 * kB * 300 / (Math.PI * ARTEN.ne.m * uCodata));
+  F(Math.abs(v2 - 441) < .5 && Math.abs(v3 - 561) < .5 && Math.abs(v3 / v2 - 4 / Math.PI) < 1e-4, 'Tempo Neon 300 K: ' + v2.toFixed(1) + ' / ' + v3.toFixed(1));
+  // Zahlen in den Antworten: Tempi (Fragen 10 und 12), Schwankung, Energieverhaeltnis
+  const antw = M.questions.map(q => q[1]).join('\n');
+  const rund10 = v => String(Math.round(v / 10) * 10);
+  for (const [T, k] of [[400, 'he'], [400, 'ar'], [300, 'ne'], [600, 'ne']]) { const z = rund10(M.tempoMittelTheorie(T, ARTEN[k].m) * 1000); F(antw.indexOf('\\(' + z + '\\;\\text{m/s}\\)') >= 0, 'Antwort nennt das Tempo ' + z + ' m/s (' + k + ', ' + T + ' K) nicht'); }
+  F(Math.abs(M.schwelle({ N1: 200, N2: 200, T1: 600, T2: 300 }) - 45) < 1e-9 && antw.indexOf('rund \\(45\\;\\text{K}\\)') >= 0, 'natuerliche Schwankung bei je 200 Teilchen nicht 45 K');
+  F(Math.abs(200 * 300 / (40 * 900) - 1.7) < .05 && antw.indexOf('1.7-mal') >= 0, 'Energieverhaeltnis Szenario 2');
+  // Glas Wasser (2 dl): Molekuelzahl und relative Schwankung 1/sqrt(N)
+  const NW = 200 / 18.015 * 6.02214076e23;
+  F(Math.abs(NW / 7e24 - 1) < .06 && Math.abs(1 / Math.sqrt(NW) / 4e-13 - 1) < .06 && Math.abs(1 / Math.sqrt(200) - .07) < .001 && antw.indexOf('7\\cdot10^{24}') >= 0 && antw.indexOf('4\\cdot10^{-13}') >= 0, 'Glas Wasser: Teilchenzahl oder Schwankung');
+  // Dichtevergleich im Quellenblock: Modell rund 0.6 nm, Luft bei Normaldruck und 0 Grad C rund 3.3 nm; Federhaerte in N/m
+  F(Math.abs(Math.sqrt(GEO.L * GEO.H / 200) - .6) < .05 && Math.abs(Math.cbrt(kB * 273.15 / 101325) * 1e9 - 3.3) < .05, 'Teilchenabstaende im Quellenblock');
+  F(Math.abs(GEO.kappa * uCodata / 1e-24 - .43) < .005, 'Federhaerte in N/m');
+  const qb = d.querySelector('details.quellen');
+  F(!!qb && [...qb.querySelectorAll('a')].length >= 4 && [...qb.querySelectorAll('a')].every(a => a.target === '_blank' && a.rel === 'noopener' && /^https:\/\/(www\.bipm\.org|physics\.nist\.gov|www\.nist\.gov|www\.ciaaw\.org)\//.test(a.href)), 'Quellenblock fehlt oder Links ohne target/rel');
+  F(!/Richtwert/.test(d.body.textContent), 'Das Wort «Richtwert» steht noch auf der Seite');
+}
+// ── Die Wand speichert je Wandteilchen k_B T (ein Freiheitsgrad der Bewegung, einer der Feder) und verschiebt T_m nicht ──
+{
+  const p = { N1: 200, N2: 200, T1: 500, T2: 500, art1: 'ne', art2: 'ne' }; let sw = 0, sg = 0, n = 0;
+  for (const seed of [1, 2, 3]) { const { R } = M.lauf(p, seed, [{ t: 0, mode: 1 }], 200); for (const r of R) if (r.t > 20) { sw += r.EW; sg += r.E1 + r.E2; n++; } }
+  F(Math.abs(sw / n / (GEO.S * kB * 1e21 * 500) - 1) < .08, 'Wandenergie im Gleichgewicht ' + (sw / n).toFixed(1) + ' statt S k T = ' + (GEO.S * kB * 1e21 * 500).toFixed(1));
+  F(Math.abs(sg / n / (400 * kB * 1e21 * 500) - 1) < .01, 'Gas gibt im Gleichgewicht netto Energie an die Wand ab oder nimmt welche auf');
+}
 
 // ── Hilfen ──
 function drinnen(st) {            // jedes Teilchen in der Box und auf seiner Seite der Wand
