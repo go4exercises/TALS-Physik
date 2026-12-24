@@ -121,48 +121,12 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
   (`--schreiben`; wiederholbar, rechnen die `../`-Tiefe selbst aus).
   **Kein Aufruf an fonts.googleapis.com, fonts.gstatic.com oder cdn.jsdelivr.net** —
   der Pre-Flight meldet ihn als `[FEHLER]`.
-- `.claude/tools/pruef-mathjax.mjs` — lädt eine **ausgelieferte** Seite im Browser,
-  zählt die gesetzten Ausdrücke und meldet jede fehlgeschlagene Anfrage. Das sieht
-  der Pre-Flight strukturell nicht: `verify_mathjax.js` setzt mit `mathjax-full`
-  aus `node_modules` und schaut nie in `vendor/`. MathJax lädt TeX-Erweiterungen
-  erst **bei Bedarf** nach — fehlt eine, bleibt die **komplette Seite** ohne
-  Formelsatz, ohne Fehlermeldung im Bild. Darum liegt der ganze Ordner
-  `vendor/mathjax/input/tex/extensions/` im Repo (34 Dateien, 340 kB, nur bei
-  Bedarf geladen; `all-packages.js` fehlt bewusst — der Autoload fordert es nie an).
-  Nachgemessen: ohne `color.js` rendert eine Seite mit einem einzigen `\textcolor`
-  **0 von 162** Ausdrücken.
-- `.claude/tools/pruef-clip.mjs` — dasselbe für einen einzelnen Clip, dazu die
-  Geometrie: Es springt in einzelne Sekunden, misst die sichtbaren Zeilen und
-  meldet Überlappungen sowie alles, was über die Bühne hinausragt. Gemessen wird
-  seit dem 07.09.2026 der **Inhalt**, nicht der Container — eine Formelzeile
-  trägt `white-space:nowrap`, läuft über ihren 1140 px breiten Container hinaus
-  und wurde vorher nicht bemerkt. Zeitmarken dicht setzen (alle 2 bis 4 s), sonst
-  trifft man den Zustand nicht, in dem sich etwas berührt. Bilder landen in `$SP`;
-  ohne die Variable im Arbeitsverzeichnis (`szene-*.png` ist darum in
-  `.gitignore`).
-- `.claude/tools/render-check.mjs` — Render-Kontrolle bei 1280 und 360 px in echtem
-  Chromium: meldet seitlichen Überlauf und Inhalte, die ein Vorfahr mit
-  `overflow:hidden` unsichtbar abschneidet. Das kann der Pre-Flight nicht — jsdom
-  hat kein Layout.
-- `.claude/tools/scan-live.mjs` — sucht den **Malpunkt als Trennzeichen** in
-  Wertanzeigen (STYLEGUIDE §2.1). Fährt jede Seite durch ihre Bedienzustände und
-  liest Wertanzeigen **und** Canvas-`fillText` — Letzteres ist der Grund für das
-  eigene Werkzeug: Animationsbeschriftungen stehen in keinem DOM-Knoten.
-  `--alle` listet jede `·`-Zeile für die vollständige Sichtung. Exit 1 bei
-  Verdachtsfällen. Nicht im Pre-Flight (braucht einen echten Browser).
-- `.claude/tools/aufnahme-anim.mjs` — nimmt Zustände einer Animation als JPEG
-  für Clips auf (Plan-JSON: Seite, Element, Aktionen per Klick, Reglerwert oder
-  JS; doppelte Pixeldichte). Eine Animation mit eigenem Loop vorher anhalten
-  (`…Loop.userPaused = true; …Loop.stop()`), sonst startet sie beim
-  Hineinscrollen und das Bild zeigt einen anderen Zeitpunkt; kein
-  `scrollIntoView` im Plan — das holt die Kopfzeile mit ins Bild. Knöpfe mit einer
-  `js`-Aktion klicken (`document.querySelector(…).click()`) und jedes Bild ansehen:
-  Am 03.10.2026 griffen Mausklicks nicht, und Bilder zeigten den falschen Zustand.
-- `.claude/tools/build-bilder.mjs` — baut `favicon-32.png`, `apple-touch-icon.png`
-  (aus `favicon.svg`) und `og-bild.png` (aus einer HTML-Vorlage im Skript) mit
-  Playwright neu. Nur bei Bedarf laufen lassen: die PNGs sind versioniert und
-  ändern sich nur, wenn Farbe, Wortlaut, Adresse oder Schrift der Vorlage
-  angepasst werden. Wortlaut und Adresse gehören in die Vorlage, nicht ins Bild.
+- `.claude/tools/` — Browser-Werkzeuge in echtem Chromium (nicht im Pre-Flight): `pruef-mathjax.mjs`
+  (ausgelieferte Seite: gesetzte Formeln, fehlgeschlagene Anfragen), `pruef-clip.mjs` (dasselbe für einen
+  Clip, dazu Geometrie), `render-check.mjs` (Überlauf und Abgeschnittenes bei 1280 und 360 px),
+  `scan-live.mjs` (Malpunkt als Trennzeichen, auch in Canvas-Text), `aufnahme-anim.mjs` (Zustände einer
+  Animation als JPEG für Clips), `build-bilder.mjs` (Favicons und `og-bild.png`).
+  **Vor dem Gebrauch `.claude/tools/CLAUDE.md` lesen** — dort stehen Aufruf und Fallen je Werkzeug.
 - `.quellen/formelsammlung/` — LaTeX-Quelle der illustrierten Formelsammlung samt
   Bauanleitung (`README-Build.md`). Punkt-Ordner, damit GitHub Pages ihn nicht
   ausliefert. Das fertige PDF steht als `TALS-Physik-Formelsammlung.pdf` im Root;
@@ -286,31 +250,10 @@ Repo-Root; fehlen die Module, werden diese Checks als `[WARN]` übersprungen.
 
 ## Stichwort «Stilcheck»
 
-Nennt der Auftraggeber im Prompt **„Stilcheck"**, dann gilt zusätzlich zum
-eigentlichen Auftrag: **alle gesammelten Darstellungsregeln an den berührten
-Stellen prüfen und korrigieren** — nicht nur die neu geschriebenen Zeilen,
-sondern die ganze Animation / den ganzen Abschnitt, an dem gearbeitet wird.
-
-Die Liste steht in `STYLEGUIDE.md` und wächst; aktuell:
-
-| # | Regel | STYLEGUIDE |
-|---|---|---|
-| 1 | Live-Box: Spaltenabstand gestuft (70/40/24 px), nie auf Zeilenabstand zusammenfallen. Wer einen Wert hinzufügt, prüft die ganze Box. | §5.3 |
-| 2 | In Rechen-/Wertanzeigen (`.fl-eq`, `.lb-val`, `.sl-val`, Canvas-Zahlen, Rückmeldungen) heisst `·` **nur Multiplikation — nie Trennzeichen**. Ersatz: Strichpunkt `;` (Wertepaare, gleichrangige Ergebnisse, Aufzählungen), Doppelpunkt (Etikett vor Wert), Klammer (Zusatzangabe), Pfeil `→` (Rechenschritte) — **kein Komma**, der Strichpunkt gilt in beiden TALS-Projekten. Zwei Gleichungen = zwei `.fl-eq`-Zeilen. Prüfen in HTML, JS-Strings **und** `fillText` über alle Bedienzustände. Titel, Breadcrumbs, Bedienhinweise und Wort-Trennungen (`Basalt · Gneis`) sind ausgenommen. | §2.1 |
-| 3 | **Jede** `.fl-eq` nennt zuerst die Formel symbolisch, dann die Werte (Ansatz-Prinzip in Live-Anzeigen) — auf der ganzen Seite prüfen, nicht nur an der geänderten Animation. | §2.1 |
-| 4 | Werte werden **mit Einheit** eingesetzt, auch in `.fl-eq` (`1.0 kg · 4182 J/(kg·K) · 50 K`). Dimensionslose «Teile» durch eine konkrete Bezugsgrösse ersetzen. | §2.7 |
-| 5 | Formelzeilen **komplett** in LaTeX — Formel *und* Zahlengleichung, Brüche als `\frac{…}{…}`. Dynamisches Neu-Rendern gedrosselt und serialisiert; auf doppelte Backslashes in JS-Strings achten. | §2.8 |
-| 6 | **Preis** = Kosten pro Einheit (CHF/kg, CHF/km); **Kosten** = Gesamtbetrag (CHF). «Preis» nie mit der Einheit CHF — weder im Text noch an Achsen oder in Live-Boxen. | §2.6b |
-| 7 | **Liter klein**: `l`, `ml`, `dl`, `kg/l` — nie `L`/`mL`. Gilt in LaTeX, Fliesstext, Tabellen, Live-Boxen und Canvas. Das grosse `L` bleibt, wo es Saiten-/Pendel-/Balkenlänge, latente Wärme, `mL` als margin-left oder Lektionen meint. | §2.3 |
-| 8 | **Kein Gedankenstrich an einer Formel im Titel** — gerendert liest er sich als Vorzeichen. Vor der Formel: Doppelpunkt (nach `?`/`!` ersatzlos). Nach der Formel: Titel umstellen, Formel ans Ende. Nur direkter Kontakt zählt; Fliesstext bleibt. Gilt für `h2`, `h3`, `.block-titel`, `.aufg-titel-text`, `.cv-titel`. **Ebenso kein Mittepunkt `·` direkt vor einer Formel** (liest sich als Malpunkt: `Animation 3 · \(R…\)`) — in Titeln und Knopfbeschriftungen durch Doppelpunkt ersetzen. | §2.9 |
-| 9 | **Eine Rechnung, eine Zeile:** Formelzeichen = Formel = Zahlen mit Einheiten = Ergebnis als eine Kette in **einer** `.fl-eq`, nicht Formel und Zahlengleichung auf zwei Zeilen. Fehlt der Platz, Umbruch nur vor einem `=` (Glieder als Inline-Formeln, `flTex` aus `physiklib.js`). Verschiedene Rechnungen bleiben getrennte Zeilen. | §2.8 |
-| 10 | **Werte und Bewegung in Animationen:** dieselbe Grösse überall mit derselben Rundung (Canvas, Live-Box, Formelzeile); Voreinstellungen und Geräteknöpfe treffen die Werte der Seite exakt (sonst Regler `step="any"`); kein Punkt, der ohne Anlass selbst durchs Diagramm wandert — Momentanwerte per Regler; Beschriftungen auf Kurven mit hellem Grund, bewegliche weichen festen aus. | §5.10 |
-
-| 11 | **Bewegte Punkte vollständig beschriften** «(8 s; 60 m)», nicht nur «s = 60 m»; **Steigungsdreiecke lesbar** — Schenkel und Δ-Werte mit Einheit nicht unter anderen Beschriftungen, bewährt: ab dem Punkt nach rechts. | §5.10 |
-| 12 | **Tempo = Betrag der Geschwindigkeit** (Alltagswort, im Glossar). Wo das Vorzeichen zählt (geradlinig, Steigung, Regler für \(v\)) oder der Begriff eingeführt wird: **Geschwindigkeit**; Betrag und Richtung getrennt: **Betrag der Geschwindigkeit**. In der Kinematik durchgehend Geschwindigkeit. | §2.2 |
-
-Neue Regeln, die der Auftraggeber ansagt, werden in STYLEGUIDE.md aufgenommen
-**und** hier in der Tabelle nachgeführt.
+Nennt der Auftraggeber im Prompt **„Stilcheck"**, dann **zuerst den Skill `stilcheck` laden**
+(`.claude/skills/stilcheck/SKILL.md`). Er enthält die Regelliste, die zusätzlich zum Auftrag an der
+ganzen berührten Animation / dem ganzen Abschnitt zu prüfen und zu korrigieren ist. Neue Regeln, die
+der Auftraggeber ansagt, werden in STYLEGUIDE.md aufgenommen **und** in der Tabelle des Skills nachgeführt.
 
 ## Verifikations-Standard
 
