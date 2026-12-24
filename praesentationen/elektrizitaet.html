@@ -692,7 +692,7 @@
     <div><small>Leistung zusammen</small><b id="e2w4"></b></div>
   </div>
   <p class="gilt"><b>Gilt:</b> \(P = U\cdot I\). Mit \(U = R\cdot I\) wird daraus \(P = R\cdot I^2\) (gleicher Strom: Reihe) und \(P = \dfrac{U^2}{R}\) (gleiche Spannung: parallel).<br>
-  <b>Angenommen:</b> Lampen als feste Widerstände \(R = \dfrac{U^2}{P}\) aus den Nennwerten bei \(230\,\mathrm{V}\). Ein echter Glühdraht hat kühler einen kleineren Widerstand; die Reihenfolge der Helligkeit bleibt.</p>
+  <b>Angenommen:</b> Lampen als feste Widerstände \(R = \dfrac{U^2}{P}\) aus den Nennwerten bei \(230\,\mathrm{V}\). Ein echter Glühdraht hat kühler einen kleineren Widerstand; die Reihenfolge der Helligkeit bleibt. Die Punkte zeigen eine Momentaufnahme: Wechselstrom fliesst 50-mal pro Sekunde hin und her.</p>
 </div>
 <div class="buehne">
 <div class="bild"><svg viewBox="0 0 860 520" id="e2svg" role="img" aria-label="Zwei Glühlampen am Netz, wahlweise parallel oder in Reihe, mit Spannung, Strom und Leistung jeder Lampe"></svg></div>
@@ -727,18 +727,18 @@
 <div class="flaeche">
 <div class="seite">
   <div class="regler">
-    <div><label for="k1u">Spannung</label><select id="k1u"><option value="230">Netz, 230 V</option><option value="24">Kleinspannung, 24 V</option><option value="1.5">Batterie, 1.5 V</option></select></div>
+    <div><label for="k1u">Spannung</label><select id="k1u"><option value="230">Netz, 230 V</option><option value="24">Kleinspannung, 24 V</option><option value="12">Kleinspannung, 12 V</option></select></div>
     <div><label for="k1b">Boden</label><select id="k1b"><option value="1000000">isolierend, 1 MΩ</option><option value="10000">trocken, 10 kΩ</option><option value="500" selected>feucht, 500 Ω</option><option value="0">nass, barfuss, 0 Ω</option></select></div>
     <div><label for="k1r">Körper \(R_K\)</label><input type="range" id="k1r" min="1000" max="5000" step="100" value="2000"><output id="k1ro"></output></div>
   </div>
   <div class="werte">
     <div><small>Widerstand \(R_K + R_{\ddot{\mathrm{U}}}\)</small><b id="k1w1"></b></div>
     <div><small>Strom durch den Körper</small><b id="k1w2" class="fr"></b></div>
-    <div><small>bei langer Einwirkung</small><b id="k1w3"></b></div>
-    <div><small>Wirkung</small><b id="k1w4"></b></div>
+    <div style="grid-column:1/-1"><small>bei langer Einwirkung</small><b id="k1w3"></b></div>
+    <div style="grid-column:1/-1"><small>Wirkung (50 Hz)</small><b id="k1w4" style="display:block;white-space:normal;font-size:1rem;line-height:1.25"></b></div>
   </div>
   <p class="gilt"><b>Gilt:</b> Körper und Übergang zur Erde liegen in Reihe: \(I = \dfrac{U}{R_K + R_{\ddot{\mathrm{U}}}}\).<br>
-  <b>Angenommen:</b> Widerstände als Rechenannahmen, sie streuen stark. Bereiche für 50-Hz-Wechselstrom bei einigen Sekunden Einwirkung, vereinfacht und an die Norm IEC 60479-1 angelehnt; keine Grenze, auf die man sich verlassen darf.</p>
+  <b>Angenommen:</b> Widerstände als Rechenannahmen, sie streuen stark. Bereiche für 50-Hz-Wechselstrom bei einigen Sekunden Einwirkung, vereinfacht und an die Norm IEC 60479-1 angelehnt; keine Grenze, auf die man sich verlassen darf. Bei kleiner Spannung und trockener Haut liegt \(R_K\) eher am oberen Ende des Reglers. Die Punkte zeigen eine Momentaufnahme: Wechselstrom fliesst 50-mal pro Sekunde hin und her.</p>
 </div>
 <div class="buehne">
 <div class="bild"><svg viewBox="0 0 860 520" id="k1svg" role="img" aria-label="Eine Person berührt den Aussenleiter und steht auf dem Boden, der Strom fliesst durch Körper und Erde zum Transformator zurück; rechts eine Skala der Stromstärke mit vier Gefahrenbereichen"></svg></div>
@@ -764,7 +764,7 @@
     <div><small>Es trennt</small><b id="k2w4"></b></div>
   </div>
   <p class="gilt"><b>Gilt:</b> Der FI vergleicht Hin- und Rückstrom: \(\Delta I = I_L - I_N\). Ab \(30\,\mathrm{mA}\) muss er trennen. Der Leitungsschutzschalter (LS) überwacht nur \(I_L\).<br>
-  <b>Angenommen:</b> Gerät mit 2000 W an 230 V, LS mit 13 A, Fehlerschleife über den Schutzleiter \(2\,\Omega\), beim Kurzschluss \(0.5\,\Omega\). Der Mensch steht barfuss auf nassem Boden: Gerechnet wird nur mit \(R_K\), der Übergangswiderstand ist vernachlässigt (in Aufgabe 7 zählt er mit). Werte im Moment des Fehlers, bevor ein Schalter trennt.</p>
+  <b>Angenommen:</b> Gerät mit 2000 W an 230 V, LS mit 13 A, Fehlerschleife über den Schutzleiter \(2\,\Omega\), beim Kurzschluss \(0.5\,\Omega\). Der Mensch steht barfuss auf nassem Boden: Gerechnet wird nur mit \(R_K\), der Übergangswiderstand ist vernachlässigt (in Aufgabe 7 zählt er mit). Werte im Moment des Fehlers, bevor ein Schalter trennt. Die Punkte zeigen eine Momentaufnahme: Wechselstrom fliesst 50-mal pro Sekunde hin und her.</p>
 </div>
 <div class="buehne">
 <p class="status" id="k2st"></p>
@@ -1578,7 +1578,7 @@
 
   /* ============================================================ K1 Strom durch den Körper */
   KIN.k1 = (function () {
-    var svg = $('k1svg'), off = 0, v = 0, ZF = ['#cfe8d2', '#f6edb5', '#f6cf9a', '#f0a8a3'], WIRK = ['keine Reaktion', 'wahrnehmbar', 'Verkrampfung', 'lebensgefährlich'];
+    var svg = $('k1svg'), off = 0, v = 0, ZF = ['#cfe8d2', '#f6edb5', '#f6cf9a', '#f0a8a3'], WIRK = ['keine Reaktion', 'wahrnehmbar, meist keine schädliche Wirkung', 'starke Muskelverkrampfung, Atemnot, Herzrhythmusstörungen (meist reversibel)', 'Herzkammerflimmern möglich, mit Strom und Zeit zunehmend — lebensgefährlich']   // wörtlich wie Themenseite 6.2;
     var Y = function (mA) { return 460 - 100 * (Math.log10(klemme(mA, 0.1, 1000)) + 1); };
     el('rect', {x: 20, y: 400, width: 560, height: 100, fill: '#e9e1d0'}, svg); el('line', {x1: 20, x2: 580, y1: 400, y2: 400, stroke: F.tinte, 'stroke-width': 2.5}, svg);
     txt(svg, 300, 488, 'Erde', {'font-size': 14, 'text-anchor': 'middle'});
@@ -1621,7 +1621,7 @@
 
   /* ============================================================ K2 FI und Leitungsschutzschalter */
   KIN.k2 = (function () {
-    var svg = $('k2svg'), g = el('g', {}, svg), fall = 'mensch', R = null, ph = 0, tz = 0, off = 0, LAUF = [], kLS = null, kFI = null, tLS = null, tFI = null;
+    var svg = $('k2svg'), g = el('g', {}, svg), fall = 'mensch', R = null, ph = 0, tz = 0, off = 0, LAUF = [], kLS = null, kFI = null, tLS = null, tFI = null, tZR = null, warm = false;
     var WER = '';
     function kasten(x, y, w, h, name) { var r = el('rect', {x: x, y: y, width: w, height: h, rx: 6, fill: '#fff', stroke: F.tinte, 'stroke-width': 2.5}, g); txt(g, x + w / 2, y - 8, name, {'font-size': 14, 'text-anchor': 'middle', fill: F.tinte, 'font-weight': 600}); return r; }
     function urteil() {
@@ -1667,10 +1667,16 @@
       txt(g, 400, 116, ix('I', 'L') + ' = ' + strT(R.IL), {'font-size': 15, 'text-anchor': 'middle', fill: F.tinte});
       txt(g, 400, 236, ix('I', 'N') + ' = ' + strT(R.IN), {'font-size': 15, 'text-anchor': 'middle', fill: F.tinte});
       txt(g, 288, 258, 'Δ' + it('I') + ' = ' + strT(R.dI), {'font-size': 15, 'text-anchor': 'middle', fill: F.rot});
-      ph = 0; tz = 0; var satz = urteil();
+      tZR = txt(g, 138, 172, '', {'font-size': 12, 'text-anchor': 'middle', fill: F.dorange, 'font-weight': 600});
+      ph = 0; tz = 0; warm = false; var satz = urteil();
       werte({k2w1: strT(R.IL), k2w2: strT(R.IN), k2w3: strT(R.dI), k2w4: '?'}); $('k2w4').className = '';
       status('k2st', 'Sag zuerst voraus: Welcher Schalter trennt, der FI, der Leitungsschutzschalter, beide oder keiner?');
       zeichnen.satz = satz; LAUF.forEach(function (q) { q[0].lage(off); });
+    }
+    function waermen() {                         // Überlast: der LS trennt nicht sofort; gezeigt im Zeitraffer, ohne Zeitangabe
+      warm = true; kLS.setAttribute('fill', '#fbe3cf'); lab(tLS, 'warm'); tLS.setAttribute('fill', F.dorange); lab(tZR, 'Zeitraffer');
+      $('k2w4').textContent = 'noch niemand'; $('k2w4').className = 'fo';
+      status('k2st', 'Zeitraffer: ' + strT(R.IL) + ' sind zu viel für den 13-A-Schalter, aber kein Kurzschluss. Er trennt noch nicht, sondern erwärmt sich langsam, und mit ihm Leitung und Stecker.');
     }
     function zeigen() {
       var fi = R.fi === 'muss', ls = R.ls === 'sofort' || R.ls === 'spaeter';
@@ -1684,7 +1690,9 @@
     return {neu: zeichnen, schritt: function (dt) {
       if (ph === 2 && (R.fi === 'muss' || R.ls !== 'nein')) return;
       off += dt; LAUF.forEach(function (q) { q[0].lage(off * q[1]); });
-      if (ph === 1) { tz += dt; if (tz > 0.8) zeigen(); }
+      if (ph === 1) { tz += dt;
+        if (R.ls === 'spaeter' && R.fi !== 'muss') { if (tz > 0.8 && !warm) waermen(); if (tz > 5) zeigen(); }
+        else if (tz > 0.8) zeigen(); }
     }};
   })();
 

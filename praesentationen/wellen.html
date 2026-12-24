@@ -329,7 +329,7 @@
     <div><small>Periode \(T = \frac{1}{f}\)</small><b id="s2w4"></b></div>
   </div>
   <p class="gilt"><b>Gilt:</b> Der Zeiger der Länge \(A\) dreht sich in der Zeit \(T\) einmal, also um \(\varphi = 360^\circ\cdot\dfrac{t}{T}\). Seine Höhe ist \(y = A\cdot\sin(\varphi)\).<br>
-  <b>Angenommen:</b> Start bei \(t = 0\) in der Ruhelage, Bewegung nach oben.</p>
+  <b>Angenommen:</b> Start bei \(t = 0\) in der Ruhelage, Bewegung nach oben; der angezeigte Winkel beginnt nach \(360^\circ\) wieder bei \(0^\circ\).</p>
 </div>
 <div class="buehne">
 <div class="bild"><svg viewBox="0 0 860 520" id="s2svg" role="img" aria-label="Links ein Zeiger, der sich im Kreis dreht, in der Mitte der Schwinger, rechts das Diagramm Auslenkung gegen Zeit"></svg></div>
@@ -433,7 +433,7 @@
     <div><small>Geschwindigkeit \(c = \frac{\lambda}{T}\)</small><b id="w4w3"></b></div>
     <div><small>Auslenkung rotes Teilchen</small><b id="w4w4" class="fr"></b></div>
   </div>
-  <p class="gilt"><b>Gilt:</b> \(y(s;\,t) = A\cdot\sin\!\left(2\pi\left(\dfrac{t}{T} - \dfrac{s}{\lambda}\right)\right)\). Momentbild: \(t\) fest, waagrechte Achse ist der Ort. Zeitverlauf: \(s\) fest, waagrechte Achse ist die Zeit.<br>
+  <p class="gilt"><b>Gilt:</b> \(y(s,\,t) = A\cdot\sin\!\left(2\pi\left(\dfrac{t}{T} - \dfrac{s}{\lambda}\right)\right)\). Momentbild: \(t\) fest, waagrechte Achse ist der Ort. Zeitverlauf: \(s\) fest, waagrechte Achse ist die Zeit.<br>
   <b>Angenommen:</b> Amplitude \(A = 3\,\mathrm{cm}\), die Welle läuft schon lange.</p>
 </div>
 <div class="buehne">
@@ -793,7 +793,7 @@
   </div>
   <div class="knoepfe"><button id="e4h" type="button">Anhalten</button></div>
   <div class="werte">
-    <div><small>Sonnenlicht, am Boden absorbiert</small><b id="e4w1"></b></div>
+    <div><small>Sonnenlicht, aufgenommen</small><b id="e4w1"></b></div>
     <div><small>Wärmestrahlung, absorbiert</small><b id="e4w2" class="fo"></b></div>
     <div><small>entweicht ins All</small><b id="e4w3" class="fr"></b></div>
     <div><small>zurück zum Boden</small><b id="e4w4" class="fo"></b></div>
@@ -1233,7 +1233,7 @@
 
   /* ============================================================ W1 Von der Schwingung zur Welle */
   KIN.w1 = (function () {
-    var svg = $('w1svg'), C = 2, A = 5, PXC = 12, Y0 = 150, N = 65, t = 0, T = 2, lam = 4, sm = 5, L = laeufer('w1h'), i;
+    var svg = $('w1svg'), C = 2, A = 5, PXC = 12, Y0 = 150, N = 97, DS = 8 / 96, t = 0, T = 2, lam = 4, sm = 5, L = laeufer('w1h'), i;
     var X = function (s) { return 60 + s * 92.5; };
     txt(svg, X(0), 40, 'Erreger', {'font-size': 13, 'text-anchor': 'middle'});
     el('line', {x1: X(0), x2: X(8), y1: Y0, y2: Y0, stroke: F.linie, 'stroke-width': 1}, svg);
@@ -1241,7 +1241,7 @@
     var front = el('line', {y1: 62, y2: 236, stroke: F.dorange, 'stroke-width': 1.5, 'stroke-dasharray': '6 4'}, svg), frontT = txt(svg, 0, 56, 'Wellenfront', {'font-size': 13, fill: F.dorange, 'text-anchor': 'middle'});
     var ort = el('line', {y1: 78, y2: 250, stroke: F.rot, 'stroke-width': 1, 'stroke-dasharray': '2 4'}, svg);
     var seil = el('polyline', {fill: 'none', stroke: F.hell, 'stroke-width': 1.5}, svg), hand = el('rect', {x: X(0) - 9, width: 18, height: 30, rx: 4, fill: F.dorange}, svg), kug = [];
-    for (i = 1; i < N; i++) kug.push(el('circle', {cx: X(i * 0.125), r: 4, fill: F.blau}, svg));
+    for (i = 1; i < N; i++) kug.push(el('circle', {cx: X(i * DS), r: 3.5, fill: F.blau}, svg));
     var rot = el('circle', {r: 8, fill: F.rot, stroke: '#fff', 'stroke-width': 1.5}, svg);
     var P = Plot(svg, {x: 90, y: 345, w: 690, h: 120, xmin: 0, xmax: 8, ymin: -6, ymax: 6, xs: 1, ys: 3, xl: it('t') + ' in s', yl: it('y') + ' in cm: Zeitverlauf des roten Teilchens'});
     var spur = el('path', {fill: 'none', stroke: F.rot, 'stroke-width': 2.5}, P.c), punkt = el('circle', {r: 5, fill: F.rot}, P.k);
@@ -1249,7 +1249,8 @@
     function y(s, tt) { return K.welleFront(A, T, lam, s, tt); }
     function lage() {
       var d = '', j, s, yy, xf = X(Math.min(8, C * t)), tz = Math.min(t, 8);
-      for (j = 0; j < N; j++) { s = j * 0.125; yy = Y0 - y(s, t) * PXC; d += (j ? ' ' : '') + X(s).toFixed(1) + ',' + yy.toFixed(1); if (j) kug[j - 1].setAttribute('cy', yy); else hand.setAttribute('y', yy - 15); }
+      for (j = 0; j < N; j++) { s = j * DS; yy = Y0 - y(s, t) * PXC; if (j) kug[j - 1].setAttribute('cy', yy); else hand.setAttribute('y', yy - 15); }
+      for (j = 0; j <= 480; j++) { s = j / 60; d += (j ? ' ' : '') + X(s).toFixed(1) + ',' + (Y0 - y(s, t) * PXC).toFixed(1); }
       seil.setAttribute('points', d);
       setze(rot, {cx: X(sm), cy: Y0 - y(sm, t) * PXC});
       setze(front, {x1: xf, x2: xf}); frontT.setAttribute('x', Math.min(xf, X(8) - 30)); front.style.display = frontT.style.display = C * t < 8 ? '' : 'none';
@@ -1271,21 +1272,22 @@
 
   /* ============================================================ W2 Querwelle und Längswelle */
   KIN.w2 = (function () {
-    var svg = $('w2svg'), C = 2, N = 65, MI = 24, YQ = 135, YL = 375, t = 0, T = 1.25, lam = 2.5, A = 4, L = laeufer('w2h'), i;
+    var svg = $('w2svg'), C = 2, N = 97, MI = 36, DS = 8 / 96, YQ = 135, YL = 375, t = 0, T = 1.25, lam = 2.5, A = 4, L = laeufer('w2h'), i;
     var X = function (s) { return 50 + s * 95; };
     txt(svg, 50, 28, 'Querwelle: Die Teilchen schwingen auf und ab.', {'font-size': 15, fill: F.tinte, 'font-weight': 600});
     txt(svg, 50, 268, 'Längswelle: Die Teilchen schwingen vor und zurück.', {'font-size': 15, fill: F.tinte, 'font-weight': 600});
     var pa = pfeil(svg, F.grau, 3); setzePfeil(pa, 660, 23, 810, 23, 12); txt(svg, 650, 28, 'Ausbreitung', {'font-size': 13, 'text-anchor': 'end'});
     el('line', {x1: X(0), x2: X(8), y1: YQ, y2: YQ, stroke: F.linie, 'stroke-width': 1}, svg);
     var seil = el('polyline', {fill: 'none', stroke: F.hell, 'stroke-width': 1.5}, svg), q = [], l = [];
-    for (i = 0; i < N; i++) { q.push(el('circle', {cx: X(i * 0.125), r: i === MI ? 7 : 4.5, fill: i === MI ? F.rot : F.blau}, svg)); l.push(el('line', {y1: YL - (i === MI ? 34 : 26), y2: YL + (i === MI ? 34 : 26), stroke: i === MI ? F.rot : F.blau, 'stroke-width': i === MI ? 4 : 2.5, 'stroke-linecap': 'round'}, svg)); }
+    for (i = 0; i < N; i++) { q.push(el('circle', {cx: X(i * DS), r: i === MI ? 7 : 3.5, fill: i === MI ? F.rot : F.blau}, svg)); l.push(el('line', {y1: YL - (i === MI ? 34 : 26), y2: YL + (i === MI ? 34 : 26), stroke: i === MI ? F.rot : F.blau, 'stroke-width': i === MI ? 4 : 2, 'stroke-linecap': 'round'}, svg)); }
     el('polygon', {points: X(3) + ',' + (YL + 44) + ' ' + (X(3) - 7) + ',' + (YL + 58) + ' ' + (X(3) + 7) + ',' + (YL + 58), fill: F.rot}, svg);
     txt(svg, X(3), YL + 76, 'Ruhelage des roten Teilchens', {'font-size': 13, 'text-anchor': 'middle', fill: F.rot});
     el('line', {x1: X(3), x2: X(3), y1: YQ - 62, y2: YQ + 62, stroke: F.rot, 'stroke-width': 1, 'stroke-dasharray': '2 4'}, svg);
     var gq = el('g', {}, svg), gl = el('g', {}, svg);
     function lage() {
       var d = '', j, s, a, sq, sl;
-      for (j = 0; j < N; j++) { s = j * 0.125; a = K.welle(A, T, lam, s, t); q[j].setAttribute('cy', YQ - a * 9); d += (j ? ' ' : '') + X(s).toFixed(1) + ',' + (YQ - a * 9).toFixed(1); l[j].setAttribute('x1', X(s) + a * 2.8); l[j].setAttribute('x2', X(s) + a * 2.8); }
+      for (j = 0; j <= 480; j++) { s = j / 60; d += (j ? ' ' : '') + X(s).toFixed(1) + ',' + (YQ - K.welle(A, T, lam, s, t) * 9).toFixed(1); }
+      for (j = 0; j < N; j++) { s = j * DS; a = K.welle(A, T, lam, s, t); q[j].setAttribute('cy', YQ - a * 9); l[j].setAttribute('x1', X(s) + a * 2.8); l[j].setAttribute('x2', X(s) + a * 2.8); }
       seil.setAttribute('points', d);
       sq = (((t / T - 0.25) * lam) % lam + lam) % lam; sl = (((t / T) * lam) % lam + lam) % lam;
       leeren(gq); dpfeil(gq, X(sq), X(sq + lam), YQ - A * 9 - 16, F.dorange); kursiv(gq, X(sq + lam / 2), YQ - A * 9 - 24, 'λ', F.dorange);
@@ -1434,12 +1436,13 @@
       o.y = y; B.push(o);
     });
     el('line', {x1: X0, x2: X0, y1: 30, y2: 410, stroke: F.dorange, 'stroke-width': 3}, svg); el('line', {x1: X1, x2: X1, y1: 30, y2: 410, stroke: F.dgruen, 'stroke-width': 3}, svg);
+    txt(svg, X0, 22, 'Start: Hammerschlag', {'font-size': 13, 'text-anchor': 'middle', fill: F.dorange}); txt(svg, X1, 22, 'Ziel', {'font-size': 13, 'text-anchor': 'middle', fill: F.dgruen});
     function lage() {
       B.forEach(function (o) {
         var x = Math.min(1, o.c * t / s), px = X0 + x * (X1 - X0), y = o.y, da = t > 0 && x >= 1;
         o.spur.setAttribute('width', px - X0);
         o.sig.setAttribute('d', 'M' + (px - 6) + ',' + (y + 8) + 'Q' + (px + 8) + ',' + (y + 30) + ' ' + (px - 6) + ',' + (y + 52));
-        o.sig.style.display = t > 0 && !da ? '' : 'none';
+        o.sig.style.display = !da ? '' : 'none';
         var s2 = da ? 'angekommen nach ' + dauer(s / o.c) : ''; if (o.ziel.textContent !== s2) o.ziel.textContent = s2;
       });
       status('c2st', t <= 0 ? 'Bereit: Mit «Start» läuft der Schlag in allen vier Stoffen gleichzeitig los.' : 'Stoppuhr: ' + fix(Math.min(t, s / B[0].c), 2) + ' s' + (lupe ? ' (Zeitlupe 1 : 10)' : ' (Echtzeit)') + (t >= s / B[0].c ? '. Alle Signale sind angekommen.' : ''));
@@ -1476,7 +1479,9 @@
     }
     function lage() {
       var u = tg > 0 ? t / tg : 0, x;
-      if (t <= 0 || fertig) { hin.style.display = rueck.style.display = 'none'; }
+      hin.setAttribute('opacity', t <= 0 ? 0.4 : 1);
+      if (fertig) { hin.style.display = rueck.style.display = 'none'; }
+      else if (t <= 0) { hin.style.display = ''; rueck.style.display = 'none'; bogen(hin, XP + 40, 1); }
       else if (u < 0.5) { hin.style.display = ''; rueck.style.display = 'none'; bogen(hin, XP + (XW - XP) * u * 2, 1); }
       else { hin.style.display = 'none'; rueck.style.display = ''; x = XW - (XW - XP) * (u - 0.5) * 2; bogen(rueck, x, -1); }
       werte({c3w3: fix(t, 2) + ' s'});
@@ -1567,7 +1572,7 @@
 
   /* ============================================================ U3 Stehende Welle */
   KIN.u3 = (function () {
-    var svg = $('u3svg'), A = 3, C = 2, Y0 = 215, PXC = 24, t = 0, T = 2, lam = 4, mit = false, L = laeufer('u3h');
+    var svg = $('u3svg'), A = 3, C = 2, Y0 = 215, PXC = 24, t = 0, T = 2, lam = 4, mit = true, L = laeufer('u3h');
     var X = function (s) { return 70 + s * 90; }, Y = function (v) { return Y0 - v * PXC; };
     el('line', {x1: X(0), x2: X(8), y1: Y0, y2: Y0, stroke: F.linie, 'stroke-width': 1}, svg);
     achse(svg, X, 415, 8, it('s') + ' in m');
@@ -1596,7 +1601,7 @@
     }
     $('u3g').addEventListener('click', function () { mit = !mit; zeichnen(); });
     ein(['u3f'], zeichnen); zeichnen();
-    return {neu: function () { mit = false; L.an = true; L.zeig(); zeichnen(); }, schritt: function (dt) { if (!L.an) return; t += dt; lage(); }};
+    return {neu: function () { mit = true; L.an = true; L.zeig(); zeichnen(); }, schritt: function (dt) { if (!L.an) return; t += dt; lage(); }};
   })();
 
   /* ============================================================ U4 Eigenschwingungen der Saite */
@@ -1707,7 +1712,7 @@
     function zeichnen() {
       var lam = Math.pow(10, Lg), R = K.photon(lam), b = K.bereich(lam), x = X(Lg), nm = lam * 1e9, re = x > 700;
       $('e2lo').textContent = lamText(lam); leeren(gm);
-      el('line', {x1: x, x2: x, y1: 140, y2: 470, stroke: F.tinte, 'stroke-width': 1, 'stroke-dasharray': '3 4'}, gm);
+      [[289, 303], [361, 375], [450, 468]].forEach(function (y) { el('line', {x1: x, x2: x, y1: y[0], y2: y[1], stroke: F.tinte, 'stroke-width': 2}, gm); });   // Marken auf den Achsen, nicht durch die Beschriftungen
       el('line', {x1: x, x2: x, y1: 142, y2: 228, stroke: '#fff', 'stroke-width': 5}, gm); el('line', {x1: x, x2: x, y1: 142, y2: 228, stroke: F.tinte, 'stroke-width': 2.5}, gm);
       el('polygon', {points: x + ',228 ' + (x - 8) + ',242 ' + (x + 8) + ',242', fill: F.tinte}, gm);
       txt(gm, x + (re ? -14 : 14), 258, lamText(lam), {'font-size': 16, 'font-weight': 600, fill: F.tinte, 'text-anchor': re ? 'end' : 'start'});

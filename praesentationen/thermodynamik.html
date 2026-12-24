@@ -313,7 +313,7 @@
 <div class="legende"><span><i style="border-color:#d9534f"></i>mittlere Bewegungsenergie, proportional zu \(T\)</span><span><i style="border-color:#2a78d6"></i>mittlere Geschwindigkeit, proportional zu \(\sqrt{T}\)</span></div>
 </div>
 </div>
-  <p class="merke">Die Temperatur misst die <b>mittlere</b> Bewegungsenergie der Teilchen, nicht die Geschwindigkeit eines einzelnen. «Doppelt so warm» heisst doppelte Kelvin-Temperatur: von 20 °C aus sind das 313 °C und nicht 40 °C. Bei 0 K käme die Bewegung zur Ruhe, tiefer geht es nicht.</p>
+  <p class="merke">Die Temperatur misst die <b>mittlere</b> Bewegungsenergie der Teilchen, nicht die Geschwindigkeit eines einzelnen. «Doppelt so warm» heisst doppelte Kelvin-Temperatur: von 20 °C aus sind das 313 °C und nicht 40 °C. Bei 0 K wäre die Bewegung minimal, tiefer geht es nicht.</p>
 </section>
 
 <section class="folie" data-abschnitt="Temperatur" data-stichwort="Aggregatzustände" data-szene="t2">
@@ -390,7 +390,7 @@
 <div class="legende"><span><i style="border-color:#2a78d6"></i>Gas A</span><span><i style="border-color:#d9742b"></i>Gas B</span><span><i style="border-color:#8b93a3;border-top-style:dashed"></i>Verlängerung über den Messbereich hinaus</span></div>
 </div>
 </div>
-  <p class="merke">Beide Geraden treffen die Temperaturachse an derselben Stelle: bei −273.15 °C. Dort hätten die Teilchen keine Bewegungsenergie mehr. Weniger als «keine Bewegung» gibt es nicht, darum ist dies die tiefste Temperatur und der Nullpunkt der Kelvin-Skala.</p>
+  <p class="merke">Beide Geraden treffen die Temperaturachse an derselben Stelle: bei −273.15 °C. Dort wäre die Bewegung der Teilchen minimal. Weniger Bewegung gibt es nicht, darum ist dies die tiefste Temperatur und der Nullpunkt der Kelvin-Skala.</p>
 </section>
 
 <section class="folie" data-abschnitt="Temperatur" data-stichwort="Aufgabe: Ballon im flüssigen Stickstoff" data-szene="">
@@ -1333,7 +1333,7 @@
     });
     el('line', {x1: X(0), x2: X(450) + 14, y1: YC, y2: YC, stroke: F.tinte, 'stroke-width': 2}, svg); el('line', {x1: X(0), x2: X(450) + 14, y1: YK, y2: YK, stroke: F.tinte, 'stroke-width': 2}, svg);
     for (i = -250; i <= 150; i += 50) { el('line', {x1: X(i + 273.15), x2: X(i + 273.15), y1: YC - 7, y2: YC + 7, stroke: F.tinte, 'stroke-width': 1.5}, svg); if (i > -250) txt(svg, X(i + 273.15), YC - 12, String(i).replace('-', '−'), {'font-size': 13, 'text-anchor': 'middle'}); }
-    el('line', {x1: X(0), x2: X(0), y1: YC - 10, y2: YC + 10, stroke: F.tinte, 'stroke-width': 2}, svg); txt(svg, X(0), YC - 14, '−273.15', {'font-size': 13, 'text-anchor': 'middle'});
+    el('line', {x1: X(0), x2: X(0), y1: YC - 10, y2: YC + 10, stroke: F.tinte, 'stroke-width': 2}, svg); txt(svg, X(0) - 5, YC - 14, '−273.15', {'font-size': 13, 'text-anchor': 'end'});
     for (i = 0; i <= 450; i += 50) { el('line', {x1: X(i), x2: X(i), y1: YK - 7, y2: YK + 7, stroke: F.tinte, 'stroke-width': 1.5}, svg); txt(svg, X(i), YK + 22, String(i), {'font-size': 13, 'text-anchor': 'middle'}); }
     txt(svg, 830, YC - 30, it('\\vartheta') + ' in °C', {'font-size': 15, 'text-anchor': 'end', fill: F.tinte}); txt(svg, 830, YK + 44, it('T') + ' in K', {'font-size': 15, 'text-anchor': 'end', fill: F.tinte});
     txt(svg, 40, YC + 5, '°C', {'font-size': 15, 'text-anchor': 'middle', fill: F.tinte, 'font-weight': 600}); txt(svg, 40, YK + 5, 'K', {'font-size': 15, 'text-anchor': 'middle', fill: F.tinte, 'font-weight': 600});
@@ -1411,7 +1411,12 @@
     el('rect', {x: 540, y: YB + 46, width: 50, height: 74, fill: '#d9d6cc', stroke: F.tinte, 'stroke-width': 1.5}, svg);
     el('polygon', {points: pts([112, YB + 30, 98, YB + 52, 126, YB + 52]), fill: F.tinte}, svg); el('rect', {x: 90, y: YB + 52, width: 44, height: 68, fill: '#d9d6cc', stroke: F.tinte, 'stroke-width': 1.5}, svg);
     txt(svg, 112, 208, 'festes Lager', {'font-size': 12, 'text-anchor': 'middle'}); txt(svg, 565, 208, 'Rollenlager', {'font-size': 12, 'text-anchor': 'middle'});
-    var P = Plot(svg, {x: 110, y: 270, w: 430, h: 210, xmin: -40, xmax: 60, ymin: -200, ymax: 300, xs: 20, ys: 100, xl: it('\\Delta T') + ' in K', yl: it('\\Delta l') + ' in mm'});
+    var P = Plot(svg, {x: 110, y: 270, w: 430, h: 210, xmin: -40, xmax: 60, ymin: -200, ymax: 300, xs: 1000, ys: 100, xl: it('\\Delta T') + ' in K', yl: it('\\Delta l') + ' in mm'});
+    [-40, -20, 20, 40, 60].forEach(function (v) {     // xs: 1000 schaltet die Achsenwerte des Rahmens aus: die Gerade geht durch den Nullpunkt und läge sonst auf ihnen
+      if (v > -40) el('line', {x1: P.X(v), x2: P.X(v), y1: P.Y(-200), y2: P.Y(300), stroke: F.gitter, 'stroke-width': 1}, P.c);
+      el('line', {x1: P.X(v), x2: P.X(v), y1: P.Y(0) - 4, y2: P.Y(0) + 4, stroke: F.tinte, 'stroke-width': 1.3}, P.c);
+      txt(P.k, P.X(v) + (v === -40 ? 5 : 0), P.Y(0) + (v < 0 ? -8 : 17), String(v).replace('-', '−'), {'font-size': 13, 'text-anchor': v === -40 ? 'start' : 'middle'});
+    });
     el('line', {x1: P.X(-40), x2: P.X(60), y1: P.Y(FUGE), y2: P.Y(FUGE), stroke: F.rot, 'stroke-width': 1.5, 'stroke-dasharray': '6 4'}, P.c);
     txt(P.k, P.X(-38), P.Y(FUGE) - 6, 'Fuge geschlossen', {'font-size': 12, fill: F.rot});
     var gM = el('g', {}, P.k);
@@ -1612,7 +1617,10 @@
   KIN.q1 = (function () {
     var svg = $('q1svg'), NAME = {oel: 'Öl', wasser: 'Wasser', ethanol: 'Ethanol', alu: 'Aluminium', sand: 'Sand', eisen: 'Eisen'}, t = 0, laeuft = false, R = null, tEnde = 0;
     var inhalt = el('rect', {x: 62, y: 250, width: 176, height: 188}, svg);
-    el('path', {d: 'M60,200L60,440L240,440L240,200', fill: 'none', stroke: F.tinte, 'stroke-width': 3, 'stroke-linejoin': 'round'}, svg);
+    var gefaess = el('path', {d: 'M60,200L60,440L240,440L240,200', fill: 'none', stroke: F.tinte, 'stroke-width': 3, 'stroke-linejoin': 'round'}, svg);
+    var block = el('rect', {x: 90, y: 280, width: 120, height: 160, rx: 3, stroke: F.tinte, 'stroke-width': 2}, svg);          // Metallblock mit Bohrung für den Heizstab
+    var haufen = el('path', {d: 'M40,441Q150,170 260,441Z', stroke: F.tinte, 'stroke-width': 2, 'stroke-linejoin': 'round'}, svg);   // Sandhaufen
+    var FORM = {alu: 'block', eisen: 'block', sand: 'haufen'};
     var stab = el('polyline', {points: '150,150 150,300 130,320 170,340 130,360 170,380 130,400 150,415', fill: 'none', 'stroke-width': 5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}, svg);
     el('line', {x1: 20, x2: 340, y1: 442, y2: 442, stroke: F.tinte, 'stroke-width': 2}, svg);
     var sT = txt(svg, 150, 472, '', {'font-size': 15, 'text-anchor': 'middle', fill: F.tinte}), qT = txt(svg, 150, 120, '', {'font-size': 17, 'text-anchor': 'middle', fill: F.dorange});
@@ -1633,9 +1641,11 @@
       el('path', {d: kurve(c, m, Pw, t, tmax), fill: 'none', stroke: F.rot, 'stroke-width': 3.5}, gM);
       el('circle', {cx: P.X(t), cy: P.Y(R.th), r: 6.5, fill: F.rot}, gM);
       var li = t > 200; txt(gM, P.X(t) + (li ? -10 : 12), P.Y(R.th) + 22, '(' + sek(t) + ' s; ' + grad(R.th, 1) + ')', {'font-size': 14, fill: F.rot, 'text-anchor': li ? 'end' : 'start'});
-      inhalt.setAttribute('fill', mix(st === 'wasser' || st === 'ethanol' ? WASSER : st === 'oel' ? '#f3e7b0' : st === 'sand' ? '#eadfc8' : '#c3c8d0', '#f0a39f', (R.th - 20) / 110));
+      var form = FORM[st] || 'gefaess', farbe = mix(st === 'wasser' || st === 'ethanol' ? WASSER : st === 'oel' ? '#f3e7b0' : st === 'sand' ? '#eadfc8' : '#c3c8d0', '#f0a39f', (R.th - 20) / 110);
+      [inhalt, block, haufen].forEach(function (e) { e.setAttribute('fill', farbe); });
+      inhalt.style.display = gefaess.style.display = form === 'gefaess' ? '' : 'none'; block.style.display = form === 'block' ? '' : 'none'; haufen.style.display = form === 'haufen' ? '' : 'none';
       stab.setAttribute('stroke', laeuft ? F.orange : F.grau);
-      lab(sT, NAME[st] + ', ' + it('m') + ' = ' + fix(m, 1) + ' kg'); lab(qT, it('Q') + ' = ' + zahl(R.Q / 1000, 3) + ' kJ'); lab(pT, 'Heizstab ' + Pw + ' W: ' + (laeuft ? 'ein' : 'aus'));
+      lab(sT, NAME[st] + (form === 'block' ? ' (Block)' : '') + ', ' + it('m') + ' = ' + fix(m, 1) + ' kg'); lab(qT, it('Q') + ' = ' + zahl(R.Q / 1000, 3) + ' kJ'); lab(pT, 'Heizstab ' + Pw + ' W: ' + (laeuft ? 'ein' : 'aus'));
       thermo(R.th); lab(thT, grad(R.th, 1));
       werte({q1w1: sek(R.t) + ' s', q1w2: zahl(R.Q / 1000, 3) + ' kJ', q1w3: grad(R.th, 1), q1w4: fix(R.th - 20, 1) + ' K'});
     }

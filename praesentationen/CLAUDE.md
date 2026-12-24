@@ -93,10 +93,10 @@ Folie grau wie in Mathe; der Index im Vollbild ist für Mathe in `OFFEN` eingere
     Aufgaben. **Über 4.2 hinaus:** Luftwiderstand mit Grenzgeschwindigkeit (Rücklink ersatzweise `#grundgesetz`), auf der Folie mit
     dem grauen Etikett «Weiterführend» gekennzeichnet (Entscheid 24.12.2026).
     Reibungszahlen und Fallkörperdaten sind gesetzte Richtwerte. \(F_z\), \(a_z\) klein wie auf 4.2.
-  - `energie.html` (4.3, 23 Folien, `window.ENK`, 502 Prüfungen): Goldene Regel, Arbeit als Fläche, Energieformen,
+  - `energie.html` (4.3, 23 Folien, `window.ENK`, 505 Prüfungen): Goldene Regel, Arbeit als Fläche, Energieformen,
     Achterbahn mit Energiebalken, Wurf vom Turm, Federkanone, Reibung, Leistung, Kilowattstunde, Wirkungsgradkette,
     Energiebilanz der Erde (eine Temperatur für die ganze Oberfläche, Anteil «ins All» 0.61), sechs Aufgaben.
-  - `statik.html` (4.4, 23 Folien, `window.STK`, 1871 Prüfungen): Wirkungslinie, Komponenten, Resultierende,
+  - `statik.html` (4.4, 23 Folien, `window.STK`, 1878 Prüfungen): Wirkungslinie, Komponenten, Resultierende,
     Umlenkrolle, Lampe an zwei Seilen, Slackline, schiefe Ebene (nur Haftgrenze), Drehmoment, Hebel, Tretkurbel,
     Ausleger, Brücke, Schwerpunkt, Kippen, sechs Aufgaben. **Über 4.4 hinaus:** Umlenkrolle, Slackline, Tretkurbel,
     Schwerpunkt, Standfestigkeit (Rücklinks auf den nächstliegenden Anker). Bewusst ohne Etikett «Weiterführend»: Es
@@ -110,11 +110,11 @@ Folie grau wie in Mathe; der Index im Vollbild ist für Mathe in `OFFEN` eingere
     1000, Wind 1800, Laufwasser 5000, Biogas 6500, Kernkraft 7800 h; Websuche vom 24.12.2026 ohne belastbare Quelle),
     Wärme-Kraft-Kopplung 35 % Strom und 50 % Wärme. Haushalt 4500 kWh = Vergleichshaushalt H4 der ElCom (5-Zimmer-Wohnung
     mit Elektroherd und Tumbler; Entscheid 24.12.2026, vorher 4000 kWh ohne Beleg). Verlinkt aus 5.1, 5.2 und 5.3 mit den Foliennummern des jeweiligen Teils.
-  - `wellen.html` (6.1 und 6.1a, 25 Folien, `window.WEK`, 725 Prüfungen): Schwingung, Zeigerbild, Quer- und
+  - `wellen.html` (6.1 und 6.1a, 25 Folien, `window.WEK`, 728 Prüfungen): Schwingung, Zeigerbild, Quer- und
     Längswelle, Wellengleichung, Momentbild gegen Zeitverlauf, Schall, Echo, Reflexion, Überlagerung, stehende Welle,
     Saite, Spektrum, Emission und Laser, Absorption und Treibhaus (Modell von 6.1, kein Gleichgewichtsmodell), sechs
     Aufgaben. Laufende Wellen über `schritt(dt)` mit «Anhalten». Keine Pendelformeln (6.1 trägt sie nicht).
-  - `elektrizitaet.html` (6.2, 23 Folien, `window.ELK`, 704 Prüfungen): Ladung, Stromstärke, Spannung, Wasserkreis
+  - `elektrizitaet.html` (6.2, 23 Folien, `window.ELK`, 710 Prüfungen): Ladung, Stromstärke, Spannung, Wasserkreis
     als Modell, ohmsches Gesetz und Kennlinie, Messen, Leiterwiderstand, Reihen-, Parallel- und gemischte Schaltung,
     Leistung und Energie (Beispieltarif 0.25 CHF/kWh), Körperstrom, FI und Leitungsschutzschalter, sieben Aufgaben.
     Glühlampen-Kennlinie ist eine Modellkurve. Die FI-Folie rechnet im Fall «Mensch am Gehäuse» nur mit dem
@@ -130,4 +130,13 @@ Folie grau wie in Mathe; der Index im Vollbild ist für Mathe in `OFFEN` eingere
     bis 78 °C, Eisblock taucht ein. Wellen – zwölf statt 15 Zehnerpotenzen, Treibhausbild sagt «kein Gleichgewicht»,
     Schallteilchen sichtbar ausgelenkt. Elektrizität – Überlast-Text mit der 1.45-fach-Grenze von 6.2, «nasser Boden».
     **Bewusst belassen:** Indizes im Folientext kursiv (\(F_G\), \(R_K\)), auf den Themenseiten aufrecht; «Verluste
-    multiplizieren sich» wie der Clip auf 4.3; \(y(s;\,t)\) mit Strichpunkt.
+    multiplizieren sich» wie der Clip auf 4.3 (der Merksatz sagt: multipliziert werden die Wirkungsgrade).
+    **Zweiter Durchgang, Entscheide vom Auftraggeber delegiert:** Dynamik – Klotz statt Wagen bei den gekoppelten
+    Körpern, Auto bricht sofort tangential aus (nötige Kraft gestrichelt), Karussell ab 4 s, Schnee überall
+    \(\mu_H\) = 0.15 und \(\mu_G\) = 0.10, Rampe auf Sockel. Statik – Endergebnisse der Aufgaben auf zwei Ziffern
+    (Angaben sind zweiziffrig, Zwischenwerte vierziffrig), Kraftarm am Hebel ab 0.50 m, schiefe Ebene ab 5°,
+    Schraubenschlüssel ab 0.15 m. Energie – Velo 50 bis 250 W und 4 bis 15 % (höchstens 23 km/h), Krane bis 10 kW und
+    Last ab 300 kg. Thermodynamik – feste Stoffe als Block oder Haufen, Bewegung bei 0 K «minimal» wie 5.1. Wellen –
+    stehende Welle startet mit Gegenwelle, Kette mit 97 Teilchen, \(y(s,\,t)\) mit Komma wie 6.1a. Elektrizität –
+    Wirkungen der Bereiche wörtlich wie 6.2, 12 V Kleinspannung statt 1.5-V-Batterie (Bereiche gelten für 50 Hz),
+    Überlast zeigt zuerst «warm» im Zeitraffer, keine konkrete Auslösezeit.

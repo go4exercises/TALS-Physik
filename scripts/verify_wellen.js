@@ -139,9 +139,9 @@ const F = (ok, text) => { pruefungen++; if (!ok) { befunde++; console.log('  [FE
     F(kn.length === soll.length, `WEK.knoten(${lam}): ${kn.length} Knoten, python3 ${soll.length}`);
     soll.forEach((s, i) => kern(`knoten(${lam})[${i}]`, kn[i], s, 1e-5));
     soll.forEach(s => kern(`stehend am Knoten s = ${s}`, W.stehend(3, lam / 2, lam, s, 0.37), 0, 1e-5));
-    K.u3.neu(); stelle('u3f', f); klick('u3g'); nah('u3w1', lam); nah('u3w2', SOLL['u3_abst_' + k]); nah('u3w3', SOLL['u3_bauch_' + k], 2); gleich('u3w4', 'steht');
+    K.u3.neu(); stelle('u3f', f); nah('u3w1', lam); nah('u3w2', SOLL['u3_abst_' + k]); nah('u3w3', SOLL['u3_bauch_' + k], 2); gleich('u3w4', 'steht');
   });
-  K.u3.neu(); gleich('u3w4', 'wandert'); nah('u3w3', 3, 2);
+  K.u3.neu(); gleich('u3w4', 'steht'); klick('u3g'); gleich('u3w4', 'wandert'); nah('u3w3', 3, 2); klick('u3g'); gleich('u3w4', 'steht'); nah('u3w3', 6, 2);
   // ── Saite
   [['a', 6, 1.0, 500], ['b', 3, 0.4, 200], ['c', 1, 0.65, 429], ['d', 2, 0.65, 429]].forEach(([k, n, L, c]) => {
     const [f, lam, kn] = SOLL['u4_' + k], s = W.saite(n, L, c);

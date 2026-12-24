@@ -356,7 +356,7 @@
 <li><span class="was">b) Kraft</span><span class="f">\(F = \dfrac{F_G\cdot h}{s} = \dfrac{1059.5\,\mathrm{J}}{3.0\,\mathrm{m}} = 353.2\,\mathrm{N} \approx \underline{\underline{350\,\mathrm{N}}}\)</span></li>
 <li><span class="was">c) Arbeit mit Reibung</span><span class="f">\(W_{\text{ges}} = F\cdot s = 520\,\mathrm{N}\cdot 3.0\,\mathrm{m} = 1560\,\mathrm{J}\)</span></li>
 <li><span class="was">c) Reibungsarbeit</span><span class="f">\(W_R = W_{\text{ges}} - W = 1560\,\mathrm{J} - 1059.5\,\mathrm{J} = 500.5\,\mathrm{J} \approx \underline{\underline{0.50\,\mathrm{kJ}}}\)</span></li>
-<li><span class="was">Plausibel?</span><span class="f">Das Brett senkt die Kraft auf weniger als die Hälfte von \(F_G\). Arbeit spart es keine: Mit Reibung braucht es sogar fast die Hälfte mehr, und dieser Zuschlag wird zu Wärme.</span></li>
+<li><span class="was">Plausibel?</span><span class="f">Ohne Reibung senkt das Brett die Kraft auf 30&nbsp;% von \(F_G\) (\(\tfrac{h}{s} = \tfrac{0.90\,\mathrm{m}}{3.0\,\mathrm{m}}\)), mit Reibung auf 44&nbsp;%. Arbeit spart es keine: Mit Reibung braucht es sogar fast die Hälfte mehr, und dieser Zuschlag wird zu Wärme.</span></li>
 </ol>
 </div>
 </div>
@@ -641,9 +641,9 @@
 <div class="flaeche">
 <div class="seite">
   <div class="regler">
-    <div><label for="l1m">Last \(m\)</label><input type="range" id="l1m" min="100" max="1000" step="50" value="500"><output id="l1mo"></output></div>
-    <div><label for="l1a">Kran A \(P_A\)</label><input type="range" id="l1a" min="1" max="20" step="0.5" value="10"><output id="l1ao"></output></div>
-    <div><label for="l1b">Kran B \(P_B\)</label><input type="range" id="l1b" min="1" max="20" step="0.5" value="4"><output id="l1bo"></output></div>
+    <div><label for="l1m">Last \(m\)</label><input type="range" id="l1m" min="300" max="1000" step="50" value="500"><output id="l1mo"></output></div>
+    <div><label for="l1a">Kran A \(P_A\)</label><input type="range" id="l1a" min="1" max="10" step="0.5" value="10"><output id="l1ao"></output></div>
+    <div><label for="l1b">Kran B \(P_B\)</label><input type="range" id="l1b" min="1" max="10" step="0.5" value="4"><output id="l1bo"></output></div>
   </div>
   <div class="knoepfe"><button id="l1s" type="button">Heben</button><button id="l1r" type="button" class="zweit">Zurücksetzen</button></div>
   <div class="werte">
@@ -669,12 +669,12 @@
 <div class="flaeche">
 <div class="seite">
   <div class="regler">
-    <div><label for="l2P">Leistung \(P\)</label><input type="range" id="l2P" min="50" max="300" step="10" value="150"><output id="l2Po"></output></div>
-    <div><label for="l2p">Steigung</label><input type="range" id="l2p" min="3" max="15" step="0.5" value="6"><output id="l2po"></output></div>
+    <div><label for="l2P">Leistung \(P\)</label><input type="range" id="l2P" min="50" max="250" step="10" value="150"><output id="l2Po"></output></div>
+    <div><label for="l2p">Steigung</label><input type="range" id="l2p" min="4" max="15" step="0.5" value="6"><output id="l2po"></output></div>
     <div><label for="l2m">Masse \(m\)</label><input type="range" id="l2m" min="60" max="120" step="5" value="80"><output id="l2mo"></output></div>
   </div>
   <div class="werte">
-    <div><small>Kraft gegen Hang und Reibung \(F\)</small><b id="l2w1" class="fr"></b></div>
+    <div><small>Antriebskraft \(F\), so gross wie die bremsenden Kräfte</small><b id="l2w1" class="ff"></b></div>
     <div><small>Geschwindigkeit \(v\)</small><b id="l2w2" class="fg"></b></div>
     <div><small>Zeit für 100 Höhenmeter</small><b id="l2w3"></b></div>
     <div><small>Anteil der Leistung, der hebt</small><b id="l2w4" class="ff"></b></div>
@@ -683,7 +683,7 @@
   <b>Angenommen:</b> konstante Geschwindigkeit; Roll- und Luftwiderstand zusammen \(F_R = 15\,\mathrm{N}\) (nur für langsame Bergfahrt brauchbar); Masse mit Velo.</p>
 </div>
 <div class="buehne">
-<div class="bild"><svg viewBox="0 0 860 520" id="l2svg" role="img" aria-label="Oben eine Velofahrerin auf einer Steigung mit den Kräften längs des Hangs, unten das Diagramm Geschwindigkeit gegen Steigung bei fester Leistung"></svg></div>
+<div class="bild"><svg viewBox="0 0 860 520" id="l2svg" role="img" aria-label="Oben eine Velofahrerin auf einer Steigung mit Antriebskraft und bremsenden Kräften längs des Hangs, unten das Diagramm Geschwindigkeit gegen Steigung bei fester Leistung"></svg></div>
 </div>
 </div>
   <p class="merke">Bei fester Leistung gilt: je grösser die Kraft, desto kleiner die Geschwindigkeit. Darum schaltet man am Berg zurück. Ein Getriebe ändert Kraft und Geschwindigkeit, aber nicht ihr Produkt, die Leistung.</p>
@@ -823,7 +823,7 @@
 <tr><td>Energieerhaltung</td><td>\(E_{\text{vorher}} + W_{\text{Motor}} = E_{\text{nachher}} + W_R\)</td><td>ohne Motor und Reibung: \(E_{\text{pot}} + E_{\text{kin}}\) konstant</td></tr>
 <tr><td>Leistung</td><td>\(P = \dfrac{W}{t} = F\cdot v\)</td><td>\(1\,\mathrm{W} = 1\,\mathrm{J/s}\); \(1\,\mathrm{kWh} = 3.6\,\mathrm{MJ}\)</td></tr>
 <tr><td>Wirkungsgrad</td><td>\(\eta = \dfrac{E_{\text{nutz}}}{E_{\text{zu}}}\)</td><td>kleiner als 1; in Serie multiplizieren</td></tr>
-<tr><td>Bilanz der Erde</td><td>\((1-a)\cdot\tfrac{S}{4} = \sigma\cdot T^4\)</td><td>ohne Treibhausgase 255 K, mit ihnen rund 288 K (+15 °C)</td></tr>
+<tr><td>Bilanz der Erde</td><td>\((1-a)\cdot\tfrac{S}{4} = \sigma\cdot T^4\)</td><td>ergibt 255 K; gelangt nur der Anteil 0.61 der Abstrahlung ins All: 288 K (+15 °C)</td></tr>
 </table>
 <p class="merke">Vor jeder Rechnung: Skizze mit Anfangs- und Endzustand, Nullniveau festlegen, alle Angaben in SI-Einheiten (km/h in m/s, cm in m, kWh in J). Dann die Energiebilanz als Ansatz hinschreiben und erst danach einsetzen.</p>
 </div>
@@ -1624,9 +1624,9 @@
     el('path', {d: 'M-16,-11L-3,-11L8,-29L-8,-29ZM-3,-11L-8,-29L-11,-35M8,-29L16,-11M8,-29L10,-37L16,-38', fill: 'none', stroke: F.tinte, 'stroke-width': 2, 'stroke-linejoin': 'round'}, velo);
     el('path', {d: 'M-10,-36L-2,-56L12,-40M-2,-56L-6,-37L-1,-22', fill: 'none', stroke: F.dblau, 'stroke-width': 3.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}, velo);
     el('circle', {cx: 0, cy: -64, r: 7, fill: F.dblau}, velo);
-    var pfF = pfeil(velo, F.rot, 4), pfV = pfeil(velo, F.gruen, 4);
-    var tF = txt(svg, 40, 34, '', {'font-size': 15, fill: '#c0392b'}), tV = txt(svg, 40, 60, '', {'font-size': 15, fill: F.dgruen}), tS = el('text', {x: 820, y: 262, 'text-anchor': 'end', 'font-size': 13, fill: F.grau}, svg);
-    var P = Plot(svg, {x: 90, y: 300, w: 500, h: 160, xmin: 3, xmax: 15, ymin: 0, ymax: 40, xs: 1, ys: 10, yl: it('v') + ' in km/h'}); el('text', {x: 340, y: 506, 'text-anchor': 'middle', 'font-size': 14, fill: F.tinte}, svg).textContent = 'Steigung in %';
+    var pfF = pfeil(velo, F.rot, 4), pfA = pfeil(velo, F.blau, 4), pfV = pfeil(velo, F.gruen, 4);
+    var tF = txt(svg, 40, 30, '', {'font-size': 15, fill: '#c0392b'}), tA = txt(svg, 40, 54, '', {'font-size': 15, fill: F.dblau}), tV = txt(svg, 40, 78, '', {'font-size': 15, fill: F.dgruen}), tS = el('text', {x: 820, y: 262, 'text-anchor': 'end', 'font-size': 13, fill: F.grau}, svg);
+    var P = Plot(svg, {x: 90, y: 300, w: 500, h: 160, xmin: 4, xmax: 15, ymin: 0, ymax: 30, xs: 1, ys: 10, yl: it('v') + ' in km/h'}); el('text', {x: 340, y: 506, 'text-anchor': 'middle', 'font-size': 14, fill: F.tinte}, svg).textContent = 'Steigung in %';
     var kurve = el('path', {fill: 'none', stroke: F.gruen, 'stroke-width': 3}, P.c), gM = el('g', {}, P.k);
     txt(svg, 640, 350, '$P = F\\cdot v$', {'font-size': 19, fill: F.tinte}); var z2 = txt(svg, 640, 388, '', {'font-size': 14, fill: F.tinte}), z3 = txt(svg, 640, 424, '', {'font-size': 14, fill: F.tinte});
     function lage() {
@@ -1639,11 +1639,12 @@
       var ye = 232 - 780 * Math.tan(R.al);
       el('polygon', {points: pts([40, 232, 820, ye, 820, 232]), fill: '#efede4', stroke: 'none'}, g);
       el('line', {x1: 40, y1: 232, x2: 820, y2: ye, stroke: F.tinte, 'stroke-width': 2.5}, g); el('line', {x1: 40, y1: 232, x2: 820, y2: 232, stroke: F.grau, 'stroke-width': 1}, g);
-      setzePfeil(pfF, -30, -30, -30 - (16 + R.F / 190 * 80), -30, 12); setzePfeil(pfV, 22, -48, 22 + (14 + R.v * 9), -48, 12);
-      lab(tF, 'bremsende Kraft: ' + it('F') + ' = ' + zahl(R.FH, 3) + ' N + ' + FRV + ' N = ' + zahl(R.F, 3) + ' N');
+      setzePfeil(pfF, -30, -30, -30 - (16 + R.F / 190 * 80), -30, 12); setzePfeil(pfA, 22, -30, 22 + (16 + R.F / 190 * 80), -30, 12); setzePfeil(pfV, 22, -66, 22 + (14 + R.v * 9), -66, 12);
+      lab(tF, 'bremsende Kräfte: Hangabtrieb ' + zahl(R.FH, 3) + ' N + Widerstand ' + FRV + ' N = ' + zahl(R.F, 3) + ' N');
+      lab(tA, 'Antriebskraft: ' + it('F') + ' = ' + zahl(R.F, 3) + ' N, gleich gross, weil die Geschwindigkeit konstant ist');
       lab(tV, 'Geschwindigkeit: ' + it('v') + ' = ' + zahl(R.v, 3) + ' m/s = ' + zahl(R.v * 3.6, 3) + ' km/h');
       tS.textContent = 'Steigung ' + fix(proz, 1) + ' %: ' + fix(proz, 1) + ' m Höhe auf 100 m waagrecht';
-      kurve.setAttribute('d', bahn(P, function (p) { return K.berg(Pw, m, p, FRV).v * 3.6; }, 3, 15, 96));
+      kurve.setAttribute('d', bahn(P, function (p) { return K.berg(Pw, m, p, FRV).v * 3.6; }, 4, 15, 88));
       var X = P.X(proz), Y = P.Y(R.v * 3.6);
       el('line', {x1: X, x2: X, y1: P.Y(0), y2: Y, stroke: F.rot, 'stroke-width': 1.2, 'stroke-dasharray': '4 4'}, gM); el('circle', {cx: X, cy: Y, r: 6, fill: F.rot}, gM);
       txt(gM, X + (proz > 10 ? -10 : 10), Y - 10, '(' + fix(proz, 1) + ' %; ' + zahl(R.v * 3.6, 3) + ' km/h)', {'font-size': 14, fill: F.rot, 'text-anchor': proz > 10 ? 'end' : 'start'});
