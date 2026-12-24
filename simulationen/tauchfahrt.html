@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tauchfahrt – U-Boot zwischen Schwimmen, Schweben und Sinken</title>
+<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<meta name="description" content="U-Boot steuern: Ballasttanks fluten und lenzen, Auftrieb, Gewichtskraft und Druck in jeder Tiefe verfolgen – Schwimmen, Schweben und Sinken in Echtzeit.">
+<meta name="author" content="Raphael Arnold Kohler">
+<link rel="canonical" href="https://physik.begreifbar.ch/simulationen/tauchfahrt.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Physik begreifbar">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Tauchfahrt – U-Boot zwischen Schwimmen, Schweben und Sinken">
+<meta property="og:description" content="U-Boot steuern: Ballasttanks fluten und lenzen, Auftrieb, Gewichtskraft und Druck in jeder Tiefe verfolgen – Schwimmen, Schweben und Sinken in Echtzeit.">
+<meta property="og:url" content="https://physik.begreifbar.ch/simulationen/tauchfahrt.html">
+<meta property="og:image" content="https://physik.begreifbar.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://physik.begreifbar.ch/simulationen/tauchfahrt.html#inhalt",
+   "url": "https://physik.begreifbar.ch/simulationen/tauchfahrt.html",
+   "name": "Tauchfahrt – U-Boot zwischen Schwimmen, Schweben und Sinken",
+   "description": "U-Boot steuern: Ballasttanks fluten und lenzen, Auftrieb, Gewichtskraft und Druck in jeder Tiefe verfolgen – Schwimmen, Schweben und Sinken in Echtzeit.",
+   "inLanguage": "de-CH",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+   "creator": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "dateModified": "2026-08-01",
+   "isPartOf": {
+    "@id": "https://physik.begreifbar.ch/#website"
+   },
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "name": "Auftrieb"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Archimedisches Prinzip"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Schwimmen Schweben Sinken"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Schweredruck"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Hydrostatischer Druck"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "U-Boot"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Ballasttank"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Mittlere Dichte"
+    }
+   ],
+   "keywords": "Auftrieb, Archimedisches Prinzip, Schwimmen Schweben Sinken, Schweredruck, Hydrostatischer Druck, U-Boot, Ballasttank, Mittlere Dichte",
+   "learningResourceType": "Simulation",
+   "educationalLevel": "Sekundarstufe II — Berufsmaturität (Schweiz)",
+   "typicalAgeRange": "16-20",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "interactivityType": "active"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://physik.begreifbar.ch/#website",
+   "url": "https://physik.begreifbar.ch/",
+   "name": "Physik begreifbar"
+  }
+ ]
+}
+</script>
+<!-- SEO:ENDE -->
+<link rel="stylesheet" href="../schriften.css">
+<link rel="stylesheet" href="../style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}};</script><script defer src="../vendor/mathjax/tex-svg.js"></script>
+<style>
+:root{--paper:#F8F6F1;--ink:#1C1A17;--muted:#5A5040;--border:#D8D0C4;--grid:#EFEAE1;--akzent:#8A4A0E;--akzent-hell:#FBECD2;--akzent-rand:#C98028;--fg:#8A4A0E;--fa:#0E7490;--fn:#1A4F8A;--fw:#9B1C1C;--res:#B85A00;--v:#1F6B3A;--druck:#55657A;--wasser:#2F7FB5;--warn:#AE3025}
+*{box-sizing:border-box}body{background:var(--paper)}.wrap{color:var(--ink);font:14px/1.4 "Source Sans 3",system-ui,sans-serif}:where(.wrap) a{color:var(--akzent)}:where(.wrap) :is(button,select,input){font:inherit}:where(.wrap) button{cursor:pointer}:where(.wrap) :is(button,select,input,summary):focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+.wrap{max-width:1800px;margin:auto;padding:7px 12px 26px}:where(.wrap) header{border-bottom:2px solid var(--akzent);padding-bottom:5px;margin-bottom:6px}:where(.wrap) h1{font:800 21px "Source Serif 4",serif;letter-spacing:-.025em;margin:0}:where(.wrap) header .sub{color:var(--muted);font-size:11px;margin:0}
+.headline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}.headline .hinweise{display:flex;gap:16px;flex:none;align-items:baseline}
+.card{background:#fff;border:1px solid var(--border);border-radius:9px;padding:8px;min-width:0;box-shadow:0 2px 10px #1c1a1709}
+.phase{border-left:5px solid var(--akzent);height:64px;display:grid;grid-template-columns:minmax(185px,25%) minmax(220px,1fr) auto;grid-template-rows:auto 1fr;align-items:center;column-gap:12px;overflow:hidden;padding:5px 10px}
+.phase .tag{font-size:10px;letter-spacing:.09em;color:var(--muted);grid-column:1}.phase h2{font:700 14px "Source Serif 4",serif;margin:0;grid-column:1;grid-row:2}.phase p{font-size:11.6px;line-height:1.24;margin:0;grid-column:2;grid-row:1/span 2}.phase .equation{font-size:10.5px;white-space:nowrap;background:var(--paper);border:1px solid var(--border);border-radius:6px;padding:3px 7px;grid-column:3;grid-row:1/span 2}
+.layout{display:grid;grid-template-columns:minmax(385px,44%) minmax(0,56%);gap:10px;margin-top:8px;align-items:start}.stack{display:grid;gap:8px;min-width:0}
+.chips{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}.chip{display:inline-flex;align-items:center;justify-content:center;gap:3px;background:white;border:1px solid var(--border);border-radius:6px;padding:2px 7px;min-height:25px;font-weight:700;font-size:12px;color:var(--ink);white-space:nowrap}.chip[aria-pressed="true"]{background:var(--akzent-hell);border:2px solid var(--akzent);box-shadow:inset 0 0 0 1px var(--akzent-rand)}.chip[aria-pressed="false"]{background:#f1f2f4;border:1px solid #c5ccd3;opacity:.72}.chip[aria-pressed="false"] .sym{color:#667483}.chip .sym{color:var(--cc)}.chip.toggle{margin-left:auto;font-size:10px}.chip.klein{font-size:10.5px;min-height:23px;padding:2px 6px}
+svg.diagram{width:100%;display:block;border:1px solid var(--border);border-radius:7px;background:white;overflow:hidden;touch-action:none}#mainSvg{height:clamp(255px,calc(100dvh - 512px),520px);background:var(--paper);touch-action:auto}#rhoSvg{height:46px;margin-top:5px;touch-action:auto;border:none}#pChart{touch-action:auto}.chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.chart-grid .dia{min-width:0}.dtitle{font-weight:700;font-size:12px;margin-bottom:2px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}.dtitle .unit{font-weight:400;color:var(--muted)}.dtitle .chips{margin:0 0 0 auto;gap:3px}.dia > svg.diagram{height:clamp(150px,calc((100dvh - 318px)/2),330px)}
+.readout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:5px}.value{border:1px solid var(--border);background:var(--paper);border-radius:6px;padding:3px 6px;min-width:0}.value .name{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.value .num{font:600 13px "Source Sans 3",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:6px}.action{border:2px solid var(--akzent);border-radius:7px;background:var(--akzent);color:white;font-weight:700;padding:4px 11px}.action.alt{background:white;color:var(--akzent)}.action.alt[aria-pressed="true"]{background:var(--akzent-hell);box-shadow:inset 0 0 0 1px var(--akzent-rand)}.action.mini{padding:2px 8px;font-size:12px}:where(.wrap) select{border:1px solid var(--border);border-radius:6px;background:white;padding:5px 6px}.time{margin-left:auto;font:600 12px "Source Sans 3",sans-serif;font-variant-numeric:tabular-nums}.time-slider{width:100%;accent-color:var(--akzent);margin:5px 0 0}.hint{font-size:11px;color:var(--muted);margin:3px 0}.warning{color:var(--warn);background:#fff2ee;border-radius:5px;padding:5px 7px;font-size:11.5px}
+.ballast{display:grid;grid-template-columns:auto minmax(120px,1fr);gap:5px 10px;align-items:center;margin-top:6px;padding:6px 7px;border:1px solid var(--akzent-rand);border-radius:7px;background:#FFFBF3}.ballast .knoepfe{display:flex;gap:4px;flex-wrap:wrap}.ballast .soll{min-width:0}.ballast label{display:block;font-size:12px;font-weight:700}.ballast .zeile{display:flex;align-items:center;gap:5px}.ballast input[type=range]{flex:1;min-width:0;accent-color:var(--akzent)}.ballast .ist{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}.gruppe{display:inline-flex;align-items:center;gap:4px;font-size:12px}
+.strip{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:12px;margin-top:6px;padding-top:6px;border-top:1px solid var(--border)}.strip strong{font-size:12px}.strip .text{flex:1 1 260px;min-width:0;color:var(--ink);line-height:1.3}.status{font-weight:700;color:var(--muted);white-space:nowrap}.status.ok{color:var(--v)}
+.params{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.param{min-width:0}.param label{display:block;font-size:12px;font-weight:700}.param input[type=range]{display:block;width:100%;accent-color:var(--akzent)}.param .explain{font-size:11px;line-height:1.35;color:var(--muted)}.parameters h3,.qa h3{font:700 16px "Source Serif 4",serif;margin:2px 0 7px}.parameters h4{font:700 13px "Source Serif 4",serif;margin:12px 0 4px}.foot{font-size:11.5px;color:var(--muted);line-height:1.6;border-top:1px solid var(--border);margin-top:10px;padding-top:7px}.annahmen{font-size:11.5px;color:var(--muted);line-height:1.45;margin:0;padding-left:17px}.annahmen li{margin-bottom:2px}.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:9px}.legend .entry{border:1px solid var(--border);border-radius:6px;padding:6px;background:var(--paper)}.legend strong{font-size:11.5px}.legend p{margin:3px 0 0;font-size:11px;color:var(--muted)}
+.qa{margin-top:0;padding:13px}.bottom-layout{display:grid;grid-template-columns:minmax(385px,44%) minmax(0,56%);gap:10px;margin-top:10px;align-items:start}.bottom-layout>.card{min-width:0}.qa .lead{font-size:12px;color:var(--muted);margin:0 0 10px}.qa details{border:1px solid var(--border);border-radius:7px;padding:8px 11px;margin-bottom:7px;background:#fff}.qa summary{font-weight:700;cursor:pointer;font-size:13px}.qa .answer{font-size:13px;margin-top:7px;overflow-x:auto}.qa .answer p{margin:4px 0 8px}
+svg.diagram text{font-family:"Source Sans 3",system-ui,sans-serif}mjx-container{margin:0!important}mjx-container svg{width:auto!important;height:auto!important;max-width:none!important;display:inline!important;overflow:visible!important;touch-action:auto!important}
+@media(max-width:1010px){.bottom-layout{grid-template-columns:1fr}.phase{height:auto;min-height:72px;grid-template-columns:1fr;grid-template-rows:auto;gap:3px}.phase .tag,.phase h2,.phase p,.phase .equation{grid-column:1;grid-row:auto}.phase .equation{justify-self:start;white-space:normal}.layout{grid-template-columns:1fr}#mainSvg{height:360px}.dia > svg.diagram{height:175px}}
+@media(max-width:600px){.wrap{padding:7px}.params,.legend{grid-template-columns:1fr}.readout{grid-template-columns:repeat(2,minmax(0,1fr))}.chart-grid{grid-template-columns:1fr}.chip.toggle{margin-left:0}.ballast{grid-template-columns:1fr}.time{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="nav-root"></div>
+
+<div class="wrap">
+<header>
+  <div class="headline"><h1>Tauchfahrt – ein U-Boot zwischen Schwimmen, Schweben und Sinken</h1>
+    <div class="hinweise">
+      <div class="anim-hinweis links">
+        <span class="ah-trigger" tabindex="0" role="button" aria-haspopup="true" aria-label="Worauf achten? zur Simulation Tauchfahrt">💡 Worauf achten?</span>
+        <div class="ah-pop" role="tooltip">
+          <span class="ah-titel">Worauf achten?</span>
+          <div class="ah-text"><ul><li>Welche der beiden Kräfte \(F_G\) und \(F_A\) ändert sich, während die Tanks geflutet werden?</li><li>Was geschieht mit den Druckpfeilen und was mit dem Auftrieb, wenn das Boot tiefer sinkt?</li><li>Wie genau muss die Tankfüllung stimmen, damit das Boot in einer Tiefe bleibt?</li></ul></div>
+        </div>
+      </div>
+      <div class="anim-hinweis rechts">
+        <span class="ah-trigger" tabindex="0" role="button" aria-haspopup="true" aria-label="Erkenntnis zur Simulation Tauchfahrt">✓ Erkenntnis</span>
+        <div class="ah-pop" role="tooltip">
+          <span class="ah-titel">Erkenntnis</span>
+          <div class="ah-text"><ul><li>Fluten ändert nur die Masse: \(F_G\) wächst, \(F_A = \rho_{\text{Fl}} \cdot V \cdot g\) bleibt gleich, sobald das Boot ganz eingetaucht ist.</li><li>Der Druck wächst mit der Tiefe, der Unterschied zwischen unten und oben nicht: Der Auftrieb hängt nicht von der Tiefe ab.</li><li>Schweben verlangt \(\rho_{\text{Boot}} = \rho_{\text{Fl}}\). Die kleinste Abweichung lässt das Boot sinken oder steigen, in jeder Tiefe.</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="sub">Auftrieb, Gewichtskraft und Druck in Echtzeit | positive Richtung: nach unten | Tiefe \(h\): Unterseite des Rumpfs | Modell: starrer Rumpf, als Quader gerechnet; Werte des Boots sind Annahmen | weiterführend: Strömungswiderstand \(F_W = \tfrac12 \cdot c_w \cdot \rho_{\text{Fl}} \cdot A \cdot v^2\)</p>
+  <p class="sub">Themenseite: <a href="../themen/p4-5-hydrostatik.html#schwimmen">4.5 Schwimmen, Schweben, Sinken</a>, <a href="../themen/p4-5-hydrostatik.html#auftrieb">Auftrieb</a> und <a href="../themen/p4-5-hydrostatik.html#schweredruck">Schweredruck</a></p>
+</header>
+<div id="phase" class="card phase" aria-live="polite"><div id="phaseTag" class="tag"></div><h2 id="phaseTitle"></h2><p id="phaseText"></p><div id="phaseEq" class="equation"></div></div>
+<div class="layout">
+ <div class="stack">
+  <section class="card" aria-label="Szene und Steuerung">
+   <div id="vectorChips" class="chips" role="group" aria-label="Grössen in der Szene ein- und ausschalten"></div>
+   <svg id="mainSvg" class="diagram" role="img" aria-label="Querschnitt durch das Wasser mit Tiefenskala, U-Boot mit Ballasttanks, Kraft- und Druckpfeilen und Manometer"></svg>
+   <svg id="rhoSvg" class="diagram" role="img" aria-label="Mittlere Dichte des Boots im Vergleich zur Dichte des Wassers"></svg>
+   <div class="ballast" role="group" aria-label="Ballasttanks steuern">
+    <div class="knoepfe"><button class="action alt" id="flutenBtn" type="button" title="Tanks ganz fluten (Taste F)">⬇ Fluten</button><button class="action alt" id="haltenBtn" type="button" title="Füllung halten (Taste H)">■ Halten</button><button class="action alt" id="lenzenBtn" type="button" title="Tanks ganz lenzen (Taste L)">⬆ Lenzen</button></div>
+    <div class="soll"><label for="soll">Soll-Füllung der Tanks: <span id="sollVal">0.0</span> %</label>
+     <div class="zeile"><button class="action alt mini" id="sollMinus" type="button" aria-label="Soll-Füllung um 0.1 Prozent verkleinern">−</button><input id="soll" type="range" min="0" max="100" step="0.1" value="0" aria-describedby="istVal"><button class="action alt mini" id="sollPlus" type="button" aria-label="Soll-Füllung um 0.1 Prozent vergrössern">+</button></div>
+     <div class="ist" id="istVal"></div></div>
+   </div>
+   <div class="controls"><button class="action" id="playBtn" type="button">▶ Abspielen</button><button class="action alt" id="resetBtn" type="button">⟲ Zurück</button><select id="speedSel" aria-label="Abspieltempo"><option value="0.5">0.5×</option><option value="1" selected>1× Echtzeit</option><option value="2">2×</option><option value="4">4×</option></select>
+    <span class="gruppe" role="group" aria-label="Wasser wählen">Wasser: <button class="action alt mini" id="suessBtn" type="button" aria-pressed="true">Süsswasser</button><button class="action alt mini" id="meerBtn" type="button" aria-pressed="false">Meerwasser</button></span>
+    <span id="timeLabel" class="time">t = 0.0 s</span></div>
+   <input id="timeSlider" class="time-slider" aria-label="Zeitpunkt in der Aufzeichnung" type="range" min="0" max="120" step="0.1" value="0">
+   <div class="readout" id="readout"></div>
+   <div class="hint">Zeitregler ziehen oder in einem Zeitdiagramm klicken und ziehen: Die letzten 120 s sind aufgezeichnet. «Abspielen» setzt am gewählten Zeitpunkt neu an. Tasten: Leertaste, F, H, L.</div>
+   <div class="hint" id="massstab"></div>
+  </section>
+ </div>
+ <div class="stack"><section class="card" aria-label="Diagramme"><div class="chart-grid">
+  <div class="dia"><div class="dtitle">\(h(t)\) <span class="unit">| Tiefe in m, nach unten zunehmend</span></div><svg id="hChart" class="diagram" role="img" aria-label="Tiefe-Zeit-Diagramm, Tiefe nach unten aufgetragen"></svg></div>
+  <div class="dia"><div class="dtitle">\(v(t)\) <span class="unit">| Geschwindigkeit in m/s, positiv: abwärts</span></div><svg id="vChart" class="diagram" role="img" aria-label="Geschwindigkeit-Zeit-Diagramm"></svg></div>
+  <div class="dia"><div class="dtitle">\(F(t)\) <span class="unit">| Kräfte in kN</span><div id="kraftChips" class="chips" role="group" aria-label="Kraftkurven auswählen"></div></div><svg id="fChart" class="diagram" role="img" aria-label="Kräfte-Zeit-Diagramm"></svg></div>
+  <div class="dia"><div class="dtitle">\(p(h)\) <span class="unit">| Druck in bar über der Tiefe in m</span></div><svg id="pChart" class="diagram" role="img" aria-label="Druck in Abhängigkeit der Tiefe mit Betriebspunkt"></svg></div>
+ </div><p class="hint">Hintergrundfarben kennzeichnen die Phasen | senkrechte Linie und Punkte: gewählter Zeitpunkt | \(F_G\) und \(F_A\): Die Kraftachse beginnt nicht bei null, damit der kleine Unterschied sichtbar wird | 1 bar = 100 kPa</p>
+  <div class="strip" role="group" aria-label="Szenarien"><strong>Szenario:</strong><span id="szenBtns" class="gruppe" style="flex-wrap:wrap"></span></div>
+  <div class="strip" role="group" aria-label="Aufträge"><strong>Auftrag:</strong><span id="auftragBtns" class="gruppe"></span><span id="auftragText" class="text"></span><span id="auftragStatus" class="status" aria-live="polite"></span></div>
+ </section></div>
+</div>
+<div class="bottom-layout">
+  <section class="card parameters"><h3>Parameter der Simulation</h3><p class="hint">Wasser und Tankfüllung werden oben während der Fahrt gesteuert. Die Regler hier bauen das Boot oder das Gewässer um und setzen die Fahrt an den Anfang.</p><div class="params">
+   <div class="param"><label for="m0">Leermasse \(m_0\) = <span id="m0Val">18000</span> kg</label><input id="m0" type="range" min="16000" max="19500" step="100" value="18000"><div class="explain">Masse des Boots mit leeren Tanks, samt Besatzung und Ladung. Sie bestimmt, wie tief das Boot schwimmt.</div></div>
+   <div class="param"><label for="vol">Rumpfvolumen \(V\) = <span id="volVal">20.0</span> m³</label><input id="vol" type="range" min="18" max="22" step="0.5" value="20"><div class="explain">Volumen des starren Rumpfs samt Tanks. Ganz eingetaucht verdrängt das Boot genau dieses Volumen.</div></div>
+   <div class="param"><label for="vt">Tankvolumen \(V_T\) = <span id="vtVal">4.0</span> m³</label><input id="vt" type="range" min="2" max="5" step="0.5" value="4"><div class="explain">Fassungsvermögen der beiden Ballasttanks zusammen. Zu kleine Tanks: Das Boot kann nicht abtauchen.</div></div>
+   <div class="param"><label for="grund">Wassertiefe \(h_{\text{Grund}}\) = <span id="grundVal">60</span> m</label><input id="grund" type="range" min="20" max="300" step="10" value="60"><div class="explain">Tiefe des Gewässers. Auf dem Grund trägt der Boden, was der Auftrieb nicht trägt.</div></div>
+   <div class="param"><label for="hmax">Zulässige Tauchtiefe \(h_{\text{max}}\) = <span id="hmaxVal">100</span> m</label><input id="hmax" type="range" min="30" max="300" step="10" value="100"><div class="explain">Bis zu dieser Tiefe hält der Druckkörper den Wasserdruck sicher aus (Annahme). Dieser Regler wirkt auch während der Fahrt.</div></div>
+  </div><p id="modelWarning" class="warning" hidden></p><div class="foot" id="facts"></div>
+  <h4>Modell und Annahmen</h4>
+  <ul class="annahmen">
+   <li>Der Rumpf ist starr: Sein Volumen \(V\) ändert sich weder mit der Tiefe noch mit der Tankfüllung. Gerechnet wird er als Quader mit der Höhe \(2.5\;\text{m}\) und der Breite \(1.6\;\text{m}\); Turm und Anbauten zählen nicht mit. Gezeichnet ist er abgerundet.</li>
+   <li>Die Werte des Boots (Masse, Volumen, Tanks, Pumpleistung \(0.2\;\text{m}^3/\text{s}\), zulässige Tauchtiefe) sind Annahmen in der Grössenordnung eines kleinen Forschungs-U-Boots, keine Daten eines bestimmten Boots.</li>
+   <li>Wasser gilt als nicht zusammendrückbar: Die Dichte ist in jeder Tiefe gleich (Süsswasser \(1000\;\text{kg/m}^3\), Meerwasser \(1025\;\text{kg/m}^3\)). Luftdruck \(p_0 = 1013\;\text{hPa}\), \(g = 9.81\;\text{m/s}^2\).</li>
+   <li>Das Boot bewegt sich nur senkrecht und bleibt waagrecht. Auf dem Grund bleibt Wasser unter dem Rumpf, der Auftrieb wirkt dort weiter.</li>
+   <li><strong>Weiterführend:</strong> Damit das Boot nicht endlos schneller wird, bremst ein Strömungswiderstand \(F_W = \tfrac12 \cdot c_w \cdot \rho_{\text{Fl}} \cdot A \cdot v^2\) mit \(c_w = 1.2\) (Annahme) und der Grundfläche \(A\) des Rumpfs. An der Oberfläche dämpfen Wellen das Auf und Ab zusätzlich (Annahme). Das gehört nicht zum Stoff der Hydrostatik.</li>
+  </ul>
+  <div class="legend" id="glossary"></div></section>
+<section class="card qa"><h3>Verständnisfragen</h3><p class="lead">Zuerst selbst vorhersagen, dann mit der Simulation prüfen. Antworten einzeln aufklappen. Die Zahlen gelten für die Voreinstellung «Bergsee», wenn nichts anderes steht.</p><div id="questions"></div></section>
+</div>
+</div>
+
+<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<footer class="site-footer">
+  <p><strong>Physik begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
+  <p>Simulationen · Tauchfahrt</p>
+  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+  <p><a href="../feedback.html">Kontakt &amp; Feedback</a> · <a href="../rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p>Keine Cookies · Kein Tracking · Version 2.0 · Stand 10. Oktober 2026</p>
+</footer>
+<!-- FUSS:ENDE -->
+
+<script src="../nav.js"></script>
+<script src="../suche.js"></script>
+<script src="../physiklib.js"></script>
+<script src="../anim-hinweise.js"></script>
+<script>
+buildNav({ id:'simulationen' });
+</script>
+<script>
+'use strict';
+/* ───────────── Konstanten und Modell (reine Funktionen, vom Selbsttest von aussen geprüft) ───────────── */
+const NS='http://www.w3.org/2000/svg';
+const GRAV=9.81;          // m/s²
+const P0=101300;          // Pa, Luftdruck 1013 hPa
+const HB=2.5, BB=1.6;     // m, Höhe und Breite des Quaders, als der der Rumpf gerechnet wird
+const CW=1.2;             // Widerstandsbeiwert (Annahme)
+const QPUMP=0.2;          // m³/s, Pumpleistung beim Fluten und Lenzen (Annahme)
+const BOBER=30000;        // kg/s, Wellendämpfung an der Oberfläche (Annahme)
+const DTMAX=0.01;         // s, grösster innerer Zeitschritt
+const FENSTER=120, DTS=0.1; // s, aufgezeichnetes Zeitfenster und Abtastschritt
+const P={rho:1000,m0:18000,V:20,VT:4,hMax:100,grund:60};
+
+function flaeche(p){return p.V/HB;}                                   // Grundfläche A des Quaders
+function druck(p,h){const pS=p.rho*GRAV*Math.max(0,h);return{pS,p:P0+pS};}
+function mittlereDichte(p,mB){return(p.m0+mB)/p.V;}
+function schwebeFuellung(p){return(p.rho*p.V-p.m0)/(p.rho*p.VT);}       // Tank mit Umgebungswasser gefüllt
+function eintauchtiefe(p,mB){return(p.m0+mB)/(p.rho*flaeche(p));}       // gilt, solange das Ergebnis ≤ HB ist
+function grenzgeschwindigkeit(p,mB){const dF=(p.m0+mB)*GRAV-p.rho*GRAV*p.V;return Math.sign(dF)*Math.sqrt(2*Math.abs(dF)/(CW*p.rho*flaeche(p)));}
+function kraefte(s,p){
+ const A=flaeche(p),m=p.m0+s.mB,FG=m*GRAV,e=Math.max(0,Math.min(HB,s.h)),FA=p.rho*GRAV*A*e;
+ const k=.5*CW*p.rho*A,voll=s.h>=HB;
+ const amGrund=s.h>=p.grund-1e-9&&FG-FA>=0&&s.v>=0;
+ const FW=amGrund?0:-(k*Math.abs(s.v)+(voll?0:BOBER))*s.v;            // mit Vorzeichen, positiv nach unten
+ const FN=amGrund?FG-FA:0,Fres=amGrund?0:FG-FA+FW;
+ return{A,m,FG,FA,FW,FN,Fres,e,k,voll,amGrund};
+}
+function step(s0,p,dt){
+ let{t,h,v,VB,mB}=s0,vAuf=s0.vAuf||0;const soll=s0.soll;
+ const A=flaeche(p),k=.5*CW*p.rho*A,n=Math.max(1,Math.ceil(dt/DTMAX-1e-9)),d=dt/n,ziel=Math.max(0,Math.min(1,soll))*p.VT;
+ for(let i=0;i<n;i++){
+  const dV=Math.max(-QPUMP*d,Math.min(QPUMP*d,ziel-VB));
+  if(dV>0){VB+=dV;mB+=p.rho*dV;}
+  else if(dV<0){const rhoT=VB>1e-12?mB/VB:p.rho;VB+=dV;mB+=rhoT*dV;if(VB<1e-9){VB=0;mB=0;}}
+  const m=p.m0+mB,F0=m*GRAV-p.rho*GRAV*A*Math.max(0,Math.min(HB,h));
+  const c=k*Math.abs(v)+(h<HB?BOBER:0),warUnten=h>=p.grund-1e-9;
+  v=(v+F0/m*d)/(1+c*d/m);                                              // Widerstand implizit: kein Überschwingen
+  h+=v*d;
+  if(h>=p.grund){if(!warUnten&&v>0)vAuf=v;h=p.grund;if(v>0)v=0;}
+  t+=d;
+ }
+ const dVB=VB-s0.VB;
+ return{t,h,v,VB,mB,soll,pump:dVB>1e-9?1:dVB<-1e-9?-1:0,vAuf};
+}
+function startzustand(p,fuell=0,h=null){
+ const f=Math.max(0,Math.min(1,fuell)),VB=f*p.VT,mB=p.rho*VB;
+ return{t:0,h:h!==null?Math.min(h,p.grund):Math.min(eintauchtiefe(p,mB),HB),v:0,VB,mB,soll:f,pump:0,vAuf:0};
+}
+function phaseOf(s,p){
+ const K=kraefte(s,p),dF=K.FG-K.FA;
+ if(s.h>p.hMax)return'tief';
+ if(K.amGrund)return'grund';
+ if(!K.voll)return K.FG<=p.rho*GRAV*p.V?'schwimmt':'sinkt';
+ const klein=Math.abs(dF)<.002*K.FA;
+ if(Math.abs(s.v)<.05)return klein?'schwebt':dF>0?'sinkt':'steigt';
+ if(klein)return'traege';
+ return s.v>0?'sinkt':'steigt';
+}
+function probe(s,p){const K=kraefte(s,p),D=druck(p,s.h);return{t:s.t,h:s.h,v:s.v,VB:s.VB,mB:s.mB,soll:s.soll,pump:s.pump||0,vAuf:s.vAuf||0,rho:p.rho,m:K.m,FG:K.FG,FA:K.FA,FW:K.FW,FN:K.FN,Fres:K.Fres,amGrund:K.amGrund,pS:D.pS,p:D.p,ph:phaseOf(s,p)};}
+
+/* ───────────── Hilfen ───────────── */
+const $=id=>document.getElementById(id);
+const color=name=>getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const fnum=(v,n=1)=>{const x=Number(v);return(Math.abs(x)<.5*Math.pow(10,-n)?0:x).toFixed(n);};
+function S(tag,attrs={},parent,txt){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(txt!==undefined)e.textContent=txt;if(parent)parent.appendChild(e);return e;}
+const txt=(p,x,y,s,c='#5A5040',sz=11,anchor='start',weight=500)=>S('text',{x,y,fill:c,'font-size':sz,'font-weight':weight,'text-anchor':anchor,'dominant-baseline':'middle'},p,s);
+const halo=e=>{e.setAttribute('paint-order','stroke');e.setAttribute('stroke','#fff');e.setAttribute('stroke-width','3');e.setAttribute('stroke-opacity','.85');e.setAttribute('stroke-linejoin','round');return e;};
+const line=(p,x1,y1,x2,y2,c,w=1,dash='')=>S('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,...(dash?{'stroke-dasharray':dash}:{})},p);
+function texText(p,x,y,sym,sub,suffix,c,anchor='start',sz=11){const e=txt(p,x,y,'',c,sz,anchor,650);S('tspan',{'font-style':'italic'},e,sym);if(sub)S('tspan',{'font-size':'75%','baseline-shift':'sub'},e,sub);if(suffix)S('tspan',{},e,suffix);return halo(e);}
+function arrow(p,x1,y1,x2,y2,col,w=3,kopf=9){const dx=x2-x1,dy=y2-y1,d=Math.hypot(dx,dy);if(d<3)return false;const ux=dx/d,uy=dy/d,kk=Math.min(kopf,d);line(p,x1,y1,x2-ux*kk*.6,y2-uy*kk*.6,col,w);S('path',{d:`M ${x2} ${y2} L ${x2-ux*kk-uy*kk*.5} ${y2-uy*kk+ux*kk*.5} L ${x2-ux*kk+uy*kk*.5} ${y2-uy*kk-ux*kk*.5} Z`,fill:col},p);return true;}
+function mathjax(node){if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise([node]).catch(()=>{});}
+function ticks(lo,hi,n=4){const raw=(hi-lo)/n,pw=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/pw,st=(f<1.5?1:f<3.5?2:f<7.5?5:10)*pw,out=[];for(let x=Math.ceil(lo/st-1e-9)*st;x<=hi+st*1e-6;x+=st)out.push(Math.abs(x)<st*1e-6?0:x);return{st,out,n:Math.max(0,-Math.floor(Math.log10(st)+1e-9))};}
+const rnd=(a,b)=>{const x=Math.sin(a*12.9898+b*78.233)*43758.5453;return x-Math.floor(x);};
+const wenigBewegung=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+/* ───────────── Zustand der Seite ───────────── */
+const SZEN=[
+ {id:'see',name:'Bergsee',P:{rho:1000,m0:18000,V:20,VT:4,hMax:100,grund:60},frage:'Das Boot schwimmt mit leeren Tanks in einem 60 m tiefen See. Sage voraus: Wie voll müssen die Tanks sein, damit es gerade untergeht, und wie weit sinkt es dann? Danach «Abspielen» und «Fluten».'},
+ {id:'meer',name:'Offenes Meer',P:{rho:1025,m0:18000,V:20,VT:4,hMax:100,grund:300},frage:'Dasselbe Boot im Meerwasser, der Grund liegt 300 m tief, zulässig sind 100 m. Sage voraus: Braucht es im Meer mehr oder weniger Ballastwasser zum Abtauchen als im See? Und was bremst das Boot, wenn niemand eingreift?'},
+ {id:'schweb',name:'Schweben im Meer',P:{rho:1025,m0:18000,V:20,VT:4,hMax:100,grund:120},schweben:true,h:30,frage:'Das Boot schwebt in 30 m Tiefe im Meerwasser. Sage voraus: Was geschieht, wenn es in Süsswasser gerät (Knopf «Süsswasser»)? Steigt es, sinkt es, oder bleibt es, wo es ist?'},
+ {id:'schwer',name:'Schwer beladen',P:{rho:1000,m0:19500,V:20,VT:4,hMax:100,grund:60},frage:'Mit 1.5 t Zuladung ragt das Boot kaum noch aus dem Wasser. Sage voraus: Bei welcher Tankfüllung taucht es jetzt ab, und kommt es mit leeren Tanks vom Grund wieder hoch?'}
+];
+const PHASEN={
+ schwimmt:{title:'Schwimmen – teilweise eingetaucht',txt:String.raw`Das Boot taucht nur so tief ein, bis das verdrängte Wasser gleich viel wiegt wie das Boot. Fluten macht es schwerer: Es sinkt tiefer ein, und der Auftrieb wächst mit.`,eq:String.raw`\rho_{\text{Fl}}\cdot V_e\cdot g=m\cdot g\quad|\quad V_e<V`,bg:'#e6f3e9'},
+ sinkt:{title:'Sinken – die Gewichtskraft überwiegt',txt:String.raw`Ganz eingetaucht kann der Auftrieb nicht weiter wachsen. Die Gewichtskraft ist grösser, das Boot wird schneller, bis der Strömungswiderstand den Unterschied ausgleicht.`,eq:String.raw`F_G>F_A=\rho_{\text{Fl}}\cdot V\cdot g`,bg:'#fdf3dc'},
+ schwebt:{title:'Schweben – Kräfte im Gleichgewicht',txt:String.raw`Die mittlere Dichte des Boots ist gleich der Dichte des Wassers. Das Boot bleibt in jeder Tiefe, in der es zur Ruhe kommt: Nichts hält es dort fest, nichts zieht es weg.`,eq:String.raw`F_G=F_A\quad|\quad\rho_{\text{Boot}}=\rho_{\text{Fl}}`,bg:'#e8f0fb'},
+ traege:{title:'Ausgetrimmt, aber noch in Bewegung',txt:String.raw`Gewichtskraft und Auftrieb sind gleich gross, doch das Boot ist träge und bewegt sich weiter. Nur der Strömungswiderstand bremst es, und der wird mit abnehmender Geschwindigkeit rasch kleiner.`,eq:String.raw`F_G=F_A\quad|\quad F_{\mathrm{res}}=F_W`,bg:'#e3f1f4'},
+ steigt:{title:'Steigen – der Auftrieb überwiegt',txt:String.raw`Lenzen macht das Boot leichter, sein Volumen bleibt. Der Auftrieb ist grösser als die Gewichtskraft. An der Oberfläche taucht der Rumpf so weit auf, bis beide wieder gleich gross sind.`,eq:String.raw`F_A=\rho_{\text{Fl}}\cdot V\cdot g>F_G`,bg:'#efe8f7'},
+ grund:{title:'Auf Grund – der Boden trägt den Rest',txt:String.raw`Der Auftrieb wirkt weiter. Der Boden trägt nur, was der Auftrieb nicht trägt: die Normalkraft. Zum Abheben lenzen, bis der Auftrieb überwiegt.`,eq:String.raw`F_{\mathrm N}=F_G-F_A`,bg:'#ece7df'},
+ tief:{title:'Warnung: tiefer als zulässig',txt:String.raw`Der Auftrieb ist derselbe wie weiter oben, der Druck nicht: Er wächst mit jedem Meter um rund 0.1 bar und belastet den Druckkörper. Jetzt lenzen!`,eq:String.raw`p=p_0+\rho_{\text{Fl}}\cdot g\cdot h`,bg:'#fbe4de'}
+};
+const AUFTRAEGE=[
+ {text:'Bringe das Boot zwischen 38 m und 42 m Tiefe zum Schweben: 5 s lang langsamer als 0.05 m/s. Tipp: Vergleiche die beiden Dichtebalken.'},
+ {text:'Wähle das Szenario «Schweben im Meer» und spiele ab. Sage voraus, was beim Umschalten auf Süsswasser geschieht, schalte um und bringe das Boot wieder zum Schweben.'},
+ {text:'Setze das Boot mit höchstens 0.3 m/s auf dem Grund auf, lies dort die Normalkraft ab und tauche wieder auf, bis es schwimmt.'}
+];
+let szen=SZEN[0],st=startzustand(P),hist=[],viewIdx=-1,nextT=DTS,playing=false,gestartet=false,speed=1,lastStamp=null,chartsDirty=true;
+let auftragNr=0;const erfuellt=[false,false,false];let af={hover:0,meer:0,gewechselt:false,suess:0,aufgesetzt:false};
+const VECS=[{id:'fg',tex:'F_G',cc:'--fg',was:'Gewichtskraft'},{id:'fa',tex:'F_A',cc:'--fa',was:'Auftriebskraft'},{id:'fres',tex:'F_{\\mathrm{res}}',cc:'--res',was:'Resultierende Kraft'},{id:'fw',tex:'F_W',cc:'--fw',was:'Strömungswiderstand'},{id:'fn',tex:'F_{\\mathrm N}',cc:'--fn',was:'Normalkraft'},{id:'v',tex:'v',cc:'--v',was:'Geschwindigkeit'},{id:'druck',text:'Druckpfeile',cc:'--druck',was:'Druckpfeile'}];
+const enabled=Object.fromEntries(VECS.map(x=>[x.id,true]));let labelsOn=true,kraftModus='gross';
+const sicht=()=>viewIdx>=0&&viewIdx<hist.length?hist[viewIdx]:probe(st,P);
+const fensterStart=()=>Math.max(0,st.t-FENSTER);
+
+/* ───────────── Szene ───────────── */
+function drawMain(){
+ const root=$('mainSvg'),r=root.getBoundingClientRect(),w=Math.max(300,r.width),h=Math.max(250,r.height);
+ root.setAttribute('viewBox',`0 0 ${w} ${h}`);root.replaceChildren();
+ const z=sicht(),A=P.V/HB,Lb=A/BB,ink=color('--ink'),muted=color('--muted');
+ const xL=40,xR=w-48,mw=xR-xL,cx=xL+mw/2;
+ const sc=Math.min(h/9.5,mw/(Lb+3.6)),visH=h/sc,hc=z.h-HB/2;
+ const cam=Math.max(.14*visH,Math.min(hc,P.grund+2.2-.44*visH));
+ const Y=d=>.56*h+(d-cam)*sc;
+ // Wasser, Himmel, Tiefenlinien
+ const hue=z.rho>1010?188:205,hell=88-20*(1-Math.exp(-Math.max(0,cam)/70));
+ S('rect',{width:w,height:h,fill:`hsl(${hue},52%,${hell.toFixed(1)}%)`},root);
+ const y0=Y(0);
+ if(y0>0){S('rect',{width:w,height:y0,fill:'#F6FAFC'},root);let d=`M 0 ${y0}`;for(let x=0;x<=w+12;x+=12)d+=` q 3 -2.4 6 0 t 6 0`;S('path',{d,fill:'none',stroke:color('--wasser'),'stroke-width':1.6},root);if(labelsOn&&mw>=300)halo(txt(root,xL+8,Math.max(10,y0-9),'Luft: p₀ = 1013 hPa',muted,9.5));}
+ const dA=Math.max(1,Math.ceil(cam-.56*visH)),dE=Math.floor(cam+.44*visH);
+ for(let d=dA;d<=dE;d++){S('line',{x1:xL,y1:Y(d),x2:xR,y2:Y(d),stroke:'#fff','stroke-opacity':.38,'stroke-width':1},root);
+  for(let j=0;j<3;j++){const dd=d-1+rnd(d,j+7);if(dd>.3&&dd<P.grund-.2)S('circle',{cx:xL+rnd(d,j)*mw,cy:Y(dd),r:1.1+rnd(j,d)*.8,fill:'#fff','fill-opacity':.6},root);}}
+ // zulässige Tauchtiefe
+ const yM=Y(P.hMax);
+ if(yM<h+4){S('rect',{x:xL,y:Math.max(0,yM),width:mw,height:h,fill:'#AE3025','fill-opacity':.1},root);if(yM>-4){line(root,xL,yM,xR,yM,color('--warn'),1.6,'7 4');if(labelsOn)halo(txt(root,xR-6,yM-8,`zulässige Tauchtiefe ${fnum(P.hMax,0)} m`,color('--warn'),10,'end',700));}}
+ // Grund
+ const yG=Y(P.grund);
+ if(yG<h+6){let d=`M ${xL} ${h} L ${xL} ${yG}`;for(let x=xL;x<=xR;x+=14)d+=` L ${x} ${(yG+1.8*Math.sin(x*.21)+1.2*Math.sin(x*.057)).toFixed(1)}`;d+=` L ${xR} ${yG} L ${xR} ${h} Z`;S('path',{d,fill:'#CDBB98',stroke:'#8C7A55','stroke-width':1.5},root);if(labelsOn)txt(root,xR-6,Math.min(h-7,yG+14),`Grund in ${fnum(P.grund,0)} m`,'#5A4A2A',10,'end',600);}
+ // Boot
+ const a=Lb/2*sc,b=HB/2*sc,yc=Y(hc),rc=.8*b,top=yc-b,bot=yc+b;
+ const yk=Y(z.h);line(root,xL,yk,cx-a+rc*.3,yk,color('--akzent'),1,'3 3');
+ const boot=S('g',{},root);
+ S('rect',{x:cx-a-.26*sc,y:yc-.07*sc,width:.3*sc,height:.14*sc,fill:'#6B6257'},boot);
+ S('ellipse',{cx:cx-a-.3*sc,cy:yc,rx:.08*sc,ry:.46*sc,fill:'#A89F92',stroke:ink,'stroke-width':1},boot);
+ const tw=.95*sc,th=.4*sc;S('path',{d:`M ${cx-tw/2} ${top+3} L ${cx-tw*.36} ${top-th} L ${cx+tw*.36} ${top-th} L ${cx+tw/2} ${top+3} Z`,fill:'#E9CD96',stroke:ink,'stroke-width':1.6,'stroke-linejoin':'round'},boot);
+ S('rect',{x:cx-a,y:top,width:2*a,height:2*b,rx:rc,fill:'#F7E4B6',stroke:ink,'stroke-width':2},boot);
+ S('path',{d:`M ${cx-a+rc*.3} ${yc+b*.62} L ${cx+a-rc*.3} ${yc+b*.62}`,stroke:'#C98028','stroke-opacity':.55,'stroke-width':1.2},boot);
+ S('circle',{cx:cx+a-.6*sc,cy:yc-.12*sc,r:.24*sc,fill:'#CFE6F2',stroke:ink,'stroke-width':1.5},boot);
+ // Ballasttanks (massstäblich: zwei Tanks, je 2.0 m hoch)
+ const hT=2.0,wT=P.VT/(BB*hT)/2,xcT=Math.min(1.35,Lb/2-.9-wT/2),fuell=Math.max(0,Math.min(1,z.VB/P.VT)),phi=wenigBewegung?.4:(z.t*1.4)%1,blau=color('--wasser');
+ for(const sgn of [-1,1]){
+  const tx=cx+sgn*xcT*sc,x0=tx-wT*sc/2,yT=yc-hT/2*sc,hh=hT*sc,wpx=wT*sc;
+  S('rect',{x:x0,y:yT,width:wpx,height:hh,fill:'#fff',stroke:ink,'stroke-width':1.2},boot);
+  if(hh*fuell>1)S('rect',{x:x0+.6,y:yT+hh*(1-fuell),width:wpx-1.2,height:hh*fuell-.6,fill:blau,'fill-opacity':.85},boot);
+  line(boot,tx-3,bot,tx+3,bot,blau,3);line(boot,tx-2.5,top,tx+2.5,top,'#fff',3);          // Flutöffnung unten, Entlüftung oben
+  if(z.pump!==0)for(let i=0;i<3;i++){const f=(phi+i/3)%1,yy=z.pump>0?bot+(1-f)*.75*sc+3:bot+f*.75*sc+3,dy=z.pump>0?-4:4;
+   S('path',{d:`M ${tx-3.5} ${yy-dy} L ${tx} ${yy} L ${tx+3.5} ${yy-dy}`,fill:'none',stroke:'#1F5F8B','stroke-width':1.7,'stroke-opacity':1-f*.6,'stroke-linecap':'round'},root);
+   if(z.pump>0){const yb=top-4-f*1.2*sc;if(yb>y0+3)S('circle',{cx:tx+(i-1)*3.2,cy:yb,r:1.6+2*f,fill:'#fff','fill-opacity':.85-f*.5,stroke:'#7FA8C4','stroke-width':.8},root);}}
+ }
+ if(labelsOn&&wT*sc>17){txt(root,cx-xcT*sc,yc-hT/2*sc+8,'Luft',muted,7.5,'middle');if(fuell>.25)txt(root,cx-xcT*sc,yc+hT/2*sc-8,'Wasser','#fff',7.5,'middle',600);}
+ // Druckpfeile rund um den Rumpf: gemeinsamer Anteil gestaucht, Unterschied massstäblich
+ if(enabled.druck){
+  const rcm=rc/sc,fl=Lb/2-rcm,cyk=HB/2-rcm,pts=[];
+  for(const sx of [-1,1]){for(const q of [.66,1])for(const sy of [-1,1])pts.push([sx*q*fl*.98,sy*HB/2,0,sy]);
+   for(const deg of [28,62])for(const sy of [-1,1]){const th2=deg*Math.PI/180;pts.push([sx*(fl+rcm*Math.cos(th2)),sy*(cyk+rcm*Math.sin(th2)),sx*Math.cos(th2),sy*Math.sin(th2)]);}}
+  const pTop=P0+z.rho*GRAV*Math.max(0,z.h-HB),Lc=30*(1-Math.exp(-pTop/350e3)),cD=color('--druck'),cA=color('--fa');
+  for(const [mx,my,nx,ny] of pts){const pp=P0+z.rho*GRAV*Math.max(0,hc+my),Ls=(pp-pTop)/1000*.5,x2=cx+mx*sc+nx*3.5,y2=yc+my*sc+ny*3.5,x1=x2+nx*(Lc+Ls),y1=y2+ny*(Lc+Ls);
+   arrow(root,x1,y1,x2,y2,cD,1.5,6);if(Ls>.6)line(root,x1,y1,x1-nx*Ls,y1-ny*Ls,cA,3.2);}
+  if(labelsOn){const u=druck({rho:z.rho},z.h).p;texText(root,cx-14,top-th-30,'p','oben',` = ${fnum(pTop/1000,1)} kPa`,cD,'end',10);texText(root,cx+14,bot+41,'p','unten',` = ${fnum(u/1000,1)} kPa`,cD,'start',10);}
+ }
+ // Kraftpfeile
+ const fsc=.2*h/220000,cap=.24*h;
+ const vec=(id,x0,y0,len,sym,sub,lx,ly,anchor,zusatz='')=>{if(!enabled[id])return;const c=color(VECS.find(e=>e.id===id).cc);if(arrow(root,x0,y0,x0,y0+len,c,id==='fres'?4:2.8)&&labelsOn)texText(root,x0+lx,y0+len+ly,sym,sub,zusatz,c,anchor,10.5);};
+ vec('fg',cx-9,yc,z.FG*fsc,'F','G',0,11,'middle');
+ vec('fa',cx+9,yc,-z.FA*fsc,'F','A',0,-9,'middle');
+ const lang=F=>{const L=F*fsc*10;return Math.abs(L)>cap?[Math.sign(L)*cap,' (gekürzt)']:[L,''];};
+ {const[L,zs]=lang(z.Fres);if(enabled.fres){const c=color('--res');if(arrow(root,cx,yc,cx,yc+L,c,4)){if(labelsOn)texText(root,cx+(L>0?7:-7),yc+L*.55,'F','res',zs,c,L>0?'start':'end',10.5);}else if(labelsOn&&!z.amGrund)texText(root,xL+8,13,'F','res',' ≈ 0',c,'start',10.5);}}
+ {const[L,zs]=lang(z.FW);vec('fw',cx+19,yc,L,'F','W',6,L>0?-6:8,'start',zs);}
+ if(z.amGrund)vec('fn',cx-19,bot,-Math.min(cap,z.FN*fsc*10),'F','N',-6,4,'end');
+ if(enabled.v){const L=z.v*.09*h,c=color('--v');if(arrow(root,cx+a+15,yc,cx+a+15,yc+L,c,2.8)&&labelsOn)texText(root,cx+a+21,yc+L,'v','','',c,'start',10.5);}
+ // Tiefenskala links
+ S('rect',{x:0,y:0,width:xL,height:h,fill:'#fff','fill-opacity':.86},root);line(root,xL,0,xL,h,'#8C8273',1);
+ for(let k=Math.ceil((cam-.56*visH)*2);k<=(cam+.44*visH)*2;k++){const d=k/2,y=Y(d);if(d<0||d>P.grund)continue;const gross=k%2===0;line(root,xL-(gross?8:4),y,xL,y,'#8C8273',1);if(gross&&(d%2===0||visH<7)&&y>24&&y<h-5)txt(root,xL-11,y,String(d),muted,9.5,'end');}
+ S('rect',{x:0,y:0,width:xL-1,height:19,fill:'#fff'},root);const kopf=txt(root,4,10,'',muted,9.5,'start',600);S('tspan',{'font-style':'italic'},kopf,'h');S('tspan',{},kopf,' in m');
+ S('path',{d:`M ${xL} ${yk} l -8 -5 v 10 Z`,fill:color('--akzent')},root);
+ // Übersicht rechts: ganze Wassersäule
+ const ox=xR+6,ow=w-4-ox,Yo=d=>20+d/P.grund*(h-48);
+ S('rect',{x:xR,y:0,width:w-xR,height:h,fill:'#fff','fill-opacity':.9},root);line(root,xR,0,xR,h,'#8C8273',1);
+ const gid='ug'+Math.round(hue),defs=S('defs',{},root),lg=S('linearGradient',{id:gid,x1:0,y1:0,x2:0,y2:1},defs);S('stop',{offset:0,'stop-color':`hsl(${hue},52%,88%)`},lg);S('stop',{offset:1,'stop-color':`hsl(${hue},52%,${(88-20*(1-Math.exp(-P.grund/70))).toFixed(1)}%)`},lg);
+ S('rect',{x:ox,y:Yo(0),width:ow,height:Yo(P.grund)-Yo(0),fill:`url(#${gid})`,stroke:'#8C8273','stroke-width':1},root);
+ S('rect',{x:ox,y:Yo(P.grund),width:ow,height:8,fill:'#CDBB98',stroke:'#8C7A55','stroke-width':1},root);
+ if(P.hMax<P.grund){S('rect',{x:ox,y:Yo(P.hMax),width:ow,height:Yo(P.grund)-Yo(P.hMax),fill:'#AE3025','fill-opacity':.22},root);line(root,ox,Yo(P.hMax),ox+ow,Yo(P.hMax),color('--warn'),1.4,'4 3');}
+ txt(root,ox+ow/2,10,'0 m',muted,9,'middle');txt(root,ox+ow/2,h-9,`${fnum(P.grund,0)} m`,muted,9,'middle');
+ S('rect',{x:ox+ow/2-9,y:Yo(z.h)-3.5,width:18,height:7,rx:3.5,fill:'#F7E4B6',stroke:ink,'stroke-width':1.3},root);
+ // Manometer
+ const pw=126,phh=92,px=xR-pw-4,py=5,mcx=px+31,mcy=py+38,mr=24;
+ const pm=Math.max(4,Math.ceil((P0+z.rho*GRAV*P.grund)/1e5/2)*2),win=q=>(225-270*Math.max(0,Math.min(1,q/pm)))*Math.PI/180,pol=(q,rr)=>[mcx+rr*Math.cos(win(q)),mcy-rr*Math.sin(win(q))];
+ const bogen=(qa,qb,rr)=>{const[x1,y1]=pol(qa,rr),[x2,y2]=pol(qb,rr),gr=Math.abs(win(qa)-win(qb))>Math.PI?1:0;return`M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${rr} ${rr} 0 ${gr} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;};
+ S('rect',{x:px,y:py,width:pw,height:phh,rx:7,fill:'#fff','fill-opacity':.94,stroke:color('--border')},root);
+ S('circle',{cx:mcx,cy:mcy,r:mr+4,fill:'#FBFAF7',stroke:ink,'stroke-width':1.4},root);
+ const pb=z.p/1e5;S('path',{d:bogen(0,pm,mr-2),fill:'none',stroke:'#E4DDD0','stroke-width':4},root);S('path',{d:bogen(0,Math.min(pm,P0/1e5),mr-2),fill:'none',stroke:'#A89F92','stroke-width':4},root);if(z.pS>1)S('path',{d:bogen(P0/1e5,Math.min(pm,pb),mr-2),fill:'none',stroke:color('--akzent'),'stroke-width':4},root);
+ for(const q of [0,pm/2,pm]){const[x1,y1]=pol(q,mr+1),[x2,y2]=pol(q,mr-6),[x3,y3]=pol(q,mr-12);line(root,x1,y1,x2,y2,ink,1);txt(root,x3,y3,String(q),muted,7.5,'middle');}
+ {const[nx2,ny2]=pol(pb,mr-4);line(root,mcx,mcy,nx2,ny2,ink,1.8);S('circle',{cx:mcx,cy:mcy,r:2.4,fill:ink},root);txt(root,mcx,mcy+13,'bar',muted,8,'middle');}
+ txt(root,mcx,py+phh-9,'Manometer',muted,8.5,'middle',600);
+ const tx0=px+64;txt(root,tx0,py+12,'Gesamtdruck p',muted,8.5);txt(root,tx0,py+25,`${fnum(pb,2)} bar`,ink,12,'start',700);txt(root,tx0,py+37,`${fnum(z.p/1000,1)} kPa`,ink,9.5);
+ txt(root,tx0,py+53,'Schweredruck',color('--akzent'),8.5);txt(root,tx0,py+66,`${fnum(z.pS/1e5,2)} bar`,color('--akzent'),12,'start',700);txt(root,tx0,py+78,`${fnum(z.pS/1000,1)} kPa`,color('--akzent'),9.5);
+}
+function drawRho(){
+ const root=$('rhoSvg'),r=root.getBoundingClientRect(),w=Math.max(280,r.width),h=46;root.setAttribute('viewBox',`0 0 ${w} ${h}`);root.replaceChildren();
+ const z=sicht(),rb=z.m/P.V,lo=700,hi=1300,x0=64,x1=w-96,X=q=>x0+(Math.max(lo,Math.min(hi,q))-lo)/(hi-lo)*(x1-x0),cb=color('--akzent'),cw=color('--wasser'),muted=color('--muted');
+ texText(root,4,10,'ρ','Boot','',cb,'start',11);texText(root,4,26,'ρ','Fl','',cw,'start',11);
+ S('rect',{x:x0,y:5,width:x1-x0,height:10,fill:'#F1ECE3'},root);S('rect',{x:x0,y:21,width:x1-x0,height:10,fill:'#F1ECE3'},root);
+ S('rect',{x:x0,y:5,width:X(rb)-x0,height:10,fill:cb},root);S('rect',{x:x0,y:21,width:X(z.rho)-x0,height:10,fill:cw},root);
+ line(root,X(z.rho),2,X(z.rho),34,'#1C1A17',1.2,'3 2');
+ for(let q=lo;q<=hi;q+=100){line(root,X(q),31,X(q),35,'#8C8273',1);txt(root,X(q),41,String(q),muted,8.5,q===lo?'start':q===hi?'end':'middle');}
+ txt(root,x1+6,10,`${fnum(rb,1)} kg/m³`,cb,11,'start',700);txt(root,x1+6,26,`${fnum(z.rho,0)} kg/m³`,cw,11,'start',700);
+ const diff=rb-z.rho;txt(root,x1+6,41,Math.abs(diff)<.05?'gleich':diff>0?'Boot dichter':'Boot leichter',muted,9);
+}
+
+/* ───────────── Diagramme ───────────── */
+function zeitChart(id,cfg){
+ const root=$(id),pL=40,pR=9,pT=10,pB=19;
+ function draw(){
+  const rect=root.getBoundingClientRect(),w=Math.max(210,rect.width),h=Math.max(120,rect.height),muted=color('--muted');
+  root.setAttribute('viewBox',`0 0 ${w} ${h}`);root.replaceChildren();
+  const t0=fensterStart(),ser=cfg.series(),[lo,hi]=cfg.bereich(ser);
+  const X=t=>pL+(t-t0)/FENSTER*(w-pL-pR),Y=cfg.invers?y=>pT+(y-lo)/(hi-lo)*(h-pT-pB):y=>pT+(hi-y)/(hi-lo)*(h-pT-pB);
+  S('rect',{width:w,height:h,fill:'white'},root);
+  for(let i0=0,i=1;i<=hist.length;i++){if(i===hist.length||hist[i].ph!==hist[i0].ph){const xa=X(hist[i0].t),xb=X(hist[Math.min(i,hist.length-1)].t);if(xb>xa)S('rect',{x:xa,y:pT,width:xb-xa,height:h-pT-pB,fill:PHASEN[hist[i0].ph].bg},root);i0=i;}}
+  const tk=ticks(lo,hi,4);
+  for(const y of tk.out){line(root,pL,Y(y),w-pR,Y(y),y===0?'#A89F92':'#E4DDD0',1,y===0&&!cfg.invers?'5 4':'');txt(root,pL-5,Math.max(7,Math.min(h-pB,Y(y))),fnum(y,tk.n),muted,9.5,'end');}
+  for(let t=Math.ceil(t0/20-1e-9)*20;t<=t0+FENSTER+1e-6;t+=20)txt(root,X(t),h-7,`${fnum(t,0)} s`,muted,9,t>=t0+FENSTER-1?'end':'middle');
+  line(root,pL,pT,pL,h-pB,'#8C8273',1);
+  if(cfg.extra)cfg.extra(root,{X,Y,lo,hi,w,h,pL,pR,pT,pB});
+  const z=sicht(),xc=X(z.t);
+  for(const e of ser){let d='';for(let j=0;j<hist.length;j++)d+=(j?' L ':'M ')+X(hist[j].t).toFixed(1)+' '+Y(e.f(hist[j])).toFixed(1);S('path',{d,stroke:color(e.cc),fill:'none','stroke-width':2,'stroke-linejoin':'round'},root);}
+  line(root,xc,pT,xc,h-pB,'#1C1A17',1.3);
+  ser.forEach((e,i)=>{S('circle',{cx:xc,cy:Y(e.f(z)),r:3.7,fill:color(e.cc),stroke:'white','stroke-width':1},root);
+   if(ser.length>1)texText(root,pL+7+i*34,pT+9,e.sym,e.sub,'',color(e.cc),'start',10.5);});
+ }
+ let dragging=false;
+ const scrub=e=>{const b=root.getBoundingClientRect();scrubTo(fensterStart()+(e.clientX-b.left-pL)/(b.width-pL-pR)*FENSTER);};
+ root.addEventListener('pointerdown',e=>{dragging=true;root.setPointerCapture?.(e.pointerId);scrub(e);});
+ root.addEventListener('pointermove',e=>{if(dragging)scrub(e);});
+ root.addEventListener('pointerup',()=>dragging=false);root.addEventListener('pointercancel',()=>dragging=false);
+ return{draw};
+}
+const maxAbs=f=>hist.reduce((m,z)=>Math.max(m,Math.abs(f(z))),0);
+const hChart=zeitChart('hChart',{invers:true,series:()=>[{f:z=>z.h,cc:'--akzent',sym:'h'}],
+ bereich:()=>[0,Math.min(Math.max(10,1.15*maxAbs(z=>z.h)),P.grund*1.04)],
+ extra:(root,{X,Y,hi,w,pL,pR})=>{if(P.hMax<=hi){line(root,pL,Y(P.hMax),w-pR,Y(P.hMax),color('--warn'),1.2,'6 4');halo(txt(root,w-pR-4,Y(P.hMax)-7,`zulässig: ${fnum(P.hMax,0)} m`,color('--warn'),9,'end'));}
+  if(P.grund<=hi){line(root,pL,Y(P.grund),w-pR,Y(P.grund),'#8C7A55',2);halo(txt(root,w-pR-4,Y(P.grund)-7,`Grund: ${fnum(P.grund,0)} m`,'#5A4A2A',9,'end'));}}});
+const vChart=zeitChart('vChart',{series:()=>[{f:z=>z.v,cc:'--v',sym:'v'}],bereich:()=>{const m=Math.max(.5,1.15*maxAbs(z=>z.v));return[-m,m];}});
+const fChart=zeitChart('fChart',{series:()=>kraftModus==='gross'?[{f:z=>z.FG/1000,cc:'--fg',sym:'F',sub:'G'},{f:z=>z.FA/1000,cc:'--fa',sym:'F',sub:'A'}]:[{f:z=>z.Fres/1000,cc:'--res',sym:'F',sub:'res'},{f:z=>z.FW/1000,cc:'--fw',sym:'F',sub:'W'},{f:z=>z.FN/1000,cc:'--fn',sym:'F',sub:'N'}],
+ bereich:ser=>{let lo=Infinity,hi=-Infinity;for(const z of hist)for(const e of ser){const y=e.f(z);lo=Math.min(lo,y);hi=Math.max(hi,y);}
+  if(kraftModus==='gross'){const pad=Math.max(1.5,.12*(hi-lo));return[lo-pad,hi+pad];}return[Math.min(-.5,lo*1.15),Math.max(.5,hi*1.15)];}});
+function drawPChart(){
+ const root=$('pChart'),rect=root.getBoundingClientRect(),w=Math.max(210,rect.width),h=Math.max(120,rect.height),pL=40,pR=10,pT=10,pB=19,muted=color('--muted'),ink=color('--ink'),ak=color('--akzent');
+ root.setAttribute('viewBox',`0 0 ${w} ${h}`);root.replaceChildren();
+ const z=sicht(),hG=P.grund,pE=(P0+z.rho*GRAV*hG)/1e5,hiP=pE*1.1,X=d=>pL+d/hG*(w-pL-pR),Y=q=>pT+(hiP-q)/hiP*(h-pT-pB);
+ S('rect',{width:w,height:h,fill:'white'},root);
+ if(P.hMax<hG)S('rect',{x:X(P.hMax),y:pT,width:X(hG)-X(P.hMax),height:h-pT-pB,fill:PHASEN.tief.bg},root);
+ const ty=ticks(0,hiP,4),tx=ticks(0,hG,5);
+ for(const q of ty.out){line(root,pL,Y(q),w-pR,Y(q),'#E4DDD0',1);txt(root,pL-5,Math.min(h-pB,Y(q)),fnum(q,ty.n),muted,9.5,'end');}
+ for(const d of tx.out)txt(root,X(d),h-7,`${fnum(d,0)} m`,muted,9,d>=hG-1e-6?'end':'middle');
+ line(root,pL,pT,pL,h-pB,'#8C8273',1);line(root,pL,h-pB,w-pR,h-pB,'#8C8273',1);
+ line(root,pL,Y(P0/1e5),w-pR,Y(P0/1e5),muted,1,'4 4');
+ if(P.hMax<hG){line(root,X(P.hMax),pT,X(P.hMax),h-pB,color('--warn'),1.2,'6 4');{const li=X(P.hMax)>pL+(w-pL-pR)*.6;halo(txt(root,X(P.hMax)+(li?-4:4),pT+7,'zulässige Tiefe',color('--warn'),9,li?'end':'start'));}}
+ line(root,X(0),Y(0),X(hG),Y(z.rho*GRAV*hG/1e5),ak,2);line(root,X(0),Y(P0/1e5),X(hG),Y(pE),ink,2);
+ {const q=z.h<hG*.3?.85:.3;halo(txt(root,X(hG*q),Y((P0+z.rho*GRAV*hG*q)/1e5)-10,'p = p₀ + ρ·g·h',ink,10,'end',650));{const q2=q>.5?q-.25:q+.1;halo(txt(root,X(hG*q2),Y(z.rho*GRAV*hG*q2/1e5)+13,'Schweredruck ρ·g·h',ak,10,'start',650));}}
+ halo(txt(root,w-pR-3,Y(P0/1e5)-8,'Luftdruck p₀',muted,9,'end'));
+ const xh=X(Math.min(z.h,hG));line(root,xh,pT,xh,h-pB,'#1C1A17',1.1);
+ S('circle',{cx:xh,cy:Y(z.pS/1e5),r:3.7,fill:ak,stroke:'white','stroke-width':1},root);S('circle',{cx:xh,cy:Y(z.p/1e5),r:4.2,fill:ink,stroke:'white','stroke-width':1},root);
+ const links=xh>pL+(w-pL-pR)*.55;halo(txt(root,xh+(links?-7:7),Math.max(pT+7,Y(z.p/1e5)-11),`(${fnum(z.h,2)} m; ${fnum(z.p/1e5,2)} bar)`,ink,10,links?'end':'start',650));
+}
+
+/* ───────────── Anzeigen ───────────── */
+let phaseKey='';
+function phaseDraw(){
+ const z=sicht(),vor=!gestartet&&st.t===0&&viewIdx<0,id=vor?'vor:'+szen.id:z.ph;if(phaseKey===id)return;phaseKey=id;
+ const q=PHASEN[z.ph],el=$('phase');el.style.background=vor?'#FFFBF3':q.bg;
+ $('phaseTag').textContent=vor?'Vorhersage':'Phase';$('phaseTitle').textContent=vor?`Szenario «${szen.name}»`:q.title;$('phaseText').textContent=vor?szen.frage:q.txt;
+ $('phaseEq').textContent='\\('+q.eq+'\\)';mathjax($('phaseEq'));
+}
+const RD=[['Tiefe h (Unterseite)','--akzent'],['Geschwindigkeit v','--v'],['Masse m = m₀ + Ballast','--ink'],['Tankfüllung (Ist)','--wasser'],['Gewichtskraft FG','--fg'],['Auftriebskraft FA','--fa'],['Resultierende Fres','--res'],['Strömungswiderstand FW','--fw']];
+function readings(){
+ const z=sicht(),richt=x=>Math.abs(x)<.005?'':x>0?' ↓':' ↑';
+ const werte=[`${fnum(z.h,2)} m`,`${fnum(Math.abs(z.v),2)} m/s${richt(z.v)}`,`${fnum(z.m,0)} kg`,`${fnum(100*z.VB/P.VT,1)} %`,`${fnum(z.FG/1000,2)} kN`,`${fnum(z.FA/1000,2)} kN`,`${fnum(Math.abs(z.Fres)/1000,2)} kN${richt(z.Fres/1000)}`,z.amGrund?`${fnum(z.FN/1000,2)} kN ↑`:`${fnum(Math.abs(z.FW)/1000,2)} kN${richt(z.FW/1000)}`];
+ for(let k=0;k<RD.length;k++){const e=$('rd'+k);e.querySelector('.num').textContent=werte[k];}
+ const n7=$('rd7');n7.querySelector('.name').textContent=z.amGrund?'Normalkraft FN':RD[7][0];n7.querySelector('.num').style.color=color(z.amGrund?'--fn':'--fw');
+ $('istVal').textContent=`Ist: ${fnum(100*z.VB/P.VT,1)} % (${fnum(z.mB,0)} kg Ballastwasser)${z.pump>0?'; Wasser strömt ein':z.pump<0?'; Druckluft drückt Wasser hinaus':''}`;
+ const sollP=100*(viewIdx>=0?z.soll:st.soll);$('sollVal').textContent=fnum(sollP,1);if(document.activeElement!==$('soll'))$('soll').value=sollP;
+ const meer=z.rho>1010;$('meerBtn').setAttribute('aria-pressed',String(meer));$('suessBtn').setAttribute('aria-pressed',String(!meer));
+ const t0=fensterStart(),sl=$('timeSlider');sl.min=t0;sl.max=t0+FENSTER;sl.value=z.t;
+ $('timeLabel').textContent=`t = ${fnum(z.t,1)} s`+(viewIdx>=0?' (Rückblick)':'');
+}
+function auftragDraw(){
+ $('auftragText').textContent=AUFTRAEGE[auftragNr].text;const s=$('auftragStatus'),ok=erfuellt[auftragNr];
+ let extra='';if(!ok&&auftragNr===0&&af.hover>0)extra=` (${fnum(af.hover,1)} s von 5 s)`;if(!ok&&auftragNr===2&&af.aufgesetzt)extra=' (aufgesetzt, jetzt auftauchen)';if(!ok&&auftragNr===1&&af.gewechselt)extra=' (umgeschaltet, jetzt austrimmen)';
+ s.textContent=ok?'✓ erfüllt':'offen'+extra;s.classList.toggle('ok',ok);
+ [...$('auftragBtns').children].forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===auftragNr));b.textContent=(erfuellt[i]?'✓ ':'')+(i+1);});
+}
+function auftragPruefen(z){
+ af.hover=z.ph==='schwebt'&&z.h>=38&&z.h<=42?af.hover+DTS:0;if(af.hover>=5)erfuellt[0]=true;
+ const meer=z.rho>1010;if(z.ph==='schwebt'&&meer)af.meer+=DTS;if(af.meer>=3&&!meer)af.gewechselt=true;
+ af.suess=af.gewechselt&&!meer&&z.ph==='schwebt'?af.suess+DTS:0;if(af.suess>=3)erfuellt[1]=true;
+ if(z.amGrund&&z.vAuf>0)af.aufgesetzt=z.vAuf<=.3;if(af.aufgesetzt&&!z.amGrund&&z.ph==='schwimmt'&&Math.abs(z.v)<.05)erfuellt[2]=true;
+}
+function render(){
+ drawMain();drawRho();readings();phaseDraw();
+ if(chartsDirty){hChart.draw();vChart.draw();fChart.draw();drawPChart();auftragDraw();chartsDirty=false;}
+}
+function kennwerte(){
+ const A=flaeche(P),e0=eintauchtiefe(P,0),fs=schwebeFuellung(P),warn=[];
+ if(e0>HB)warn.push('Mit diesen Werten ist das Boot schon mit leeren Tanks dichter als das Wasser: Es kann nicht schwimmen.');
+ if(fs>1)warn.push('Die Tanks sind zu klein: Auch ganz geflutet bleibt die mittlere Dichte kleiner als die des Wassers, das Boot kann nicht abtauchen.');
+ const wn=$('modelWarning');wn.hidden=!warn.length;wn.textContent=warn.join(' ');
+ const vG=fs<1?grenzgeschwindigkeit(P,P.rho*P.VT):null;
+ $('facts').innerHTML=`<strong>Aktuelle Kennwerte</strong> | Grundfläche \\(A = ${fnum(A,1)}\\;\\text{m}^2\\) (Länge ${fnum(A/BB,2)} m) | mittlere Dichte mit leeren Tanks \\(${fnum(P.m0/P.V,0)}\\;\\text{kg/m}^3\\) | Eintauchtiefe mit leeren Tanks ${e0<=HB?`\\(${fnum(e0,2)}\\;\\text{m}\\) von \\(2.5\\;\\text{m}\\)`:'—'} | Auftrieb ganz eingetaucht \\(F_A = ${fnum(P.rho*GRAV*P.V/1000,1)}\\;\\text{kN}\\) | Druckunterschied unten gegen oben \\(${fnum(P.rho*GRAV*HB/1000,1)}\\;\\text{kPa}\\) | Schweben bei ${fs>=0&&fs<=1?`\\(${fnum(P.rho*P.V-P.m0,0)}\\;\\text{kg}\\) Ballastwasser, Tankfüllung \\(${fnum(100*fs,1)}\\,\\%\\)`:'— (nicht möglich)'} | Grenzgeschwindigkeit mit vollen Tanks ${vG!==null?`\\(${fnum(vG,2)}\\;\\text{m/s}\\)`:'—'} | Gesamtdruck in der zulässigen Tiefe \\(${fnum(druck(P,P.hMax).p/1e5,1)}\\;\\text{bar}\\).`;
+ mathjax($('facts'));
+ $('massstab').textContent=`Pfeile: Gewichtskraft und Auftrieb im gleichen Massstab (100 kN entsprechen rund ${fnum(100000*.2*Math.max(250,$('mainSvg').getBoundingClientRect().height)/220000,0)} px); Resultierende, Strömungswiderstand und Normalkraft 10-fach vergrössert. Druckpfeile: grauer Anteil gestaucht (wächst mit der Tiefe), farbiger Zuwachs gegenüber der Oberseite massstäblich (10 kPa entsprechen 5 px).`;
+}
+
+/* ───────────── Ablauf ───────────── */
+function aufzeichnen(){const z=probe(st,P);hist.push(z);if(hist.length>FENSTER/DTS+1)hist.shift();auftragPruefen(z);chartsDirty=true;}
+function pause(){playing=false;$('playBtn').textContent='▶ Abspielen';}
+function neuStart(){
+ pause();gestartet=false;viewIdx=-1;
+ st=szen.schweben?startzustand(P,schwebeFuellung(P),szen.h):startzustand(P,0,null);
+ hist=[];nextT=DTS;af={hover:0,meer:0,gewechselt:false,suess:0,aufgesetzt:false};aufzeichnen();phaseKey='';kennwerte();render();
+}
+function uebernehmen(){                    // Rückblick: an dieser Stelle neu ansetzen, Späteres verwerfen
+ if(viewIdx<0||viewIdx>=hist.length)return;const z=hist[viewIdx];
+ st={t:z.t,h:z.h,v:z.v,VB:z.VB,mB:z.mB,soll:z.soll,pump:0,vAuf:z.vAuf};P.rho=z.rho;hist.length=viewIdx+1;nextT=st.t+DTS;viewIdx=-1;chartsDirty=true;kennwerte();
+}
+function scrubTo(t){
+ if(!hist.length)return;pause();const a=hist[0].t;let i=Math.round((Math.max(a,Math.min(st.t,t))-a)/DTS);i=Math.max(0,Math.min(hist.length-1,i));
+ viewIdx=t>=st.t-DTS/2||i>=hist.length-1?-1:i;chartsDirty=true;phaseKey='';render();
+}
+function setSoll(f){uebernehmen();st.soll=Math.max(0,Math.min(1,f));chartsDirty=true;render();}
+function setWasser(rho){uebernehmen();if(P.rho===rho)return;P.rho=rho;if(!gestartet&&st.t===0){neuStart();return;}kennwerte();chartsDirty=true;render();}
+function play(){if(playing){pause();return;}uebernehmen();playing=true;gestartet=true;lastStamp=null;phaseKey='';$('playBtn').textContent='❚❚ Pause';render();}
+function tick(stamp){
+ if(lastStamp!==null&&playing){
+  let rest=Math.min(.1,(stamp-lastStamp)/1000)*speed;
+  while(rest>1e-9){const d=Math.min(rest,Math.max(1e-6,nextT-st.t));st=step(st,P,d);rest-=d;if(st.t>=nextT-1e-9){aufzeichnen();nextT+=DTS;}}
+  render();
+ }
+ lastStamp=stamp;requestAnimationFrame(tick);
+}
+function szenWaehlen(s){szen=s;Object.assign(P,s.P);syncRegler();[...$('szenBtns').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(SZEN[i]===s)));neuStart();}
+const REGLER=[['m0','m0','m0Val',0],['vol','V','volVal',1],['vt','VT','vtVal',1],['grund','grund','grundVal',0],['hmax','hMax','hmaxVal',0]];
+function syncRegler(){for(const [id,key,val,n] of REGLER){$(id).value=P[key];$(val).textContent=fnum(P[key],n);}}
+
+const questions=[
+['Bei welcher Tankfüllung schwebt das Boot?',String.raw`<p>Ansatz: Beim Schweben ist \(F_G = F_A\), das Boot ist ganz eingetaucht.</p>\[(m_0+m_B)\cdot g=\rho_{\text{Fl}}\cdot V\cdot g\]\[m_B=\rho_{\text{Fl}}\cdot V-m_0=1000\;\text{kg/m}^3\cdot 20\;\text{m}^3-18\,000\;\text{kg}=2000\;\text{kg}\]<p>Das sind \(2.0\;\text{m}^3\) Süsswasser, also \(50\,\%\) der Tanks von \(4\;\text{m}^3\). Im Meerwasser braucht es \(1025\;\text{kg/m}^3\cdot 20\;\text{m}^3-18\,000\;\text{kg}=2500\;\text{kg}\), das sind \(2.44\;\text{m}^3\) oder \(61\,\%\). Prüfe beides mit dem Regler «Soll-Füllung».</p>`],
+['Wird der Auftrieb grösser, wenn das Boot tiefer taucht?',String.raw`<p>Nein. In \(F_A=\rho_{\text{Fl}}\cdot V\cdot g\) kommt die Tiefe nicht vor. Der Druck wächst zwar mit der Tiefe, aber oben und unten um gleich viel. Für den Auftrieb zählt nur der Unterschied:</p>\[\Delta p=\rho_{\text{Fl}}\cdot g\cdot H=1000\;\text{kg/m}^3\cdot 9.81\;\text{m/s}^2\cdot 2.5\;\text{m}\approx 24.5\;\text{kPa}\]\[F_A=\Delta p\cdot A=24\,525\;\text{Pa}\cdot 8\;\text{m}^2=196\,200\;\text{N}\approx 196.2\;\text{kN}\]<p>\(H\) ist die Höhe des Rumpfs. Beobachte die Druckpfeile: Der graue Anteil wächst mit der Tiefe, der farbige Zuwachs unten bleibt gleich lang, und \(F_A\) ändert sich nicht.</p>`],
+['Sinkt ein U-Boot nur bis in eine bestimmte Tiefe, weil das Wasser unten «mehr trägt»?',String.raw`<p>Nein, das ist eine verbreitete Fehlvorstellung. Ist \(F_G>F_A\), dann bleibt dieser Unterschied in jeder Tiefe gleich, denn weder \(F_G=m\cdot g\) noch \(F_A=\rho_{\text{Fl}}\cdot V\cdot g\) hängt von der Tiefe ab. Das Boot sinkt bis zum Grund.</p><p>Wasser lässt sich kaum zusammendrücken: Seine Dichte nimmt bis in \(1000\;\text{m}\) Tiefe um weniger als \(1\,\%\) zu (Richtwert). Ebenso falsch ist, dass das Boot unten «schwerer» würde: Seine Masse ändert sich nur durch Fluten und Lenzen.</p>`],
+['Warum wird das sinkende Boot nicht immer schneller?',String.raw`<p>Weiterführend: Das Wasser bremst mit dem Strömungswiderstand \(F_W=\tfrac12\cdot c_w\cdot\rho_{\text{Fl}}\cdot A\cdot v^2\). Er wächst mit dem Quadrat der Geschwindigkeit, bis er den Überschuss \(F_G-F_A\) ausgleicht. Dann ist \(F_{\mathrm{res}}=0\), und das Boot sinkt gleichförmig mit der Grenzgeschwindigkeit:</p>\[v_{\text{G}}=\sqrt{\frac{2\cdot(F_G-F_A)}{c_w\cdot\rho_{\text{Fl}}\cdot A}}\]<p>Mit vollen Tanks ist \(F_G-F_A=(22\,000\;\text{kg}-20\,000\;\text{kg})\cdot 9.81\;\text{m/s}^2=19\,620\;\text{N}\), also</p>\[v_{\text{G}}=\sqrt{\frac{2\cdot 19\,620\;\text{N}}{1.2\cdot 1000\;\text{kg/m}^3\cdot 8\;\text{m}^2}}\approx 2.02\;\text{m/s}\]<p>Im \(v(t)\)-Diagramm flacht die Kurve ab, im Kraftdiagramm (Auswahl \(F_{\mathrm{res}}\)) geht die Resultierende gegen null.</p>`],
+['Ist Schweben ein stabiles Gleichgewicht?',String.raw`<p>Nein, es ist indifferent: Weicht das Boot nach oben oder unten aus, ändert sich an \(F_G\) und \(F_A\) nichts. Keine Kraft treibt es zurück, keine weiter weg. Schon ein kleiner Fehler in der Füllung genügt aber, damit es wandert: \(0.1\,\%\) der Tanks sind \(4\;\text{kg}\) Wasser, also \(4\;\text{kg}\cdot 9.81\;\text{m/s}^2\approx 39\;\text{N}\) Überschuss. Damit sinkt das Boot langsam, aber ohne Ende, mit bis zu \(0.09\;\text{m/s}\).</p><p>Schwimmen dagegen ist stabil: Taucht der Rumpf tiefer ein, wächst \(V_e\) und damit \(F_A\); die Kraft treibt ihn zurück. Echte U-Boote halten ihre Tiefe darum mit ständigem Nachregeln und mit Tiefenrudern in Fahrt.</p>`],
+['Das Boot ist genau ausgetrimmt, bewegt sich aber noch. Warum?',String.raw`<p>Bei \(F_G=F_A\) fehlt nur die antreibende Kraft, nicht die Bewegung: Das Boot ist träge und behält seine Geschwindigkeit, bis eine Kraft sie ändert. Hier bremst allein der Strömungswiderstand, und weil \(F_W\) mit \(v^2\) abnimmt, bremst er immer schwächer. Im Modell fällt die Geschwindigkeit von \(1\;\text{m/s}\) in \(30\;\text{s}\) erst auf etwa \(0.12\;\text{m/s}\), und das Boot läuft dabei noch fast \(9\;\text{m}\) weiter.</p><p>Wer in einer bestimmten Tiefe anhalten will, steuert darum früh gegen: kurz mehr lenzen als nötig, dann zurück auf die Schwebefüllung.</p>`],
+['Was geschieht mit einem schwebenden Boot, das vom Meer in Süsswasser gerät?',String.raw`<p>Es sinkt. Ansatz: \(F_A=\rho_{\text{Fl}}\cdot V\cdot g\) wird kleiner, \(F_G\) bleibt.</p>\[\Delta F_A=(1025-1000)\;\text{kg/m}^3\cdot 20\;\text{m}^3\cdot 9.81\;\text{m/s}^2=4905\;\text{N}\]<p>Das entspricht \(500\;\text{kg}\). So viel Ballastwasser muss das Boot lenzen, um wieder zu schweben. Meerwasser trägt besser, weil das gleiche verdrängte Volumen mehr wiegt.</p>`],
+['Wie tief taucht das schwimmende Boot mit leeren Tanks ein?',String.raw`<p>Ansatz: Beim Schwimmen ist \(F_A=F_G\), verdrängt wird nur \(V_e=A\cdot h\).</p>\[\rho_{\text{Fl}}\cdot A\cdot h\cdot g=m_0\cdot g\]\[h=\frac{m_0}{\rho_{\text{Fl}}\cdot A}=\frac{18\,000\;\text{kg}}{1000\;\text{kg/m}^3\cdot 8\;\text{m}^2}=2.25\;\text{m}\]<p>Das sind \(90\,\%\) der Rumpfhöhe von \(2.5\;\text{m}\), genau der Anteil \(\rho_{\text{Boot}}/\rho_{\text{Fl}}=900/1000\). Im Meerwasser sind es \(18\,000\;\text{kg}/(1025\;\text{kg/m}^3\cdot 8\;\text{m}^2)\approx 2.20\;\text{m}\): Das Boot liegt höher.</p>`],
+['Wie gross ist der Druck in 40 m Tiefe, und welcher Druck belastet die Hülle?',String.raw`<p>Ansatz: \(p=p_0+p_S\) mit \(p_S=\rho_{\text{Fl}}\cdot g\cdot h\).</p>\[p_S=1000\;\text{kg/m}^3\cdot 9.81\;\text{m/s}^2\cdot 40\;\text{m}=392\,400\;\text{Pa}\approx 3.92\;\text{bar}\]\[p=101\,300\;\text{Pa}+392\,400\;\text{Pa}=493\,700\;\text{Pa}\approx 4.94\;\text{bar}\]<p>Im Boot herrscht etwa der Luftdruck \(p_0\). Die Hülle muss also den Unterschied aushalten, das ist der Schweredruck \(p_S\). In \(100\;\text{m}\) Tiefe drückt das Wasser auf jeden Quadratmeter mit \(981\;\text{kN}\) mehr als die Luft innen; das entspricht der Gewichtskraft von \(100\;\text{t}\).</p>`],
+['Warum drückt der grosse Druck in der Tiefe das Boot nicht nach unten?',String.raw`<p>Weil der Druck von allen Seiten wirkt, auch von unten. Die Kräfte von links und rechts heben sich auf. Von unten drückt das Wasser stärker als von oben, weil die Unterseite tiefer liegt. Übrig bleibt eine Kraft nach oben: der Auftrieb. Der gewaltige gemeinsame Anteil des Drucks presst den Rumpf nur zusammen, er verschiebt ihn nicht.</p>`],
+['Das Boot liegt mit vollen Tanks auf dem Grund. Wie gross ist die Normalkraft?',String.raw`<p>Nicht so gross wie die Gewichtskraft: Der Auftrieb trägt weiter mit. Ansatz: Das Boot ruht, also \(F_{\mathrm N}+F_A=F_G\).</p>\[F_{\mathrm N}=F_G-F_A=215.82\;\text{kN}-196.20\;\text{kN}=19.62\;\text{kN}\]<p>Der Boden trägt nur rund \(9\,\%\) der Gewichtskraft. Zum Abheben muss \(F_A>F_G\) werden: lenzen, bis die Füllung unter \(50\,\%\) fällt. Modellannahme: Unter dem Rumpf bleibt Wasser.</p>`],
+['Warum braucht das Lenzen in der Tiefe Druckluft mit hohem Druck?',String.raw`<p>Die Luft muss das Wasser gegen den Aussendruck aus den Tanks drücken. Ihr Druck muss darum grösser sein als \(p=p_0+\rho_{\text{Fl}}\cdot g\cdot h\). In \(100\;\text{m}\) Tiefe sind das im Süsswasser</p>\[p=101\,300\;\text{Pa}+1000\;\text{kg/m}^3\cdot 9.81\;\text{m/s}^2\cdot 100\;\text{m}=1\,082\,300\;\text{Pa}\approx 10.8\;\text{bar}\]<p>Die Simulation rechnet in jeder Tiefe mit derselben Pumpleistung; das ist eine Vereinfachung.</p>`],
+['Ändert sich beim Fluten das Volumen des Boots?',String.raw`<p>Nein. Der Rumpf ist starr, die Tanks liegen in seinem Innern: Beim Fluten ersetzt Wasser die Luft in den Tanks. Das verdrängte Volumen \(V\) und damit \(F_A\) bleiben gleich, nur die Masse wächst und mit ihr die mittlere Dichte \(\rho_{\text{Boot}}=m/V\).</p><p>Ein Fisch mit Schwimmblase oder eine Taucherin mit Tarierweste gehen den anderen Weg: Sie ändern bei gleicher Masse ihr Volumen.</p>`],
+['Schwimmen und Schweben: Bei beiden ist \\(F_A=F_G\\). Worin liegt der Unterschied?',String.raw`<p>Beim Schwimmen ist das Boot im Mittel weniger dicht als das Wasser, \(\rho_{\text{Boot}}<\rho_{\text{Fl}}\). Es taucht nur teilweise ein, \(V_e<V\), und ein Teil ragt heraus. Beim Schweben ist \(\rho_{\text{Boot}}=\rho_{\text{Fl}}\), und das Boot ist ganz eingetaucht, \(V_e=V\).</p><p>Beim Schwimmen stellt sich das Gleichgewicht von selbst ein, weil \(V_e\) sich anpassen kann. Beim Schweben muss die Masse genau stimmen.</p>`]
+];
+function startup(){
+ const rd=$('readout');RD.forEach(([name,cc],i)=>{const e=document.createElement('div');e.className='value';e.id='rd'+i;e.innerHTML='<div class="name"></div><div class="num"></div>';e.querySelector('.name').textContent=name;e.querySelector('.num').style.color=color(cc);rd.append(e);});
+ const w=$('vectorChips');
+ for(const meta of VECS){const b=document.createElement('button');b.className='chip';b.type='button';b.style.setProperty('--cc',color(meta.cc));b.innerHTML=meta.tex?`<span class="sym">\\(${meta.tex}\\)</span>`:`<span class="sym">${meta.text}</span>`;b.setAttribute('aria-label',meta.was+' ein- oder ausblenden');b.title=meta.was+' ein- oder ausblenden';b.setAttribute('aria-pressed','true');b.onclick=()=>{enabled[meta.id]=!enabled[meta.id];b.setAttribute('aria-pressed',String(enabled[meta.id]));render();};w.append(b);}
+ const lb=document.createElement('button');lb.type='button';lb.className='chip toggle';lb.textContent='Beschriftung: an';lb.setAttribute('aria-pressed','true');lb.onclick=()=>{labelsOn=!labelsOn;lb.textContent='Beschriftung: '+(labelsOn?'an':'aus');lb.setAttribute('aria-pressed',String(labelsOn));render();};w.append(lb);
+ const kc=$('kraftChips');
+ for(const [id,tex,cc,was] of [['gross','F_G,\\;F_A','--fg','Gewichtskraft und Auftriebskraft'],['klein','F_{\\mathrm{res}},\\;F_W,\\;F_{\\mathrm N}','--res','Resultierende, Strömungswiderstand und Normalkraft']]){const b=document.createElement('button');b.type='button';b.className='chip klein';b.style.setProperty('--cc',color(cc));b.innerHTML=`<span class="sym">\\(${tex}\\)</span>`;b.setAttribute('aria-label',was+' anzeigen');b.title=was+' anzeigen';b.setAttribute('aria-pressed',String(id===kraftModus));b.onclick=()=>{kraftModus=id;[...kc.children].forEach(c=>c.setAttribute('aria-pressed',String(c===b)));chartsDirty=true;render();};kc.append(b);}
+ SZEN.forEach(s=>{const b=document.createElement('button');b.type='button';b.className='action alt mini';b.textContent=s.name;b.setAttribute('aria-pressed',String(s===szen));b.onclick=()=>szenWaehlen(s);$('szenBtns').append(b);});
+ AUFTRAEGE.forEach((q,i)=>{const b=document.createElement('button');b.type='button';b.className='action alt mini';b.textContent=String(i+1);b.setAttribute('aria-label','Auftrag '+(i+1));b.onclick=()=>{auftragNr=i;auftragDraw();};$('auftragBtns').append(b);});
+ const glossary=[['\\(h\\)','Tiefe der Rumpfunterseite unter der Wasseroberfläche'],['\\(v\\)','Geschwindigkeit, positiv nach unten'],['\\(m_0,\\;m_B,\\;m\\)','Leermasse, Masse des Ballastwassers, Gesamtmasse'],['\\(V,\\;V_e,\\;V_T\\)','Rumpfvolumen, eingetauchtes Volumen, Tankvolumen'],['\\(\\rho_{\\text{Fl}},\\;\\rho_{\\text{Boot}}\\)','Dichte des Wassers, mittlere Dichte des Boots \\(m/V\\)'],['\\(F_G\\)','Gewichtskraft \\(m\\cdot g\\)'],['\\(F_A\\)','Auftriebskraft \\(\\rho_{\\text{Fl}}\\cdot V_e\\cdot g\\)'],['\\(F_{\\mathrm N}\\)','Normalkraft des Bodens, nur auf dem Grund'],['\\(F_W\\)','Strömungswiderstand, gegen die Bewegung (weiterführend)'],['\\(F_{\\mathrm{res}}\\)','resultierende Kraft; sie beschleunigt das Boot'],['\\(p_S,\\;p\\)','Schweredruck \\(\\rho_{\\text{Fl}}\\cdot g\\cdot h\\) und Gesamtdruck \\(p_0+p_S\\)'],['\\(h_{\\text{max}}\\)','zulässige Tauchtiefe des Druckkörpers']];
+ $('glossary').innerHTML=glossary.map(([a,b])=>`<div class="entry"><strong>${a}</strong><p>${b}</p></div>`).join('');
+ $('questions').innerHTML=questions.map(([q,a],i)=>`<details><summary>${i+1}. ${q}</summary><div class="answer">${a}</div></details>`).join('');
+ for(const [id,key,val,n] of REGLER)$(id).addEventListener('input',e=>{P[key]=Number(e.target.value);$(val).textContent=fnum(P[key],n);if(key==='hMax'){kennwerte();chartsDirty=true;phaseKey='';render();}else neuStart();});
+ $('playBtn').onclick=play;$('resetBtn').onclick=neuStart;$('speedSel').onchange=e=>speed=Number(e.target.value);
+ $('timeSlider').oninput=e=>scrubTo(Number(e.target.value));
+ $('soll').oninput=e=>setSoll(Number(e.target.value)/100);
+ $('sollMinus').onclick=()=>setSoll((Math.round(st.soll*1000)-1)/1000);$('sollPlus').onclick=()=>setSoll((Math.round(st.soll*1000)+1)/1000);
+ $('flutenBtn').onclick=()=>setSoll(1);$('lenzenBtn').onclick=()=>setSoll(0);$('haltenBtn').onclick=()=>{uebernehmen();setSoll(st.VB/P.VT);};
+ $('suessBtn').onclick=()=>setWasser(1000);$('meerBtn').onclick=()=>setWasser(1025);
+ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const el=e.target;if(el&&el.closest&&el.closest('input,select,textarea,button,summary,a,[role=button],.site-nav,nav'))return;const k=e.key.toLowerCase();
+  if(k===' '){e.preventDefault();play();}else if(k==='f')setSoll(1);else if(k==='l')setSoll(0);else if(k==='h'){uebernehmen();setSoll(st.VB/P.VT);}});
+ window.addEventListener('resize',()=>{chartsDirty=true;kennwerte();render();});
+ syncRegler();neuStart();mathjax(w);mathjax(kc);mathjax($('glossary'));mathjax($('questions'));
+ requestAnimationFrame(tick);
+}
+startup();
+</script>
+</body>
+</html>

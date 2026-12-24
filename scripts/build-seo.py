@@ -487,6 +487,48 @@ SEITEN = {
    titel='Virtuelles Elektrolabor',
    beschreibung='Messübung im virtuellen Elektrolabor: Widerstände, Spannungen und Kennlinien an Laborposten messen, Reihen-, Parallel- und gemischte Schaltungen auswerten.',
    themen=['Messen', 'Ohmmeter', 'Voltmeter', 'Netzgerät', 'Reihenschaltung', 'Parallelschaltung', 'Kennlinie', 'Spannungsteiler']),
+ 'simulationen/anhalteweg.html': dict(
+   ort='Simulationen · Anhalteweg',
+   typ='article', lrt='Simulation',
+   titel='Anhalteweg – Reaktion und Bremsen',
+   beschreibung='Anhalteweg simulieren: Reaktionsweg und Bremsweg eines Autos, Aufprallgeschwindigkeit am Hindernis, Vergleichsfahrzeug und Diagramme s(t), v(t), a(t), v(s).',
+   themen=['Anhalteweg', 'Reaktionsweg', 'Bremsweg', 'Reaktionszeit', 'Gleichförmige Bewegung', 'Gleichmässig beschleunigte Bewegung', 'Bewegungsdiagramme']),
+ 'simulationen/turmdrehkran.html': dict(
+   ort='Simulationen · Turmdrehkran',
+   typ='article', lrt='Simulation',
+   titel='Turmdrehkran – Gleichgewicht der Momente und Kippgrenze',
+   beschreibung='Turmdrehkran simulieren: Die Laufkatze fährt mit der Last nach aussen. Auflagerkräfte, Drehmomente, Standsicherheit und Traglastkurve bis zur Kippgrenze verfolgen.',
+   themen=['Turmdrehkran', 'Drehmoment', 'Hebelarm', 'Auflagerkräfte', 'Momentengleichgewicht', 'Kippgrenze', 'Standsicherheit', 'Traglastkurve']),
+ 'simulationen/tauchfahrt.html': dict(
+   ort='Simulationen · Tauchfahrt',
+   typ='article', lrt='Simulation',
+   titel='Tauchfahrt – U-Boot zwischen Schwimmen, Schweben und Sinken',
+   beschreibung='U-Boot steuern: Ballasttanks fluten und lenzen, Auftrieb, Gewichtskraft und Druck in jeder Tiefe verfolgen – Schwimmen, Schweben und Sinken in Echtzeit.',
+   themen=['Auftrieb', 'Archimedisches Prinzip', 'Schwimmen Schweben Sinken', 'Schweredruck', 'Hydrostatischer Druck', 'U-Boot', 'Ballasttank', 'Mittlere Dichte']),
+ 'simulationen/temperaturausgleich.html': dict(
+   ort='Simulationen · Temperaturausgleich',
+   typ='article', lrt='Simulation',
+   titel='Temperaturausgleich im Teilchenmodell – Wärme und Temperatur',
+   beschreibung='Zwei Gase im Teilchenmodell: Trennwand isolierend, wärmeleitend oder entfernt. Temperatur als mittlere Bewegungsenergie, Wärme als durch Stösse übertragene Energie.',
+   themen=['Temperatur', 'Wärme', 'Teilchenmodell', 'Thermisches Gleichgewicht', 'Mischtemperatur', 'Kelvin-Skala', 'Energieerhaltung']),
+ 'simulationen/eis-im-getraenk.html': dict(
+   ort='Simulationen · Eis im Getränk',
+   typ='article', lrt='Simulation',
+   titel='Eis im Getränk – Wärmebilanz mit Schmelzen',
+   beschreibung='Eiswürfel im Getränk simulieren: Wärmebilanz mit Schmelzen, Plateau bei 0 °C im Temperaturverlauf, Energiekonto, Mischtemperatur oder Resteis, Vergleich mit Metall.',
+   themen=['Wärmebilanz', 'Mischtemperatur', 'Schmelzwärme', 'Latente Wärme', 'Spezifische Wärmekapazität', 'Thermisches Gleichgewicht', 'Phasenübergang']),
+ 'simulationen/wetterballon.html': dict(
+   ort='Simulationen · Wetterballon',
+   typ='article', lrt='Simulation',
+   titel='Wetterballon – ein Gas steigt durch die Atmosphäre',
+   beschreibung='Wetterballon steigt durch die Standardatmosphäre: Druck, Temperatur und Volumen ändern sich gleichzeitig – allgemeines Gasgesetz mit p-V-Diagramm und Teilchenbild.',
+   themen=['Wetterballon', 'Ideales Gas', 'Allgemeines Gasgesetz', 'Standardatmosphäre', 'Luftdruck', 'Boyle-Mariotte', 'Kelvin']),
+ 'simulationen/wellenwanne.html': dict(
+   ort='Simulationen · Wellenwanne',
+   typ='article', lrt='Simulation',
+   titel='Wellenwanne – Wellen in der Fläche',
+   beschreibung='Wellenwanne von oben: Kreiswellen und ebene Wellen beobachten, Wellenlänge und Periode messen, c = λ · f prüfen, Interferenz zweier Quellen und Beugung am Spalt.',
+   themen=['Wellenwanne', 'Kreiswelle', 'Wellenlänge', 'Phasengeschwindigkeit', 'Interferenz', 'Gangunterschied', 'Beugung']),
  'simulationen/sonnenfinsternis-12-08-2026.html': dict(
    ort='Simulationen · Sonnenfinsternis vom 12. August 2026',
    typ='article', lrt='Simulation',

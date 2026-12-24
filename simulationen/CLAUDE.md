@@ -46,3 +46,49 @@ Ordner gearbeitet wird. Die Regeln der Wurzel-`CLAUDE.md` gelten weiter; bei Wid
   «R3 = 1 kΩ + 220 kΩ» auf Posten 1a mit eigenen Feld-IDs `1a.R3s.p`/`.m` (teilte sie vorher mit der Bausteinzeile
   «3 kΩ»); «Reihenschaltung» statt «Serieschaltung» in Titeln und Überschriften («in Serie» bleibt, wie auf 6.2);
   «Strom ★ (im Labor: Demo an Posten 5)» statt «Strom ★ an Posten 5»; Namensfeld entfernt, nichts Persönliches im Speicher.
+
+## Im Haus gebaute Simulationen (seit 24.12.2026)
+
+Sieben Simulationen, je eine für die Teilgebiete, die noch keine hatten. Form wie Schiefe Ebene und Bungee-Sprung
+(Phasenkarte, Szene, gekoppelte Diagramme, Regler, 14 Verständnisfragen, «Worauf achten?»/«Erkenntnis» im Kopf),
+dazu Szenarien und eine Vorhersage vor dem Start. Modell je in reinen Funktionen, Selbsttest von aussen
+`scripts/verify_sim_<name>.js` im Pre-Flight. Alle Geräte- und Richtwerte sind Annahmen und auf der Seite so
+bezeichnet. Kein `localStorage`, kein Leitprogramm verweist darauf.
+
+- `anhalteweg.html` (4.1 `#theorie`) — Reaktionszeit gleichförmig, danach konstante Bremsbeschleunigung bis Stillstand
+  oder Aufprall im Abstand \(d\) (\(v=\sqrt{v_0^2+2a\,\Delta s}\), Fallhöhen-Vergleich); Vergleichsfahrzeug B
+  unterscheidet sich in genau einer Grösse. Fahrbahn-Richtwerte −8.0 / −5.0 / −2.5 m/s² wie in der Präsentation
+  Kinematik, Eis −1.0 neu. Szenario «Ball im Quartier» ist das Lehrmittelbeispiel (K07); die Seite rechnet
+  ungerundet (Bremsweg 12.06 m statt 12.0 m). Kurven entstehen erst beim Abspielen (Chip «Ganze Kurven vorab
+  zeigen»), Kennwerte in einem `<details>` — damit die Vorhersage nicht verraten wird.
+- `turmdrehkran.html` (4.4 `#auflager`) — starrer ebener Körper auf zwei Punktauflagern A/B, nur lotrechte Kräfte;
+  Katzfahrt von 5 m bis zur Spitze oder bis zur Kippgrenze (\(F_A=0\)); Zustände `rueck`, `sicher`, `warn`, `kipp`;
+  Drehpunkt A/B umschaltbar; Traglastkurve als reine Kipp-Hyperbel. Einheiten t, kN, kNm; linksdrehend positiv
+  wie auf 4.4. **Bekannt:** \(F_A\) blau, \(F_B\) grün (auf 4.4 beide grün); Pfeile massstäblich, darum sind
+  einige sehr kurz; Szenario «Zu viel Gegengewicht» startet ohne Gleichgewicht.
+- `tauchfahrt.html` (4.5 `#schwimmen`) — U-Boot live gesteuert (`step(state, p, dt)`), Aufzeichnung der letzten
+  120 s, Zurückspulen mit Neuansatz. Rumpf als Quader gerechnet, Tiefe \(h\) = Rumpfunterseite; Ballast als Masse.
+  Weiterführend: \(F_W=\tfrac12 c_w\rho A v^2\), an der Oberfläche lineare Wellendämpfung. **Bekannt:** \(F_A\)
+  petrol, \(F_G\) Bernstein (Animation 5 in 4.5: rot/grün); \(F_\text{res}\), \(F_W\), \(F_N\) 10-fach vergrössert;
+  Druckpfeile: gemeinsamer Anteil gestaucht, nur der Zuwachs massstäblich (steht auf der Seite).
+- `temperaturausgleich.html` (5.1 `#teilchen`, 5.2 `#definition`) — echte 2D-Teilchensimulation (harte Scheiben,
+  Raster-Stosssuche, eigener Zufallsgenerator mit Seed; nm, ps, u). Trennwand = 20 Wandteilchen an Federn:
+  isolierend starr, wärmeleitend schwingend, entfernt. **Der Wandstoss wird auf den Berührzeitpunkt
+  zurückgerechnet — ohne das pumpt die Wand Energie zum leichteren Gas (nachgemessen, nicht vereinfachen).**
+  In 2D \(\bar E_\text{kin}=k_BT\) (auf der Seite «proportional»). Schwankungen sind gross (±45 K bei je 200
+  Teilchen) und Thema von Frage 9; «Gleichgewicht» rastet ein, sobald der geglättete Unterschied unter der halben
+  natürlichen Schwankung liegt.
+- `eis-im-getraenk.html` (5.2 `#heizkurve`) — `endzustand(p)` mit Fallunterscheidung (alles schmilzt / Resteis /
+  Wasser friert an [weiterführend] / Metall) und `model(p)` (Enthalpien, Wärmestrom ∝ Würfeloberfläche ·
+  Temperaturunterschied). Stoffwerte wie 5.2 (4182, 2100, 334 kJ/kg, Eisen 450). Schmelzwasser bleibt bis zum Ende
+  des Schmelzens beim Eis (ergibt die prüfungsübliche Knick-Darstellung, Endzustand unabhängig davon).
+  **Bekannt:** Phase 1 dauert nur rund 1 % der Zeitachse; bei viel Eis liegt der Stapel am Boden auf.
+- `wetterballon.html` (5.3 `#gasgesetz`) — `atmosphaere(h, b)` (Standardatmosphäre schichtweise, setzt an den
+  Bodenwerten an; \(g_0=9.80665\), \(R=287.053\) wie in der Norm) und `model(p)`: Gasdruck = Luftdruck,
+  Gastemperatur = Lufttemperatur, konstante Steiggeschwindigkeit, Platzen bei \(V=\pi/6\cdot d^3\). \(p\)-\(V\)-Diagramm
+  mit drei Ansichten (Standard «Ausschnitt»). **Bekannt:** geopotentielle Höhe; Tropopause fest auf 11 km.
+- `wellenwanne.html` (6.1 `#wellengleichung`, 6.1a `#superposition`) — Blick von oben, Canvas 300 × 200 hochskaliert,
+  SVG-Griffe (Sonde, Massband, Schnittlinie). Vier Reiter: eine Quelle, gerade Front, zwei Quellen, Spalt
+  (weiterführend, Huygens mit Fresnel-Gewicht). Feld analytisch, vor der Front exakt null, \(A\sim1/\sqrt r\).
+  \(c\) = 15/20/30 cm/s als Richtwerte, ohne Dispersion, Ränder schlucken. Bild hinter dem Spalt aufgehellt
+  (steht unter dem Bild). Der Test gibt jsdom eine eigene `VirtualConsole` (kein Canvas in jsdom).

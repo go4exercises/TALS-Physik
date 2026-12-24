@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turmdrehkran – Gleichgewicht der Momente und Kippgrenze</title>
+<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<meta name="description" content="Turmdrehkran simulieren: Die Laufkatze fährt mit der Last nach aussen. Auflagerkräfte, Drehmomente, Standsicherheit und Traglastkurve bis zur Kippgrenze verfolgen.">
+<meta name="author" content="Raphael Arnold Kohler">
+<link rel="canonical" href="https://physik.begreifbar.ch/simulationen/turmdrehkran.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Physik begreifbar">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Turmdrehkran – Gleichgewicht der Momente und Kippgrenze">
+<meta property="og:description" content="Turmdrehkran simulieren: Die Laufkatze fährt mit der Last nach aussen. Auflagerkräfte, Drehmomente, Standsicherheit und Traglastkurve bis zur Kippgrenze verfolgen.">
+<meta property="og:url" content="https://physik.begreifbar.ch/simulationen/turmdrehkran.html">
+<meta property="og:image" content="https://physik.begreifbar.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://physik.begreifbar.ch/simulationen/turmdrehkran.html#inhalt",
+   "url": "https://physik.begreifbar.ch/simulationen/turmdrehkran.html",
+   "name": "Turmdrehkran – Gleichgewicht der Momente und Kippgrenze",
+   "description": "Turmdrehkran simulieren: Die Laufkatze fährt mit der Last nach aussen. Auflagerkräfte, Drehmomente, Standsicherheit und Traglastkurve bis zur Kippgrenze verfolgen.",
+   "inLanguage": "de-CH",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+   "creator": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "dateModified": "2026-08-01",
+   "isPartOf": {
+    "@id": "https://physik.begreifbar.ch/#website"
+   },
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "name": "Turmdrehkran"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Drehmoment"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Hebelarm"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Auflagerkräfte"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Momentengleichgewicht"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Kippgrenze"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Standsicherheit"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Traglastkurve"
+    }
+   ],
+   "keywords": "Turmdrehkran, Drehmoment, Hebelarm, Auflagerkräfte, Momentengleichgewicht, Kippgrenze, Standsicherheit, Traglastkurve",
+   "learningResourceType": "Simulation",
+   "educationalLevel": "Sekundarstufe II — Berufsmaturität (Schweiz)",
+   "typicalAgeRange": "16-20",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "interactivityType": "active"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://physik.begreifbar.ch/#website",
+   "url": "https://physik.begreifbar.ch/",
+   "name": "Physik begreifbar"
+  }
+ ]
+}
+</script>
+<!-- SEO:ENDE -->
+<link rel="stylesheet" href="../schriften.css">
+<link rel="stylesheet" href="../style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}};</script><script defer src="../vendor/mathjax/tex-svg.js"></script>
+<style>
+:root{--paper:#F8F6F1;--ink:#1C1A17;--muted:#5A5040;--border:#D8D0C4;--grid:#EFEAE1;--akzent:#8A4A0E;--akzent-hell:#FBECD2;--akzent-rand:#C98028;--fg:#8A4A0E;--fl:#B85A00;--fa:#1A4F8A;--fb:#1F6B3A;--arm:#5B2D8E;--kipp:#9B1C1C;--stand:#0F766E}
+*{box-sizing:border-box}body{background:var(--paper)}.wrap{color:var(--ink);font:14px/1.4 "Source Sans 3",system-ui,sans-serif}:where(.wrap) a{color:var(--akzent)}:where(.wrap) :is(button,select,input){font:inherit}:where(.wrap) button{cursor:pointer}:where(.wrap) :is(button,select,input,summary,svg):focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+.wrap{max-width:1800px;margin:auto;padding:7px 12px 26px}:where(.wrap) header{border-bottom:2px solid var(--akzent);padding-bottom:5px;margin-bottom:6px}:where(.wrap) h1{font:800 21px "Source Serif 4",serif;letter-spacing:-.025em;margin:0}:where(.wrap) header .sub{color:var(--muted);font-size:11px;margin:0}
+.headline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;position:relative}.headline .hinweise{display:flex;gap:16px;flex:none;align-items:baseline}
+.card{background:#fff;border:1px solid var(--border);border-radius:9px;padding:8px;min-width:0;box-shadow:0 2px 10px #1c1a1709}
+.phase{border-left:5px solid var(--akzent);min-height:64px;display:grid;grid-template-columns:minmax(185px,24%) minmax(220px,1fr) auto;grid-template-rows:auto 1fr;align-items:center;column-gap:12px;overflow:hidden;padding:5px 10px;transition:background .25s}
+.phase .tag{font-size:10px;letter-spacing:.09em;color:var(--muted);grid-column:1;text-transform:uppercase}.phase h2{font:700 14px "Source Serif 4",serif;margin:0;grid-column:1;grid-row:2}.phase p{font-size:11.8px;line-height:1.26;margin:0;grid-column:2;grid-row:1/span 2}.phase .equation{font-size:10.5px;white-space:nowrap;background:var(--paper);border:1px solid var(--border);border-radius:6px;padding:3px 7px;grid-column:3;grid-row:1/span 2}
+.layout{display:grid;grid-template-columns:minmax(385px,44%) minmax(0,56%);gap:10px;margin-top:8px;align-items:start}.stack{display:grid;gap:8px;min-width:0}
+.szen{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-bottom:5px}.szen .lab{font-size:11px;color:var(--muted);font-weight:700;margin-right:2px}.szen button{background:#fff;border:1px solid var(--akzent-rand);border-radius:6px;padding:2px 8px;min-height:25px;font-size:11.5px;font-weight:600;color:var(--ink)}.szen button[aria-pressed="true"]{background:var(--akzent);border-color:var(--akzent);color:#fff}
+.chips{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-bottom:6px}.chip{display:inline-flex;align-items:center;justify-content:center;gap:3px;background:white;border:1px solid var(--border);border-radius:6px;padding:2px 7px;min-height:25px;font-weight:700;font-size:12px;color:var(--ink);white-space:nowrap}.chip[aria-pressed="true"]{background:var(--akzent-hell);border:2px solid var(--akzent);box-shadow:inset 0 0 0 1px var(--akzent-rand)}.chip[aria-pressed="false"]{background:#f1f2f4;border:1px solid #c5ccd3;opacity:.72}.chip[aria-pressed="false"] .sym{color:#667483}.chip[aria-pressed="true"] .sym{color:var(--cc)}.chip.klein{font-size:10.5px;font-weight:600}
+.seg{display:inline-flex;align-items:center;gap:0;margin-left:auto;font-size:11px;color:var(--muted);font-weight:700}.seg button{background:#fff;border:1px solid var(--arm);color:var(--arm);font-weight:700;font-size:12px;min-height:25px;padding:1px 10px}.seg button:first-of-type{border-radius:6px 0 0 6px;margin-left:5px}.seg button:last-of-type{border-radius:0 6px 6px 0;border-left:0}.seg button[aria-pressed="true"]{background:var(--arm);color:#fff}
+svg.diagram{width:100%;display:block;border:1px solid var(--border);border-radius:7px;background:white;overflow:hidden}svg.scrub{touch-action:none;cursor:ew-resize}#mainSvg{height:clamp(280px,calc(100dvh - 475px),560px);background:var(--paper)}.chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.chart-grid .dia{min-width:0}.dtitle{font-weight:700;font-size:12px;margin-bottom:2px;line-height:1.3}.dtitle .unit{font-weight:400;color:var(--muted)}.dtitle .k{white-space:nowrap}.dia > svg.diagram{height:clamp(150px,calc((100dvh - 262px)/2),350px)}
+.readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:6px}.value{border:1px solid var(--border);background:var(--paper);border-radius:6px;padding:4px 6px;min-width:0}.value .name{font-size:10.5px;color:var(--muted)}.value .num{font:600 13px "Source Sans 3",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}.controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:6px}.action{border:2px solid var(--akzent);border-radius:7px;background:var(--akzent);color:white;font-weight:700;padding:4px 11px}.action.alt{background:white;color:var(--akzent)}:where(.wrap) select{border:1px solid var(--border);border-radius:6px;background:white;padding:5px 6px}.time{margin-left:auto;font:600 12px "Source Sans 3",sans-serif;font-variant-numeric:tabular-nums}.time-slider{width:100%;accent-color:var(--akzent);margin:5px 0 0}.hint{font-size:11px;color:var(--muted);margin:3px 0}.eqline{font-size:11.5px;margin:4px 0 0;line-height:1.45;font-variant-numeric:tabular-nums}.eqline.bad{color:var(--kipp)}
+.params{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.param{min-width:0}.param label{display:block;font-size:12px;font-weight:700}.param input[type=range]{display:block;width:100%;accent-color:var(--akzent)}.param .explain{font-size:11px;line-height:1.35;color:var(--muted)}.parameters h3,.qa h3{font:700 16px "Source Serif 4",serif;margin:2px 0 7px}.foot{font-size:11.5px;color:var(--muted);line-height:1.6;border-top:1px solid var(--border);margin-top:10px;padding-top:7px}.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:9px}.legend .entry{border:1px solid var(--border);border-radius:6px;padding:6px;background:var(--paper)}.legend strong{font-size:11.5px}.legend p{margin:3px 0 0;font-size:11px;color:var(--muted)}
+.qa{margin-top:0;padding:13px}.bottom-layout{display:grid;grid-template-columns:minmax(385px,44%) minmax(0,56%);gap:10px;margin-top:10px;align-items:start}.bottom-layout>.card{min-width:0}.qa .lead{font-size:12px;color:var(--muted);margin:0 0 10px}.qa details{border:1px solid var(--border);border-radius:7px;padding:8px 11px;margin-bottom:7px;background:#fff}.qa summary{font-weight:700;cursor:pointer;font-size:13px}.qa .answer{font-size:13px;margin-top:7px;overflow-x:auto}.qa .answer p{margin:4px 0 8px}
+svg.diagram text{font-family:"Source Sans 3",system-ui,sans-serif}mjx-container{margin:0!important}mjx-container svg{width:auto!important;height:auto!important;max-width:none!important;display:inline!important;overflow:visible!important;touch-action:auto!important}
+@media(max-width:1010px){.bottom-layout{grid-template-columns:1fr}.phase{grid-template-columns:1fr;grid-template-rows:auto;gap:3px}.phase .tag,.phase h2,.phase p,.phase .equation{grid-column:1;grid-row:auto}.phase .equation{justify-self:start;white-space:normal}.layout{grid-template-columns:1fr}#mainSvg{height:380px}.dia > svg.diagram{height:185px}}
+@media(max-width:600px){.wrap{padding:7px}.params,.legend{grid-template-columns:1fr}.readout{grid-template-columns:repeat(2,minmax(0,1fr))}.chart-grid{grid-template-columns:1fr}.seg{margin-left:0}#mainSvg{height:330px}.headline .hinweise{gap:12px}}
+@media(prefers-reduced-motion:reduce){.phase{transition:none}}
+</style>
+</head>
+<body>
+
+<div id="nav-root"></div>
+
+<div class="wrap">
+<header>
+ <div class="headline"><h1>Turmdrehkran – Momentengleichgewicht und Kippgrenze</h1>
+  <div class="hinweise">
+   <div class="anim-hinweis links">
+    <span class="ah-trigger" tabindex="0" role="button" aria-haspopup="true" aria-label="Worauf achten? zur Simulation Turmdrehkran">💡 Worauf achten?</span>
+    <div class="ah-pop" role="tooltip">
+     <span class="ah-titel">Worauf achten?</span>
+     <div class="ah-text"><ul><li>Wie ändern sich \(F_A\) und \(F_B\), während die Laufkatze nach aussen fährt, und was geschieht mit ihrer Summe?</li><li>Welche Auflagerkraft ist null, wenn der Kran zu kippen beginnt?</li><li>Schalte den Drehpunkt von B auf A um: Welche Hebelarme und Momente ändern sich, welche Kräfte bleiben gleich?</li></ul></div>
+    </div>
+   </div>
+   <div class="anim-hinweis rechts">
+    <span class="ah-trigger" tabindex="0" role="button" aria-haspopup="true" aria-label="Erkenntnis zur Simulation Turmdrehkran">✓ Erkenntnis</span>
+    <div class="ah-pop" role="tooltip">
+     <span class="ah-titel">Erkenntnis</span>
+     <div class="ah-text"><ul><li>\(M = F \cdot r\): Dieselbe Last erzeugt weiter aussen ein grösseres Moment. Das Lastmoment wächst linear mit der Ausladung \(x\).</li><li>Die Auflagerkräfte verteilen sich um, ihre Summe bleibt gleich dem Gesamtgewicht. Der Kran beginnt zu kippen, wenn eine Auflagerkraft null wird.</li><li>\(\sum M = 0\) gilt für jeden Drehpunkt. Die Wahl ändert die einzelnen Momente, nicht die Auflagerkräfte.</li></ul></div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <p class="sub">Gleichgewicht der Momente und der Kräfte | Modell: starrer Körper in der Seitenansicht auf zwei Punktauflagern A und B, kein Wind, die Last hängt ruhig | Vorzeichen: linksdrehende Momente positiv | Die Daten des Krans sind Richtwerte (Annahmen), kein bestimmtes Modell</p>
+ <p class="sub">Themenseite 4.4 Statik: <a href="../themen/p4-4-statik.html#drehmoment">Drehmoment einer Kraft</a>, <a href="../themen/p4-4-statik.html#hebel">Hebelgesetz</a> und <a href="../themen/p4-4-statik.html#auflager">Auflagerkräfte</a></p>
+</header>
+<div id="phase" class="card phase" aria-live="polite"><div id="phaseTag" class="tag"></div><h2 id="phaseTitle"></h2><p id="phaseText"></p><div id="phaseEq" class="equation"></div></div>
+<div class="layout">
+ <div class="stack">
+  <section class="card">
+   <div class="szen" id="szenarien" role="group" aria-label="Szenario wählen und Drehpunkt festlegen"></div>
+   <div id="vectorChips" class="chips" role="group" aria-label="Kräfte und Hebelarme ein- und ausschalten"></div>
+   <svg id="mainSvg" class="diagram" role="img" aria-label="Seitenansicht eines Turmdrehkrans mit Gewichtskräften, Auflagerkräften und Hebelarmen"></svg>
+   <div class="readout" id="readout"></div>
+   <div class="controls"><button class="action" id="playBtn" type="button">▶ Abspielen</button><button class="action alt" id="resetBtn" type="button">⟲ Zurück</button><select id="speedSel" aria-label="Tempo der Katzfahrt"><option value="1">1× (0.8 m/s)</option><option value="2">2×</option><option value="4" selected>4×</option><option value="8">8×</option></select><span id="timeLabel" class="time">x = 5.0 m | t = 0.0 s</span></div>
+   <input id="timeSlider" class="time-slider" aria-label="Zeitregler: Position der Laufkatze" type="range" min="5" max="40" step="0.05" value="5"><div class="hint">Zeitregler ziehen oder in einem Diagramm über \(x\) klicken und ziehen (mit Fokus: Pfeiltasten). Die Katzfahrt endet an der Auslegerspitze oder an der Kippgrenze.</div>
+  </section>
+ </div>
+ <div class="stack"><section class="card"><div class="chart-grid">
+  <div class="dia"><div class="dtitle">Auflagerkräfte <span class="k" style="color:var(--fa)">\(F_A(x)\)</span>, <span class="k" style="color:var(--fb)">\(F_B(x)\)</span> und <span class="k">Summe</span> <span class="unit">| in kN</span></div><svg id="fChart" class="diagram scrub" role="img" tabindex="0" aria-label="Auflagerkräfte F A und F B über der Katzposition x"></svg></div>
+  <div class="dia"><div class="dtitle">Momente um <span id="pvM">B</span>: <span class="k" style="color:var(--stand)">\(M_{\mathrm{Stand}}\)</span>, <span class="k" style="color:var(--kipp)">\(M_{\mathrm{Kipp}}\)</span>, <span class="k" id="pvFb" style="color:var(--fa)">\(F_A \cdot b\)</span> <span class="unit">| in kNm</span></div><svg id="mChart" class="diagram scrub" role="img" tabindex="0" aria-label="Standmoment und Kippmoment über der Katzposition x"></svg></div>
+  <div class="dia"><div class="dtitle">Traglastkurve <span class="k" style="color:var(--akzent)">\(m_{\mathrm{max}}(x)\)</span>, <span class="k" style="color:var(--kipp)">Kippgrenze</span>, <span class="k" style="color:var(--fl)">Last \(m_L\)</span> <span class="unit">| in t</span></div><svg id="tChart" class="diagram scrub" role="img" tabindex="0" aria-label="Traglastkurve: grösste zulässige Last über der Ausladung x mit Betriebspunkt"></svg></div>
+  <div class="dia"><div class="dtitle">Momentenbilanz um <span id="pvB">B</span> <span class="unit">| Beträge in kNm</span></div><svg id="bChart" class="diagram" role="img" aria-label="Balken der linksdrehenden und der rechtsdrehenden Momente um den gewählten Drehpunkt"></svg></div>
+ </div><p id="eqLine" class="eqline"></p><p class="hint">Hintergrundfarben: grün = standsicher | gelb = unter dem Sicherheitsfaktor | rot = Kippen nach vorn | violett = Kippen nach hinten | gestrichelt = rechnerische Fortsetzung ohne Gleichgewicht | Punkt = aktuelle Katzposition</p></section></div>
+</div>
+<div class="bottom-layout">
+  <section class="card parameters"><h3>Parameter der Simulation</h3><div class="params">
+   <div class="param"><label for="mL">Last \(m_L\) = <span id="mLVal">3.0</span> t</label><input id="mL" type="range" min="0" max="10" step="0.1" value="3"><div class="explain">Masse am Haken. Ihre Gewichtskraft bleibt bei der Katzfahrt gleich, ihr Hebelarm wächst.</div></div>
+   <div class="param"><label for="mGG">Gegengewicht \(m_{\mathrm{Gg}}\) = <span id="mGGVal">12.0</span> t</label><input id="mGG" type="range" min="0" max="30" step="0.5" value="12"><div class="explain">Ballast am Gegenausleger, 11 m hinter der Turmachse. Er vergrössert das Standmoment um B, aber auch das Kippmoment um A.</div></div>
+   <div class="param"><label for="bW">Spurweite \(b\) = <span id="bWVal">6.0</span> m</label><input id="bW" type="range" min="4" max="8" step="0.5" value="6"><div class="explain">Abstand der Auflager A und B. Eine breitere Basis verlängert die Hebelarme der standsichernden Kräfte.</div></div>
+   <div class="param"><label for="LA">Ausladung \(L\) = <span id="LAVal">40</span> m</label><input id="LA" type="range" min="30" max="60" step="1" value="40"><div class="explain">Länge des Auslegers ab Turmachse. Ein längerer Ausleger ist schwerer (100 kg je Meter), und sein Schwerpunkt liegt weiter aussen.</div></div>
+   <div class="param"><label for="mT">Turm mit Grundballast \(m_T\) = <span id="mTVal">30</span> t</label><input id="mT" type="range" min="20" max="60" step="1" value="30"><div class="explain">Turm, Unterwagen und Ballast am Turmfuss. Ihr Schwerpunkt liegt auf der Turmachse, mitten zwischen A und B.</div></div>
+   <div class="param"><label for="SF">Sicherheitsfaktor \(S_{\mathrm{min}}\) = <span id="SFVal">1.50</span></label><input id="SF" type="range" min="1" max="2" step="0.05" value="1.5"><div class="explain">Verlangtes Verhältnis von Standmoment zu Kippmoment um B. Er legt die Traglastkurve fest; bei 1.00 fällt sie mit der Kippgrenze zusammen.</div></div>
+  </div><div class="foot" id="facts"></div>
+  <div class="legend" id="glossary"></div></section>
+<section class="card qa"><h3>Verständnisfragen</h3><p class="lead">Zuerst selbst vorhersagen, dann mit den Reglern und Szenarien prüfen. Antworten einzeln aufklappen. Die Zahlen gelten für das Szenario «Baukran, 3 t», wenn nichts anderes steht.</p><div id="questions"></div></section>
+</div>
+</div>
+
+<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<footer class="site-footer">
+  <p><strong>Physik begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
+  <p>Simulationen · Turmdrehkran</p>
+  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+  <p><a href="../feedback.html">Kontakt &amp; Feedback</a> · <a href="../rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p>Keine Cookies · Kein Tracking · Version 2.0 · Stand 10. Oktober 2026</p>
+</footer>
+<!-- FUSS:ENDE -->
+
+<script src="../nav.js"></script>
+<script src="../suche.js"></script>
+<script src="../physiklib.js"></script>
+<script src="../anim-hinweise.js"></script>
+<script>
+buildNav({ id:'simulationen' });
+</script>
+<script>
+'use strict';
+/* ── Konstanten des Modellkrans (Richtwerte, Annahmen) ──
+   Längen in m, Massen in t, Kräfte in kN (1 t · 9.81 m/s² = 9.81 kN), Momente in kNm.
+   x zählt ab der Turmachse, positiv zum Ausleger hin. */
+const NS='http://www.w3.org/2000/svg', g=9.81;
+const KRAN={xMin:5,vK:0.8,mK:0.4,lamAu:0.1,LGa:12,mGa:2,xGg:11,hT:20};
+const KIPPWINKEL=2.5;
+const P={mL:3,mGG:12,b:6,L:40,S:1.5,mT:30};
+const SZENARIEN=[
+ {id:'std',name:'Baukran, 3 t',p:{mL:3,mGG:12,b:6,L:40,S:1.5,mT:30}},
+ {id:'schwer',name:'Zu schwer: 8 t',p:{mL:8,mGG:12,b:6,L:40,S:1.5,mT:30}},
+ {id:'ohne',name:'Ohne Gegengewicht',p:{mL:2,mGG:0,b:6,L:40,S:1.5,mT:30}},
+ {id:'zuviel',name:'Zu viel Gegengewicht',p:{mL:0,mGG:23,b:6,L:40,S:1.5,mT:30}}
+];
+let sim=null,xNow=KRAN.xMin,playing=false,speed=4,lastStamp=null,pivot='B',tilt=0,rev=0,labelsOn=true;
+const ruhig=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const $=id=>document.getElementById(id);
+const color=name=>getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const fnum=(v,n=1)=>Number(v).toFixed(n);
+const zahl=(v,n=1)=>fnum(v,n).replace('-','−');
+function S(tag,attrs={},parent,txt){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(txt!==undefined)e.textContent=txt;if(parent)parent.appendChild(e);return e;}
+const txt=(p,x,y,s,c='#5A5040',sz=11,anchor='start',weight=500)=>S('text',{x,y,fill:c,'font-size':sz,'font-weight':weight,'text-anchor':anchor,'dominant-baseline':'middle'},p,s);
+const line=(p,x1,y1,x2,y2,c,w=1,dash='')=>S('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,...(dash?{'stroke-dasharray':dash}:{})},p);
+/* Beschriftung mit kursivem Formelzeichen, Index und hellem Grund (lesbar über Gitterwerk) */
+function texText(p,x,y,sym,sub,suffix,c,anchor='start',sz=10.5,halo='#F8F6F1'){const e=S('text',{x,y,fill:c,'font-size':sz,'font-weight':650,'text-anchor':anchor,'dominant-baseline':'middle',...(halo?{stroke:halo,'stroke-width':3.2,'paint-order':'stroke','stroke-linejoin':'round'}:{})},p);if(sym)S('tspan',{'font-style':'italic'},e,sym);if(sub)S('tspan',{'font-size':'75%','baseline-shift':'sub'},e,sub);if(suffix)S('tspan',{},e,suffix);return e;}
+function arrow(p,x1,y1,x2,y2,col,w=3){const dx=x2-x1,dy=y2-y1,d=Math.hypot(dx,dy);if(d<0.8)return false;const hl=Math.min(9,Math.max(3.5,d*.55)),hw=hl/2,ux=dx/d,uy=dy/d;if(d>hl)line(p,x1,y1,x2-ux*hl*.8,y2-uy*hl*.8,col,w);S('path',{d:`M ${x2} ${y2} L ${x2-ux*hl-uy*hw} ${y2-uy*hl+ux*hw} L ${x2-ux*hl+uy*hw} ${y2-uy*hl-ux*hw} Z`,fill:col},p);return true;}
+
+/* ── Modell: reine Funktionen ──────────────────────────────────────────
+   Starrer ebener Körper auf zwei Punktauflagern A (x = -b/2) und B (x = +b/2).
+   Alle Gewichtskräfte wirken senkrecht; Hebelarm = waagrechter Abstand der
+   Wirkungslinie vom Drehpunkt. F_A folgt aus der Momentengleichung um B,
+   F_B unabhängig davon aus der Momentengleichung um A. */
+function lage(s,x){
+ const MKiB=s.MAuB+s.FL*(x-s.xB), MStA=s.MStAfix+s.FL*(x-s.xA);
+ const FA=(s.MStB-MKiB)/s.b, FB=(MStA-s.MKiA)/s.b, eps=1e-7*s.W;
+ const zustand=FB<-eps?'rueck':FA<=eps?'kipp':(s.MStB<s.S*MKiB-eps?'warn':'sicher');
+ const FAeff=zustand==='rueck'?s.W:zustand==='kipp'?0:FA, FBeff=zustand==='rueck'?0:zustand==='kipp'?s.W:FB;
+ return {x,FA,FB,FAeff,FBeff,MStB:s.MStB,MKiB,MStA,MKiA:s.MKiA,ML:s.FL*(x-s.xB),SB:s.MStB/MKiB,SA:s.MKiA>0?MStA/s.MKiA:Infinity,zustand};
+}
+function model(p){
+ const k=KRAN, xA=-p.b/2, xB=p.b/2;
+ const teile=[{id:'T',m:p.mT,x:0},{id:'Au',m:k.lamAu*p.L,x:p.L/2},{id:'Ga',m:k.mGa,x:-k.LGa/2},{id:'Gg',m:p.mGG,x:-k.xGg}];
+ let Wfix=0,MStB=0,MAuB=0,MKiA=0,MStAfix=0;
+ for(const q of teile){q.F=q.m*g;Wfix+=q.F;
+  if(q.x<xB)MStB+=q.F*(xB-q.x);else MAuB+=q.F*(q.x-xB);
+  if(q.x<xA)MKiA+=q.F*(xA-q.x);else MStAfix+=q.F*(q.x-xA);}
+ const FL=(p.mL+k.mK)*g, W=Wfix+FL;
+ const xK=xB+(MStB-MAuB)/FL;            // F_A = 0: Kippen nach vorn um B
+ const xS=xB+(MStB/p.S-MAuB)/FL;        // M_Stand = S_min · M_Kipp
+ const xR=xA+(MKiA-MStAfix)/FL;         // F_B = 0: Kippen nach hinten um A
+ const xStop=Math.min(p.L,Math.max(k.xMin,xK));
+ const s={xA,xB,b:p.b,L:p.L,S:p.S,mL:p.mL,teile,FL,W,mGes:W/g,MStB,MAuB,MKiA,MStAfix,xK,xS,xR,xStop,xMin:k.xMin,horizon:(xStop-k.xMin)/k.vK};
+ const N=701,A=()=>new Float64Array(N);
+ const x=A(),t=A(),FA=A(),FB=A(),Fges=A(),MSt=A(),MKi=A(),FAb=A(),MStA=A(),MKiAarr=A(),FBb=A(),SB=A(),mMax=A(),mKipp=A(),mLast=A();
+ for(let i=0;i<N;i++){
+  const xi=k.xMin+(p.L-k.xMin)*i/(N-1), q=lage(s,xi);
+  x[i]=xi;t[i]=(xi-k.xMin)/k.vK;FA[i]=q.FA;FB[i]=q.FB;Fges[i]=W;
+  MSt[i]=MStB;MKi[i]=q.MKiB;FAb[i]=q.FA*p.b;MStA[i]=q.MStA;MKiAarr[i]=MKiA;FBb[i]=q.FB*p.b;SB[i]=q.SB;
+  mMax[i]=(MStB/p.S-MAuB)/(g*(xi-xB))-k.mK;
+  mKipp[i]=(MStB-MAuB)/(g*(xi-xB))-k.mK;
+  mLast[i]=p.mL;
+ }
+ return Object.assign(s,{N,x,t,FA,FB,Fges,MSt,MKi,FAb,MStA,MKiAarr,FBb,SB,mMax,mKipp,mLast,bei:xx=>lage(s,xx)});
+}
+/* grösste zulässige Last (in t) bei der Ausladung x für den Sicherheitsfaktor S */
+function traglast(p,x,S){const s=model(p);return (s.MStB/S-s.MAuB)/(g*(x-s.xB))-KRAN.mK;}
+
+const ix=()=>Math.max(0,Math.min(sim.N-1,Math.round((xNow-sim.xMin)/(sim.L-sim.xMin)*(sim.N-1))));
+const VECS=[{id:'fl',tex:'F_L',cc:'--fl',title:'Gewichtskraft der Last samt Laufkatze und Haken'},{id:'fe',tex:'F_T,\\,F_{\\mathrm{Au}},\\,F_{\\mathrm{Ga}}',cc:'--fg',title:'Eigengewichte von Turm, Ausleger und Gegenausleger'},{id:'fgg',tex:'F_{\\mathrm{Gg}}',cc:'--fg',title:'Gewichtskraft des Gegengewichts'},{id:'fa',tex:'F_A',cc:'--fa',title:'Auflagerkraft bei A'},{id:'fb',tex:'F_B',cc:'--fb',title:'Auflagerkraft bei B'},{id:'arms',tex:'r',cc:'--arm',title:'Hebelarme zum gewählten Drehpunkt als Masslinien',text:'Hebelarme '}];
+const enabled=Object.fromEntries(VECS.map(v=>[v.id,true]));
+function mathjax(node){if(window.MathJax&&window.MathJax.typesetPromise)window.MathJax.typesetPromise([node]).catch(()=>{});}
+function chips(){
+ const w=$('vectorChips');
+ VECS.forEach(meta=>{const b=document.createElement('button');b.className='chip';b.type='button';b.style.setProperty('--cc',color(meta.cc));b.innerHTML=`${meta.text||''}<span class="sym">\\(${meta.tex}\\)</span>`;b.title=meta.title+' ein- oder ausblenden';b.setAttribute('aria-label',meta.title+' ein- oder ausblenden');b.setAttribute('aria-pressed','true');b.onclick=()=>{enabled[meta.id]=!enabled[meta.id];b.setAttribute('aria-pressed',String(enabled[meta.id]));render();};w.append(b);});
+ const lb=document.createElement('button');lb.type='button';lb.className='chip klein';lb.textContent='Beschriftung: an';lb.setAttribute('aria-pressed','true');lb.onclick=()=>{labelsOn=!labelsOn;lb.textContent='Beschriftung: '+(labelsOn?'an':'aus');lb.setAttribute('aria-pressed',String(labelsOn));render();};w.append(lb);
+ const seg=document.createElement('span');seg.className='seg';seg.setAttribute('role','group');seg.setAttribute('aria-label','Drehpunkt für die Momente wählen');seg.append('Drehpunkt:');
+ for(const pv of ['A','B']){const b=document.createElement('button');b.type='button';b.id='pivot'+pv;b.textContent=pv;b.title='Momente und Hebelarme auf den Punkt '+pv+' beziehen';b.setAttribute('aria-pressed',String(pivot===pv));b.onclick=()=>setPivot(pv);seg.append(b);}
+ const sz=$('szenarien');
+ SZENARIEN.forEach(sc=>{const b=document.createElement('button');b.type='button';b.id='szen-'+sc.id;b.textContent=sc.name;b.setAttribute('aria-pressed','false');b.onclick=()=>setSzenario(sc.id);sz.append(b);});
+ sz.append(seg);
+ mathjax(w);
+}
+function setPivot(pv){pivot=pv;for(const q of ['A','B'])$('pivot'+q).setAttribute('aria-pressed',String(q===pv));$('pvM').textContent=pv;$('pvB').textContent=pv;const e=$('pvFb');e.style.color=color(pv==='B'?'--fa':'--fb');e.textContent=pv==='B'?'\\(F_A \\cdot b\\)':'\\(F_B \\cdot b\\)';mathjax(e);mc.invalidate();render();}
+const REGLER=[['mL','mL','mLVal',1],['mGG','mGG','mGGVal',1],['bW','b','bWVal',1],['LA','L','LAVal',0],['mT','mT','mTVal',0],['SF','S','SFVal',2]];
+function markSzenario(){for(const sc of SZENARIEN){const same=Object.keys(sc.p).every(k=>Math.abs(sc.p[k]-P[k])<1e-9);$('szen-'+sc.id).setAttribute('aria-pressed',String(same));}}
+function setSzenario(id){const sc=SZENARIEN.find(e=>e.id===id);Object.assign(P,sc.p);for(const [el,key,val,dig] of REGLER){$(el).value=P[key];$(val).textContent=fnum(P[key],dig);}rebuild();}
+
+/* ── Szene ─────────────────────────────────────────────────────────── */
+function gitter(X,Y,x0,y0,x1,y1,step,waagrecht){
+ let d='',up=false;
+ if(waagrecht){d=`M ${X(x0)} ${Y(y0)} L ${X(x1)} ${Y(y0)} M ${X(x0)} ${Y(y1)} L ${X(x1)} ${Y(y1)} M ${X(x0)} ${Y(y0)}`;for(let x=x0;x<x1-1e-9;x+=step){up=!up;d+=` L ${X(Math.min(x1,x+step))} ${Y(up?y1:y0)}`;}}
+ else{d=`M ${X(x0)} ${Y(y0)} L ${X(x0)} ${Y(y1)} M ${X(x1)} ${Y(y0)} L ${X(x1)} ${Y(y1)} M ${X(x0)} ${Y(y0)}`;for(let y=y0;y<y1-1e-9;y+=step){up=!up;d+=` L ${X(up?x1:x0)} ${Y(Math.min(y1,y+step))}`;}}
+ return d;
+}
+function drawMain(){
+ const root=$('mainSvg'),r=root.getBoundingClientRect(),w=Math.max(300,r.width),h=Math.max(250,r.height);
+ root.setAttribute('viewBox',`0 0 ${w} ${h}`);root.replaceChildren();
+ const k=KRAN,p=P,L=p.L,xA=sim.xA,xB=sim.xB,q=sim.bei(xNow);
+ const yJ=k.hT+0.8,hJ=1.3,yTop=yJ+7.6;
+ const wx0=-(k.xGg+8),wx1=L+5,below=enabled.arms?84:30,top=22;
+ const sc=Math.min(w/(wx1-wx0),(h-below-top)/yTop);
+ const ox=(w-(wx1-wx0)*sc)/2-wx0*sc,gy=h-below;
+ const X=x=>ox+x*sc,Y=y=>gy-y*sc;
+ const th=tilt*KIPPWINKEL*Math.PI/180,pvx=tilt>=0?xB:xA,cs=Math.cos(th),sn=Math.sin(th);
+ const TW=(x,y)=>[X(pvx+(x-pvx)*cs+y*sn),Y(-(x-pvx)*sn+y*cs)];
+ const steel='#6F675B',hell='#ECE7DD',beton='#BDB5A8',ink=color('--ink')||'#1C1A17';
+ S('rect',{width:w,height:h,fill:'#F8F6F1'},root);
+ S('rect',{x:0,y:gy,width:w,height:h-gy,fill:'#F1ECE2'},root);
+ line(root,0,gy,w,gy,'#8C8273',2.5);
+ /* Kran: dreht beim Kippen als Ganzes um die Kippkante */
+ const G=S('g',{transform:`rotate(${(tilt*KIPPWINKEL).toFixed(3)} ${X(pvx)} ${gy})`,'stroke-linejoin':'round'},root);
+ const rect=(x0,y0,x1,y1,fill,sw=1.2,rx=0)=>S('rect',{x:X(x0),y:Y(y1),width:(x1-x0)*sc,height:(y1-y0)*sc,fill,stroke:steel,'stroke-width':sw,rx},G);
+ for(const xs of [xA,xB])S('path',{d:`M ${X(xs)} ${Y(0.75)} L ${X(xs-0.55)} ${Y(0)} L ${X(xs+0.55)} ${Y(0)} Z`,fill:steel},G);
+ rect(xA-0.6,0.75,xB+0.6,1.5,hell,1.3,1.5);
+ const hB=0.5+0.035*p.mT,xb1=Math.min(xB-0.15,2.9);
+ rect(-xb1,1.5,-1.05,1.5+hB,beton);rect(1.05,1.5,xb1,1.5+hB,beton);
+ S('rect',{x:X(-0.9),y:Y(k.hT),width:1.8*sc,height:(k.hT-1.5)*sc,fill:hell,opacity:.75},G);
+ S('path',{d:gitter(X,Y,-0.9,1.5,0.9,k.hT,1.8,false),fill:'none',stroke:steel,'stroke-width':1.1},G);
+ /* Turmspitze mit Abspannungen */
+ const ax=X(0),ay=Y(yTop-0.6);
+ S('path',{d:`M ${X(-0.9)} ${Y(yJ+hJ)} L ${ax} ${ay} L ${X(0.9)} ${Y(yJ+hJ)} M ${ax} ${ay} L ${X(L*0.58)} ${Y(yJ+hJ)} M ${ax} ${ay} L ${X(L*0.26)} ${Y(yJ+hJ)} M ${ax} ${ay} L ${X(-k.LGa+1.4)} ${Y(yJ+hJ)}`,fill:'none',stroke:steel,'stroke-width':1},G);
+ /* Ausleger und Gegenausleger */
+ S('rect',{x:X(-k.LGa),y:Y(yJ+hJ),width:(L+k.LGa)*sc,height:hJ*sc,fill:hell,opacity:.8},G);
+ S('path',{d:gitter(X,Y,-k.LGa,yJ,L,yJ+hJ,1.3,true),fill:'none',stroke:steel,'stroke-width':1},G);
+ rect(-1.3,k.hT,1.3,yJ,steel,1);
+ rect(1.0,k.hT-2.3,2.9,k.hT-0.1,'#fff',1.2,1.5);S('rect',{x:X(1.7),y:Y(k.hT-0.5),width:1.0*sc,height:1.1*sc,fill:'#CFE0EE',stroke:steel,'stroke-width':.8},G);
+ /* Gegengewicht: Platten, Höhe wächst mit der Masse */
+ const hG=0.8+0.14*p.mGG;
+ if(p.mGG>0){rect(-k.xGg-1.3,yJ+0.3-hG,-k.xGg+1.3,yJ+0.3,beton,1.2);for(let y=yJ+0.3-0.62;y>yJ+0.3-hG+0.2;y-=0.62)line(G,X(-k.xGg-1.3),Y(y),X(-k.xGg+1.3),Y(y),steel,.7);}
+ /* Laufkatze und Mass x */
+ rect(xNow-0.9,yJ-0.45,xNow+0.9,yJ,ink,0,1.5);
+ if(labelsOn&&xNow*sc>52){const ym=Y(yJ+hJ)-7;line(G,X(0),ym,X(xNow),ym,ink,.9);line(G,X(0),ym-3.5,X(0),ym+3.5,ink,.9);line(G,X(xNow),ym-3.5,X(xNow),ym+3.5,ink,.9);texText(G,X(xNow/2),ym-.5,'x','',` = ${fnum(xNow,1)} m`,ink,'middle',10);}
+ /* Seil und Last hängen lotrecht, auch am geneigten Kran */
+ const [tx,ty]=TW(xNow,yJ-0.45),hy=ty+8*sc;
+ line(root,tx,ty,tx,hy,ink,1.1);
+ S('path',{d:`M ${tx-2.2} ${hy} L ${tx+2.2} ${hy} L ${tx+2.2} ${hy+3.5} L ${tx-2.2} ${hy+3.5} Z`,fill:ink},root);
+ let lx=tx,ly=hy+3,bw=0;
+ if(p.mL>0){bw=(1.5+0.2*p.mL)*sc;const bh=(1.4+0.18*p.mL)*sc,by=hy+3.5+1.1*sc;
+  S('path',{d:`M ${tx} ${hy+3.5} L ${tx-bw/2} ${by} M ${tx} ${hy+3.5} L ${tx+bw/2} ${by}`,stroke:ink,'stroke-width':.9,fill:'none'},root);
+  S('path',{d:`M ${tx-bw/2} ${by} L ${tx+bw/2} ${by} L ${tx+bw*.33} ${by+bh} L ${tx-bw*.33} ${by+bh} Z`,fill:'#D9D2C5',stroke:steel,'stroke-width':1.3,'stroke-linejoin':'round'},root);
+  ly=by+bh/2;}
+ /* Kräfte: Angriffspunkte am (allenfalls geneigten) Kran, Pfeile lotrecht und massstäblich */
+ const fs=Math.min(0.22,92/sim.W),cFg=color('--fg'),cFl=color('--fl'),cFa=color('--fa'),cFb=color('--fb');
+ const F=[];
+ const add=(id,sub,Fk,xw,pt,col,on,up)=>F.push({id,sub,F:Fk,xw,px:pt[0],py:pt[1],col,on,up,len:Fk*fs});
+ const tl=Object.fromEntries(sim.teile.map(e=>[e.id,e]));
+ add('T','T',tl.T.F,0,TW(0,k.hT*0.7),cFg,enabled.fe,false);
+ add('Au','Au',tl.Au.F,L/2,TW(L/2,yJ+hJ/2),cFg,enabled.fe,false);
+ add('Ga','Ga',tl.Ga.F,-k.LGa/2,TW(-k.LGa/2,yJ+hJ/2),cFg,enabled.fe,false);
+ add('Gg','Gg',tl.Gg.F,-k.xGg,TW(-k.xGg,yJ+0.3-hG/2),cFg,enabled.fgg&&p.mGG>0,false);
+ add('L','L',sim.FL,xNow,[lx,ly],cFl,enabled.fl,false);
+ add('A','A',q.FAeff,xA,TW(xA,0),cFa,enabled.fa,true);
+ add('B','B',q.FBeff,xB,TW(xB,0),cFb,enabled.fb,true);
+ /* Hebelarme: Masslinien vom Drehpunkt zu den Wirkungslinien */
+ if(enabled.arms){
+  const xP=pivot==='B'?xB:xA,cA=color('--arm'),eben=Math.abs(tilt)<0.02;
+  const items=F.filter(f=>f.on&&Math.abs(f.xw-xP)>1e-6&&(f.F>1e-6||!f.up));
+  let maxLevel=0;
+  for(const side of [-1,1]){
+   const list=items.filter(f=>Math.sign(f.xw-xP)===side).sort((a,b)=>Math.abs(a.xw-xP)-Math.abs(b.xw-xP));
+   list.forEach((f,i)=>{
+    const yl=gy+25+13*i,x0=X(xP),x1=X(f.xw),len=Math.abs(x1-x0),dist=Math.abs(f.xw-xP);maxLevel=Math.max(maxLevel,i);
+    line(root,x1,f.up||!eben?gy:f.py,x1,yl+3,cA,.8,'3 3').setAttribute('opacity','.55');
+    line(root,x0,yl,x1,yl,cA,1.3);line(root,x1,yl-3.5,x1,yl+3.5,cA,1.3);
+    if(!labelsOn)return;
+    const voll=f.up?`b = ${fnum(dist,1)} m`:null,kurz=`${fnum(dist,1)} m`,wVoll=(f.up?voll.length:kurz.length+4+f.sub.length*.7)*5.1;
+    if(len>=wVoll+10){if(f.up)texText(root,(x0+x1)/2,yl,'b','',` = ${fnum(dist,1)} m`,cA,'middle',9.5,'#F1ECE2');else texText(root,(x0+x1)/2,yl,'r',f.sub,` = ${kurz}`,cA,'middle',9.5,'#F1ECE2');}
+    else if(len>=kurz.length*5.1+8)texText(root,(x0+x1)/2,yl,'','',kurz,cA,'middle',9.5,'#F1ECE2');
+    else{const aussen=x1+side*5,platz=side>0?w-aussen:aussen;if(platz>kurz.length*5.1+2)texText(root,aussen,yl,'','',kurz,cA,side>0?'start':'end',9.5,'#F1ECE2');}
+   });
+  }
+  line(root,X(xP),gy-5,X(xP),gy+25+13*maxLevel+5,cA,1.2,'5 3');
+  S('circle',{cx:X(xP),cy:gy,r:5,fill:'#fff',stroke:cA,'stroke-width':2.2},root);
+ }
+ /* Auflager-Buchstaben */
+ for(const [nm,xs,sd] of [['A',xA,-1],['B',xB,1]]){const aktiv=enabled.arms&&pivot===nm;texText(root,X(xs)+sd*11,gy+11,'','',nm,aktiv?color('--arm'):ink,sd<0?'end':'start',12,'#F1ECE2');}
+ /* Kraftpfeile und Beschriftungen */
+ for(const f of F){
+  if(!f.on)continue;
+  if(f.up){
+   if(f.F<1e-6){if(labelsOn)texText(root,f.px+(f.id==='A'?-7:7),f.py-9,'F',f.sub,' = 0',f.col,f.id==='A'?'end':'start');continue;}
+   arrow(root,f.px,f.py,f.px,f.py-f.len,f.col,3.2);
+   if(labelsOn){const yy=f.py-Math.max(f.len*.55,13);if(f.id==='A')texText(root,Math.max(f.px-7,74),yy,'F','A',` = ${fnum(f.F,0)} kN`,f.col,'end');else texText(root,f.px+7,yy,'F','B',` = ${fnum(f.F,0)} kN`,f.col,'start');}
+   continue;}
+  S('circle',{cx:f.px,cy:f.py,r:2.3,fill:f.col},root);
+  arrow(root,f.px,f.py,f.px,f.py+f.len,f.col,f.id==='L'?3.2:2.8);
+  if(!labelsOn)continue;
+  const wert=` = ${fnum(f.F,0)} kN`;
+  if(f.id==='T')texText(root,f.px-10,f.py+f.len-5,'F','T',wert,f.col,'end');
+  else if(f.id==='Au')texText(root,f.px,f.py+f.len+11,'F','Au',wert,f.col,'middle');
+  else if(f.id==='Ga')texText(root,f.px,f.py-hJ*sc/2-9,'F','Ga',wert,f.col,'middle');
+  else if(f.id==='Gg')texText(root,Math.max(f.px,40),Math.max(f.py+f.len,f.py+hG*sc/2)+11,'F','Gg',wert,f.col,'middle');
+  else if(f.id==='L'){const rechts=f.px+bw/2+82<w;texText(root,f.px+(rechts?1:-1)*(bw/2+7),f.py+2,'F','L',wert,f.col,rechts?'start':'end');}
+ }
+ txt(root,7,12,`Kräfte: 100 kN ≙ ${Math.round(100*fs)} px | Längen massstäblich`,color('--muted'),10);
+ const ym=w<470?27:12;
+ if(q.zustand==='kipp')txt(root,w-8,ym,'Kippgrenze: Auflager A hebt ab',color('--kipp'),11.5,'end',700);
+ else if(q.zustand==='rueck')txt(root,w-8,ym,'Kippen nach hinten: Auflager B hebt ab',color('--kipp'),11.5,'end',700);
+}
+
+/* ── Diagramme über der Katzposition x ─────────────────────────────── */
+const BAND={rueck:'#ece4f3',sicher:'#e6f3e9',warn:'#fdf3dc',kipp:'#fbe4de'};
+function schritt(span,n=4){const roh=span/n,pot=Math.pow(10,Math.floor(Math.log10(roh))),f=roh/pot;return (f<1.5?1:f<3.5?2:f<7.5?5:10)*pot;}
+function chart(id,cfg){
+ const root=$(id),pL=40,pR=16,pT=9,pB=19;let oldKey='',cursor=null,dots=[],coords=null;
+ function invalidate(){oldKey='';}
+ function draw(){
+  const rect=root.getBoundingClientRect(),w=Math.max(210,rect.width),h=Math.max(120,rect.height),c=cfg(),key=`${rev}|${w}|${h}|${c.key||''}`;
+  if(key!==oldKey){oldKey=key;root.setAttribute('viewBox',`0 0 ${w} ${h}`);root.replaceChildren();
+   let min=0,max=0;
+   if(c.fix){min=c.fix[0];max=c.fix[1];}
+   else{for(const {arr} of c.series)for(let j=0;j<arr.length;j++){if(arr[j]<min)min=arr[j];if(arr[j]>max)max=arr[j];}const d=max-min||1;max+=d*.07;if(min<0)min-=d*.07;}
+   const x0=sim.xMin,x1=sim.L,X=x=>pL+(x-x0)/(x1-x0)*(w-pL-pR),Y=y=>pT+(max-y)/(max-min)*(h-pT-pB);coords={X,Y};
+   S('rect',{width:w,height:h,fill:'white'},root);
+   /* Zustandsbänder */
+   const gr=[x0,Math.min(x1,Math.max(x0,sim.xR)),Math.min(x1,Math.max(x0,sim.xS)),Math.min(x1,Math.max(x0,sim.xK)),x1];
+   if(gr[2]<gr[1])gr[2]=gr[1];if(gr[3]<gr[2])gr[3]=gr[2];
+   ['rueck','sicher','warn','kipp'].forEach((z,i)=>{if(gr[i+1]>gr[i])S('rect',{x:X(gr[i]),y:pT,width:X(gr[i+1])-X(gr[i]),height:h-pT-pB,fill:BAND[z]},root);});
+   /* Achsen und Raster */
+   const st=schritt(max-min,h<150?3:4);
+   for(let y=Math.ceil(min/st-1e-9)*st;y<=max+1e-9;y+=st){const yy=Y(y);line(root,pL,yy,w-pR,yy,Math.abs(y)<1e-9?'#A89F92':'#E4DED3',1,Math.abs(y)<1e-9?'5 4':'');txt(root,pL-5,yy,zahl(y,st<1?1:0),color('--muted'),9.5,'end');}
+   const sx=(x1-x0)>40?10:5;
+   for(let x=Math.ceil(x0/sx)*sx;x<=x1+1e-9;x+=sx){line(root,X(x),h-pB,X(x),h-pB+3,'#A89F92',1);txt(root,X(x),h-8,`${x} m`,color('--muted'),9,'middle');}
+   texText(root,w-pR-4,h-pB-8,'x','','',color('--muted'),'end',11,'');
+   const clip=S('clipPath',{id:id+'-clip'},root);S('rect',{x:pL,y:pT,width:w-pL-pR,height:h-pT-pB},clip);
+   const plot=S('g',{'clip-path':`url(#${id}-clip)`},root);
+   const lo=min-(max-min),hi=max+(max-min),iStop=Math.max(0,Math.min(sim.N-1,Math.floor((sim.xStop-x0)/(x1-x0)*(sim.N-1)+1e-9))),iStart=Math.max(0,Math.min(iStop,Math.ceil((sim.xR-x0)/(x1-x0)*(sim.N-1)-1e-9)));
+   dots=[];
+   for(const e of c.series){
+    const col=color(e.cc)||e.cc,pt=j=>`${X(sim.x[j]).toFixed(2)} ${Y(Math.max(lo,Math.min(hi,e.arr[j]))).toFixed(2)}`;
+    const zug=(a,b)=>{let d='';for(let j=a;j<b;j+=2)d+=(d?' L ':'M ')+pt(j);return d+(d?' L ':'M ')+pt(b);};
+    if(iStop>iStart)S('path',{d:zug(iStart,iStop),stroke:col,fill:'none','stroke-width':e.w||2,...(e.dash?{'stroke-dasharray':e.dash}:{})},plot);
+    for(const [a,b] of [[0,iStart],[iStop,sim.N-1]])if(b>a)S('path',{d:zug(a,b),stroke:col,fill:'none','stroke-width':1.4,'stroke-dasharray':'3 4',opacity:.7},plot);
+    if(e.dot!==false)dots.push({dot:S('circle',{cx:0,cy:0,r:3.7,fill:col,stroke:'white','stroke-width':1},plot),arr:e.arr,lo,hi});
+   }
+   if(c.extra)c.extra(root,X,Y,w,h);
+   cursor=line(root,0,pT,0,h-pB,'#1C1A17',1.3);
+  }
+  const j=ix(),x=coords.X(xNow);cursor.setAttribute('x1',x);cursor.setAttribute('x2',x);
+  for(const o of dots){o.dot.setAttribute('cx',x);o.dot.setAttribute('cy',coords.Y(Math.max(o.lo,Math.min(o.hi,o.arr[j]))));}
+ }
+ let dragging=false;
+ const scrub=e=>{const b=root.getBoundingClientRect();pause();setX(sim.xMin+(e.clientX-b.left-pL)/(b.width-pL-pR)*(sim.L-sim.xMin));};
+ root.addEventListener('pointerdown',e=>{dragging=true;try{root.setPointerCapture(e.pointerId);}catch(err){}scrub(e);});
+ root.addEventListener('pointermove',e=>{if(dragging)scrub(e);});
+ root.addEventListener('pointerup',()=>dragging=false);root.addEventListener('pointercancel',()=>dragging=false);
+ root.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();pause();setX(xNow+d*(e.shiftKey?5:0.5));});
+ return{draw,invalidate};
+}
+const fc=chart('fChart',()=>({series:[{arr:sim.Fges,cc:'--ink',w:1.3,dash:'6 3',dot:false},{arr:sim.FA,cc:'--fa'},{arr:sim.FB,cc:'--fb'}]}));
+const mc=chart('mChart',()=>pivot==='B'?{key:'B',series:[{arr:sim.MSt,cc:'--stand'},{arr:sim.MKi,cc:'--kipp'},{arr:sim.FAb,cc:'--fa',w:1.6}]}:{key:'A',series:[{arr:sim.MStA,cc:'--stand'},{arr:sim.MKiAarr,cc:'--kipp'},{arr:sim.FBb,cc:'--fb',w:1.6}]});
+const tc=chart('tChart',()=>({fix:[0,12],series:[{arr:sim.mKipp,cc:'--kipp',w:1.5,dash:'6 3',dot:false},{arr:sim.mMax,cc:'--akzent',w:2.2,dot:false},{arr:sim.mLast,cc:'--fl',w:1.6}],
+ extra:(root,X,Y,w)=>{txt(root,w-20,21,'über der Kurve: nicht zulässig',color('--muted'),9,'end');}}));
+/* Momentenbilanz: zwei gestapelte Balken um den gewählten Drehpunkt */
+function bilanz(q,pv){
+ const xP=pv==='B'?sim.xB:sim.xA,links=[],rechts=[];
+ const put=(id,Fy,x,cc)=>{const M=(x-xP)*Fy;if(Math.abs(M)<1e-9)return;(M>0?links:rechts).push({id,M:Math.abs(M),cc});};
+ for(const e of sim.teile)put(e.id,-e.F,e.x,'--fg');
+ put('L',-sim.FL,q.x,'--fl');put('A',q.FAeff,sim.xA,'--fa');put('B',q.FBeff,sim.xB,'--fb');
+ const sum=a=>a.reduce((s,e)=>s+e.M,0);
+ return {links,rechts,ML:sum(links),MR:sum(rechts)};
+}
+function drawBars(){
+ const root=$('bChart'),r=root.getBoundingClientRect(),w=Math.max(210,r.width),h=Math.max(120,r.height);
+ root.setAttribute('viewBox',`0 0 ${w} ${h}`);root.replaceChildren();S('rect',{width:w,height:h,fill:'white'},root);
+ const q=sim.bei(xNow),B=bilanz(q,pivot),max=Math.max(B.ML,B.MR,1),pL=8,pR=76,bh=Math.max(16,Math.min(42,(h-70)/2)),gap=(h-22-2*bh-30)/3;
+ const rows=[['↺ linksdrehend (positiv)',B.links,B.ML,12+gap],['↻ rechtsdrehend (negativ)',B.rechts,B.MR,12+2*gap+bh+15]];
+ for(const [name,list,total,y0] of rows){
+  txt(root,pL,y0,name,color('--muted'),10,'start',600);
+  let x=pL;const yb=y0+8;
+  for(const e of list){const bw=e.M/max*(w-pL-pR),col=color(e.cc)||'#888';S('rect',{x,y:yb,width:Math.max(0,bw),height:bh,fill:col,stroke:'#fff','stroke-width':1.2},root);
+   if(bw>21+e.id.length*5)texText(root,x+bw/2,yb+bh/2+.5,'M',e.id,'','#fff','middle',10,'');x+=bw;}
+  S('rect',{x:pL,y:yb,width:w-pL-pR,height:bh,fill:'none',stroke:'#D8D0C4','stroke-width':1},root);
+  txt(root,x+5,yb+bh/2+.5,`${fnum(total,0)} kNm`,color('--ink'),10.5,'start',700);
+ }
+ const ok=Math.abs(B.ML-B.MR)<1e-6*max;
+ txt(root,pL,h-10,ok?`ΣM um ${pivot} = 0 → Gleichgewicht`:`ΣM um ${pivot} ≠ 0 → kein Gleichgewicht, der Kran kippt`,ok?color('--stand'):color('--kipp'),10.5,'start',700);
+}
+function eqLine(){
+ const q=sim.bei(xNow),e=$('eqLine'),b=fnum(sim.b,1);let s;
+ if(pivot==='B'){s=`Σ<i>M</i><sub>B</sub> = 0: <i>F</i><sub>A</sub> = (<i>M</i><sub>Stand</sub> − <i>M</i><sub>Kipp</sub>) / <i>b</i> = (${fnum(q.MStB,0)} kNm − ${fnum(q.MKiB,0)} kNm) / ${b} m = ${zahl(q.FA,0)} kN`;}
+ else{s=`Σ<i>M</i><sub>A</sub> = 0: <i>F</i><sub>B</sub> = (<i>M</i><sub>Stand</sub> − <i>M</i><sub>Kipp</sub>) / <i>b</i> = (${fnum(q.MStA,0)} kNm − ${fnum(q.MKiA,0)} kNm) / ${b} m = ${zahl(q.FB,0)} kN`;}
+ const neg=(pivot==='B'&&q.zustand==='rueck')?` (<i>F</i><sub>B</sub> wäre negativ: kein Gleichgewicht)`:(pivot==='A'&&q.zustand==='rueck')?' (negativ: ein Auflager kann nicht ziehen, kein Gleichgewicht)':'';
+ e.innerHTML=s+neg;e.classList.toggle('bad',q.zustand==='rueck');
+}
+
+/* ── Phasenkarte ───────────────────────────────────────────────────── */
+const FA_H='<i>F</i><sub>A</sub>',FB_H='<i>F</i><sub>B</sub>';
+const STATES={
+ start:{tag:'Vor dem Start',title:'Ausgangslage – Laufkatze innen',txt:`Zuerst vorhersagen: Welche Auflagerkraft wächst, wenn die Last nach aussen fährt, welche nimmt ab, und was geschieht mit ihrer Summe? Dann abspielen.`,eq:String.raw`\sum F_y=0\quad|\quad\sum M=0`,bg:'#ffffff'},
+ sicher:{tag:'Katzfahrt',title:'Der Kran steht sicher',txt:`Das Lastmoment um die Kippkante B wächst linear mit der Ausladung <i>x</i>. ${FB_H} nimmt zu, ${FA_H} nimmt ab; ihre Summe bleibt gleich dem Gesamtgewicht.`,eq:String.raw`F_A\cdot b=M_{\mathrm{Stand}}-M_{\mathrm{Kipp}}`,bg:BAND.sicher},
+ ende:{tag:'Katzfahrt beendet',title:'Volle Ausladung – grösstes Lastmoment',txt:`Die Laufkatze steht an der Auslegerspitze. ${FA_H} ist kleiner geworden, aber nicht null: Das Standmoment um B überwiegt mit der verlangten Reserve.`,eq:String.raw`M_L=F_L\cdot\left(x-\tfrac{b}{2}\right)`,bg:BAND.sicher},
+ warn:{tag:'Katzfahrt',title:'Sicherheitsreserve aufgebraucht',txt:`Der Kran steht noch, der Betriebspunkt liegt aber über der Traglastkurve: Das Standmoment ist kleiner als das <i>S</i><sub>min</sub>-Fache des Kippmoments. Ein Lastmomentbegrenzer würde die Katzfahrt hier sperren.`,eq:String.raw`S=\frac{M_{\mathrm{Stand}}}{M_{\mathrm{Kipp}}}<S_{\mathrm{min}}`,bg:BAND.warn},
+ kipp:{tag:'Grenzfall',title:'Kippgrenze erreicht – Kippen nach vorn um B',txt:`${FA_H} ist null, das Auflager A hebt ab. Standmoment und Kippmoment um B sind gleich gross; jeder weitere Meter Ausladung kippt den Kran.`,eq:String.raw`F_A=0\quad|\quad M_{\mathrm{Stand}}=M_{\mathrm{Kipp}}`,bg:BAND.kipp},
+ rueck:{tag:'Kein Gleichgewicht',title:'Kippen nach hinten um A',txt:`Das Gegengewicht dreht um A stärker als Turm, Ausleger und Last zusammen. ${FB_H} müsste nach unten ziehen, das kann ein Auflager nicht. Erst weiter aussen stellt die Laufkatze das Gleichgewicht her.`,eq:String.raw`F_B<0\ \text{(nicht möglich)}`,bg:BAND.rueck}
+};
+function phase(){const z=sim.bei(xNow).zustand;if(z==='rueck'||z==='kipp'||z==='warn')return z;if(xNow<=sim.xMin+1e-6&&!playing)return'start';if(xNow>=sim.L-1e-6)return'ende';return'sicher';}
+let phaseKey='';
+function phaseDraw(){const id=phase();if(phaseKey===id)return;phaseKey=id;const q=STATES[id],el=$('phase');el.style.background=q.bg;$('phaseTag').textContent=q.tag;$('phaseTitle').textContent=q.title;$('phaseText').innerHTML=q.txt;$('phaseEq').textContent='\\('+q.eq+'\\)';mathjax($('phaseEq'));}
+const READ=[['Katzposition <i>x</i>','--ink'],['Auflagerkraft <i>F</i><sub>A</sub>','--fa'],['Auflagerkraft <i>F</i><sub>B</sub>','--fb'],['Summe <i>F</i><sub>A</sub> + <i>F</i><sub>B</sub>','--ink'],['Lastmoment <i>M</i><sub>L</sub> um B','--fl'],['Standsicherheit <i>S</i> (um <span id="rdKante">B</span>)','--stand']];
+function readings(){const q=sim.bei(xNow);const vals=[`${fnum(xNow,1)} m`,`${fnum(q.FAeff,0)} kN`,`${fnum(q.FBeff,0)} kN`,`${fnum(q.FAeff+q.FBeff,0)} kN`,`${fnum(q.ML,0)} kNm`,fnum(q.zustand==='rueck'?q.SA:q.SB,2)];$('rdKante').textContent=q.zustand==='rueck'?'A':'B';vals.forEach((v,k)=>{$('rd'+k).querySelector('.num').textContent=v;});}
+function render(){if(!sim)return;drawMain();fc.draw();mc.draw();tc.draw();drawBars();eqLine();phaseDraw();readings();$('timeLabel').textContent=`x = ${fnum(xNow,1)} m | t = ${fnum((xNow-sim.xMin)/KRAN.vK,1)} s`;$('timeSlider').value=xNow;}
+function tiltZiel(){const z=sim.bei(xNow).zustand;return z==='kipp'?1:z==='rueck'?-1:0;}
+function setX(x){xNow=Math.max(sim.xMin,Math.min(sim.xStop,x));if(ruhig)tilt=tiltZiel();render();}
+function pause(){playing=false;$('playBtn').textContent='▶ Abspielen';}
+function rebuild(){
+ sim=model(P);rev++;phaseKey='';fc.invalidate();mc.invalidate();tc.invalidate();
+ const sl=$('timeSlider');sl.min=sim.xMin;sl.max=Math.max(sim.xStop,sim.xMin+0.05);sl.disabled=sim.xStop<=sim.xMin;
+ const k=KRAN,tip=sim.mMax[sim.N-1],kip=sim.mKipp[sim.N-1];
+ const grenze=sim.xK<=sim.xMin?`Kippgrenze schon bei der innersten Katzstellung überschritten`:sim.xK<=sim.L?`Kippgrenze der Last bei x = ${fnum(sim.xK,1)} m`:`Kippgrenze der Last innerhalb des Auslegers nicht erreicht`;
+ const zul=sim.xS<=sim.xMin?`mit S ≥ ${fnum(P.S,2)} an keiner Stelle zulässig`:sim.xS>=sim.L?`mit S ≥ ${fnum(P.S,2)} bis zur Spitze zulässig`:`mit S ≥ ${fnum(P.S,2)} zulässig bis x = ${fnum(sim.xS,1)} m`;
+ const hinten=sim.xR>sim.xMin?` | Kippen nach hinten für x < ${fnum(Math.min(sim.xR,sim.L),1)} m`:'';
+ $('facts').innerHTML=`<strong>Aktuelle Kennwerte</strong> | Gesamtmasse ${fnum(sim.mGes,1)} t, Gesamtgewicht ${fnum(sim.W,0)} kN | Standmoment um B: ${fnum(sim.MStB,0)} kNm | Kippmoment des Auslegers um B: ${fnum(sim.MAuB,0)} kNm | ${grenze} | ${zul}${hinten} | Traglast an der Spitze: ${fnum(Math.max(0,tip),2)} t, Kipplast dort: ${fnum(Math.max(0,kip),2)} t.<br><strong>Feste Annahmen</strong> | Laufkatze mit Haken ${fnum(k.mK,1)} t, in F<sub>L</sub> mitgerechnet | Ausleger ${Math.round(k.lamAu*1000)} kg je Meter, Schwerpunkt in der Mitte | Gegenausleger ${k.mGa} t, ${k.LGa} m lang | Gegengewicht ${k.xGg} m hinter der Turmachse | Katzfahrt mit ${fnum(k.vK,1)} m/s von x = ${k.xMin} m bis zur Spitze | g = 9.81 m/s² | A und B stehen in der Seitenansicht je für ein Auflagerpaar.`;
+ markSzenario();xNow=sim.xMin;tilt=tiltZiel();pause();render();
+}
+for(const [id,key,val,dig] of REGLER){$(id).addEventListener('input',e=>{P[key]=Number(e.target.value);$(val).textContent=fnum(P[key],dig);rebuild();});}
+$('playBtn').onclick=()=>{if(sim.xStop<=sim.xMin)return;if(!playing&&xNow>=sim.xStop-1e-6)xNow=sim.xMin;playing=!playing;$('playBtn').textContent=playing?'❚❚ Pause':'▶ Abspielen';phaseKey='';render();};
+$('resetBtn').onclick=()=>{pause();setX(sim.xMin);};$('speedSel').onchange=e=>speed=Number(e.target.value);$('timeSlider').oninput=e=>{pause();setX(Number(e.target.value));};
+window.addEventListener('resize',()=>{fc.invalidate();mc.invalidate();tc.invalidate();render();});
+const questions=[
+['Wie verändern sich die Auflagerkräfte, wenn die Laufkatze nach aussen fährt?',String.raw`Ansatz: Momentengleichung um B, \(F_A\cdot b = M_{\mathrm{Stand}} - M_{\mathrm{Kipp}}\), und Kräftegleichung \(F_A + F_B = F_{\mathrm{ges}}\). Das Kippmoment wächst linear mit \(x\), also nimmt \(F_A\) linear ab und \(F_B\) linear zu: im Diagramm zwei Geraden. Werte: bei \(x = 5\;\text{m}\) sind \(F_A = 329\;\text{kN}\) und \(F_B = 175\;\text{kN}\), bei \(x = 40\;\text{m}\) sind \(F_A = 134\;\text{kN}\) und \(F_B = 370\;\text{kN}\).`],
+['Drückt der Kran stärker auf den Boden, wenn die Last weiter aussen hängt?',String.raw`Nein. Ansatz: \(\sum F_y = 0\), also \(F_A + F_B = F_{\mathrm{ges}} = m_{\mathrm{ges}}\cdot g\). Mit \(m_{\mathrm{ges}} = 51.4\;\text{t}\) sind das \(51.4\;\text{t}\cdot 9.81\;\text{m/s}^2 = 504\;\text{kN}\), bei jeder Katzstellung. Die Ausladung ändert nur die Verteilung auf A und B, nicht die Summe. Prüfe das am Momentanwert «Summe».`],
+['Die Last wird unterwegs nicht schwerer. Warum wächst ihr Moment trotzdem?',String.raw`Ansatz: \(M_L = F_L\cdot r\) mit dem Hebelarm \(r = x - \tfrac{b}{2}\), dem waagrechten Abstand der Wirkungslinie von der Kippkante B. Die Kraft bleibt \(F_L = 3.4\;\text{t}\cdot 9.81\;\text{m/s}^2 = 33.4\;\text{kN}\) (Last 3 t und Laufkatze mit Haken 0.4 t). Bei \(x = 10\;\text{m}\) ist \(M_L = 33.4\;\text{kN}\cdot 7\;\text{m} = 233\;\text{kN}\,\text{m}\), bei \(x = 40\;\text{m}\) ist \(M_L = 33.4\;\text{kN}\cdot 37\;\text{m} = 1234\;\text{kN}\,\text{m}\).`],
+['Der Pfeil der Last ist winzig, der des Turms riesig. Welche Kraft dreht stärker um B?',String.raw`Ansatz: \(M = F\cdot r\). Über die Drehwirkung entscheidet das Produkt, nicht die Kraft allein. Turm mit Grundballast: \(M_T = 294\;\text{kN}\cdot 3\;\text{m} = 883\;\text{kN}\,\text{m}\). Last an der Spitze: \(M_L = 33.4\;\text{kN}\cdot 37\;\text{m} = 1234\;\text{kN}\,\text{m}\). Die neunmal kleinere Kraft hat das grössere Moment, weil ihr Hebelarm gut zwölfmal länger ist.`],
+['Woran erkennt man, dass der Kran zu kippen beginnt?',String.raw`An der Auflagerkraft, die null wird: Kippt der Kran nach vorn um B, hebt A ab, also \(F_A = 0\). Ansatz: \(M_{\mathrm{Stand}} = M_{\mathrm{Kipp}}\), nach der Ausladung aufgelöst \(x_K = \tfrac{b}{2} + \dfrac{M_{\mathrm{Stand}} - M_{\mathrm{Au}}}{F_L}\). Im Szenario «Zu schwer: 8 t» ist \(F_L = 8.4\;\text{t}\cdot 9.81\;\text{m/s}^2 = 82.4\;\text{kN}\) und damit \(x_K = 3\;\text{m} + \dfrac{2708\;\text{kN}\,\text{m} - 667\;\text{kN}\,\text{m}}{82.4\;\text{kN}} = 27.8\;\text{m}\).`],
+['Kann eine Auflagerkraft negativ werden?',String.raw`Rechnerisch ja, in Wirklichkeit nicht: Ein Auflager, auf dem der Kran nur steht, kann drücken, aber nicht ziehen. Die gestrichelten Fortsetzungen im Diagramm zeigen, welche Zugkraft nötig wäre, um den Kran zu halten. Ohne Verankerung gibt es dort kein Gleichgewicht, der Kran kippt. Weiterführend: Krane auf Fundamentankern können solche Zugkräfte aufnehmen.`],
+['Gilt die Momentengleichung nur für die Kippkante?',String.raw`Nein, \(\sum M = 0\) gilt im Gleichgewicht für jeden Drehpunkt. Schalte auf A um: Alle Hebelarme und Momente ändern sich, die Balken bleiben gleich lang und \(F_A\), \(F_B\) bleiben dieselben. Ansatz um A: \(F_B\cdot b = M_{\mathrm{Stand}} - M_{\mathrm{Kipp}}\). Bei \(x = 40\;\text{m}\): \(F_B = \dfrac{3220\;\text{kN}\,\text{m} - 1001\;\text{kN}\,\text{m}}{6\;\text{m}} = 370\;\text{kN}\), derselbe Wert wie aus \(F_{\mathrm{ges}} - F_A\). Geschickt ist der Punkt, in dem eine unbekannte Kraft angreift: Sie fällt aus der Gleichung.`],
+['Wozu trägt der Kran ein Gegengewicht?',String.raw`Es vergrössert das Standmoment um B. Ansatz: \(M_{\mathrm{Gg}} = F_{\mathrm{Gg}}\cdot r\) mit \(r = 11\;\text{m} + 3\;\text{m} = 14\;\text{m}\), also \(M_{\mathrm{Gg}} = 117.7\;\text{kN}\cdot 14\;\text{m} = 1648\;\text{kN}\,\text{m}\) von insgesamt \(2708\;\text{kN}\,\text{m}\). Ohne Gegengewicht bleiben \(1059\;\text{kN}\,\text{m}\); die Kipplast an der Spitze sinkt von 5.22 t auf 0.68 t. Prüfe das mit dem Szenario «Ohne Gegengewicht» (Last 2 t).`],
+['Warum schadet zu viel Gegengewicht?',String.raw`Um die hintere Kante A ist das Gegengewicht ein Kippmoment. Ansatz: Der Kran kippt nach hinten, wenn \(F_B = 0\), also \(M_{\mathrm{Kipp,A}} = M_{\mathrm{Stand,A}}\). Im Szenario «Zu viel Gegengewicht» (23 t, leerer Haken) ist \(M_{\mathrm{Kipp,A}} = 225.6\;\text{kN}\cdot 8\;\text{m} + 19.6\;\text{kN}\cdot 3\;\text{m} = 1864\;\text{kN}\,\text{m}\). Mit der Laufkatze bei \(x = 5\;\text{m}\) halten nur \(883 + 903 + 31 = 1817\;\text{kN}\,\text{m}\) dagegen. Erst ab \(x = 17\;\text{m}\) genügt das Moment der leeren Laufkatze. Darum wird das Gegengewicht auf Ausleger und Lasten abgestimmt.`],
+['Wie entsteht die Traglastkurve, und warum fällt sie nach aussen ab?',String.raw`Ansatz: verlangte Standsicherheit \(M_{\mathrm{Stand}} \ge S_{\mathrm{min}}\cdot M_{\mathrm{Kipp}}\) um B. Aufgelöst nach der Last: \[m_{\mathrm{max}}(x) = \frac{M_{\mathrm{Stand}}/S_{\mathrm{min}} - M_{\mathrm{Au}}}{g\cdot\left(x - \tfrac{b}{2}\right)} - m_K\] Das zulässige Lastmoment ist fest, also ist Last mal Hebelarm konstant: eine Hyperbel. Werte mit \(S_{\mathrm{min}} = 1.5\): \(6.42\;\text{t}\) bei \(x = 20\;\text{m}\), \(2.74\;\text{t}\) bei \(x = 40\;\text{m}\). Weiterführend: Bei echten Kranen begrenzen innen Seil, Hubwerk und Ausleger die Last; die Kurve beginnt dort mit einem waagrechten Stück.`],
+['Was bewirkt eine grössere Spurweite?',String.raw`Die Kippkante B rückt nach aussen. Die Hebelarme der standsichernden Kräfte werden länger, die der kippenden kürzer. Kipplast an der Spitze aus \(M_{\mathrm{Stand}} = M_{\mathrm{Kipp}}\): bei \(b = 4\;\text{m}\) sind es 3.81 t, bei \(b = 6\;\text{m}\) 5.22 t, bei \(b = 8\;\text{m}\) 6.71 t. Aus demselben Grund fahren Autokrane vor dem Heben ihre Stützen aus.`],
+['Ändert sich etwas an den Auflagerkräften, wenn die Last höher oder tiefer hängt?',String.raw`Nein. Der Hebelarm ist der senkrechte Abstand der Wirkungslinie vom Drehpunkt, und eine Kraft darf entlang ihrer Wirkungslinie verschoben werden. Die Wirkungslinie von \(F_L\) ist lotrecht; wie hoch die Last hängt, ändert ihren Abstand von B nicht. Das gilt, solange die Last ruht oder gleichförmig gehoben wird. Weiterführend: Beim ruckartigen Anheben ist die Seilkraft kurz grösser als \(F_L\) (4.2 Dynamik).`],
+['Warum sinkt die Traglast überall, wenn der Ausleger länger wird?',String.raw`Der Ausleger selbst ist eine Last. Ansatz: \(M_{\mathrm{Au}} = F_{\mathrm{Au}}\cdot\left(\tfrac{L}{2} - \tfrac{b}{2}\right)\). Bei \(L = 40\;\text{m}\): \(39.2\;\text{kN}\cdot 17\;\text{m} = 667\;\text{kN}\,\text{m}\). Bei \(L = 60\;\text{m}\) ist er schwerer und sein Schwerpunkt liegt weiter aussen: \(58.9\;\text{kN}\cdot 27\;\text{m} = 1589\;\text{kN}\,\text{m}\). Dieses Kippmoment fehlt der Nutzlast an jeder Stelle.`],
+['Weiterführend: Was würde Wind ändern?',String.raw`Wind drückt waagrecht gegen den Kran. Der Hebelarm einer waagrechten Kraft ist die Höhe ihrer Wirkungslinie über der Kippkante. Ansatz: \(M_W = F_W\cdot h\). Eine angenommene Windkraft von \(10\;\text{kN}\) in \(25\;\text{m}\) Höhe gibt \(M_W = 10\;\text{kN}\cdot 25\;\text{m} = 250\;\text{kN}\,\text{m}\) zusätzliches Kippmoment. Das Modell rechnet ohne Wind; auch dafür steht der Sicherheitsfaktor.`]
+];
+function startup(){
+ const rd=$('readout');READ.forEach(([name,cc],i)=>{const e=document.createElement('div');e.className='value';e.id='rd'+i;e.innerHTML=`<div class="name">${name}</div><div class="num"></div>`;e.querySelector('.num').style.color=color(cc);rd.append(e);});
+ const glossary=[['\\(x\\)','Ausladung: Abstand der Laufkatze von der Turmachse'],['\\(b\\)','Spurweite: Abstand der Auflager A und B'],['\\(F_L\\)','Gewichtskraft der Last samt Laufkatze und Haken'],['\\(F_T,\\ F_{\\mathrm{Au}},\\ F_{\\mathrm{Ga}}\\)','Gewichtskräfte von Turm mit Grundballast, Ausleger und Gegenausleger, je im Schwerpunkt'],['\\(F_{\\mathrm{Gg}}\\)','Gewichtskraft des Gegengewichts'],['\\(F_A,\\ F_B\\)','Auflagerkräfte, senkrecht nach oben'],['\\(r\\)','Hebelarm: senkrechter Abstand der Wirkungslinie vom Drehpunkt'],['\\(M = F\\cdot r\\)','Drehmoment; linksdrehend positiv, rechtsdrehend negativ'],['\\(M_{\\mathrm{Stand}}\\)','Summe der Momente, die den Kran auf seine Auflager zurückdrehen'],['\\(M_{\\mathrm{Kipp}}\\)','Summe der Momente, die den Kran um die Kippkante drehen wollen'],['\\(S = M_{\\mathrm{Stand}}/M_{\\mathrm{Kipp}}\\)','Standsicherheit; bei \\(S = 1\\) ist die Kippgrenze erreicht'],['\\(m_{\\mathrm{max}}(x)\\)','Traglast: grösste Last, bei der \\(S \\ge S_{\\mathrm{min}}\\) bleibt']];
+ $('glossary').innerHTML=glossary.map(([a,b])=>`<div class="entry"><strong>${a}</strong><p>${b}</p></div>`).join('');
+ $('questions').innerHTML=questions.map(([q,a],i)=>`<details><summary>${i+1}. ${q}</summary><div class="answer"><p>${a}</p></div></details>`).join('');
+ chips();rebuild();mathjax($('glossary'));mathjax($('questions'));requestAnimationFrame(tick);
+}
+function tick(stamp){
+ if(lastStamp!==null){
+  const dt=Math.min(.08,(stamp-lastStamp)/1000);let neu=false;
+  if(playing){xNow+=dt*speed*KRAN.vK;if(xNow>=sim.xStop){xNow=sim.xStop;pause();phaseKey='';}neu=true;}
+  const ziel=tiltZiel();
+  if(tilt!==ziel){tilt=ruhig?ziel:(Math.abs(ziel-tilt)<=dt*2.2?ziel:tilt+Math.sign(ziel-tilt)*dt*2.2);neu=true;}
+  if(neu)render();
+ }
+ lastStamp=stamp;requestAnimationFrame(tick);
+}
+startup();
+</script>
+</body>
+</html>

@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wellenwanne – Wellen in der Fläche</title>
+<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<meta name="description" content="Wellenwanne von oben: Kreiswellen und ebene Wellen beobachten, Wellenlänge und Periode messen, c = λ · f prüfen, Interferenz zweier Quellen und Beugung am Spalt.">
+<meta name="author" content="Raphael Arnold Kohler">
+<link rel="canonical" href="https://physik.begreifbar.ch/simulationen/wellenwanne.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Physik begreifbar">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Wellenwanne – Wellen in der Fläche">
+<meta property="og:description" content="Wellenwanne von oben: Kreiswellen und ebene Wellen beobachten, Wellenlänge und Periode messen, c = λ · f prüfen, Interferenz zweier Quellen und Beugung am Spalt.">
+<meta property="og:url" content="https://physik.begreifbar.ch/simulationen/wellenwanne.html">
+<meta property="og:image" content="https://physik.begreifbar.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://physik.begreifbar.ch/simulationen/wellenwanne.html#inhalt",
+   "url": "https://physik.begreifbar.ch/simulationen/wellenwanne.html",
+   "name": "Wellenwanne – Wellen in der Fläche",
+   "description": "Wellenwanne von oben: Kreiswellen und ebene Wellen beobachten, Wellenlänge und Periode messen, c = λ · f prüfen, Interferenz zweier Quellen und Beugung am Spalt.",
+   "inLanguage": "de-CH",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+   "creator": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "dateModified": "2026-08-01",
+   "isPartOf": {
+    "@id": "https://physik.begreifbar.ch/#website"
+   },
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "name": "Wellenwanne"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Kreiswelle"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Wellenlänge"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Phasengeschwindigkeit"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Interferenz"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Gangunterschied"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Beugung"
+    }
+   ],
+   "keywords": "Wellenwanne, Kreiswelle, Wellenlänge, Phasengeschwindigkeit, Interferenz, Gangunterschied, Beugung",
+   "learningResourceType": "Simulation",
+   "educationalLevel": "Sekundarstufe II — Berufsmaturität (Schweiz)",
+   "typicalAgeRange": "16-20",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "interactivityType": "active"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://physik.begreifbar.ch/#website",
+   "url": "https://physik.begreifbar.ch/",
+   "name": "Physik begreifbar"
+  }
+ ]
+}
+</script>
+<!-- SEO:ENDE -->
+<link rel="stylesheet" href="../schriften.css">
+<link rel="stylesheet" href="../style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}};</script><script defer src="../vendor/mathjax/tex-svg.js"></script>
+<style>
+:root{--paper:#F8F6F1;--ink:#1C1A17;--muted:#5A5040;--border:#D8D0C4;--grid:#EFEAE1;--akzent:#8A4A0E;--akzent-hell:#FBECD2;--akzent-rand:#C98028;--w1:#1A4F8A;--w2:#9B1C1C;--verst:#1F6B3A;--knoten:#5B2D8E}
+*{box-sizing:border-box}body{background:var(--paper)}.wrap{color:var(--ink);font:14px/1.4 "Source Sans 3",system-ui,sans-serif}:where(.wrap) a{color:var(--akzent)}:where(.wrap) :is(button,select,input){font:inherit}:where(.wrap) button{cursor:pointer}:where(.wrap) :is(button,select,input,summary):focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+.wrap{max-width:1800px;margin:auto;padding:7px 12px 26px}:where(.wrap) header{border-bottom:2px solid var(--akzent);padding-bottom:5px;margin-bottom:6px}:where(.wrap) h1{font:800 21px "Source Serif 4",serif;letter-spacing:-.025em;margin:0}:where(.wrap) header .sub{color:var(--muted);font-size:11px;margin:0}
+.headline{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px}.headline .hinweise{display:flex;gap:16px;flex:none;align-items:baseline}
+.card{background:#fff;border:1px solid var(--border);border-radius:9px;padding:8px;min-width:0;box-shadow:0 2px 10px #1c1a1709}
+.reiterzeile{display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;margin:0 0 6px}.reiter{display:flex;flex-wrap:wrap;gap:4px}.reiter button{border:1px solid var(--border);border-radius:7px 7px 0 0;border-bottom:3px solid var(--border);background:#fff;color:var(--ink);font-weight:700;font-size:12.5px;padding:4px 11px;min-height:30px}.reiter button[aria-selected="true"]{background:var(--akzent-hell);border-color:var(--akzent-rand);border-bottom-color:var(--akzent)}.reiter button .nr{color:var(--akzent);margin-right:4px}.reiter button .wf{font-weight:400;color:var(--muted);font-size:10.5px;margin-left:4px}
+.szenen{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-left:auto;font-size:11.5px;color:var(--muted)}.szenen button{border:1px solid var(--akzent-rand);border-radius:14px;background:#fff;color:var(--ink);font-size:11.5px;padding:2px 10px;min-height:26px}.szenen button:hover{background:var(--akzent-hell)}
+.phase{border-left:5px solid var(--akzent);min-height:66px;display:grid;grid-template-columns:minmax(185px,22%) minmax(220px,1fr) auto;grid-template-rows:auto 1fr;align-items:center;column-gap:12px;padding:5px 10px}
+.phase .tag{font-size:10px;letter-spacing:.09em;color:var(--muted);grid-column:1;text-transform:uppercase}.phase h2{font:700 14px "Source Serif 4",serif;margin:0;grid-column:1;grid-row:2}.phase p{font-size:11.8px;line-height:1.27;margin:0;grid-column:2;grid-row:1/span 2}.phase .equation{font-size:10.5px;background:#ffffffb0;border:1px solid var(--border);border-radius:6px;padding:3px 8px;grid-column:3;grid-row:1/span 2;max-width:300px}.phase .equation div+div{margin-top:3px}
+.layout{display:grid;grid-template-columns:minmax(385px,44%) minmax(0,56%);gap:10px;margin-top:8px;align-items:start}.stack{display:grid;gap:8px;min-width:0}
+.chips{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}.chip{display:inline-flex;align-items:center;justify-content:center;gap:4px;background:white;border:1px solid var(--border);border-radius:6px;padding:2px 7px;min-height:25px;font-weight:700;font-size:11.5px;color:var(--ink);white-space:nowrap}.chip[aria-pressed="true"]{background:var(--akzent-hell);border:2px solid var(--akzent);box-shadow:inset 0 0 0 1px var(--akzent-rand)}.chip[aria-pressed="false"]{background:#f1f2f4;border:1px solid #c5ccd3;color:#55606b}.chip[hidden]{display:none}.chip .pkt{width:9px;height:9px;border-radius:50%;background:var(--cc,#1C1A17);flex:none}
+.wanne{position:relative;width:min(100%,calc(clamp(250px,100dvh - 468px,600px)*1.5));aspect-ratio:3/2;margin:0 auto;border:2px solid #6b5a45;border-radius:6px;overflow:hidden;background:#B07A3A;touch-action:none}.wanne canvas,.wanne svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}.wanne svg text{font-family:"Source Sans 3",system-ui,sans-serif;pointer-events:none}.griff{cursor:grab;outline:none}.griff:focus-visible .ring{stroke:#fff;stroke-width:3;stroke-dasharray:3 2}.griff:active{cursor:grabbing}
+.skala{display:flex;align-items:center;gap:6px;justify-content:center;font-size:10.5px;color:var(--muted);margin-top:4px}.skala .balken{width:120px;height:9px;border-radius:5px;border:1px solid var(--border);background:linear-gradient(90deg,#2A1604,#B07A3A,#FFF7E0)}
+svg.diagram{width:100%;display:block;border:1px solid var(--border);border-radius:7px;background:white;overflow:hidden;touch-action:none}svg.diagram text{font-family:"Source Sans 3",system-ui,sans-serif}.chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.chart-grid .dia{min-width:0}.dtitle{font-weight:700;font-size:12px;margin-bottom:2px}.dtitle .unit{font-weight:400;color:var(--muted)}.dia > svg.diagram{height:clamp(150px,calc((100dvh - 372px)/2),340px)}.dia .legende{font-size:10.5px;color:var(--muted);margin:2px 0 0;line-height:1.3}.dia .legende b{font-weight:700}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:6px}.value{border:1px solid var(--border);background:var(--paper);border-radius:6px;padding:3px 5px;min-width:0}.value .name{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.value .num{font:600 12.5px "Source Sans 3",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}.controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:6px}.action{border:2px solid var(--akzent);border-radius:7px;background:var(--akzent);color:white;font-weight:700;padding:4px 11px}.action.alt{background:white;color:var(--akzent)}.action.klein{padding:2px 8px;font-size:12px}:where(.wrap) select{border:1px solid var(--border);border-radius:6px;background:white;padding:5px 6px}.time{margin-left:auto;font:600 12px "Source Sans 3",sans-serif;font-variant-numeric:tabular-nums}.time-slider{width:100%;accent-color:var(--akzent);margin:5px 0 0}.hint{font-size:11px;color:var(--muted);margin:3px 0}
+.mess{border:1px solid var(--border);border-radius:7px;background:var(--paper);padding:6px 8px;font-size:12px;min-height:160px}.mess .zeile{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-bottom:4px}.mess .wert{font-weight:700;font-variant-numeric:tabular-nums}.mess .fz span{display:inline-block}.mess .fz{background:#fff;border:1px solid var(--border);border-radius:6px;padding:4px 7px;margin-top:4px;font-size:11px;overflow-x:auto;overflow-y:hidden}.mess .urteil{font-weight:700;margin-top:5px}.mess .stepper{display:inline-flex;align-items:center;gap:3px}.mess .stepper button{width:24px;height:24px;border:1px solid var(--akzent-rand);border-radius:5px;background:#fff;font-weight:700;line-height:1;padding:0}.mess .stepper output{min-width:18px;text-align:center;font-weight:700}
+.params{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.param{min-width:0}.param.aus{opacity:.45}.param label,.param .plabel{display:block;font-size:12px;font-weight:700}.param input[type=range]{display:block;width:100%;accent-color:var(--akzent)}.param .explain{font-size:11px;line-height:1.35;color:var(--muted)}.seg{display:flex;gap:4px;flex-wrap:wrap;margin:3px 0}.seg button{border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--ink);font-size:12px;padding:3px 9px;min-height:26px}.seg button[aria-pressed="true"]{background:var(--akzent-hell);border:2px solid var(--akzent);font-weight:700}.parameters h3,.qa h3{font:700 16px "Source Serif 4",serif;margin:2px 0 7px}.foot{font-size:11.5px;color:var(--muted);line-height:1.6;border-top:1px solid var(--border);margin-top:10px;padding-top:7px}.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:9px}.legend .entry{border:1px solid var(--border);border-radius:6px;padding:6px;background:var(--paper)}.legend strong{font-size:11.5px}.legend p{margin:3px 0 0;font-size:11px;color:var(--muted)}
+.qa{margin-top:0;padding:13px}.bottom-layout{display:grid;grid-template-columns:minmax(385px,44%) minmax(0,56%);gap:10px;margin-top:10px;align-items:start}.bottom-layout>.card{min-width:0}.qa .lead{font-size:12px;color:var(--muted);margin:0 0 10px}.qa details{border:1px solid var(--border);border-radius:7px;padding:8px 11px;margin-bottom:7px;background:#fff}.qa summary{font-weight:700;cursor:pointer;font-size:13px}.qa .answer{font-size:13px;margin-top:7px;overflow-x:auto;overflow-y:hidden}.qa .answer p{margin:4px 0 8px}.qa .wf{font-weight:400;color:var(--muted);font-size:11px}
+mjx-container{margin:0!important}.wrap mjx-container[display="true"]{margin:5px 0!important}mjx-container svg{width:auto!important;height:auto!important;max-width:none!important;display:inline!important;overflow:visible!important;touch-action:auto!important}
+@media(max-width:1010px){.bottom-layout{grid-template-columns:1fr}.phase{grid-template-columns:1fr;grid-template-rows:auto;gap:3px}.phase .tag,.phase h2,.phase p,.phase .equation{grid-column:1;grid-row:auto}.phase .equation{justify-self:start;max-width:100%}.layout{grid-template-columns:1fr}.wanne{width:min(100%,660px)}.dia > svg.diagram{height:185px}.szenen{margin-left:0}}
+@media(max-width:600px){.wrap{padding:7px}.params,.legend{grid-template-columns:1fr}.readout{grid-template-columns:repeat(3,minmax(0,1fr))}.chart-grid{grid-template-columns:1fr}.headline .hinweise{gap:10px}.wrap .headline .anim-hinweis{position:static}.wrap .headline .anim-hinweis .ah-pop{left:0;right:auto;width:min(440px,calc(100vw - 16px))}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="nav-root"></div>
+
+<div class="wrap">
+<header>
+  <div class="headline"><h1>Wellenwanne – Wellen in der Fläche</h1>
+    <div class="hinweise">
+      <div class="anim-hinweis links">
+        <span class="ah-trigger" tabindex="0" role="button" aria-haspopup="true" aria-label="Worauf achten? zur Simulation Wellenwanne">💡 Worauf achten?</span>
+        <div class="ah-pop" role="tooltip">
+          <span class="ah-titel">Worauf achten?</span>
+          <div class="ah-text"><ul><li>Wie schnell läuft die vorderste Wellenfront nach aussen, und ändert sich das mit der Frequenz \(f\)?</li><li>Was macht der Korken an der Sonde P, während die Wellen unter ihm durchlaufen?</li><li>Bei zwei Quellen: Wo bleibt das Wasser dauernd ruhig, und wo schwingt es am stärksten?</li></ul></div>
+        </div>
+      </div>
+      <div class="anim-hinweis rechts">
+        <span class="ah-trigger" tabindex="0" role="button" aria-haspopup="true" aria-label="Erkenntnis zur Simulation Wellenwanne">✓ Erkenntnis</span>
+        <div class="ah-pop" role="tooltip">
+          <span class="ah-titel">Erkenntnis</span>
+          <div class="ah-text"><ul><li>Die Quelle gibt die Frequenz \(f\) vor, das Medium die Geschwindigkeit \(c\); die Wellenlänge \(\lambda = c/f\) ergibt sich daraus.</li><li>Es wandert die Störung mit ihrer Energie, nicht das Wasser: Jeder Punkt schwingt nur an seinem Ort.</li><li>Wellen überlagern sich ungestört. Ob sie sich verstärken oder auslöschen, entscheidet der Gangunterschied \(\Delta s\).</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="sub">Blick von oben in eine Wellenwanne von 60 cm × 40 cm | hell = Wellenberg, dunkel = Wellental | Modell: harmonische Erreger, \(c\) überall gleich, Ränder schlucken die Wellen (keine Reflexion)</p>
+  <p class="sub">Themenseiten: <a href="../themen/p6-1-wellen.html#wellengleichung">6.1 Die Wellengleichung</a> und <a href="../themen/p6-1a-wellenexperimente.html#superposition">6.1a Superposition</a></p>
+</header>
+
+<div class="reiterzeile">
+  <div class="reiter" role="tablist" aria-label="Schritte der Simulation" id="reiter"></div>
+  <div class="szenen" id="szenen" aria-label="Beispiele mit festen Werten"><span>Beispiele:</span></div>
+</div>
+<div id="phase" class="card phase" role="tabpanel" aria-live="polite"><div id="phaseTag" class="tag"></div><h2 id="phaseTitle"></h2><p id="phaseText"></p><div id="phaseEq" class="equation"></div></div>
+
+<div class="layout">
+ <div class="stack">
+  <section class="card">
+   <div id="chips" class="chips" aria-label="Hilfen im Bild ein- und ausschalten"></div>
+   <div class="wanne" id="wanne">
+     <canvas id="feldCv" width="300" height="200" aria-hidden="true"></canvas>
+     <svg id="szene" role="img" aria-label="Wellenwanne von oben: Wellenberge hell, Wellentäler dunkel"></svg>
+   </div>
+   <div class="skala"><span>Wellental</span><span class="balken" aria-hidden="true"></span><span>Wellenberg</span><span id="skalaInfo"></span></div>
+   <div class="readout" id="readout"></div>
+   <div class="controls"><button class="action" id="playBtn" type="button">▶ Abspielen</button><button class="action alt" id="resetBtn" type="button" title="Zeit auf null: Die vorderste Wellenfront läuft nochmals los">⟲ Welle neu starten</button><select id="speedSel" aria-label="Tempo der Wiedergabe"><option value="0.05">0.05× Zeitlupe</option><option value="0.1">0.1× Zeitlupe</option><option value="0.25" selected>0.25× Zeitlupe</option><option value="0.5">0.5×</option><option value="1">1× Echtzeit</option></select><span id="timeLabel" class="time">t = 0.00 s</span></div>
+   <input id="timeSlider" class="time-slider" aria-label="Zeitpunkt" type="range" min="0" max="8" step="0.005" value="0"><div class="hint">Zeitregler oder Diagramm \(y(t)\) ziehen. Runde Griffe im Bild: ziehen oder Pfeiltasten.</div>
+  </section>
+ </div>
+ <div class="stack"><section class="card"><div class="chart-grid">
+  <div class="dia"><div class="dtitle">\(y(t)\) <span class="unit">| zeitliches Bild an der Sonde P, in mm</span></div><svg id="tChart" class="diagram" role="img" aria-label="Auslenkung an der Sonde P in Abhängigkeit der Zeit"></svg><p class="legende" id="tLegende"></p></div>
+  <div class="dia"><div class="dtitle">\(y(s)\) <span class="unit">| räumliches Bild entlang A→B, in mm</span></div><svg id="sChart" class="diagram" role="img" aria-label="Auslenkung entlang der Schnittlinie zum aktuellen Zeitpunkt"></svg><p class="legende" id="sLegende"></p></div>
+  <div class="dia"><div class="dtitle">\(\lambda(f)\) <span class="unit">| Wellenlänge je nach Frequenz und Wassertiefe</span></div><svg id="lChart" class="diagram" role="img" aria-label="Wellenlänge in Abhängigkeit der Frequenz für drei Wassertiefen"></svg><p class="legende">Im Diagramm klicken oder ziehen stellt \(f\) ein. Jede Kurve gehört zu einer Wassertiefe, also zu einem festen \(c\).</p></div>
+  <div class="dia"><div class="dtitle" id="mTitel">Messprotokoll</div>
+    <div class="mess" id="messKarte">
+      <div class="zeile"><span>Massband: \(L\) = <span class="wert" id="mL">–</span> über</span><span class="stepper"><button type="button" id="mMinus" aria-label="Eine Wellenlänge weniger">−</button><output id="mN" aria-live="polite">1</output><button type="button" id="mPlus" aria-label="Eine Wellenlänge mehr">+</button></span><span>Wellenlängen</span></div>
+      <div class="fz" id="mF1"></div>
+      <div class="zeile" style="margin-top:6px"><button type="button" class="action klein" id="swBtn">⏱ Start</button><button type="button" class="action alt klein" id="swNull">Null</button><span>\(\Delta t\) = <span class="wert" id="swT">0.00 s</span>;</span><span>Wellenberge an P: \(N\) = <span class="wert" id="swN">0</span></span></div>
+      <div class="fz" id="mF2"></div>
+      <div class="fz" id="mF3"></div>
+      <div class="hint" id="mHinweis"></div>
+    </div>
+    <div id="zeigerKarte" hidden>
+      <svg id="zChart" class="diagram" role="img" aria-label="Zeigerbild der Teilschwingungen an der Sonde P"></svg>
+      <div class="mess" style="min-height:0;margin-top:4px"><div class="fz" style="margin-top:0"><span id="gF1"></span> <span id="gF2"></span></div><div class="urteil" id="gUrteil"></div></div>
+    </div>
+  </div>
+ </div><p class="hint">Hintergrundfarben im \(y(t)\)-Diagramm: grau = die Welle ist noch nicht bei P angekommen | senkrechte Linie = aktueller Zeitpunkt</p></section></div>
+</div>
+
+<div class="bottom-layout">
+  <section class="card parameters"><h3>Parameter der Simulation</h3><div class="params">
+   <div class="param" id="pF"><label for="freq">Frequenz \(f\) = <span id="freqVal">4.0</span> Hz</label><input id="freq" type="range" min="2" max="10" step="0.5" value="4"><div class="explain">So oft pro Sekunde taucht der Erreger ein. Die Frequenz gehört zur Quelle.</div></div>
+   <div class="param" id="pC"><div class="plabel" id="tiefeLabel">Wassertiefe: \(c\) = <span id="cVal">20</span> cm/s</div><div class="seg" id="tiefeSeg" role="group" aria-labelledby="tiefeLabel"></div><div class="explain">Die Ausbreitungsgeschwindigkeit gehört zum Medium: In tieferem Wasser laufen die Wellen schneller (Richtwerte, Annahme).</div></div>
+   <div class="param" id="pD"><label for="dist">Abstand der Quellen \(d\) = <span id="distVal">10.0</span> cm</label><input id="dist" type="range" min="2" max="20" step="0.5" value="10"><div class="explain">Nur im Schritt «Zwei Quellen». Je grösser \(d\) im Verhältnis zu \(\lambda\), desto mehr Knotenlinien.</div></div>
+   <div class="param" id="pG"><div class="plabel" id="phaseLabel">Takt der beiden Quellen</div><div class="seg" id="taktSeg" role="group" aria-labelledby="phaseLabel"></div><div class="explain">Gleichphasig: beide tauchen gleichzeitig ein. Gegenphasig: die eine taucht ein, wenn die andere auftaucht.</div></div>
+   <div class="param" id="pB"><label for="spalt">Spaltbreite \(b\) = <span id="spaltVal">4.0</span> cm</label><input id="spalt" type="range" min="1" max="16" step="0.5" value="4"><div class="explain">Nur im Schritt «Spalt». Entscheidend ist das Verhältnis \(b/\lambda\), nicht die Breite allein.</div></div>
+  </div><div class="foot" id="facts"></div>
+  <div class="legend" id="glossary"></div></section>
+<section class="card qa"><h3>Verständnisfragen</h3><p class="lead">Zuerst selbst vorhersagen, dann in der Wellenwanne prüfen. Antworten einzeln aufklappen.</p><div id="questions"></div></section>
+</div>
+</div>
+
+<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<footer class="site-footer">
+  <p><strong>Physik begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
+  <p>Simulationen · Wellenwanne</p>
+  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+  <p><a href="../feedback.html">Kontakt &amp; Feedback</a> · <a href="../rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p>Keine Cookies · Kein Tracking · Version 2.0 · Stand 10. Oktober 2026</p>
+</footer>
+<!-- FUSS:ENDE -->
+
+<script src="../nav.js"></script>
+<script src="../suche.js"></script>
+<script src="../physiklib.js"></script>
+<script src="../anim-hinweise.js"></script>
+<script>
+buildNav({ id:'simulationen' });
+</script>
+<script>
+'use strict';
+/* ── Wellenwanne: Modell (reine Funktionen) ───────────────────────────────
+   Längen in cm, Zeiten in s, Auslenkung y in mm. Ursprung oben links,
+   Wanne 60 cm × 40 cm. Der Selbsttest scripts/verify_sim_wellenwanne.js
+   ruft diese Funktionen von aussen auf. */
+const NS='http://www.w3.org/2000/svg';
+const WB=60,WH=40;          // Wanne
+const R0=2,A0=2;            // Punktquelle: Amplitude A0 (mm) im Abstand R0 (cm), darunter begrenzt
+const AE=1;                 // Amplitude der ebenen Welle (mm)
+const RS=0.5;               // Begrenzung der Elementarwellen im Spalt (cm)
+const TEND=8,SEITE=2,AREF=0.9;
+const ORT={q:{x:30,y:20},lineal:3,zwei:{x:14,y:20},wand:22};
+const TIEFEN=[{id:'flach',name:'flach',h:'etwa 2 mm',c:15},{id:'mittel',name:'mittel',h:'etwa 4 mm',c:20},{id:'tief',name:'tief',h:'etwa 9 mm',c:30}];
+const $=id=>document.getElementById(id);
+const fnum=(v,n=1)=>Number(v).toFixed(n);
+const grenze=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+
+function kenn(cfg){const T=1/cfg.f,lambda=cfg.c/cfg.f;return{T,lambda,omega:2*Math.PI*cfg.f,k:2*Math.PI/lambda};}
+/* Erreger des Schritts: Punktquellen (Kreiswellen) und Linien (ebene Wellen).
+   Im Spalt sitzen Elementarquellen nach Huygens; Gewicht und Phase (π/4) nach Fresnel so,
+   dass ein breiter Spalt die einfallende ebene Welle wiedergibt. */
+function quellen(cfg){
+ const L=kenn(cfg),m=cfg.modus;
+ if(m==='punkt')return[{art:'punkt',nr:1,x:ORT.q.x,y:ORT.q.y,t0:0,phi:0,A:A0,r0:R0}];
+ if(m==='gerade')return[{art:'linie',nr:1,x:ORT.lineal,t0:0,phi:0,A:AE,xmax:Infinity}];
+ if(m==='zwei')return[
+  {art:'punkt',nr:1,x:ORT.zwei.x,y:ORT.zwei.y-cfg.d/2,t0:0,phi:0,A:A0,r0:R0},
+  {art:'punkt',nr:2,x:ORT.zwei.x,y:ORT.zwei.y+cfg.d/2,t0:0,phi:cfg.gegen?Math.PI:0,A:A0,r0:R0}];
+ const D=ORT.wand-ORT.lineal,N=Math.max(1,Math.ceil(3*cfg.b/L.lambda)),dl=cfg.b/N;
+ const Q=[{art:'linie',nr:0,x:ORT.lineal,t0:0,phi:0,A:AE,xmax:ORT.wand}];
+ for(let j=0;j<N;j++)Q.push({art:'punkt',nr:j+1,x:ORT.wand,y:WH/2-cfg.b/2+(j+.5)*dl,t0:D/cfg.c,phi:Math.PI/4,A:AE*dl/Math.sqrt(L.lambda*RS),r0:RS,halb:true,rampe:true});
+ return Q;
+}
+function weg(q,x,y){if(q.art==='linie')return x>q.xmax?-1:Math.abs(x-q.x);if(q.halb&&x<q.x)return-1;const dx=x-q.x,dy=y-q.y;return Math.sqrt(dx*dx+dy*dy);}
+function ampl(q,r){return q.art==='linie'?q.A:q.A*Math.sqrt(q.r0/Math.max(r,q.r0));}
+function teil(q,x,y,t,L,c){
+ const r=weg(q,x,y);if(r<0)return 0;
+ const tau=t-q.t0,vor=c*tau-r;if(tau<=0||vor<0)return 0;     // vor der Wellenfront: exakt null
+ let a=ampl(q,r);if(q.rampe&&vor<L.lambda/4)a*=vor/(L.lambda/4);
+ return a*Math.sin(L.omega*tau-L.k*r+q.phi);
+}
+function feld(x,y,t,cfg){const Q=quellen(cfg),L=kenn(cfg);let s=0;for(let i=0;i<Q.length;i++)s+=teil(Q[i],x,y,t,L,cfg.c);return s;}
+function feldTeil(x,y,t,cfg,nr){const Q=quellen(cfg),L=kenn(cfg);let s=0;for(let i=0;i<Q.length;i++)if(Q[i].nr===nr)s+=teil(Q[i],x,y,t,L,cfg.c);return s;}
+/* Zeiger der Teilschwingungen im eingeschwungenen Zustand: Amplitude a, Phase ph, Ankunftszeit an */
+function zeiger(Pt,cfg){const Q=quellen(cfg),L=kenn(cfg),Z=[];for(const q of Q){const r=weg(q,Pt.x,Pt.y);if(r<0)continue;Z.push({nr:q.nr,a:ampl(q,r),ph:-L.omega*q.t0-L.k*r+q.phi,an:q.t0+r/cfg.c,r});}return Z;}
+function amplitude(Pt,cfg){let re=0,im=0;for(const z of zeiger(Pt,cfg)){re+=z.a*Math.cos(z.ph);im+=z.a*Math.sin(z.ph);}return Math.hypot(re,im);}
+function wege(Pt,cfg){
+ const Q=quellen(cfg);
+ if(cfg.modus==='zwei')return{s1:weg(Q[0],Pt.x,Pt.y),s2:weg(Q[1],Pt.x,Pt.y)};
+ if(cfg.modus==='spalt'&&Pt.x>ORT.wand){const yn=grenze(Pt.y,WH/2-cfg.b/2,WH/2+cfg.b/2);return{s1:ORT.wand-ORT.lineal+Math.hypot(Pt.x-ORT.wand,Pt.y-yn),s2:null};}
+ return{s1:weg(Q[0],Pt.x,Pt.y),s2:null};
+}
+function gangunterschied(Pt,cfg){const w=wege(Pt,cfg);return w.s2===null?0:w.s2-w.s1;}
+function urteil(ds,lambda,gegen){const m=Math.abs(ds)/lambda+(gegen?.5:0),fr=m-Math.floor(m);return Math.min(fr,1-fr)<=.08?'verst':Math.abs(fr-.5)<=.08?'ausl':'zw';}
+function anzahlKnotenlinien(cfg){const q=cfg.d/kenn(cfg).lambda;let n=0;if(!cfg.gegen){for(let i=0;i+.5<q-1e-9;i++)n++;return 2*n;}for(let i=1;i<q-1e-9;i++)n++;return 1+2*n;}
+function ankunft(Pt,cfg){const Z=zeiger(Pt,cfg),je={};let erste=Infinity,letzte=-Infinity;for(const z of Z){erste=Math.min(erste,z.an);letzte=Math.max(letzte,z.an);je[z.nr]=z.an;}if(!Z.length)letzte=Infinity;return{erste,letzte,je};}
+function zeitreihe(Pt,cfg,ta,tb,n){
+ const Q=quellen(cfg),L=kenn(cfg),zwei=cfg.modus==='zwei',t=new Float64Array(n),y=new Float64Array(n),y1=zwei?new Float64Array(n):null,y2=zwei?new Float64Array(n):null;
+ for(let i=0;i<n;i++){const ti=ta+(tb-ta)*i/(n-1);t[i]=ti;let s=0;for(let j=0;j<Q.length;j++){const v=teil(Q[j],Pt.x,Pt.y,ti,L,cfg.c);s+=v;if(zwei){if(j===0)y1[i]=v;else y2[i]=v;}}y[i]=s;}
+ return{t,y,y1,y2};
+}
+function schnitt(A,Bp,t,cfg,n){
+ const Q=quellen(cfg),L=kenn(cfg),len=Math.hypot(Bp.x-A.x,Bp.y-A.y),s=new Float64Array(n),y=new Float64Array(n);
+ for(let i=0;i<n;i++){const u=i/(n-1),x=A.x+(Bp.x-A.x)*u,yy=A.y+(Bp.y-A.y)*u;s[i]=len*u;let v=0;for(let j=0;j<Q.length;j++)v+=teil(Q[j],x,yy,t,L,cfg.c);y[i]=v;}
+ return{s,y,len};
+}
+function huelle(A,Bp,cfg,n){const env=new Float64Array(n);for(let i=0;i<n;i++){const u=i/(n-1);env[i]=amplitude({x:A.x+(Bp.x-A.x)*u,y:A.y+(Bp.y-A.y)*u},cfg);}return env;}
+/* Wellenberge, die zwischen ta und tb an Pt vorbeiziehen (Stoppuhr) */
+function zaehleBerge(Pt,cfg,ta,tb){
+ if(!(tb>ta))return 0;const L=kenn(cfg),Q=quellen(cfg),dt=L.T/48,schwelle=.25*amplitude(Pt,cfg);let n=0;
+ const f=t=>{let s=0;for(let j=0;j<Q.length;j++)s+=teil(Q[j],Pt.x,Pt.y,t,L,cfg.c);return s;};
+ let a=f(ta-dt),b=f(ta);
+ for(let t=ta+dt;t<=tb+1e-9;t+=dt){const c=f(t);if(b>a&&b>=c&&b>schwelle)n++;a=b;b=c;}
+ return n;
+}
+function huebsch(m){for(const v of[.1,.2,.5,1,2,4,8])if(v>=m*.97)return v;return 16;}
+
+/* ── Zustand ─────────────────────────────────────────────────────────── */
+const P={modus:'punkt',f:4,c:20,d:10,gegen:false,b:4};
+const LAGEN={
+ punkt:{P:{x:42,y:20},mA:{x:34,y:23},mB:{x:44,y:30.5},cA:{x:2,y:20},cB:{x:58,y:20}},
+ gerade:{P:{x:23,y:12},mA:{x:11,y:31},mB:{x:23.5,y:31},cA:{x:3,y:20},cB:{x:58,y:20}},
+ zwei:{P:{x:44,y:11},mA:{x:30,y:34},mB:{x:42.5,y:34},cA:{x:50,y:2},cB:{x:50,y:38}},
+ spalt:{P:{x:42,y:20},mA:{x:6,y:34},mB:{x:18.5,y:34},cA:{x:50,y:2},cB:{x:50,y:38}}};
+const G={};
+const an={fronten:false,strahlen:false,linien:false,verst:false,elementar:false,sonde:true,massband:true,schnitt:true};
+const FARBE={ink:'#1C1A17',muted:'#5A5040',akzent:'#8A4A0E',w1:'#1A4F8A',w2:'#9B1C1C',verst:'#1F6B3A',knoten:'#5B2D8E',band:'#F2C94C'};
+const CHIPS=[{id:'fronten',name:'Wellenfronten',cc:FARBE.w1},{id:'strahlen',name:'Wellenstrahlen',cc:FARBE.ink,modi:['punkt','gerade','spalt']},{id:'linien',name:'Knotenlinien',cc:FARBE.knoten,modi:['zwei']},{id:'verst',name:'Verstärkungslinien',cc:FARBE.verst,modi:['zwei']},{id:'elementar',name:'Elementarwellen',cc:FARBE.w1,modi:['spalt']},{id:'sonde',name:'Sonde P',cc:'#F4E3B5'},{id:'massband',name:'Massband',cc:FARBE.band},{id:'schnitt',name:'Schnittlinie',cc:'#fff'}];
+const MODI=[
+ {id:'punkt',nr:1,kurz:'Eine Quelle',bg:'#fdf3dc',titel:'Kreiswellen: ein Tupfer taucht ein',
+  txt:String.raw`<strong>Sag zuerst voraus:</strong> Läuft die Welle schneller, wenn der Tupfer schneller schwingt? Starte dann. Lege das Massband entlang eines Wellenstrahls über mehrere Wellenberge und miss \(\lambda\); stoppe an der Sonde P die Zeit für 10 Wellenberge und prüfe \(c=\lambda\cdot f\).`,
+  eq:[String.raw`c=\dfrac{\lambda}{T}=\lambda\cdot f`]},
+ {id:'gerade',nr:2,kurz:'Gerade Wellenfront',bg:'#e8f0fb',titel:'Ebene Wellen: ein Lineal als Erreger',
+  txt:String.raw`Vergleiche mit Schritt 1: Welche Form haben die Wellenfronten, und wohin zeigen die Wellenstrahlen? Achte im Diagramm \(y(s)\) auf die Amplitude. <strong>Sag voraus:</strong> Warum bleibt sie hier gleich, während sie bei der Kreiswelle nach aussen abnimmt?`,
+  eq:[String.raw`y(s,t)=A\cdot\sin\!\left(2\pi\left(\dfrac{t}{T}-\dfrac{s}{\lambda}\right)\right)`]},
+ {id:'zwei',nr:3,kurz:'Zwei Quellen',bg:'#e6f3e9',titel:'Interferenz: zwei Tupfer im Takt',
+  txt:String.raw`Ziehe die Sonde P zuerst auf einen Streifen mit kräftigen Wellen, dann auf eine ruhige Linie, und vergleiche die Wege \(s_1\) und \(s_2\). <strong>Finde heraus:</strong> Bei welchen Gangunterschieden \(\Delta s\) verstärken sich die Wellen, bei welchen löschen sie sich aus? Blende danach die Linien ein.`,
+  eq:[String.raw`\Delta s=n\cdot\lambda:\ \text{Verstärkung}`,String.raw`\Delta s=\left(n+\tfrac12\right)\cdot\lambda:\ \text{Auslöschung}`]},
+ {id:'spalt',nr:4,kurz:'Spalt',wf:true,bg:'#f1ebf7',titel:'Weiterführend: Beugung am Spalt',
+  txt:String.raw`Im Lehrplan nicht verlangt. <strong>Sag voraus:</strong> Was geschieht hinter der Wand, wenn der Spalt schmaler ist als \(\lambda\)? Verändere die Spaltbreite \(b\) und die Frequenz. Nach Huygens wirkt jeder Punkt im Spalt als Quelle einer Elementarwelle; ihre Überlagerung ergibt die Welle hinter der Wand.`,
+  eq:[String.raw`b\lesssim\lambda:\ \text{fast eine Kreiswelle}`,String.raw`b\gg\lambda:\ \text{kaum Beugung}`]}];
+const SZENEN=[
+ {name:'Tropfen in die Pfütze',titel:'Eine Quelle, 2.0 Hz, flaches Wasser',set:{modus:'punkt',f:2,c:15}},
+ {name:'Zwei Tupfer im Takt',titel:'Zwei Quellen im Abstand 10.0 cm, 5.0 Hz',set:{modus:'zwei',f:5,c:20,d:10,gegen:false}},
+ {name:'Hafeneinfahrt: schmal',titel:'Spalt 3.0 cm bei einer Wellenlänge von 5.00 cm',set:{modus:'spalt',f:4,c:20,b:3}},
+ {name:'Hafeneinfahrt: breit',titel:'Spalt 10.0 cm bei einer Wellenlänge von 2.50 cm',set:{modus:'spalt',f:8,c:20,b:10}}];
+let tNow=0,playing=false,speed=.25,lastStamp=null,rev=0,K=null,Q=null;
+let mN=1;const sw={an:false,t0:null,t1:null};
+const ruhig=()=>!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+/* ── SVG-Helfer ──────────────────────────────────────────────────────── */
+function S(tag,attrs={},parent,txt){const e=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,String(v));if(txt!==undefined)e.textContent=txt;if(parent)parent.appendChild(e);return e;}
+const txt=(p,x,y,s,c=FARBE.muted,sz=11,anchor='start',weight=500)=>S('text',{x,y,fill:c,'font-size':sz,'font-weight':weight,'text-anchor':anchor,'dominant-baseline':'middle'},p,s);
+const line=(p,x1,y1,x2,y2,c,w=1,dash='')=>S('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,...(dash?{'stroke-dasharray':dash}:{})},p);
+/* Linie und Text mit hellem Hof: lesbar auf hellen Bergen und dunklen Tälern */
+function hline(p,x1,y1,x2,y2,c,w=1.8,dash=''){line(p,x1,y1,x2,y2,'#fff',w+2.4).setAttribute('stroke-opacity','.7');return line(p,x1,y1,x2,y2,c,w,dash);}
+function htxt(p,x,y,teile,c=FARBE.ink,sz=11,anchor='start'){const e=S('text',{x,y,fill:c,'font-size':sz,'font-weight':700,'text-anchor':anchor,'dominant-baseline':'middle',stroke:'#fff','stroke-width':3.2,'stroke-opacity':.85,'paint-order':'stroke','stroke-linejoin':'round'},p);for(const t of[].concat(teile)){if(typeof t==='string')S('tspan',{},e,t);else S('tspan',{'font-style':t.i?'italic':'normal',...(t.sub?{'font-size':'75%','baseline-shift':'sub'}:{})},e,t.s);}return e;}
+function spitze(p,x,y,ux,uy,c,g=7){S('path',{d:`M ${x} ${y} L ${x-ux*g-uy*g*.5} ${y-uy*g+ux*g*.5} L ${x-ux*g+uy*g*.5} ${y-uy*g-ux*g*.5} Z`,fill:c},p);}
+function pfeil(p,x1,y1,x2,y2,c,w=2,g=7){const dx=x2-x1,dy=y2-y1,d=Math.hypot(dx,dy);if(d<2)return;line(p,x1,y1,x2,y2,c,w);if(d>g)spitze(p,x2,y2,dx/d,dy/d,c,g);}
+function mathjax(node){if(window.MathJax&&window.MathJax.typesetPromise)window.MathJax.typesetPromise([node]).catch(()=>{});}
+/* Formelzeilen: gedrosselt und nacheinander neu setzen */
+const texWarte=new Map();let texTimer=null,texKette=Promise.resolve();
+function texSet(id,tex){const el=$(id);if(el.dataset.tex===tex)return;el.dataset.tex=tex;texWarte.set(id,tex);if(!texTimer)texTimer=setTimeout(texLauf,150);}
+function texLauf(){texTimer=null;const els=[];for(const[id,tex]of texWarte){const el=$(id);if(window.MathJax&&window.MathJax.typesetClear)window.MathJax.typesetClear([el]);el.textContent=tex?'\\('+tex+'\\)':'';els.push(el);}texWarte.clear();if(window.MathJax&&window.MathJax.typesetPromise)texKette=texKette.then(()=>window.MathJax.typesetPromise(els)).catch(()=>{});}
+
+/* ── Wasserbild: Pixelraster 300 × 200, vom Browser geglättet hochskaliert ── */
+const cv=$('feldCv'),NX=cv.width,NY=cv.height;let ctx=null,img=null,u32=null;
+try{ctx=cv.getContext('2d');if(ctx){img=ctx.createImageData(NX,NY);u32=new Uint32Array(img.data.buffer);}}catch(e){ctx=null;}
+const LUT=new Uint32Array(256);
+(function(){const st=[[0x2A,0x16,0x04],[0xB0,0x7A,0x3A],[0xFF,0xF7,0xE0]];for(let i=0;i<256;i++){const u=i/255*2,a=st[Math.min(1,Math.floor(u))],b=st[Math.min(2,Math.floor(u)+1)],f=u-Math.min(1,Math.floor(u));const r=Math.round(a[0]+(b[0]-a[0])*f),g=Math.round(a[1]+(b[1]-a[1])*f),bl=Math.round(a[2]+(b[2]-a[2])*f);LUT[i]=(255<<24)|(bl<<16)|(g<<8)|r;}})();
+function hell(){if(P.modus!=='spalt')return 1;return grenze(Math.round(Math.sqrt(K.lambda*8)/P.b),1,5);}
+/* Vorrat je Pixel: Sobald alle Teilwellen angekommen sind (t >= sp), gilt
+   y = sin(ωt)·C + cos(ωt)·Sn mit den festen Summen C, Sn der Zeiger. Davor (t < fr) ist y = 0;
+   nur im schmalen Band dazwischen wird Quelle für Quelle gerechnet. Dieselbe Funktion teil() wie im Modell. */
+let RV=null,cfgRev=0;
+function rasterBau(){
+ const n=NX*NY,C=new Float32Array(n),Sn=new Float32Array(n),fr=new Float32Array(n),sp=new Float32Array(n);
+ for(let j=0,i=0;j<NY;j++){const y=(j+.5)*WH/NY;for(let k=0;k<NX;k++,i++){const x=(k+.5)*WB/NX;let c=0,sn=0,lo=Infinity,hi=-Infinity;
+  for(let q=0;q<Q.length;q++){const e=Q[q],r=weg(e,x,y);if(r<0)continue;const a=ampl(e,r),ps=-K.omega*e.t0-K.k*r+e.phi,ta=e.t0+r/P.c,tb=ta+(e.rampe?K.T/4:0);c+=a*Math.cos(ps);sn+=a*Math.sin(ps);if(ta<lo)lo=ta;if(tb>hi)hi=tb;}
+  C[i]=c;Sn[i]=sn;fr[i]=lo;sp[i]=hi;}}
+ RV={C,Sn,fr,sp,rev:cfgRev};
+}
+function malen(){
+ if(!ctx)return;if(!RV||RV.rev!==cfgRev)rasterBau();
+ const c=P.c,n=Q.length,gain=hell(),kw=P.modus==='spalt'?Math.floor(ORT.wand/WB*NX):NX,st=Math.sin(K.omega*tNow),ct=Math.cos(K.omega*tNow),C=RV.C,Sn=RV.Sn,fr=RV.fr,sp=RV.sp,t=tNow;let i=0;
+ for(let j=0;j<NY;j++){const y=(j+.5)*WH/NY;for(let k=0;k<NX;k++,i++){let v=0;
+  if(t>=sp[i])v=st*C[i]+ct*Sn[i];else if(t>fr[i]){const x=(k+.5)*WB/NX;for(let q=0;q<n;q++)v+=teil(Q[q],x,y,t,K,c);}
+  if(k>=kw)v*=gain;const u=v/AREF;u32[i]=LUT[Math.round((u/Math.sqrt(1+u*u)*.5+.5)*255)];}}
+ ctx.putImageData(img,0,0);
+}
+
+/* ── Szene (SVG über dem Wasserbild) ─────────────────────────────────── */
+let lay=null,griffLay=null;const GRIFFE=[
+ {id:'P',label:'Sonde P verschieben'},{id:'mA',label:'Massband: Anfang verschieben'},{id:'mB',label:'Massband: Ende verschieben'},
+ {id:'cA',label:'Schnittlinie: Punkt A verschieben'},{id:'cB',label:'Schnittlinie: Punkt B verschieben'},
+ {id:'q',label:'Abstand der Quellen verändern (Pfeil nach oben oder unten)'},{id:'sp',label:'Spaltbreite verändern (Pfeil nach oben oder unten)'}];
+function griffPos(id){if(id==='q')return{x:ORT.zwei.x,y:ORT.zwei.y-P.d/2};if(id==='sp')return{x:ORT.wand,y:WH/2-P.b/2};return G[id];}
+function setzeGriff(id,x,y){
+ if(id==='q'){P.d=grenze(Math.round(Math.abs(y-ORT.zwei.y)*4)/2,2,20);$('dist').value=P.d;neu();return;}
+ if(id==='sp'){P.b=grenze(Math.round(Math.abs(y-WH/2)*4)/2,1,16);$('spalt').value=P.b;neu();return;}
+ G[id]={x:grenze(Math.round(x*10)/10,.5,WB-.5),y:grenze(Math.round(y*10)/10,.5,WH-.5)};rev++;render();
+}
+function griffeBauen(){
+ const root=$('szene');lay=S('g',{},root);griffLay=S('g',{},root);let aktiv=null;
+ for(const k of GRIFFE){
+  const g=S('g',{class:'griff',tabindex:0,role:'button','aria-label':k.label+' (ziehen oder Pfeiltasten)'},griffLay);k.g=g;
+  S('circle',{r:15,fill:'#000','fill-opacity':0},g);
+  if(k.id==='P'){k.ring=S('circle',{class:'ring',r:7,fill:'#F4E3B5',stroke:FARBE.ink,'stroke-width':2},g);S('circle',{r:1.6,fill:FARBE.ink},g);}
+  else if(k.id==='mA'||k.id==='mB')S('circle',{class:'ring',r:5.5,fill:FARBE.band,stroke:FARBE.ink,'stroke-width':1.6},g);
+  else if(k.id==='cA'||k.id==='cB'){S('circle',{class:'ring',r:7.5,fill:'#fff',stroke:FARBE.ink,'stroke-width':1.6},g);S('text',{x:0,y:.5,'font-size':10,'font-weight':700,'text-anchor':'middle','dominant-baseline':'middle',fill:FARBE.ink},g,k.id==='cA'?'A':'B');}
+  else if(k.id==='q')S('circle',{class:'ring',r:9.5,fill:'none',stroke:'#fff','stroke-width':1.6,'stroke-dasharray':'3 2.5'},g);
+  else S('path',{class:'ring',d:'M 0 -7 L 6 0 L 0 7 L -6 0 Z',fill:'#fff',stroke:FARBE.ink,'stroke-width':1.6},g);
+  g.addEventListener('pointerdown',e=>{e.preventDefault();aktiv=k;try{g.setPointerCapture(e.pointerId);}catch(err){}g.focus({preventScroll:true});});
+  g.addEventListener('pointermove',e=>{if(aktiv!==k)return;const r=$('wanne').getBoundingClientRect();setzeGriff(k.id,(e.clientX-r.left)/r.width*WB,(e.clientY-r.top)/r.height*WH);});
+  const ende=()=>{aktiv=null;};g.addEventListener('pointerup',ende);g.addEventListener('pointercancel',ende);
+  g.addEventListener('keydown',e=>{const st=e.shiftKey?2:.5,d={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,-st],ArrowDown:[0,st]}[e.key];if(!d)return;e.preventDefault();const p=griffPos(k.id);setzeGriff(k.id,p.x+d[0],p.y+d[1]);});
+ }
+}
+function sichtbar(id){if(id==='P')return an.sonde;if(id==='mA'||id==='mB')return an.massband;if(id==='cA'||id==='cB')return an.schnitt;if(id==='q')return P.modus==='zwei';return P.modus==='spalt';}
+function frontRadien(q,t){const tau=t-q.t0;if(tau<=0)return{vorn:0,r:[]};const vorn=P.c*tau,arr=[];let r=vorn+(q.phi-Math.PI/2)/K.k;while(r>vorn+1e-9)r-=K.lambda;for(;r>.05;r-=K.lambda)arr.push(r);return{vorn,r:arr};}
+function hyperbel(D){ // Punkte mit s2 − s1 = D
+ const e=P.d/2,a=Math.abs(D)/2,pts=[],xq=ORT.zwei.x,yc=ORT.zwei.y;if(a>=e-1e-9){const sg=D>0?-1:1;return[[xq,yc+sg*e],[xq,yc+sg*60]];}
+ const bb=Math.sqrt(e*e-a*a),U=Math.asinh(70/bb),sg=D>0?-1:D<0?1:0;
+ for(let i=0;i<=80;i++){const u=-U+2*U*i/80;pts.push([xq+bb*Math.sinh(u),yc+sg*a*Math.cosh(u)]);}return pts;
+}
+function szeneZeichnen(){
+ const root=$('szene'),rect=$('wanne').getBoundingClientRect(),w=Math.max(300,rect.width),h=w*WH/WB,sc=w/WB,m=P.modus;
+ root.setAttribute('viewBox',`0 0 ${w} ${h}`);lay.replaceChildren();
+ const X=x=>x*sc,klein=w<420,fs=klein?9.5:11;
+ const pfad=(pts,c,wd,dash)=>{const d=pts.map((p,i)=>(i?'L ':'M ')+X(p[0]).toFixed(1)+' '+X(p[1]).toFixed(1)).join(' ');S('path',{d,fill:'none',stroke:'#fff','stroke-width':wd+2.2,'stroke-opacity':.6},lay);S('path',{d,fill:'none',stroke:c,'stroke-width':wd,...(dash?{'stroke-dasharray':dash}:{})},lay);};
+ /* Linien gleichen Gangunterschieds */
+ if(m==='zwei'&&(an.linien||an.verst)){
+  const nmax=Math.ceil(P.d/K.lambda)+1;
+  for(let n=-nmax;n<=nmax;n++){
+   const ganz=n*K.lambda,halb=(n+.5)*K.lambda;
+   const v=P.gegen?halb:ganz,k=P.gegen?ganz:halb;
+   if(an.verst&&Math.abs(v)<=P.d+1e-9)pfad(hyperbel(v),FARBE.verst,1.7,'');
+   if(an.linien&&Math.abs(k)<=P.d+1e-9)pfad(hyperbel(k),FARBE.knoten,1.7,'6 4');
+  }
+ }
+ /* Wellenstrahlen */
+ if(an.strahlen&&m!=='zwei'){
+  if(m==='punkt'){for(let i=0;i<12;i++){const a=(i+.5)*Math.PI/6,ux=Math.cos(a),uy=Math.sin(a),q=ORT.q;hline(lay,X(q.x+ux*1.4),X(q.y+uy*1.4),X(q.x+ux*40),X(q.y+uy*40),FARBE.ink,1.2);spitze(lay,X(q.x+ux*11),X(q.y+uy*11),ux,uy,FARBE.ink,8);}}
+  else{const xe=m==='spalt'?ORT.wand-.6:WB;for(const y of[5,12.5,20,27.5,35]){hline(lay,X(ORT.lineal+.5),X(y),X(xe),X(y),FARBE.ink,1.2);for(const xa of m==='spalt'?[14]:[16,34,52])spitze(lay,X(xa),X(y),1,0,FARBE.ink,8);}}
+ }
+ /* Wellenfronten (Wellenberge) und vorderste Front */
+ const clipId='clipRechts';S('rect',{x:X(ORT.wand),y:0,width:w,height:h},S('clipPath',{id:clipId},lay));
+ const kreise=(q,c,clip)=>{const F=frontRadien(q,tNow),g=S('g',clip?{'clip-path':`url(#${clipId})`}:{},lay);for(const r of F.r)S('circle',{cx:X(q.x),cy:X(q.y),r:X(r),fill:'none',stroke:c,'stroke-width':clip?1:1.2,'stroke-opacity':clip?.6:.85},g);return F;};
+ if(an.fronten){
+  for(const q of Q){
+   if(q.art==='linie'){const F=frontRadien(q,tNow);for(const sgn of[1,-1])for(const r of F.r){const x=q.x+sgn*r;if(x<0||x>Math.min(WB,q.xmax))continue;line(lay,X(x),0,X(x),h,FARBE.w1,1.2).setAttribute('stroke-opacity','.85');}
+    if(F.vorn>0&&q.x+F.vorn<Math.min(WB,q.xmax)){hline(lay,X(q.x+F.vorn),0,X(q.x+F.vorn),h,FARBE.ink,1.5,'5 4');htxt(lay,X(q.x+F.vorn)-5,h-11,[{s:'c',i:1},' · ',{s:'t',i:1}],FARBE.ink,fs,'end');}}
+   else if(!q.halb){const F=kreise(q,q.nr===2?FARBE.w2:FARBE.w1,false);if(F.vorn>0&&F.vorn<75){S('circle',{cx:X(q.x),cy:X(q.y),r:X(F.vorn),fill:'none',stroke:'#fff','stroke-width':3.6,'stroke-opacity':.6},lay);S('circle',{cx:X(q.x),cy:X(q.y),r:X(F.vorn),fill:'none',stroke:FARBE.ink,'stroke-width':1.5,'stroke-dasharray':'5 4'},lay);
+     if(m==='punkt'&&q.y-F.vorn>1.2)htxt(lay,X(q.x),X(q.y-F.vorn)-8,['Front: ',{s:'r',i:1},' = ',{s:'c',i:1},' · ',{s:'t',i:1}],FARBE.ink,fs,'middle');}}
+  }
+ }
+ if(m==='spalt'&&an.elementar){const pq=Q.filter(q=>q.halb),nz=Math.min(pq.length,3);for(let i=0;i<nz;i++){const q=pq[nz===1?0:Math.round(i*(pq.length-1)/(nz-1))];kreise(q,FARBE.w1,true);}}
+ /* Erreger, Wand */
+ if(m==='punkt'){const q=ORT.q;S('circle',{cx:X(q.x),cy:X(q.y),r:Math.max(4,X(.7)),fill:FARBE.ink,stroke:'#fff','stroke-width':1.5},lay);htxt(lay,X(q.x)-9,X(q.y)-10,'Q',FARBE.ink,fs+1,'end');}
+ if(m==='zwei'){for(const q of Q){S('circle',{cx:X(q.x),cy:X(q.y),r:Math.max(4,X(.7)),fill:q.nr===1?FARBE.w1:FARBE.w2,stroke:'#fff','stroke-width':1.5},lay);htxt(lay,X(q.x)-10,X(q.y)+(q.nr===1?-9:10),['Q',{s:String(q.nr),sub:1}],q.nr===1?FARBE.w1:FARBE.w2,fs+1,'end');}
+  const xm=X(ORT.zwei.x)-X(4.2);hline(lay,xm,X(Q[0].y),xm,X(Q[1].y),FARBE.ink,1.2);line(lay,xm-4,X(Q[0].y),xm+4,X(Q[0].y),FARBE.ink,1.2);line(lay,xm-4,X(Q[1].y),xm+4,X(Q[1].y),FARBE.ink,1.2);htxt(lay,xm-5,X(ORT.zwei.y),[{s:'d',i:1}],FARBE.ink,fs+1,'end');}
+ if(m==='gerade'||m==='spalt'){S('rect',{x:X(ORT.lineal-.35),y:0,width:X(.7),height:h,fill:'#2f2418',stroke:'#fff','stroke-width':.8},lay);htxt(lay,X(ORT.lineal+.9),12,'Lineal',FARBE.ink,fs);}
+ if(m==='spalt'){const y1=WH/2-P.b/2,y2=WH/2+P.b/2,wx=X(ORT.wand-.45),ww=X(.9);S('rect',{x:wx,y:0,width:ww,height:X(y1),fill:'#4a4038',stroke:'#fff','stroke-width':.8},lay);S('rect',{x:wx,y:X(y2),width:ww,height:h-X(y2),fill:'#4a4038',stroke:'#fff','stroke-width':.8},lay);
+  htxt(lay,X(ORT.wand+1),12,'Wand',FARBE.ink,fs);const xb=X(ORT.wand-2);hline(lay,xb,X(y1),xb,X(y2),FARBE.ink,1.2);line(lay,xb-4,X(y1),xb+4,X(y1),FARBE.ink,1.2);line(lay,xb-4,X(y2),xb+4,X(y2),FARBE.ink,1.2);htxt(lay,xb-5,X(WH/2),[{s:'b',i:1}],FARBE.ink,fs+1,'end');
+  if(an.elementar)for(const q of Q)if(q.halb)S('circle',{cx:X(q.x),cy:X(q.y),r:2.2,fill:FARBE.w1,stroke:'#fff','stroke-width':.8},lay);}
+ /* Schnittlinie */
+ if(an.schnitt){hline(lay,X(G.cA.x),X(G.cA.y),X(G.cB.x),X(G.cB.y),FARBE.ink,1.4,'7 4');const dx=G.cB.x-G.cA.x,dy=G.cB.y-G.cA.y,d=Math.hypot(dx,dy)||1;spitze(lay,X(G.cA.x+dx*.86),X(G.cA.y+dy*.86),dx/d,dy/d,FARBE.ink,8);htxt(lay,X(G.cA.x+dx*.86)+(-dy/d)*11,X(G.cA.y+dy*.86)+(dx/d)*11,[{s:'s',i:1}],FARBE.ink,fs+1,'middle');}
+ /* Massband */
+ if(an.massband){const a=G.mA,b=G.mB,dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1e-6,ux=dx/L,uy=dy/L;line(lay,X(a.x),X(a.y),X(b.x),X(b.y),FARBE.ink,7).setAttribute('stroke-linecap','round');line(lay,X(a.x),X(a.y),X(b.x),X(b.y),FARBE.band,4.6).setAttribute('stroke-linecap','round');
+  for(let s=1;s<L;s++){const g=s%5===0?2.3:1.3;line(lay,X(a.x+ux*s)-uy*g,X(a.y+uy*s)+ux*g,X(a.x+ux*s)+uy*g,X(a.y+uy*s)-ux*g,FARBE.ink,s%5===0?1.4:.9);}
+  const sgn=uy*ux>=0?1:-1,ox=-uy*13*sgn,oy=ux*13*sgn;htxt(lay,grenze(X(a.x+dx/2)+ox,40,w-40),grenze(X(a.y+dy/2)+oy+(Math.abs(uy)<.2?2:0),9,h-9),[{s:'L',i:1},' = '+fnum(L,1)+' cm'],FARBE.ink,fs,'middle');}
+ /* Sonde P mit ihren Wegen */
+ if(an.sonde){const p=G.P,W=wege(p,P);
+  if(m==='zwei'){for(const q of Q){const c=q.nr===1?FARBE.w1:FARBE.w2;hline(lay,X(q.x),X(q.y),X(p.x),X(p.y),c,1.6);}
+   const o=p.y<=ORT.zwei.y?1:-1;htxt(lay,X((Q[0].x+p.x)/2),X((Q[0].y+p.y)/2)-10,[{s:'s',i:1},{s:'1',sub:1},' = '+fnum(W.s1,2)+' cm'],FARBE.w1,fs,'middle');htxt(lay,X((Q[1].x+p.x)/2),X((Q[1].y+p.y)/2)+11,[{s:'s',i:1},{s:'2',sub:1},' = '+fnum(W.s2,2)+' cm'],FARBE.w2,fs,'middle');}
+  else if(m==='punkt'){hline(lay,X(ORT.q.x),X(ORT.q.y),X(p.x),X(p.y),FARBE.ink,1.1,'2 3');htxt(lay,X((ORT.q.x+p.x)/2),X((ORT.q.y+p.y)/2)-9,[{s:'r',i:1},' = '+fnum(W.s1,1)+' cm'],FARBE.ink,fs,'middle');}
+  else if(m==='gerade'||(m==='spalt'&&p.x<ORT.wand)){hline(lay,X(ORT.lineal),X(p.y),X(p.x),X(p.y),FARBE.ink,1.1,'2 3');htxt(lay,X((ORT.lineal+p.x)/2),X(p.y)-9,[{s:'s',i:1},' = '+fnum(W.s1,1)+' cm'],FARBE.ink,fs,'middle');}
+  htxt(lay,X(p.x)+11,X(p.y)-11,'P',FARBE.ink,fs+1);}
+ if(tNow===0&&!playing){const bw=Math.min(w-16,330);S('rect',{x:(w-bw)/2,y:h*.1-13,width:bw,height:26,rx:6,fill:'#fff','fill-opacity':.92,stroke:FARBE.akzent},lay);txt(lay,w/2,h*.1+1,'▶ Abspielen: Der Erreger beginnt zu schwingen.',FARBE.ink,klein?10.5:12,'middle',700);}
+ /* Griffe */
+ const yP=an.sonde?feldAn(G.P):0;
+ for(const k of GRIFFE){const z=sichtbar(k.id);k.g.setAttribute('display',z?'inline':'none');k.g.setAttribute('tabindex',z?0:-1);if(!z)continue;const p=griffPos(k.id);k.g.setAttribute('transform',`translate(${X(p.x).toFixed(1)},${X(p.y).toFixed(1)})`);if(k.id==='P')k.ring.setAttribute('r',(7+2.4*grenze(yP/AREF,-1.3,1.3)).toFixed(2));}
+}
+function feldAn(p){let s=0;for(let j=0;j<Q.length;j++)s+=teil(Q[j],p.x,p.y,tNow,K,P.c);return s;}
+
+/* ── Diagramme ───────────────────────────────────────────────────────── */
+function rahmen(root,o){
+ const rect=root.getBoundingClientRect(),w=Math.max(210,rect.width),h=Math.max(120,rect.height);root.setAttribute('viewBox',`0 0 ${w} ${h}`);root.replaceChildren();
+ const pL=o.pL||38,pR=10,pT=14,pB=20,X=x=>pL+(x-o.xmin)/(o.xmax-o.xmin)*(w-pL-pR),Y=y=>pT+(o.ymax-y)/(o.ymax-o.ymin)*(h-pT-pB);
+ S('rect',{width:w,height:h,fill:'white'},root);
+ for(const[lo,hi,c]of o.bands||[])if(hi>lo)S('rect',{x:X(lo),y:pT,width:X(hi)-X(lo),height:h-pT-pB,fill:c},root);
+ for(const y of o.yt){line(root,pL,Y(y),w-pR,Y(y),y===0?'#A89F92':'#E6DFD3',1,y===0?'5 4':'');txt(root,pL-5,Y(y),o.yf(y),FARBE.muted,9.5,'end');}
+ for(const x of o.xt){line(root,X(x),h-pB,X(x),h-pB+3,'#A89F92');txt(root,X(x),h-8,o.xf(x),FARBE.muted,9,'middle');}
+ S('rect',{x:pL,y:pT,width:w-pL-pR,height:h-pT-pB,fill:'none',stroke:'#D8D0C4'},root);
+ if(o.yEinheit)txt(root,4,7,o.yEinheit,FARBE.muted,9);
+ return{X,Y,w,h,pL,pR,pT,pB};
+}
+function kurve(root,C,xs,ys,c,wd,dash,von,bis,opa){let d='';for(let i=von;i<=bis;i++)d+=(d?' L ':'M ')+C.X(xs[i]).toFixed(1)+' '+C.Y(ys[i]).toFixed(1);if(!d)return;S('path',{d,fill:'none',stroke:c,'stroke-width':wd,'stroke-linejoin':'round',...(dash?{'stroke-dasharray':dash}:{}),...(opa?{'stroke-opacity':opa}:{})},root);}
+const symTicks=M=>[-M,-M/2,0,M/2,M];
+const yfmt=M=>v=>fnum(v,M<=.2?2:M<1?2:1);
+let tCache={key:''},tSeite=0;
+function tDiagramm(){
+ const root=$('tChart'),rect=root.getBoundingClientRect();tSeite=SEITE*Math.min(TEND/SEITE-1,Math.floor(tNow/SEITE+1e-9));
+ const key=rev+'|'+tSeite+'|'+Math.round(rect.width)+'|'+Math.round(rect.height);
+ if(tCache.key!==key){
+  const Z=zeiger(G.P,P);let m=0;if(P.modus==='spalt')m=amplitude(G.P,P)*1.25;else for(const z of Z)m+=z.a;
+  const D=zeitreihe(G.P,P,tSeite,tSeite+SEITE,481),M=huebsch(Math.max(m,.04)),A=ankunft(G.P,P),t1=tSeite+SEITE,e1=grenze(A.erste,tSeite,t1),e2=grenze(A.letzte,tSeite,t1);
+  const C=rahmen(root,{xmin:tSeite,xmax:t1,ymin:-M*1.18,ymax:M*1.18,xt:[0,.5,1,1.5,2].map(v=>tSeite+v),xf:v=>fnum(v,1)+' s',yt:symTicks(M),yf:yfmt(M),bands:[[tSeite,e1,'#E4E7EB'],[e1,e2,'#EDEFF5'],[e2,t1,'#FDF3DC']],yEinheit:'y in mm'});
+  for(const[ta,lab]of P.modus==='zwei'?[[A.je[1],'1'],[A.je[2],'2']]:[[A.erste,'']]){if(ta>tSeite&&ta<t1){line(root,C.X(ta),C.pT,C.X(ta),C.h-C.pB,'#7c8791',1,'3 3');txt(root,C.X(ta)+(C.X(ta)>C.w-70?-3:3),C.pT+(lab==='2'?17:7),'Ankunft'+(lab?' '+lab:''),'#55606b',9,C.X(ta)>C.w-70?'end':'start');}}
+  const n=D.t.length,klar=S('rect',{x:0,y:0,width:0,height:C.h},S('clipPath',{id:'tKlar'},root)),blass=S('g',{'stroke-opacity':.28},root),voll=S('g',{'clip-path':'url(#tKlar)'},root);
+  for(const g of[blass,voll]){if(D.y1){kurve(g,C,D.t,D.y1,FARBE.w1,1.3,'',0,n-1);kurve(g,C,D.t,D.y2,FARBE.w2,1.3,'5 3',0,n-1);}kurve(g,C,D.t,D.y,FARBE.akzent,2.2,'',0,n-1);}
+  tCache={key,D,C,klar,cursor:line(root,0,C.pT,0,C.h-C.pB,FARBE.ink,1.3),dot:S('circle',{cx:0,cy:0,r:3.7,fill:FARBE.akzent,stroke:'white','stroke-width':1},root)};
+ }
+ const{D,C}=tCache,n=D.t.length,ic=grenze(Math.round((tNow-tSeite)/SEITE*(n-1)),0,n-1),x=C.X(tNow);
+ tCache.klar.setAttribute('width',x);tCache.cursor.setAttribute('x1',x);tCache.cursor.setAttribute('x2',x);tCache.dot.setAttribute('cx',x);tCache.dot.setAttribute('cy',C.Y(D.y[ic]));
+}
+let sCache={key:'',env:null,M:1};
+function sDiagramm(){
+ const root=$('sChart'),n=481,key=rev+'';if(sCache.key!==key){const env=huelle(G.cA,G.cB,P,n);let m=0;for(const v of env)m=Math.max(m,v);sCache={key,env,M:huebsch(Math.max(m,.04))};}
+ const D=schnitt(G.cA,G.cB,tNow,P,n),M=sCache.M,len=Math.max(D.len,.5),st=len>40?10:len>16?5:len>8?2:1,xt=[];for(let v=0;v<=len+1e-9;v+=st)xt.push(v);
+ const C=rahmen(root,{xmin:0,xmax:len,ymin:-M*1.18,ymax:M*1.18,xt,xf:v=>v+' cm',yt:symTicks(M),yf:yfmt(M),yEinheit:'y in mm'});
+ const neg=Float64Array.from(sCache.env,v=>-v);kurve(root,C,D.s,sCache.env,'#8C8273',1.1,'4 3',0,n-1);kurve(root,C,D.s,neg,'#8C8273',1.1,'4 3',0,n-1);
+ kurve(root,C,D.s,D.y,FARBE.akzent,2,'',0,n-1);
+ txt(root,C.pL+3,C.h-C.pB-7,'A',FARBE.ink,10,'start',700);txt(root,C.w-C.pR-3,C.h-C.pB-7,'B',FARBE.ink,10,'end',700);
+ if(an.sonde){const dx=G.cB.x-G.cA.x,dy=G.cB.y-G.cA.y,u=((G.P.x-G.cA.x)*dx+(G.P.y-G.cA.y)*dy)/(len*len),ab=Math.hypot(G.cA.x+u*dx-G.P.x,G.cA.y+u*dy-G.P.y);if(u>=0&&u<=1&&ab<.6){const x=C.X(u*len);line(root,x,C.pT,x,C.h-C.pB,FARBE.ink,1,'2 3');txt(root,x+(u>.9?-4:4),C.pT+7,'P',FARBE.ink,10,u>.9?'end':'start',700);S('circle',{cx:x,cy:C.Y(D.y[Math.round(u*(n-1))]),r:3.5,fill:'#F4E3B5',stroke:FARBE.ink,'stroke-width':1.3},root);}}
+}
+function lDiagramm(){
+ const root=$('lChart'),C=rahmen(root,{xmin:1.2,xmax:10.4,ymin:0,ymax:16.5,xt:[2,4,6,8,10],xf:v=>v+' Hz',yt:[0,5,10,15],yf:v=>v+' cm',pL:40,yEinheit:'λ'});
+ for(const T of TIEFEN){const akt=T.c===P.c,xs=[],ys=[];for(let f=2;f<=10.001;f+=.1){xs.push(f);ys.push(T.c/f);}kurve(root,C,xs,ys,akt?FARBE.akzent:'#B9AFA0',akt?2.4:1.3,'',0,xs.length-1);
+  const li=TIEFEN.length-1-TIEFEN.indexOf(T),ly=C.pT+10+li*13;line(root,C.w-C.pR-112,ly,C.w-C.pR-96,ly,akt?FARBE.akzent:'#B9AFA0',akt?2.4:1.3);txt(root,C.w-C.pR-92,ly,T.name+': c = '+T.c+' cm/s',akt?FARBE.akzent:'#6f665a',9.5,'start',akt?700:500);}
+ const x=C.X(P.f),y=C.Y(K.lambda);line(root,x,y,x,C.h-C.pB,FARBE.akzent,1,'3 3');line(root,C.pL,y,x,y,FARBE.akzent,1,'3 3');S('circle',{cx:x,cy:y,r:4.5,fill:FARBE.akzent,stroke:'#fff','stroke-width':1.5},root);
+ const lab='('+fnum(P.f,1)+' Hz; '+fnum(K.lambda,2)+' cm)',rechts=P.f<7.2;S('rect',{x:rechts?x+7:x-7-lab.length*5.3,y:y-22,width:lab.length*5.3,height:14,rx:3,fill:'#fff','fill-opacity':.9},root);txt(root,rechts?x+9:x-9,y-14.5,lab,FARBE.ink,10,rechts?'start':'end',700);
+}
+function zDiagramm(){
+ const root=$('zChart'),rect=root.getBoundingClientRect(),w=Math.max(210,rect.width),h=Math.max(120,rect.height);root.setAttribute('viewBox',`0 0 ${w} ${h}`);root.replaceChildren();
+ const Z=zeiger(G.P,P),spalt=P.modus==='spalt';let sum=0,re=0,im=0,ext=0;for(const z of Z){sum+=z.a;re+=z.a*Math.cos(z.ph);im+=z.a*Math.sin(z.ph);ext=Math.max(ext,Math.hypot(re,im));}
+ const M=huebsch(Math.max(spalt?ext:sum,.04)),cx=w*.46,cy=h/2,R=Math.min(h/2-16,w*.36),sc=R/M;
+ S('rect',{width:w,height:h,fill:'white'},root);S('circle',{cx,cy,r:R,fill:'#FBF8F2',stroke:'#E6DFD3'},root);
+ line(root,cx-R-6,cy,cx+R+6,cy,'#A89F92',1,'5 4');line(root,cx,cy-R-8,cx,cy+R+8,'#A89F92',1);
+ for(const v of[-M,M]){line(root,cx-3,cy-v*sc,cx+3,cy-v*sc,'#A89F92');txt(root,cx-6,cy-v*sc,fnum(v,M<1?2:1),FARBE.muted,9,'end');}
+ txt(root,cx+5,cy-R-9,'y in mm',FARBE.muted,9);
+ let px=0,py=0;const wt=K.omega*tNow;let da=false;
+ for(const z of Z){if(tNow<z.an)continue;da=true;const a=wt+z.ph,nx=px+z.a*Math.cos(a),ny=py+z.a*Math.sin(a),c=z.nr===2?FARBE.w2:FARBE.w1;
+  if(spalt)line(root,cx+px*sc,cy-py*sc,cx+nx*sc,cy-ny*sc,c,1.6);else pfeil(root,cx+px*sc,cy-py*sc,cx+nx*sc,cy-ny*sc,c,2.2,7);px=nx;py=ny;}
+ if(da){pfeil(root,cx,cy,cx+px*sc,cy-py*sc,FARBE.akzent,3,8);line(root,cx+px*sc,cy-py*sc,cx+R+10,cy-py*sc,FARBE.akzent,1,'2 3');S('circle',{cx:cx+R+10,cy:cy-py*sc,r:3.5,fill:FARBE.akzent,stroke:'#fff','stroke-width':1},root);
+  txt(root,Math.min(w-3,cx+R+16),grenze(cy-py*sc,10,h-10),'y = '+(py>=0?'+':'−')+fnum(Math.abs(py),2)+' mm',FARBE.akzent,10,w-(cx+R+16)<70?'end':'start',700).setAttribute('dy',w-(cx+R+16)<70?-9:0);}
+ else txt(root,cx,cy+R*.5,'Noch keine Welle bei P angekommen.',FARBE.muted,10.5,'middle');
+}
+
+/* ── Anzeigen ────────────────────────────────────────────────────────── */
+const NAMEN=['f (Quelle)','T = 1/f','c (Medium)','λ = c/f','Front: c · t','y an der Sonde P'];
+function werte(){
+ const yP=feldAn(G.P),d=[fnum(P.f,1)+' Hz',fnum(K.T,3)+' s',fnum(P.c,0)+' cm/s',fnum(K.lambda,2)+' cm',(P.c*tNow>72?'über den Rand':fnum(P.c*tNow,1)+' cm'),(yP>=0?'+':'−')+fnum(Math.abs(yP),2)+' mm'];
+ for(let i=0;i<6;i++)$('rd'+i).querySelector('.num').textContent=d[i];
+}
+function messung(){
+ const zwei=P.modus==='zwei',spalt=P.modus==='spalt',zk=zwei||spalt;
+ if($('messKarte').hidden!==zk){$('messKarte').hidden=zk;$('zeigerKarte').hidden=!zk;$('mTitel').innerHTML=zk?'Zeigerbild an der Sonde P <span class="unit">| Weiterführend: jede Teilschwingung als rotierender Zeiger</span>':'Messprotokoll <span class="unit">| mit Massband und Stoppuhr \\(c\\) bestimmen</span>';mathjax($('mTitel'));}
+ if(zk){zDiagramm();const aP=amplitude(G.P,P);
+  if(zwei){const W=wege(G.P,P),ds=Math.abs(W.s2-W.s1),u=urteil(ds,K.lambda,P.gegen),Z=zeiger(G.P,P);
+   texSet('gF1',String.raw`\Delta s=|s_2-s_1|=|${fnum(W.s2,2)}\;\text{cm}-${fnum(W.s1,2)}\;\text{cm}|`);texSet('gF2',String.raw`=${fnum(ds,2)}\;\text{cm}=${fnum(ds/K.lambda,2)}\cdot\lambda`);
+   const el=$('gUrteil');el.style.color=u==='verst'?FARBE.verst:u==='ausl'?FARBE.knoten:FARBE.ink;
+   el.textContent=(u==='verst'?'Verstärkung: Berg trifft auf Berg.':u==='ausl'?'Auslöschung: Berg trifft auf Tal.':'Dazwischen: weder volle Verstärkung noch Auslöschung.')+' Amplitude an P: '+fnum(aP,2)+' mm (einzeln '+fnum(Z[0].a,2)+' mm und '+fnum(Z[1].a,2)+' mm)'+(P.gegen?'; gegenphasig: Die Regeln sind vertauscht.':'.');}
+  else{const q=P.b/K.lambda;texSet('gF1',String.raw`\dfrac{b}{\lambda}=\dfrac{${fnum(P.b,1)}\;\text{cm}}{${fnum(K.lambda,2)}\;\text{cm}}=${fnum(q,2)}`);texSet('gF2','');const el=$('gUrteil');el.style.color=FARBE.ink;
+   el.textContent=(q<=1?'Spalt nicht breiter als die Wellenlänge: Dahinter läuft fast eine Kreiswelle.':q<=2.5?'Spalt ähnlich breit wie die Wellenlänge: deutliche Beugung.':'Spalt viel breiter als die Wellenlänge: Die Welle läuft fast geradeaus weiter.')+' Amplitude an P: '+fnum(aP,2)+' mm.';}
+  return;}
+ const Lm=Math.hypot(G.mB.x-G.mA.x,G.mB.y-G.mA.y),lam=Lm/mN;$('mL').textContent=fnum(Lm,1)+' cm';$('mN').textContent=mN;
+ texSet('mF1',String.raw`\lambda=\dfrac{L}{n}=\dfrac{${fnum(Lm,1)}\;\text{cm}}{${mN}}=${fnum(lam,2)}\;\text{cm}`);
+ if(sw.t0!==null&&tNow<sw.t0-1e-9){sw.an=false;sw.t0=sw.t1=null;}
+ const dt=sw.t0===null?0:(sw.an?tNow:sw.t1)-sw.t0,N=sw.t0===null?0:zaehleBerge(G.P,P,sw.t0,sw.t0+dt);
+ $('swT').textContent=fnum(dt,2)+' s';$('swN').textContent=N;$('swBtn').textContent=sw.an?'⏱ Stopp':'⏱ Start';
+ const fertig=!sw.an&&sw.t0!==null&&N>0&&dt>0,Tm=fertig?dt/N:NaN;
+ texSet('mF2',fertig?String.raw`T=\dfrac{\Delta t}{N}=\dfrac{${fnum(dt,2)}\;\text{s}}{${N}}=${fnum(Tm,3)}\;\text{s}`:String.raw`T=\dfrac{\Delta t}{N}`);
+ texSet('mF3',fertig?String.raw`c=\dfrac{\lambda}{T}=\dfrac{${fnum(lam,2)}\;\text{cm}}{${fnum(Tm,3)}\;\text{s}}=${fnum(lam/Tm,1)}\;\text{cm/s}`:String.raw`c=\dfrac{\lambda}{T}=\lambda\cdot f`);
+ $('mHinweis').textContent=fertig?'Eingestellt sind c = '+fnum(P.c,0)+' cm/s. Abweichung deiner Messung: '+fnum(Math.abs(lam/Tm-P.c)/P.c*100,1)+' %.':sw.an?'Stoppuhr läuft. Stoppe genau dann, wenn ein Wellenberg unter P durchläuft.':an.massband?'Massband von Berg zu Berg legen, Wellenlängen dazwischen zählen. Stoppuhr starten, wenn ein Berg unter P durchläuft.':'Schalte das Massband ein, um die Wellenlänge zu messen.';
+}
+let phaseKey='';
+function phaseDraw(){
+ if(phaseKey===P.modus)return;phaseKey=P.modus;const q=MODI.find(e=>e.id===P.modus),el=$('phase');el.style.background=q.bg;
+ $('phaseTag').textContent='Schritt '+q.nr+' von 4'+(q.wf?' | Weiterführend':'');$('phaseTitle').textContent=q.titel;$('phaseText').innerHTML=q.txt;$('phaseEq').innerHTML=q.eq.map(e=>'<div>\\('+e+'\\)</div>').join('');mathjax(el);
+ const zwei=P.modus==='zwei';
+ $('tLegende').innerHTML=zwei?`<b style="color:${FARBE.w1}">blau</b>: Welle von Q₁ | <b style="color:${FARBE.w2}">rot gestrichelt</b>: Welle von Q₂ | <b style="color:${FARBE.akzent}">braun</b>: Summe`:'Abstand zweier Berge auf der Zeitachse = Periode \\(T\\). Blass: was noch kommt.';
+ $('sLegende').innerHTML=zwei?'Gestrichelt: Amplitude entlang der Schnittlinie. Das ist das Interferenzmuster mit Maxima und Knoten.':P.modus==='spalt'?'Gestrichelt: Amplitude entlang der Schnittlinie hinter der Wand (hier ohne Aufhellung).':'Abstand zweier Berge auf der Ortsachse = Wellenlänge \\(\\lambda\\), wenn die Schnittlinie entlang eines Wellenstrahls liegt. Gestrichelt: Amplitude.';
+ mathjax($('tLegende'));mathjax($('sLegende'));
+ for(const b of $('reiter').children){const s=b.dataset.m===P.modus;b.setAttribute('aria-selected',String(s));b.tabIndex=s?0:-1;}
+ for(const c of CHIPS)c.b.hidden=!!(c.modi&&!c.modi.includes(P.modus));
+ $('pD').classList.toggle('aus',!zwei);$('pG').classList.toggle('aus',!zwei);$('pB').classList.toggle('aus',P.modus!=='spalt');
+ $('dist').disabled=!zwei;$('spalt').disabled=P.modus!=='spalt';for(const b of $('taktSeg').children)b.disabled=!zwei;
+}
+function render(){
+ if(!K)return;malen();szeneZeichnen();tDiagramm();sDiagramm();messung();werte();
+ $('timeLabel').textContent='t = '+fnum(tNow,2)+' s';$('timeSlider').value=tNow;
+}
+function setTime(t){tNow=grenze(t,0,TEND);render();}
+function pause(){playing=false;$('playBtn').textContent='▶ Abspielen';}
+function spielen(){if(tNow>=TEND-.005)tNow=0;playing=true;$('playBtn').textContent='❚❚ Pause';}
+/* Nach jeder Änderung von Schritt oder Parametern: Erreger, Kennwerte, feste Anzeigen neu */
+function neu(){
+ K=kenn(P);Q=quellen(P);rev++;cfgRev++;phaseDraw();
+ $('freqVal').textContent=fnum(P.f,1);$('cVal').textContent=fnum(P.c,0);$('distVal').textContent=fnum(P.d,1);$('spaltVal').textContent=fnum(P.b,1);
+ for(const b of $('tiefeSeg').children)b.setAttribute('aria-pressed',String(Number(b.dataset.c)===P.c));
+ for(const b of $('taktSeg').children)b.setAttribute('aria-pressed',String((b.dataset.g==='1')===P.gegen));
+ const T=TIEFEN.find(e=>e.c===P.c),g=hell();
+ $('skalaInfo').textContent=P.modus==='spalt'&&g>1?'| hinter der Wand '+g+'-fach aufgehellt':'';
+ let z=`<strong>Aktuelle Kennwerte</strong> | f = ${fnum(P.f,1)} Hz | T = 1/f = ${fnum(K.T,3)} s | c = ${fnum(P.c,0)} cm/s (Wasser ${T.name}, ${T.h}) | λ = c/f = ${fnum(K.lambda,2)} cm | Die Front durchquert 60 cm in ${fnum(60/P.c,2)} s`;
+ if(P.modus==='zwei')z+=` | d = ${fnum(P.d,1)} cm = ${fnum(P.d/K.lambda,2)} · λ | Knotenlinien: ${anzahlKnotenlinien(P)}`;
+ if(P.modus==='spalt')z+=` | b = ${fnum(P.b,1)} cm = ${fnum(P.b/K.lambda,2)} · λ | Elementarquellen im Spalt: ${Q.length-1}`;
+ z+='.<br><strong>Modell und Annahmen</strong> | Kreiswelle: Amplitude 2.0 mm bei r = 2 cm, weiter aussen proportional zu 1/√r (die Energie verteilt sich auf einen wachsenden Kreis); näher an der Quelle begrenzt | ebene Welle: Amplitude 1.0 mm, ohne Abnahme | Werte für c sind Richtwerte nach c ≈ √(g · h) für flaches Wasser (g = 9.81 m/s²); Oberflächenspannung, Reibung und die Abhängigkeit von der Frequenz sind vernachlässigt | Spalt: Elementarwellen nach Huygens, Reflexion an der Wand weggelassen.';
+ $('facts').innerHTML=z;lDiagramm();render();
+}
+function setzeModus(m,start){
+ P.modus=m;for(const k of Object.keys(LAGEN[m]))G[k]={...LAGEN[m][k]};
+ an.massband=m==='punkt'||m==='gerade';an.linien=an.verst=false;an.elementar=false;chipSync();
+ sw.an=false;sw.t0=sw.t1=null;mN=1;tNow=0;pause();neu();
+}
+function chipSync(){for(const c of CHIPS)c.b.setAttribute('aria-pressed',String(an[c.id]));}
+
+/* ── Texte ───────────────────────────────────────────────────────────── */
+const questions=[
+['Wandert das Wasser mit der Welle nach aussen?',String.raw`<p>Nein. Der Korken an der Sonde P bleibt an seinem Ort und schwingt nur; im Diagramm \(y(t)\) ist das seine Auf-und-ab-Bewegung. Nach aussen wandert die Störung und mit ihr Energie, nicht das Wasser. (Auf der Themenseite 6.1 zeigt Animation 1, dass die Wasserteilchen genauer kleine Kreise durchlaufen; sie kommen aber immer wieder zurück.)</p>`],
+['Der Tupfer schwingt doppelt so schnell. Läuft die Welle dann schneller?',String.raw`<p>Nein. Die Ausbreitungsgeschwindigkeit \(c\) gehört zum Medium, hier zur Wassertiefe. Die Quelle gibt nur \(f\) vor, und die Wellenlänge passt sich an:</p>\[\lambda=\dfrac{c}{f}\]<p>Mit \(c=20\;\text{cm/s}\): bei \(f=4.0\;\text{Hz}\) ist \(\lambda=5.00\;\text{cm}\), bei \(f=8.0\;\text{Hz}\) nur noch \(\lambda=2.50\;\text{cm}\). Die vorderste Front erreicht den Rand in beiden Fällen gleichzeitig. Prüfe es mit «Welle neu starten».</p>`],
+['Wie misst du die Wellenlänge möglichst genau?',String.raw`<p>Lege das Massband <em>entlang eines Wellenstrahls</em> von einem Wellenberg zu einem weit entfernten Wellenberg und teile durch die Anzahl \(n\) der Wellenlängen dazwischen:</p>\[\lambda=\dfrac{L}{n}\]<p>Beispiel: \(L=15.0\;\text{cm}\) über \(n=3\) Wellenlängen ergibt \(\lambda=5.00\;\text{cm}\). Ein Ablesefehler von 2 mm fällt bei drei Wellenlängen dreimal weniger ins Gewicht als bei einer. Liegt das Band schräg zu den Strahlen, misst es zu grosse Abstände.</p>`],
+['Wie bestimmst du Periode und Frequenz mit der Stoppuhr?',String.raw`<p>Starte, wenn ein Wellenberg unter P durchläuft, und stoppe nach \(N\) weiteren Bergen:</p>\[T=\dfrac{\Delta t}{N},\qquad f=\dfrac{1}{T}\]<p>Beispiel: \(N=10\) Berge in \(\Delta t=2.50\;\text{s}\) ergeben \(T=0.250\;\text{s}\) und \(f=4.0\;\text{Hz}\). Zusammen mit \(\lambda=5.00\;\text{cm}\) folgt</p>\[c=\dfrac{\lambda}{T}=\dfrac{5.00\;\text{cm}}{0.250\;\text{s}}=20\;\text{cm/s}\]`],
+['Was ändert sich in tieferem Wasser, wenn der Tupfer gleich schwingt?',String.raw`<p>Die Frequenz bleibt, denn sie gehört zur Quelle. Die Welle läuft aber schneller, also wird sie länger:</p>\[\lambda=\dfrac{c}{f}\]<p>Bei \(f=4.0\;\text{Hz}\): flach (\(c=15\;\text{cm/s}\)) \(\lambda=3.75\;\text{cm}\), tief (\(c=30\;\text{cm/s}\)) \(\lambda=7.50\;\text{cm}\). Im Diagramm \(\lambda(f)\) wechselst du dabei auf eine andere Kurve.</p>`],
+['Wann beginnt der Korken an P zu schwingen?',String.raw`<p>Erst wenn die vorderste Wellenfront bei ihm ankommt. Sie läuft mit der Phasengeschwindigkeit \(c\):</p>\[\Delta t=\dfrac{r}{c}\]<p>Für \(r=12.0\;\text{cm}\) und \(c=20\;\text{cm/s}\): \(\Delta t=\dfrac{12.0\;\text{cm}}{20\;\text{cm/s}}=0.60\;\text{s}\). Im Diagramm \(y(t)\) ist die Zeit davor grau hinterlegt. Jeder Punkt macht dieselbe Schwingung wie der Erreger, nur später.</p>`],
+['Worin unterscheiden sich die Diagramme \\(y(t)\\) und \\(y(s)\\)?',String.raw`<p>Beide zeigen eine Sinuskurve, aber die Achsen sind verschieden. \(y(t)\) ist der Mitschrieb <em>eines Ortes</em> über die Zeit: Berg zu Berg ist die Periode \(T\) in Sekunden. \(y(s)\) ist ein Foto <em>eines Zeitpunkts</em> entlang der Schnittlinie: Berg zu Berg ist die Wellenlänge \(\lambda\) in Zentimetern. Halte die Simulation an: \(y(s)\) friert ein, \(y(t)\) zeigt weiter den ganzen Verlauf.</p>`],
+['Was sind Wellenfronten und Wellenstrahlen?',String.raw`<p>Eine Wellenfront verbindet Punkte, die im gleichen Takt schwingen, zum Beispiel alle Punkte eines Wellenbergs. Wellenstrahlen zeigen die Ausbreitungsrichtung und stehen überall senkrecht auf den Fronten. Bei der Punktquelle sind die Fronten Kreise und die Strahlen laufen radial auseinander; beim Lineal sind die Fronten Geraden und die Strahlen parallel. Zwei benachbarte Bergfronten liegen genau \(\lambda\) auseinander.</p>`],
+['Warum werden die Kreiswellen nach aussen flacher, die ebenen Wellen aber nicht? <span class="wf">(weiterführend)</span>',String.raw`<p>Bei der Kreiswelle verteilt sich die Energie auf einen Kreis, dessen Umfang \(2\pi r\) wächst. Die Energie einer Welle ist proportional zum Quadrat der Amplitude, also gilt</p>\[A\sim\dfrac{1}{\sqrt{r}}\]<p>Beim vierfachen Abstand ist die Amplitude noch halb so gross: im Modell \(1.0\;\text{mm}\) bei \(r=8\;\text{cm}\) und \(0.5\;\text{mm}\) bei \(r=32\;\text{cm}\). Die Front der ebenen Welle wird nicht länger, ihre Amplitude bleibt. In einer echten Wanne kommt noch Reibung dazu.</p>`],
+['Wo verstärken sich zwei Wellen, wo löschen sie sich aus?',String.raw`<p>Es kommt auf den Gangunterschied an, also darauf, wie viel länger der eine Weg ist:</p>\[\Delta s=|s_2-s_1|\]<p>Bei gleichphasigen Quellen gilt: \(\Delta s=n\cdot\lambda\) ergibt Verstärkung (Berg trifft Berg), \(\Delta s=\left(n+\tfrac12\right)\cdot\lambda\) ergibt Auslöschung (Berg trifft Tal). Beispiel mit \(\lambda=5.00\;\text{cm}\): \(s_1=20.0\;\text{cm}\), \(s_2=27.5\;\text{cm}\) gibt \(\Delta s=7.5\;\text{cm}=1.5\cdot\lambda\), also Auslöschung.</p>`],
+['Ist bei der Auslöschung die Energie verschwunden?',String.raw`<p>Nein, sie ist nur anders verteilt. Auf den Knotenlinien fehlt sie; dafür ist die Amplitude auf den Verstärkungslinien doppelt so gross, die Energie dort also viermal so gross wie bei einer Quelle allein. Über die ganze Fläche gesehen geht nichts verloren. Die Wellen stören sich dabei nicht: Blendest du eine Quelle in Gedanken aus, läuft die andere unverändert weiter (Superposition, siehe 6.1a).</p>`],
+['Wie viele Knotenlinien gibt es?',String.raw`<p>Der Gangunterschied kann höchstens so gross werden wie der Abstand \(d\) der Quellen. Gezählt werden alle \(n\) mit</p>\[\left(n+\tfrac12\right)\cdot\lambda\lt d\]<p>Für \(d=10.0\;\text{cm}\) und \(\lambda=5.00\;\text{cm}\) passen \(n=0\) (\(2.5\;\text{cm}\)) und \(n=1\) (\(7.5\;\text{cm}\)), auf jeder Seite der Mittellinie also zwei, zusammen vier Knotenlinien. Grösserer Abstand oder kürzere Wellen ergeben mehr Linien.</p>`],
+['Was ändert sich, wenn die beiden Quellen gegenphasig schwingen?',String.raw`<p>Die zweite Welle startet um eine halbe Periode verschoben; das wirkt wie ein zusätzlicher Gangunterschied von \(\tfrac12\lambda\). Verstärkung und Auslöschung tauschen die Plätze: Die Mittellinie mit \(\Delta s=0\) wird zur Knotenlinie, denn dort trifft jetzt immer ein Berg auf ein Tal.</p>`],
+['Warum hört man jemanden um die Ecke, sieht ihn aber nicht? <span class="wf">(weiterführend)</span>',String.raw`<p>Entscheidend ist das Verhältnis von Öffnung zu Wellenlänge. Ist der Spalt nicht breiter als \(\lambda\), läuft dahinter fast eine Kreiswelle in alle Richtungen; ist er viel breiter, geht die Welle fast geradeaus weiter. Schallwellen der Sprache sind Dezimeter bis Meter lang, also ähnlich gross wie eine Tür: starke Beugung. Licht hat Wellenlängen unter einem Tausendstel Millimeter: An der Tür wird es praktisch nicht gebeugt.</p>`]
+];
+const glossar=[['\\(y\\)','Auslenkung der Wasseroberfläche aus der Ruhelage, in mm'],['\\(A\\)','Amplitude: grösste Auslenkung an einem Ort'],['\\(f\\), \\(T\\)','Frequenz und Periode der Quelle, \\(f=1/T\\)'],['\\(c\\)','Phasengeschwindigkeit (Ausbreitungsgeschwindigkeit) der Welle'],['\\(\\lambda\\)','Wellenlänge: Abstand zweier benachbarter Wellenberge'],['\\(s\\), \\(r\\)','Weg entlang der Schnittlinie; Abstand von der Punktquelle Q'],['\\(t\\)','Zeit seit dem Einschalten des Erregers'],['\\(s_1\\), \\(s_2\\)','Wege von den Quellen Q₁ und Q₂ zur Sonde P'],['\\(\\Delta s\\)','Gangunterschied \\(|s_2-s_1|\\)'],['\\(d\\)','Abstand der beiden Quellen'],['\\(b\\)','Spaltbreite (im Lehrmittel \\(d\\))'],['\\(L\\), \\(n\\)','Länge des Massbands; Anzahl Wellenlängen darauf'],['\\(\\Delta t\\), \\(N\\)','Zeit der Stoppuhr; Anzahl Wellenberge in dieser Zeit'],['Farben','hell = Berg, dunkel = Tal; blau = Welle von Q₁, rot = Welle von Q₂']];
+
+/* ── Aufbau und Bedienung ────────────────────────────────────────────── */
+function startup(){
+ const rd=$('readout');NAMEN.forEach((n,i)=>{const e=document.createElement('div');e.className='value';e.id='rd'+i;e.innerHTML='<div class="name"></div><div class="num"></div>';e.querySelector('.name').textContent=n;e.title=n;rd.append(e);});
+ for(const q of MODI){const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.dataset.m=q.id;b.innerHTML=`<span class="nr">${q.nr}</span>${q.kurz}${q.wf?'<span class="wf">weiterführend</span>':''}`;b.onclick=()=>setzeModus(q.id);
+  b.addEventListener('keydown',e=>{const i=MODI.indexOf(q),j=e.key==='ArrowRight'?(i+1)%4:e.key==='ArrowLeft'?(i+3)%4:-1;if(j<0)return;e.preventDefault();setzeModus(MODI[j].id);$('reiter').children[j].focus();});$('reiter').append(b);}
+ for(const s of SZENEN){const b=document.createElement('button');b.type='button';b.textContent=s.name;b.title=s.titel;b.onclick=()=>{Object.assign(P,s.set);$('freq').value=P.f;$('dist').value=P.d;$('spalt').value=P.b;setzeModus(P.modus);};$('szenen').append(b);}
+ for(const c of CHIPS){const b=document.createElement('button');b.type='button';b.className='chip';b.style.setProperty('--cc',c.cc);b.innerHTML='<span class="pkt"></span>'+c.name;b.title=c.name+' ein- oder ausblenden';b.onclick=()=>{an[c.id]=!an[c.id];chipSync();render();};c.b=b;$('chips').append(b);}
+ for(const T of TIEFEN){const b=document.createElement('button');b.type='button';b.dataset.c=T.c;b.textContent=`${T.name} (${T.h}): ${T.c} cm/s`;b.onclick=()=>{P.c=T.c;neu();};$('tiefeSeg').append(b);}
+ for(const[g,name]of[['0','gleichphasig'],['1','gegenphasig']]){const b=document.createElement('button');b.type='button';b.dataset.g=g;b.textContent=name;b.onclick=()=>{P.gegen=g==='1';neu();};$('taktSeg').append(b);}
+ $('glossary').innerHTML=glossar.map(([a,b])=>`<div class="entry"><strong>${a}</strong><p>${b}</p></div>`).join('');
+ $('questions').innerHTML=questions.map(([q,a],i)=>`<details><summary>${i+1}. ${q}</summary><div class="answer">${a}</div></details>`).join('');
+ griffeBauen();
+ $('freq').addEventListener('input',e=>{P.f=Number(e.target.value);neu();});
+ $('dist').addEventListener('input',e=>{P.d=Number(e.target.value);neu();});
+ $('spalt').addEventListener('input',e=>{P.b=Number(e.target.value);neu();});
+ $('playBtn').onclick=()=>{if(playing)pause();else spielen();};
+ $('resetBtn').onclick=()=>{tNow=0;sw.an=false;sw.t0=sw.t1=null;if(ruhig()){pause();}else spielen();render();};
+ $('speedSel').onchange=e=>{speed=Number(e.target.value);};
+ $('timeSlider').oninput=e=>{pause();setTime(Number(e.target.value));};
+ $('mMinus').onclick=()=>{mN=Math.max(1,mN-1);render();};$('mPlus').onclick=()=>{mN=Math.min(20,mN+1);render();};
+ $('swBtn').onclick=()=>{if(sw.an){sw.an=false;sw.t1=tNow;}else{sw.an=true;sw.t0=tNow;sw.t1=null;}render();};
+ $('swNull').onclick=()=>{sw.an=false;sw.t0=sw.t1=null;render();};
+ const tc=$('tChart');let zieht=false;const spule=e=>{const b=tc.getBoundingClientRect(),pL=38,pR=10;pause();setTime(grenze(tSeite+(e.clientX-b.left-pL)/(b.width-pL-pR)*SEITE,tSeite,Math.min(TEND,tSeite+SEITE-1e-6)));};
+ tc.addEventListener('pointerdown',e=>{zieht=true;try{tc.setPointerCapture(e.pointerId);}catch(err){}spule(e);});tc.addEventListener('pointermove',e=>{if(zieht)spule(e);});tc.addEventListener('pointerup',()=>{zieht=false;});tc.addEventListener('pointercancel',()=>{zieht=false;});
+ const lc=$('lChart');let lz=false;const stelle=e=>{const b=lc.getBoundingClientRect(),pL=40,pR=10,f=1.2+(e.clientX-b.left-pL)/(b.width-pL-pR)*9.2;P.f=grenze(Math.round(f*2)/2,2,10);$('freq').value=P.f;neu();};
+ lc.addEventListener('pointerdown',e=>{lz=true;try{lc.setPointerCapture(e.pointerId);}catch(err){}stelle(e);});lc.addEventListener('pointermove',e=>{if(lz)stelle(e);});lc.addEventListener('pointerup',()=>{lz=false;});lc.addEventListener('pointercancel',()=>{lz=false;});
+ window.addEventListener('resize',()=>{if(K){lDiagramm();render();}});
+ setzeModus('punkt');mathjax($('glossary'));mathjax($('questions'));
+ requestAnimationFrame(tick);
+}
+function tick(stamp){if(lastStamp!==null&&playing){tNow+=Math.min(.08,(stamp-lastStamp)/1000)*speed;if(tNow>=TEND){tNow=TEND;pause();}render();}lastStamp=stamp;requestAnimationFrame(tick);}
+startup();
+</script>
+</body>
+</html>

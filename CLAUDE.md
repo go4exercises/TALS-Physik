@@ -48,7 +48,7 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
   (6.1, 6.1a), `elektrizitaet` (6.2). Selbsttests `scripts/verify_praesentationen.js` (alle, gleich wie in Mathe)
   und je Präsentation `scripts/verify_<name>.js`. Anleitung
   `HOWTO-praesentationen.md`, Einbau mit `/einbau`, Details je Präsentation in `praesentationen/CLAUDE.md`.
-- `simulationen/bungee-sprung.html` und `simulationen/schiefe-ebene.html` — Simulationen Bungee-Jumping und Schiefe Ebene (Fassungen des Auftraggebers, Texte wörtlich). `simulationen/virtuelles-elektrolabor.html` — extern gebaut, fast unverändert, eigenes Aussehen ohne Menü, öffnet in neuem Fenster. Details: `simulationen/CLAUDE.md`.
+- `simulationen/bungee-sprung.html` und `simulationen/schiefe-ebene.html` — Simulationen Bungee-Jumping und Schiefe Ebene (Fassungen des Auftraggebers, Texte wörtlich). `simulationen/virtuelles-elektrolabor.html` — extern gebaut, fast unverändert, eigenes Aussehen ohne Menü, öffnet in neuem Fenster. Seit 24.12.2026 sieben im Haus gebaute: `anhalteweg` (4.1), `turmdrehkran` (4.4), `tauchfahrt` (4.5), `temperaturausgleich` (5.1/5.2), `eis-im-getraenk` (5.2), `wetterballon` (5.3), `wellenwanne` (6.1), Selbsttests `scripts/verify_sim_<name>.js`. Details: `simulationen/CLAUDE.md`.
 - `werkzeuge/` — sechs Trainer (Einheitentrainer, Freischneiden, Bewegungsdiagramme, Fall und Wurf, Formeln umstellen,
   Schaltungen zusammenfassen), je mit Selbsttest `scripts/verify_*.js` im Pre-Flight. **`localStorage` nutzen nur der
   Einheitentrainer** (Key `tals-physik-p0-4-lernstand-v1`) **und das Virtuelle Elektrolabor** (Key `velab-messuebung-v1`);

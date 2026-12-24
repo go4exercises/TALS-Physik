@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temperaturausgleich im Teilchenmodell – Wärme und Temperatur</title>
+<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<meta name="description" content="Zwei Gase im Teilchenmodell: Trennwand isolierend, wärmeleitend oder entfernt. Temperatur als mittlere Bewegungsenergie, Wärme als durch Stösse übertragene Energie.">
+<meta name="author" content="Raphael Arnold Kohler">
+<link rel="canonical" href="https://physik.begreifbar.ch/simulationen/temperaturausgleich.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Physik begreifbar">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Temperaturausgleich im Teilchenmodell – Wärme und Temperatur">
+<meta property="og:description" content="Zwei Gase im Teilchenmodell: Trennwand isolierend, wärmeleitend oder entfernt. Temperatur als mittlere Bewegungsenergie, Wärme als durch Stösse übertragene Energie.">
+<meta property="og:url" content="https://physik.begreifbar.ch/simulationen/temperaturausgleich.html">
+<meta property="og:image" content="https://physik.begreifbar.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://physik.begreifbar.ch/simulationen/temperaturausgleich.html#inhalt",
+   "url": "https://physik.begreifbar.ch/simulationen/temperaturausgleich.html",
+   "name": "Temperaturausgleich im Teilchenmodell – Wärme und Temperatur",
+   "description": "Zwei Gase im Teilchenmodell: Trennwand isolierend, wärmeleitend oder entfernt. Temperatur als mittlere Bewegungsenergie, Wärme als durch Stösse übertragene Energie.",
+   "inLanguage": "de-CH",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+   "creator": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "dateModified": "2026-08-01",
+   "isPartOf": {
+    "@id": "https://physik.begreifbar.ch/#website"
+   },
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "name": "Temperatur"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Wärme"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Teilchenmodell"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Thermisches Gleichgewicht"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Mischtemperatur"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Kelvin-Skala"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Energieerhaltung"
+    }
+   ],
+   "keywords": "Temperatur, Wärme, Teilchenmodell, Thermisches Gleichgewicht, Mischtemperatur, Kelvin-Skala, Energieerhaltung",
+   "learningResourceType": "Simulation",
+   "educationalLevel": "Sekundarstufe II — Berufsmaturität (Schweiz)",
+   "typicalAgeRange": "16-20",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "interactivityType": "active"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://physik.begreifbar.ch/#website",
+   "url": "https://physik.begreifbar.ch/",
+   "name": "Physik begreifbar"
+  }
+ ]
+}
+</script>
+<!-- SEO:ENDE -->
+<link rel="stylesheet" href="../schriften.css">
+<link rel="stylesheet" href="../style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}};</script><script defer src="../vendor/mathjax/tex-svg.js"></script>
+<style>
+:root{--paper:#F8F6F1;--ink:#1C1A17;--muted:#5A5040;--border:#D8D0C4;--grid:#EFEAE1;--akzent:#8A4A0E;--akzent-hell:#FBECD2;--akzent-rand:#C98028;--k1:#B85A00;--k2:#1A4F8A;--q:#9B1C1C;--ges:#1C1A17;--wand:#6B7280;--tm:#5B2D8E}
+*{box-sizing:border-box}body{background:var(--paper)}.wrap{color:var(--ink);font:14px/1.4 "Source Sans 3",system-ui,sans-serif}:where(.wrap) a{color:var(--akzent)}:where(.wrap) :is(button,select,input){font:inherit}:where(.wrap) button{cursor:pointer}:where(.wrap) :is(button,select,input,summary,canvas):focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+.wrap{max-width:1800px;margin:auto;padding:7px 12px 26px}:where(.wrap) header{border-bottom:2px solid var(--akzent);padding-bottom:5px;margin-bottom:6px}:where(.wrap) h1{font:800 21px "Source Serif 4",serif;letter-spacing:-.025em;margin:0}:where(.wrap) header .sub{color:var(--muted);font-size:11px;margin:0}
+.headline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px}.headline .hinweise{display:flex;gap:16px;flex:none;align-items:baseline}
+.card{background:#fff;border:1px solid var(--border);border-radius:9px;padding:8px;min-width:0;box-shadow:0 2px 10px #1c1a1709}
+.szen{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;padding:5px 10px;margin-bottom:7px;font-size:12px}.szen .lab{font-weight:700}.szen-btns{display:flex;flex-wrap:wrap;gap:4px}.szen-btns button{border:1px solid var(--akzent-rand);border-radius:6px;background:#fff;color:var(--ink);font-size:11.5px;font-weight:600;padding:3px 8px;min-height:25px}.szen-btns button[aria-pressed="true"]{background:var(--akzent-hell);border:2px solid var(--akzent)}
+.vorh{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.vorh input{width:74px;border:1px solid var(--border);border-radius:6px;padding:2px 5px;background:#fff}.vorh-text{font-size:11.5px;color:var(--muted);flex-basis:100%;min-height:0}.vorh-text:empty{display:none}
+.phase{border-left:5px solid var(--akzent);min-height:70px;display:grid;grid-template-columns:minmax(185px,24%) minmax(220px,1fr) auto;grid-template-rows:auto 1fr;align-items:center;column-gap:12px;overflow:hidden;padding:5px 10px}
+.phase .tag{font-size:10px;letter-spacing:.09em;color:var(--muted);grid-column:1}.phase h2{font:700 14px "Source Serif 4",serif;margin:0;grid-column:1;grid-row:2}.phase p{font-size:11.6px;line-height:1.24;margin:0;grid-column:2;grid-row:1/span 2}.phase .equation{font-size:10.5px;white-space:nowrap;background:var(--paper);border:1px solid var(--border);border-radius:6px;padding:3px 7px;grid-column:3;grid-row:1/span 2}
+.layout{display:grid;grid-template-columns:minmax(385px,44%) minmax(0,56%);gap:10px;margin-top:8px;align-items:start}.stack{display:grid;gap:8px;min-width:0}
+.chips{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-bottom:6px}.chips .grp{font-size:11px;color:var(--muted);margin-right:1px}.chip{display:inline-flex;align-items:center;justify-content:center;gap:3px;background:white;border:1px solid var(--border);border-radius:6px;padding:2px 6px;min-height:25px;font-weight:700;font-size:11.5px;color:var(--ink);white-space:nowrap}.chip[aria-pressed="true"]{background:var(--akzent-hell);border:2px solid var(--akzent);box-shadow:inset 0 0 0 1px var(--akzent-rand)}.chip[aria-pressed="false"]{background:#f1f2f4;border:1px solid #c5ccd3;color:#4b5563}.chips .luecke{margin-left:auto}
+#szene{display:block;width:100%;height:clamp(240px,calc(100dvh - 548px),540px);border:1px solid var(--border);border-radius:7px;background:var(--paper);touch-action:pan-y}
+.farbleg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;font-size:11px;color:var(--muted);margin-top:4px}.farbleg .bar{display:inline-block;width:84px;height:9px;border-radius:5px;border:1px solid var(--border)}.farbleg .punkt{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin-right:3px}
+.wand-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:6px;font-size:12px}.wand-row .lab{font-weight:700}.wand-row button{border:2px solid var(--akzent);border-radius:7px;background:#fff;color:var(--akzent);font-weight:700;font-size:12px;padding:3px 10px}.wand-row button[aria-pressed="true"]{background:var(--akzent);color:#fff}.wand-row button:disabled{opacity:.45;cursor:not-allowed}
+svg.diagram{width:100%;display:block;border:1px solid var(--border);border-radius:7px;background:white;overflow:hidden;touch-action:none;cursor:crosshair}#hChart{cursor:default;touch-action:auto}.chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.chart-grid .dia{min-width:0}.dtitle{font-weight:700;font-size:12px;margin-bottom:2px;min-height:34px}.dtitle .unit{font-weight:400;color:var(--muted)}.dtitle .key{font-weight:700;color:var(--cc);white-space:nowrap}.dia > svg.diagram{height:clamp(150px,calc((100dvh - 404px)/2),360px)}
+.readout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:6px}.value{border:1px solid var(--border);background:var(--paper);border-radius:6px;padding:3px 6px;min-width:0}.value .name{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.value .num{font:600 12.5px "Source Sans 3",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}.controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:6px}.action{border:2px solid var(--akzent);border-radius:7px;background:var(--akzent);color:white;font-weight:700;padding:4px 11px}.action.alt{background:white;color:var(--akzent)}:where(.wrap) select{border:1px solid var(--border);border-radius:6px;background:white;padding:5px 6px}.time{margin-left:auto;font:600 12px "Source Sans 3",sans-serif;font-variant-numeric:tabular-nums}.time-slider{width:100%;accent-color:var(--akzent);margin:5px 0 0}.hint{font-size:11px;color:var(--muted);margin:3px 0}
+.params{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}.param{min-width:0}.param label{display:block;font-size:12px;font-weight:700}.param input[type=range]{display:block;width:100%;accent-color:var(--akzent)}.param select{display:block;width:100%;margin-top:2px}.param .explain{font-size:11px;line-height:1.35;color:var(--muted)}.param.zufall{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px}.param.zufall label{display:inline}.param.zufall input{width:70px;border:1px solid var(--border);border-radius:6px;padding:2px 5px}.param.zufall .explain{flex-basis:100%}.parameters h3,.qa h3{font:700 16px "Source Serif 4",serif;margin:2px 0 7px}.parameters h4{font:700 12.5px "Source Sans 3",sans-serif;margin:0 0 2px;grid-column:auto}.foot{font-size:11.5px;color:var(--muted);line-height:1.7;border-top:1px solid var(--border);margin-top:10px;padding-top:7px}.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:9px}.legend .entry{border:1px solid var(--border);border-radius:6px;padding:6px;background:var(--paper)}.legend strong{font-size:11.5px}.legend p{margin:3px 0 0;font-size:11px;color:var(--muted)}
+.qa{margin-top:0;padding:13px}.bottom-layout{display:grid;grid-template-columns:minmax(385px,44%) minmax(0,56%);gap:10px;margin-top:10px;align-items:start}.bottom-layout>.card{min-width:0}.qa .lead{font-size:12px;color:var(--muted);margin:0 0 10px}.qa details{border:1px solid var(--border);border-radius:7px;padding:8px 11px;margin-bottom:7px;background:#fff}.qa summary{font-weight:700;cursor:pointer;font-size:13px}.qa .answer{font-size:13px;margin-top:7px;overflow-x:auto}.qa .answer p{margin:4px 0 8px}
+svg.diagram text{font-family:"Source Sans 3",system-ui,sans-serif}mjx-container{margin:0!important}mjx-container svg{width:auto!important;height:auto!important;max-width:none!important;display:inline!important;overflow:visible!important;touch-action:auto!important}
+@media(max-width:1010px){.bottom-layout{grid-template-columns:1fr}.phase{height:auto;min-height:72px;grid-template-columns:1fr;grid-template-rows:auto;gap:3px}.phase .tag,.phase h2,.phase p,.phase .equation{grid-column:1;grid-row:auto}.phase .equation{justify-self:start;white-space:normal}.layout{grid-template-columns:1fr}#szene{height:380px}.dia > svg.diagram{height:185px}.vorh{margin-left:0}}
+@media(max-width:600px){.wrap{padding:7px}.params,.legend{grid-template-columns:1fr}.readout{grid-template-columns:repeat(2,minmax(0,1fr))}.chart-grid{grid-template-columns:1fr}.chips .luecke{margin-left:0}.dtitle{min-height:0}.headline .hinweise{gap:10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="nav-root"></div>
+
+<div class="wrap">
+<header>
+ <div class="headline"><h1>Temperaturausgleich im Teilchenmodell – was beim Berühren wirklich geschieht</h1>
+  <div class="hinweise">
+   <div class="anim-hinweis links">
+    <span class="ah-trigger" tabindex="0" role="button" aria-haspopup="true" aria-label="Worauf achten? zur Simulation Temperaturausgleich">💡 Worauf achten?</span>
+    <div class="ah-pop" role="tooltip">
+     <span class="ah-titel">Worauf achten?</span>
+     <div class="ah-text"><ul><li>Lass die Wand zuerst isolierend: Was geschieht mit \(T_1\) und \(T_2\), obwohl die Teilchen dauernd an die Wand prallen?</li><li>Schalte auf «wärmeleitend»: In welche Richtung zeigt der Pfeil \(Q\), und wechselt dabei ein Teilchen die Kammer?</li><li>Vergleiche am Ende die Temperaturen <em>und</em> die Energien \(E_1\), \(E_2\) der beiden Kammern – was davon ist gleich geworden?</li></ul></div>
+    </div>
+   </div>
+   <div class="anim-hinweis rechts">
+    <span class="ah-trigger" tabindex="0" role="button" aria-haspopup="true" aria-label="Erkenntnis zur Simulation Temperaturausgleich">✓ Erkenntnis</span>
+    <div class="ah-pop" role="tooltip">
+     <span class="ah-titel">Erkenntnis</span>
+     <div class="ah-text"><ul><li>Die Temperatur misst die <em>mittlere</em> Bewegungsenergie der Teilchen, nicht die Energiemenge einer Kammer.</li><li>Wärme \(Q\) ist Energie, die durch Stösse übertragen wird. Sie fliesst von heiss nach kalt, bis die Temperaturen gleich sind – nicht die Energien.</li><li>Im thermischen Gleichgewicht bewegen sich die Teilchen weiter; nur der Nettofluss ist null. «Kälte» fliesst nie.</li></ul></div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <p class="sub">Modellgas aus harten Scheiben in einer Ebene | alle Stösse elastisch, die Aussenwände isolieren | Temperatur aus der mittleren Bewegungsenergie berechnet | extreme Zeitlupe: Zeit in Pikosekunden (1 ps = 10⁻¹² s)</p>
+ <p class="sub">Themenseiten: <a href="../themen/p5-1-temperatur.html#teilchen">5.1 Temperatur und Teilchengeschwindigkeit</a> und <a href="../themen/p5-2-waerme.html#definition">5.2 Wärme und innere Energie</a></p>
+</header>
+
+<div class="card szen"><span class="lab">Szenario:</span><div id="szenBtns" class="szen-btns"></div>
+ <div class="vorh"><label for="vorhersage">Deine Vorhersage vor dem Start: Endtemperatur ≈</label><input id="vorhersage" type="number" min="0" max="1500" step="10" inputmode="numeric" aria-describedby="vorhText"><span>K</span></div>
+ <span id="vorhText" class="vorh-text" aria-live="polite"></span>
+</div>
+
+<div id="phase" class="card phase"><div id="phaseTag" class="tag"></div><h2 id="phaseTitle" aria-live="polite"></h2><p id="phaseText"></p><div id="phaseEq" class="equation"></div></div>
+
+<div class="layout">
+ <div class="stack">
+  <section class="card">
+   <div id="sceneChips" class="chips" aria-label="Darstellung der Szene"></div>
+   <canvas id="szene" role="img" tabindex="0" aria-label="Zwei Gaskammern mit Teilchen, Trennwand und zwei Thermometern mit Celsius- und Kelvin-Skala"></canvas>
+   <div id="farbleg" class="farbleg"></div>
+   <div class="wand-row" role="group" aria-label="Trennwand einstellen"><span class="lab">Trennwand:</span><button type="button" id="wand0" aria-pressed="true">isolierend</button><button type="button" id="wand1" aria-pressed="false">wärmeleitend</button><button type="button" id="wand2" aria-pressed="false">Wand entfernen</button></div>
+   <div class="readout" id="readout"></div>
+   <div class="controls"><button class="action" id="playBtn" type="button">▶ Abspielen</button><button class="action alt" id="resetBtn" type="button" title="Zum Anfang spulen; die Aufzeichnung bleibt">⟲ Zurück</button><button class="action alt" id="neuBtn" type="button" title="Aufzeichnung löschen und mit denselben Einstellungen neu beginnen">✕ Neu</button><select id="speedSel" aria-label="Abspieltempo"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1× (6 ps je s)</option><option value="2">2×</option><option value="4">4×</option></select><span id="timeLabel" class="time">t = 0.0 ps</span></div>
+   <input id="timeSlider" class="time-slider" aria-label="Zeitpunkt in Pikosekunden" type="range" min="0" max="400" step="0.5" value="0"><div class="hint" id="spulHinweis">Zeitregler ziehen oder in einem Zeitdiagramm klicken und ziehen: Die Aufzeichnung lässt sich zurückspulen. Wer in der Vergangenheit die Wand umschaltet, rechnet ab dort neu.</div>
+  </section>
+ </div>
+ <div class="stack"><section class="card"><div class="chart-grid">
+  <div class="dia"><div class="dtitle"><span class="key" style="--cc:var(--k1)">\(T_1(t)\)</span>, <span class="key" style="--cc:var(--k2)">\(T_2(t)\)</span> <span class="unit">| Temperatur links in K, rechts in °C | <span class="key" style="--cc:var(--tm)">- - \(T_{\mathrm m}\)</span> Vorhersage</span></div><svg id="tChart" class="diagram" role="img" aria-label="Temperatur-Zeit-Diagramm beider Kammern"></svg></div>
+  <div class="dia"><div class="dtitle">Tempoverteilung <span class="unit">| Anteil der Teilchen je Balken in %, Tempo \(v\) in m/s | Linie: Erwartung bei der aktuellen Temperatur</span></div><svg id="hChart" class="diagram" role="img" aria-label="Histogramm der Teilchentempi beider Kammern"></svg></div>
+  <div class="dia"><div class="dtitle"><span class="key" style="--cc:var(--q)">\(Q(t)\)</span> <span class="unit">| von Kammer 1 nach Kammer 2 übertragene Wärme in \(10^{-21}\,\text{J}\)</span></div><svg id="qChart" class="diagram" role="img" aria-label="Wärme-Zeit-Diagramm"></svg></div>
+  <div class="dia"><div class="dtitle"><span class="key" style="--cc:var(--k1)">\(E_1\)</span>, <span class="key" style="--cc:var(--k2)">\(E_2\)</span>, <span class="key" style="--cc:var(--wand)">\(E_{\mathrm{Wand}}\)</span>, <span class="key" style="--cc:var(--ges)">\(E_{\mathrm{ges}}\)</span> <span class="unit">| Energien in \(10^{-21}\,\text{J}\)</span></div><svg id="eChart" class="diagram" role="img" aria-label="Energie-Zeit-Diagramm"></svg></div>
+ </div><p class="hint">Hintergrundfarben kennzeichnen die Phasen (getrennt, Wärme fliesst, Gleichgewicht, gemischt) | senkrechte Linie und Punkte = aktueller Zeitpunkt | die Zacken sind keine Messfehler, sondern echte Schwankungen weniger Teilchen</p></section></div>
+</div>
+
+<div class="bottom-layout">
+  <section class="card parameters"><h3>Parameter der Simulation</h3><div class="params">
+   <div class="param"><label for="n1">Teilchenzahl \(N_1\) = <span id="n1Val">200</span></label><input id="n1" type="range" min="20" max="200" step="10" value="200"><div class="explain">Anzahl Teilchen in Kammer 1 (links). Mehr Teilchen bedeuten bei gleicher Temperatur mehr Energie.</div></div>
+   <div class="param"><label for="n2">Teilchenzahl \(N_2\) = <span id="n2Val">200</span></label><input id="n2" type="range" min="20" max="200" step="10" value="200"><div class="explain">Anzahl Teilchen in Kammer 2 (rechts). Wenige Teilchen schwanken stärker um den Mittelwert.</div></div>
+   <div class="param"><label for="t1">Starttemperatur \(T_1\) = <span id="t1Val">600 K = 326.85 °C</span></label><input id="t1" type="range" min="100" max="900" step="10" value="600"><div class="explain">Legt die mittlere Bewegungsenergie der Teilchen in Kammer 1 zu Beginn fest.</div></div>
+   <div class="param"><label for="t2">Starttemperatur \(T_2\) = <span id="t2Val">300 K = 26.85 °C</span></label><input id="t2" type="range" min="100" max="900" step="10" value="300"><div class="explain">Legt die mittlere Bewegungsenergie der Teilchen in Kammer 2 zu Beginn fest.</div></div>
+   <div class="param"><label for="art1">Teilchenart in Kammer 1</label><select id="art1"><option value="he">Helium (4.0 u, leicht)</option><option value="ne" selected>Neon (20.2 u)</option><option value="ar">Argon (39.9 u, schwer)</option></select><div class="explain">Die Teilchenmasse bestimmt, wie schnell die Teilchen bei einer gegebenen Temperatur sind.</div></div>
+   <div class="param"><label for="art2">Teilchenart in Kammer 2</label><select id="art2"><option value="he">Helium (4.0 u, leicht)</option><option value="ne" selected>Neon (20.2 u)</option><option value="ar">Argon (39.9 u, schwer)</option></select><div class="explain">Verschiedene Arten links und rechts zeigen: Gleiche Temperatur heisst nicht gleiches Tempo.</div></div>
+   <div class="param zufall"><label for="seed">Zufallsstart Nr.</label><input id="seed" type="number" min="1" max="9999" step="1" value="1"><button type="button" class="action alt" id="wuerfelBtn">Neu würfeln</button><div class="explain">Startorte und Startgeschwindigkeiten werden ausgelost. Dieselbe Nummer ergibt exakt denselben Ablauf, eine andere Nummer einen anderen Ablauf mit denselben Mittelwerten.</div></div>
+  </div><div class="foot" id="facts"></div>
+  <div class="legend" id="glossary"></div></section>
+<section class="card qa"><h3>Verständnisfragen</h3><p class="lead">Zuerst selbst vorhersagen, dann mit Szenarien und Reglern prüfen. Antworten einzeln aufklappen.</p><div id="questions"></div></section>
+</div>
+</div>
+
+<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<footer class="site-footer">
+  <p><strong>Physik begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
+  <p>Simulationen · Temperaturausgleich</p>
+  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+  <p><a href="../feedback.html">Kontakt &amp; Feedback</a> · <a href="../rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p>Keine Cookies · Kein Tracking · Version 2.0 · Stand 10. Oktober 2026</p>
+</footer>
+<!-- FUSS:ENDE -->
+
+<script src="../nav.js"></script>
+<script src="../suche.js"></script>
+<script src="../physiklib.js"></script>
+<script src="../anim-hinweise.js"></script>
+<script>
+buildNav({ id:'simulationen' });
+</script>
+<script>
+'use strict';
+/* ══ Modell: reine Funktionen ohne DOM (der Selbsttest scripts/verify_sim_temperaturausgleich.js ruft sie von aussen auf) ══
+   Einheiten: Länge nm, Zeit ps, Geschwindigkeit nm/ps = km/s, Masse u, Energie u·(km/s)².
+   Zwei Dimensionen: mittlere Bewegungsenergie je Teilchen = k_B · T. */
+const KB=0.00831446;          // Boltzmann-Konstante in u·(km/s)²/K
+const EJ=1.66054;             // 1 u·(km/s)² = 1.66054 · 10⁻²¹ J
+const NULLPUNKT=273.15;
+const ARTEN={he:{name:'Helium',kurz:'He',m:4.003,r:.11},ne:{name:'Neon',kurz:'Ne',m:20.18,r:.14},ar:{name:'Argon',kurz:'Ar',m:39.95,r:.17}};
+const GEO={L:8,H:10,th:.3,S:20,M:12.011,kappa:260,cs:.4};   // Wand: 20 Wandteilchen (Masse in u) an Federn (Härte in u/ps²)
+GEO.W=2*GEO.L+GEO.th;GEO.xw=GEO.W/2;GEO.om=Math.sqrt(GEO.kappa/GEO.M);
+const DT=.02,RECN=25,DTREC=DT*RECN,TAU=6;               // Zeitschritt, Aufzeichnung alle 0.5 ps, Glättung 6 ps
+const BINS=20,VSTUFEN=[.6,.8,1,1.2,1.5,2,2.4,3,3.6,4.5,5.4];
+const kelvinZuCelsius=T=>T-NULLPUNKT, celsiusZuKelvin=c=>c+NULLPUNKT;
+const mischtemperatur=p=>(p.N1*p.T1+p.N2*p.T2)/(p.N1+p.N2);
+const schwelle=p=>mischtemperatur(p)*Math.sqrt(1/p.N1+1/p.N2);       // natürliche Schwankung von T1 − T2 im Gleichgewicht
+const tempoMittelTheorie=(T,m)=>Math.sqrt(Math.PI*KB*T/(2*m));        // km/s, zweidimensionale Maxwell-Verteilung
+const anteilTheorie=(v,T,m)=>m*v/(KB*T)*Math.exp(-m*v*v/(2*KB*T));    // Dichte je km/s
+function tempoSkala(p){const Tm=mischtemperatur(p),a=Math.sqrt(2*KB*Math.max(p.T1,Tm)/ARTEN[p.art1].m),b=Math.sqrt(2*KB*Math.max(p.T2,Tm)/ARTEN[p.art2].m),z=2.3*Math.max(a,b);return VSTUFEN.find(s=>s>=z)||VSTUFEN[VSTUFEN.length-1];}
+function zufall(seed){let a=(seed>>>0)||1;const u=()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};
+ return{u,g:()=>{let a1=u();if(a1<1e-12)a1=1e-12;return Math.sqrt(-2*Math.log(a1))*Math.cos(2*Math.PI*u());}};}
+function init(p,seed){
+ const N=p.N1+p.N2,z=zufall(seed),G=GEO;
+ const st={p:{...p},seed,N,n:0,mode:0,vmax:tempoSkala(p),x:new Float64Array(N),y:new Float64Array(N),vx:new Float64Array(N),vy:new Float64Array(N),m:new Float64Array(N),r:new Float64Array(N),grp:new Uint8Array(N),
+  xs:new Float64Array(G.S),u:new Float64Array(G.S),qL:0,qR:0,Q:0,Qalt:0,J:0,dT:p.T1-p.T2,phase:0,fest:0,
+  kopf:new Int32Array(Math.ceil(G.W/G.cs)*Math.ceil(G.H/G.cs)),nach:new Int32Array(N)};
+ for(let k=0;k<2;k++){
+  const n=k?p.N2:p.N1,a=ARTEN[k?p.art2:p.art1],T=k?p.T2:p.T1,o=k?p.N1:0;
+  const rand=.45,x0=k?G.xw+G.th/2+rand:0,breit=G.xw-G.th/2-rand,sp=Math.ceil(Math.sqrt(n*breit/G.H)),ze=Math.ceil(n/sp),cw=breit/sp,ch=G.H/ze;
+  const pl=[];for(let i=0;i<sp*ze;i++)pl.push(i);
+  for(let i=pl.length-1;i>0;i--){const j=Math.floor(z.u()*(i+1));[pl[i],pl[j]]=[pl[j],pl[i]];}
+  let sx=0,sy=0,ek=0;
+  for(let i=0;i<n;i++){const c=pl[i],q=o+i,jx=Math.max(0,cw/2-a.r-.01),jy=Math.max(0,ch/2-a.r-.01);
+   st.x[q]=x0+(c%sp+.5)*cw+(2*z.u()-1)*jx;st.y[q]=(Math.floor(c/sp)+.5)*ch+(2*z.u()-1)*jy;
+   st.m[q]=a.m;st.r[q]=a.r;st.grp[q]=k;st.vx[q]=z.g();st.vy[q]=z.g();sx+=st.vx[q];sy+=st.vy[q];}
+  for(let i=0;i<n;i++){const q=o+i;if(n>1){st.vx[q]-=sx/n;st.vy[q]-=sy/n;}ek+=.5*a.m*(st.vx[q]**2+st.vy[q]**2);}
+  const f=Math.sqrt(n*KB*T/ek);for(let i=0;i<n;i++){st.vx[o+i]*=f;st.vy[o+i]*=f;}
+ }
+ // Wandteilchen starten mit der Mischtemperatur: Die Wand nimmt im Mittel keine Energie auf und gibt keine ab
+ let ew=0;for(let j=0;j<G.S;j++){st.xs[j]=z.g()/G.om;st.u[j]=z.g();ew+=.5*G.M*st.u[j]**2+.5*G.kappa*st.xs[j]**2;}
+ const fw=Math.sqrt(G.S*KB*mischtemperatur(p)/ew);for(let j=0;j<G.S;j++){st.u[j]*=fw;st.xs[j]=G.xw+st.xs[j]*fw;}
+ return st;}
+// Wand: 0 isolierend (starr), 1 wärmeleitend (Wandteilchen schwingen), 2 entfernt (kein Zurück)
+// Gleichgewicht gilt als erreicht, sobald der geglättete Temperaturunterschied unter der halben natürlichen Schwankung liegt
+function setzeWand(st,mode){if(st.mode===2||mode===st.mode)return st;st.mode=mode;st.fest=0;st.phase=mode===0?0:mode===2?3:(Math.abs(st.dT)<.5*schwelle(st.p)?2:1);if(st.phase===2)st.fest=1;return st;}
+function step(st,dt=DT){
+ const G=GEO,{N,x,y,vx,vy,m,r,grp,xs,u,kopf,nach}=st,mode=st.mode,nx=Math.ceil(G.W/G.cs),ny=Math.ceil(G.H/G.cs);
+ // Wandteilchen: harmonische Schwingung um die Ruhelage, exakt gedreht (energieerhaltend)
+ if(mode===1){const c=Math.cos(G.om*dt),s=Math.sin(G.om*dt);for(let j=0;j<G.S;j++){const a=xs[j]-G.xw,b=u[j];xs[j]=G.xw+a*c+b/G.om*s;u[j]=-a*G.om*s+b*c;}}
+ for(let i=0;i<N;i++){
+  const ri=r[i],ya=y[i];x[i]+=vx[i]*dt;y[i]+=vy[i]*dt;
+  if(x[i]<ri){x[i]=ri;if(vx[i]<0)vx[i]=-vx[i];}else if(x[i]>G.W-ri){x[i]=G.W-ri;if(vx[i]>0)vx[i]=-vx[i];}
+  if(y[i]<ri){y[i]=ri;if(vy[i]<0)vy[i]=-vy[i];}else if(y[i]>G.H-ri){y[i]=G.H-ri;if(vy[i]>0)vy[i]=-vy[i];}
+  if(mode<2){
+   const s=grp[i]?-1:1,ja=Math.min(G.S-1,Math.max(0,Math.floor(ya/G.H*G.S)));let j=Math.min(G.S-1,Math.max(0,Math.floor(y[i]/G.H*G.S)));   // s=+1: Teilchen links der Wand
+   if(j!==ja&&s*(x[i]-xs[j]+s*(G.th/2+ri))>0){y[i]=(j>ja?j:ja)*G.H/G.S+(j>ja?-1e-9:1e-9);vy[i]=-vy[i];j=ja;}   // Seitenfläche eines vorstehenden Wandteilchens
+   const fl=xs[j]-s*(G.th/2+ri);
+   if(s*(x[i]-fl)>0){
+    if(mode===0){if(s*vx[i]>0)vx[i]=-vx[i];x[i]=fl;}
+    else if(s*(vx[i]-u[j])>0){
+     // Stoss auf den Berührzeitpunkt zurückgerechnet: Wandteilchen exakt zurückdrehen, elastisch stossen, wieder vordrehen
+     const mi=m[i],tk=Math.min(dt,s*(x[i]-fl)/(s*(vx[i]-u[j]))),c=Math.cos(G.om*tk),sn=Math.sin(G.om*tk),a=xs[j]-G.xw,b=u[j],a0=a*c-b/G.om*sn,u0=a*G.om*sn+b*c,v0=vx[i];
+     const v1=((mi-G.M)*v0+2*G.M*u0)/(mi+G.M),u1=((G.M-mi)*u0+2*mi*v0)/(mi+G.M);
+     xs[j]=G.xw+a0*c+u1/G.om*sn;u[j]=-a0*G.om*sn+u1*c;x[i]+=(v1-v0)*tk;vx[i]=v1;
+     const dE=.5*mi*(v1*v1-v0*v0);if(grp[i])st.qR+=dE;else st.qL-=dE;
+     const f2=xs[j]-s*(G.th/2+ri);if(s*(x[i]-f2)>0)x[i]=f2;
+    }else x[i]=fl;
+   }
+  }
+ }
+ // Stösse zwischen Teilchen: Suche im Raster, elastisch entlang der Verbindungslinie (Impuls und Energie bleiben erhalten)
+ kopf.fill(-1);
+ for(let i=0;i<N;i++){const c=Math.min(nx-1,Math.floor(x[i]/G.cs))+nx*Math.min(ny-1,Math.floor(y[i]/G.cs));nach[i]=kopf[c];kopf[c]=i;}
+ for(let cy=0;cy<ny;cy++)for(let cx=0;cx<nx;cx++){
+  for(let i=kopf[cx+nx*cy];i>=0;i=nach[i]){
+   for(let q=0;q<5;q++){
+    const ax=cx+(q===0?0:q===1?1:q-3),ay=cy+(q<2?0:1);if(ax<0||ax>=nx||ay>=ny)continue;
+    for(let j=q===0?nach[i]:kopf[ax+nx*ay];j>=0;j=nach[j]){
+     if(mode<2&&grp[i]!==grp[j])continue;
+     const dx=x[j]-x[i],dy=y[j]-y[i],rs=r[i]+r[j],d2=dx*dx+dy*dy;if(d2>=rs*rs||d2===0)continue;
+     const dvx=vx[j]-vx[i],dvy=vy[j]-vy[i],dv=dvx*dx+dvy*dy;if(dv>=0)continue;
+     const k=2*dv/((m[i]+m[j])*d2);vx[i]+=k*m[j]*dx;vy[i]+=k*m[j]*dy;vx[j]-=k*m[i]*dx;vy[j]-=k*m[i]*dy;
+    }
+   }
+  }
+ }
+ st.n++;
+ if(st.n%RECN===0){
+  if(mode===1)st.Q=.5*(st.qL+st.qR);
+  const a=DTREC/TAU;st.J+=((st.Q-st.Qalt)/DTREC-st.J)*a;st.Qalt=st.Q;
+  st.dT+=(temperatur(st,0)-temperatur(st,1)-st.dT)*a;
+  if(mode===0)st.phase=0;else if(mode===2)st.phase=3;else{if(!st.fest&&Math.abs(st.dT)<.5*schwelle(st.p))st.fest=1;st.phase=st.fest?2:1;}
+ }
+ return st;}
+// Kammer eines Teilchens: mit Wand seine Herkunft, ohne Wand die Hälfte, in der es gerade ist
+const seite=(st,i)=>st.mode===2?(st.x[i]<GEO.xw?0:1):st.grp[i];
+function energie(st){let E1=0,E2=0,EW=0,n1=0,n2=0;for(let i=0;i<st.N;i++){const e=.5*st.m[i]*(st.vx[i]**2+st.vy[i]**2);if(seite(st,i)){E2+=e;n2++;}else{E1+=e;n1++;}}
+ for(let j=0;j<GEO.S;j++)EW+=.5*GEO.M*st.u[j]**2+.5*GEO.kappa*(st.xs[j]-GEO.xw)**2;return{E1,E2,EW,ges:E1+E2+EW,n1,n2};}
+function temperatur(st,k){let e=0,n=0;for(let i=0;i<st.N;i++)if(seite(st,i)===k){e+=.5*st.m[i]*(st.vx[i]**2+st.vy[i]**2);n++;}return n?e/(n*KB):NaN;}
+function temperaturArt(st,k){let e=0,n=0;for(let i=0;i<st.N;i++)if(st.grp[i]===k){e+=.5*st.m[i]*(st.vx[i]**2+st.vy[i]**2);n++;}return n?e/(n*KB):NaN;}
+function impuls(st,k){let px=0,py=0;for(let i=0;i<st.N;i++)if(k===undefined||st.grp[i]===k){px+=st.m[i]*st.vx[i];py+=st.m[i]*st.vy[i];}return{px,py};}
+function tempoMittel(st,k){let s=0,n=0;for(let i=0;i<st.N;i++)if(st.grp[i]===k){s+=Math.hypot(st.vx[i],st.vy[i]);n++;}return n?s/n:0;}
+function histogramm(st,k){const h=new Uint16Array(BINS);for(let i=0;i<st.N;i++)if(st.grp[i]===k)h[Math.min(BINS-1,Math.floor(Math.hypot(st.vx[i],st.vy[i])/st.vmax*BINS))]++;return h;}
+// Messwerte in Anzeigeeinheiten: K, 10⁻²¹ J, m/s
+function messung(st){const e=energie(st);return{t:st.n*DT,T1:e.n1?e.E1/(e.n1*KB):NaN,T2:e.n2?e.E2/(e.n2*KB):NaN,Ta1:temperaturArt(st,0),Ta2:temperaturArt(st,1),E1:e.E1*EJ,E2:e.E2*EJ,EW:e.EW*EJ,Eges:e.ges*EJ,Q:st.Q*EJ,J:st.J*EJ,
+ phase:st.phase,mode:st.mode,n1:e.n1,n2:e.n2,vm1:tempoMittel(st,0)*1000,vm2:tempoMittel(st,1)*1000,h1:histogramm(st,0),h2:histogramm(st,1)};}
+// Zustand sichern und laden (für das Zurückspulen; die Rechnung ist deterministisch)
+function sichern(st){const N=st.N,S=GEO.S,a=new Float64Array(4*N+2*S);a.set(st.x,0);a.set(st.y,N);a.set(st.vx,2*N);a.set(st.vy,3*N);a.set(st.xs,4*N);a.set(st.u,4*N+S);
+ return{a,s:[st.n,st.mode,st.qL,st.qR,st.Q,st.Qalt,st.J,st.dT,st.phase,st.fest]};}
+function laden(st,z){const N=st.N,S=GEO.S,a=z.a;st.x.set(a.subarray(0,N));st.y.set(a.subarray(N,2*N));st.vx.set(a.subarray(2*N,3*N));st.vy.set(a.subarray(3*N,4*N));st.xs.set(a.subarray(4*N,4*N+S));st.u.set(a.subarray(4*N+S));
+ [st.n,st.mode,st.qL,st.qR,st.Q,st.Qalt,st.J,st.dT,st.phase,st.fest]=z.s;return st;}
+// Ganzer Lauf als Zeitreihe: ereignisse = [{t, mode}] (t in ps)
+function lauf(p,seed,ereignisse,tEnde){const st=init(p,seed),R=[messung(st)],ev=[...(ereignisse||[])].sort((a,b)=>a.t-b.t);let e=0;const nEnd=Math.round(tEnde/DT);
+ while(st.n<nEnd){while(e<ev.length&&st.n>=Math.round(ev[e].t/DT))setzeWand(st,ev[e++].mode);step(st);if(st.n%RECN===0)R.push(messung(st));}
+ return{st,R};}
+
+/* ══ Anzeige ══ */
+const NS='http://www.w3.org/2000/svg',TMAX=400,NMAX=Math.round(TMAX/DT),BASIS=6,SN=4,TSKALA=1200;
+const P={N1:200,N2:200,T1:600,T2:300,art1:'ne',art2:'ne'};
+let seed=1,st=null,rec=[],snaps=[],ereignisse=[],spur=[],playing=false,speed=1,lastStamp=null,rest=0,rev=0,kenn=null;
+const $=id=>document.getElementById(id);
+const color=name=>getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const fnum=(v,n=0)=>{let s=Number(v).toFixed(n);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return s.replace('-','−');};
+const tex=s=>'\\('+s+'\\)';
+function S(tag,attrs={},parent,txt){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(txt!==undefined)e.textContent=txt;if(parent)parent.appendChild(e);return e;}
+const stxt=(p,x,y,s,c='#5A5040',sz=9.5,anchor='start',weight=500)=>S('text',{x,y,fill:c,'font-size':sz,'font-weight':weight,'text-anchor':anchor,'dominant-baseline':'middle'},p,s);
+const halo=e=>{e.setAttribute('stroke','#fff');e.setAttribute('stroke-width','3');e.setAttribute('paint-order','stroke');e.setAttribute('stroke-linejoin','round');return e;};
+const sline=(p,x1,y1,x2,y2,c,w=1,dash='')=>S('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,...(dash?{'stroke-dasharray':dash}:{})},p);
+function mathjax(node){if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise([node]).catch(()=>{});}
+function tickSchritt(span,n){const roh=span/Math.max(1,n),p10=Math.pow(10,Math.floor(Math.log10(roh))),f=roh/p10;return(f<=1?1:f<=2?2:f<=5?5:10)*p10;}
+const iJetzt=()=>Math.max(0,Math.min(rec.length-1,Math.floor(st.n/RECN)));
+const nLive=()=>(rec.length-1)*RECN;
+
+const SZENARIEN=[
+ {name:'Gleich viel: heiss trifft kalt',p:{N1:200,N2:200,T1:600,T2:300,art1:'ne',art2:'ne'}},
+ {name:'Wenig Heisses trifft viel Kaltes',p:{N1:40,N2:200,T1:900,T2:300,art1:'ne',art2:'ne'}},
+ {name:'Leicht und schwer, gleiche Temperatur',p:{N1:200,N2:200,T1:400,T2:400,art1:'he',art2:'ar'}},
+ {name:'Leicht und heiss trifft schwer und kalt',p:{N1:200,N2:200,T1:600,T2:300,art1:'he',art2:'ar'}}];
+const anz={farbe:'E',spur:true,pfeil:true,tm:false,text:true};
+const PHASEN=[
+ {title:'Getrennt: die Wand isoliert',txt:'Die Teilchen stossen untereinander und prallen an der starren Wand ab. Keine Energie wechselt die Seite: Jede Kammer behält ihre mittlere Bewegungsenergie und damit ihre Temperatur. Schalte die Trennwand auf «wärmeleitend».',eq:String.raw`\bar E_{\mathrm{kin}}\propto T\quad|\quad Q=0`,bg:'#e8f0fb'},
+ {title:'Wärme fliesst von heiss nach kalt',txt:'Die Wandteilchen schwingen und geben Stösse weiter. Die Teilchen der heissen Seite verlieren dabei im Mittel Bewegungsenergie, die der kalten Seite gewinnen sie. Kein Teilchen wechselt die Kammer – übertragen wird nur Energie: die Wärme Q.',eq:String.raw`Q_{\mathrm{ab}}=Q_{\mathrm{auf}}\quad|\quad E_{\mathrm{ges}}=\text{konstant}`,bg:'#fdf3dc'},
+ {title:'Thermisches Gleichgewicht',txt:'Beide Kammern haben im Mittel dieselbe Temperatur. Die Teilchen bewegen sich weiter und tauschen bei jedem Stoss Energie aus – aber gleich viel in beide Richtungen: Netto fliesst keine Wärme mehr. Die Schwankungen sind echt, weil es nur wenige Teilchen sind.',eq:String.raw`T_1=T_2=T_{\mathrm m}\quad|\quad Q_{\mathrm{netto}}=0`,bg:'#e6f3e9'},
+ {title:'Wand entfernt: die Gase mischen sich',txt:'Jetzt wechseln die Teilchen selbst die Seite und nehmen ihre Bewegungsenergie mit. Die Thermometer messen die linke und die rechte Hälfte; bald sind beide gleich warm. Von selbst trennen sich die Gase nicht wieder.',eq:String.raw`T_{\mathrm m}=\dfrac{N_1T_1+N_2T_2}{N_1+N_2}`,bg:'#efe6f7'}];
+const BAND=PHASEN.map(q=>q.bg);
+
+/* ── Steuerung: rechnen, aufzeichnen, spulen ── */
+function vor(nZiel){
+ while(st.n<nZiel){
+  for(const e of ereignisse)if(e.n===st.n)setzeWand(st,e.mode);
+  step(st);
+  if(st.n%2===0){spur.push(st.x[0],st.y[0]);if(spur.length>1200)spur.splice(0,2);}
+  if(st.n%RECN===0){const i=st.n/RECN;if(i>=rec.length){const m=messung(st);rec.push(m);if(i%SN===0)snaps[i/SN]=sichern(st);
+    if(m.T1>kenn.maxT||m.T2>kenn.maxT)kenn.maxT=Math.max(m.T1,m.T2);if(m.Q>kenn.maxQ)kenn.maxQ=m.Q;if(m.Q<kenn.minQ)kenn.minQ=m.Q;}}
+ }
+}
+function spule(t){const n=Math.max(0,Math.min(nLive(),Math.round(t/DT)));laden(st,snaps[Math.floor(n/(RECN*SN))]);spur=[];vor(n);rest=0;render();}
+function wandSetzen(mode){
+ if(st.mode===2||mode===st.mode)return;
+ const i=Math.floor(st.n/RECN);rec.length=i+1;snaps.length=Math.floor(i/SN)+1;ereignisse=ereignisse.filter(e=>e.n<st.n);ereignisse.push({n:st.n,mode});
+ kenn.maxT=Math.max(P.T1,P.T2);kenn.maxQ=0;kenn.minQ=0;for(const m of rec){kenn.maxT=Math.max(kenn.maxT,m.T1,m.T2);kenn.maxQ=Math.max(kenn.maxQ,m.Q);kenn.minQ=Math.min(kenn.minQ,m.Q);}
+ setzeWand(st,mode);rev++;render();
+}
+function pause(){playing=false;$('playBtn').textContent='▶ Abspielen';}
+function rebuild(){
+ st=init(P,seed);rec=[messung(st)];snaps=[sichern(st)];ereignisse=[];spur=[];rest=0;rev++;
+ const Tm=mischtemperatur(P),a1=ARTEN[P.art1],a2=ARTEN[P.art2];
+ kenn={Tm,maxT:Math.max(P.T1,P.T2),maxQ:0,minQ:0,Qend:P.N1*KB*(P.T1-Tm)*EJ,Qmin:2.5*KB*EJ*Tm*Math.sqrt(P.N1*P.N2/(P.N1+P.N2)),E0:rec[0].Eges,
+  eMax:3*KB*Math.max(P.T1,P.T2),thr:schwelle(P),
+  hmax:Math.ceil(1.45*100*st.vmax/BINS*.6065*Math.max(Math.sqrt(a1.m/(KB*Math.min(P.T1,Tm))),Math.sqrt(a2.m/(KB*Math.min(P.T2,Tm))))/5)*5};
+ kenn.Jref=Math.max(Math.abs(kenn.Qend),3*kenn.Qmin)/35;
+ vorhGezeigt=false;$('vorhText').textContent='';$('vorhersage').value='';
+ $('n1Val').textContent=P.N1;$('n2Val').textContent=P.N2;
+ $('t1Val').textContent=`${P.T1} K = ${fnum(kelvinZuCelsius(P.T1),2)} °C`;$('t2Val').textContent=`${P.T2} K = ${fnum(kelvinZuCelsius(P.T2),2)} °C`;
+ $('n1').value=P.N1;$('n2').value=P.N2;$('t1').value=P.T1;$('t2').value=P.T2;$('art1').value=P.art1;$('art2').value=P.art2;$('seed').value=seed;
+ SZENARIEN.forEach((s,i)=>$('szen'+i).setAttribute('aria-pressed',String(Object.keys(P).every(k=>P[k]===s.p[k]))));
+ const E1=P.N1*KB*P.T1*EJ,E2=P.N2*KB*P.T2*EJ;
+ $('facts').innerHTML=`<strong>Aktuelle Kennwerte</strong> | Vorhersage ${tex(String.raw`T_{\mathrm m}=\dfrac{N_1T_1+N_2T_2}{N_1+N_2}=\dfrac{${P.N1}\cdot ${P.T1}\;\text{K}+${P.N2}\cdot ${P.T2}\;\text{K}}{${P.N1}+${P.N2}}=${fnum(Tm,0)}\;\text{K}`)} (${fnum(kelvinZuCelsius(Tm),0)} °C) | Energie zu Beginn: ${tex(`E_1=${fnum(E1,0)}\\cdot 10^{-21}\\;\\text{J}`)}; ${tex(`E_2=${fnum(E2,0)}\\cdot 10^{-21}\\;\\text{J}`)} | dafür nötige Wärme ${tex(`Q=${fnum(kenn.Qend,0)}\\cdot 10^{-21}\\;\\text{J}`)} | mittleres Tempo zu Beginn: ${fnum(tempoMittelTheorie(P.T1,a1.m)*1000,0)} m/s (${a1.name}, Kammer 1); ${fnum(tempoMittelTheorie(P.T2,a2.m)*1000,0)} m/s (${a2.name}, Kammer 2) | natürliche Schwankung von ${tex('T_1-T_2')} im Gleichgewicht: etwa ±${fnum(kenn.thr,0)} K | Modell: ${P.N1+P.N2} Scheiben auf 16.3 nm × 10 nm, Wand aus ${GEO.S} schwingenden Wandteilchen; die Tempi gelten für das ebene Modell (im Raum wären sie bei gleicher Temperatur rund ein Viertel höher).`;
+ mathjax($('facts'));
+ farbLegende();pause();render();
+}
+
+/* ── Szene (Canvas) ── */
+const cv=$('szene');let ctx=null;try{ctx=cv.getContext?cv.getContext('2d'):null;}catch(e){ctx=null;}
+let cw=0,chh=0,dpr=1;
+function rgbMix(a,b,t){const h=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),A=h(a),B=h(b);return'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')+')';}
+const LUT=[];for(let i=0;i<24;i++){const t=i/23;LUT.push(t<.5?rgbMix('#1A4F8A','#B9B2A2',t*2):rgbMix('#B9B2A2','#C2410C',(t-.5)*2));}
+const eimer=LUT.map(()=>[]);
+function masse(){
+ const b0=cv.parentElement.getBoundingClientRect(),breit=b0.width-18;
+ if(breit<520&&breit>0)cv.style.height=Math.round(GEO.H*(breit-2)/GEO.W+2+2*52+4)+'px';else cv.style.height='';
+ const b=cv.getBoundingClientRect();cw=b.width;chh=b.height;dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.max(1,Math.round(cw*dpr));cv.height=Math.max(1,Math.round(chh*dpr));
+}
+function pille(x,y,s,anchor='left',col='#1C1A17',fett=true){ctx.font=`${fett?600:500} 11px "Source Sans 3",system-ui,sans-serif`;const w=ctx.measureText(s).width+8,x0=anchor==='left'?x:anchor==='right'?x-w:x-w/2;ctx.fillStyle='rgba(248,246,241,.9)';ctx.fillRect(x0,y-8,w,16);ctx.fillStyle=col;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(s,x0+4,y+.5);}
+function thermoV(x0,b,y0,y1,T,col,name){
+ const xm=x0+b/2,yB=y1-37,yT=y0+16,Y=k=>yB-(yB-yT)*Math.min(TSKALA,Math.max(0,k))/TSKALA;
+ ctx.font='500 9px "Source Sans 3",system-ui,sans-serif';ctx.textBaseline='middle';ctx.fillStyle='#5A5040';ctx.textAlign='right';ctx.fillText('°C',xm-9,y0+7);ctx.textAlign='left';ctx.fillText('K',xm+9,y0+7);
+ ctx.strokeStyle='#8C8273';ctx.lineWidth=1;
+ for(let k=0;k<=TSKALA;k+=200){const y=Y(k);ctx.beginPath();ctx.moveTo(xm+5,y);ctx.lineTo(xm+8,y);ctx.stroke();ctx.textAlign='left';ctx.fillText(String(k),xm+10,y);}
+ for(const c of [-273,0,200,400,600,800]){const y=Y(c===-273?0:c+NULLPUNKT);ctx.beginPath();ctx.moveTo(xm-5,y);ctx.lineTo(xm-8,y);ctx.stroke();ctx.textAlign='right';ctx.fillText(fnum(c,0),xm-10,y);}
+ ctx.fillStyle='#fff';ctx.strokeStyle='#8C8273';ctx.lineWidth=1.2;ctx.beginPath();ctx.rect(xm-4,yT-4,8,yB-yT+8);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(xm,yB+10,8,0,7);ctx.fill();ctx.stroke();
+ ctx.fillStyle=col;ctx.beginPath();ctx.arc(xm,yB+10,6.3,0,7);ctx.fill();if(Number.isFinite(T))ctx.fillRect(xm-2.6,Y(T),5.2,yB+6-Y(T));
+ if(anz.tm){ctx.strokeStyle=color('--tm');ctx.lineWidth=1.4;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(xm-8,Y(kenn.Tm));ctx.lineTo(xm+8,Y(kenn.Tm));ctx.stroke();ctx.setLineDash([]);}
+ ctx.fillStyle=col;ctx.font='700 11px "Source Sans 3",system-ui,sans-serif';ctx.textAlign='center';ctx.fillText(name,xm,y1-8);
+}
+function thermoH(y0,T,col,name){
+ const xA=30,xB=cw-14,X=k=>xA+(xB-xA)*Math.min(TSKALA,Math.max(0,k))/TSKALA,ym=y0+25;
+ ctx.textBaseline='middle';ctx.fillStyle=col;ctx.font='700 11px "Source Sans 3",system-ui,sans-serif';ctx.textAlign='left';ctx.fillText(name,4,ym);
+ ctx.font='500 9px "Source Sans 3",system-ui,sans-serif';ctx.fillStyle='#5A5040';ctx.strokeStyle='#8C8273';ctx.lineWidth=1;ctx.textAlign='center';
+ for(const c of [-273,0,200,400,600,800]){const x=X(c===-273?0:c+NULLPUNKT);ctx.beginPath();ctx.moveTo(x,ym-5);ctx.lineTo(x,ym-8);ctx.stroke();ctx.fillText(fnum(c,0)+(c===800?' °C':''),x,ym-14);}
+ for(let k=0;k<=TSKALA;k+=200){const x=X(k);ctx.beginPath();ctx.moveTo(x,ym+5);ctx.lineTo(x,ym+8);ctx.stroke();ctx.fillText(k+(k===TSKALA?' K':''),x-(k===TSKALA?6:0),ym+14);}
+ ctx.fillStyle='#fff';ctx.lineWidth=1.2;ctx.beginPath();ctx.rect(xA-4,ym-4,xB-xA+8,8);ctx.fill();ctx.stroke();
+ ctx.fillStyle=col;if(Number.isFinite(T))ctx.fillRect(xA-2,ym-2.6,X(T)-xA+2,5.2);
+ if(anz.tm){ctx.strokeStyle=color('--tm');ctx.lineWidth=1.4;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(X(kenn.Tm),ym-8);ctx.lineTo(X(kenn.Tm),ym+8);ctx.stroke();ctx.setLineDash([]);}
+}
+function zeichne(m){
+ if(!ctx||cw<10)return;
+ const G=GEO,schmal=cw<520,k1=color('--k1'),k2=color('--k2');
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,cw,chh);
+ let sc,bx,by;
+ if(schmal){sc=(cw-2)/G.W;bx=1;by=1;}else{const thW=76;sc=Math.min((cw-2*thW)/G.W,(chh-4)/G.H);bx=(cw-G.W*sc)/2;by=(chh-G.H*sc)/2;}
+ const bw=G.W*sc,bh=G.H*sc,X=x=>bx+x*sc,Y=y=>by+y*sc;
+ ctx.fillStyle='#fff';ctx.fillRect(bx,by,bw,bh);
+ // Spur des markierten Teilchens
+ if(anz.spur&&spur.length>3){ctx.strokeStyle='rgba(28,26,23,.5)';ctx.lineWidth=1.1;ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(X(spur[0]),Y(spur[1]));for(let i=2;i<spur.length;i+=2)ctx.lineTo(X(spur[i]),Y(spur[i+1]));ctx.stroke();}
+ // Teilchen, nach Farbe gebündelt
+ for(const e of eimer)e.length=0;
+ for(let i=0;i<st.N;i++){let q;
+  if(anz.farbe==='H')q=st.grp[i]?1:0;
+  else if(anz.farbe==='v')q=Math.min(23,Math.floor(Math.hypot(st.vx[i],st.vy[i])/st.vmax*24));
+  else q=Math.min(23,Math.floor(.5*st.m[i]*(st.vx[i]**2+st.vy[i]**2)/kenn.eMax*24));
+  eimer[q].push(i);}
+ for(let q=0;q<24;q++){const e=eimer[q];if(!e.length)continue;ctx.fillStyle=anz.farbe==='H'?(q?k2:k1):LUT[q];ctx.beginPath();for(const i of e){const rr=Math.max(1.5,st.r[i]*sc);ctx.moveTo(X(st.x[i])+rr,Y(st.y[i]));ctx.arc(X(st.x[i]),Y(st.y[i]),rr,0,6.2832);}ctx.fill();}
+ ctx.strokeStyle='#1C1A17';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(X(st.x[0]),Y(st.y[0]),Math.max(1.5,st.r[0]*sc)+2.6,0,7);ctx.stroke();
+ // Wand
+ if(st.mode<2){const hj=bh/G.S;for(let j=0;j<G.S;j++){const x=X(st.xs[j]-G.th/2),y=by+j*hj;ctx.fillStyle=st.mode?'#6B7280':'#E9E3D6';ctx.fillRect(x,y+.5,G.th*sc,hj-1);if(!st.mode){ctx.strokeStyle='#8C8273';ctx.lineWidth=1;ctx.strokeRect(x+.5,y+.5,G.th*sc-1,hj-1);}}}
+ else{ctx.strokeStyle='#C9C0B2';ctx.lineWidth=1;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(X(G.xw),by);ctx.lineTo(X(G.xw),by+bh);ctx.stroke();ctx.setLineDash([]);}
+ ctx.strokeStyle='#1C1A17';ctx.lineWidth=1.6;ctx.strokeRect(bx,by,bw,bh);
+ // Wärmepfeil: Dicke nach geglättetem Energiestrom
+ if(anz.pfeil&&st.mode===1){const f=Math.min(1,Math.abs(st.J*EJ)/kenn.Jref),xm=X(G.xw),ym=by+bh/2,hl=Math.min(48,bw*.12),qc=color('--q');
+  if(f>.2){const d=st.J>0?1:-1,t=2.5+9*f,ko=7+t*.9;for(const [c,z] of [['rgba(255,255,255,.9)',3],[qc,0]]){ctx.strokeStyle=c;ctx.fillStyle=c;ctx.lineWidth=t+z;ctx.lineCap='butt';ctx.beginPath();ctx.moveTo(xm-d*hl,ym);ctx.lineTo(xm+d*(hl-ko+1),ym);ctx.stroke();ctx.beginPath();ctx.moveTo(xm+d*(hl+z*.6),ym);ctx.lineTo(xm+d*(hl-ko),ym-ko*.75-z*.5);ctx.lineTo(xm+d*(hl-ko),ym+ko*.75+z*.5);ctx.closePath();ctx.fill();}
+   if(anz.text)pille(xm,ym-ko-11,'Wärme Q','mitte',qc);}
+  else if(anz.text&&st.phase===2)pille(xm,ym,'kein Nettofluss','mitte',qc);}
+ if(anz.text){const a1=ARTEN[P.art1],a2=ARTEN[P.art2];
+  if(st.mode===2){pille(bx+5,by+12,`linke Hälfte: ${m.n1} Teilchen`,'left',k1);pille(bx+bw-5,by+12,`rechte Hälfte: ${m.n2} Teilchen`,'right',k2);}
+  else{pille(bx+5,by+12,schmal?`1: ${P.N1} ${a1.kurz}`:`Kammer 1: ${P.N1} ${a1.name}-Teilchen`,'left',k1);pille(bx+bw-5,by+12,schmal?`2: ${P.N2} ${a2.kurz}`:`Kammer 2: ${P.N2} ${a2.name}-Teilchen`,'right',k2);}
+  pille(X(G.xw),by+bh-11,st.mode===0?'Wand isoliert':st.mode===1?'Wand leitet Wärme':'Wand entfernt','mitte','#1C1A17',false);}
+ if(schmal){thermoH(by+bh+2,m.T1,k1,'T₁');thermoH(by+bh+54,m.T2,k2,'T₂');}
+ else{thermoV(bx-76,76,2,chh-2,m.T1,k1,'T₁');thermoV(bx+bw,76,2,chh-2,m.T2,k2,'T₂');}
+}
+function farbLegende(){
+ const el=$('farbleg'),grad=`linear-gradient(90deg,${LUT[0]},${LUT[11]},${LUT[23]})`,ring='<span class="punkt" style="background:#fff;border:1.5px solid #1C1A17"></span>markiertes Teilchen';
+ if(anz.farbe==='H')el.innerHTML=`<span><span class="punkt" style="background:${color('--k1')}"></span>aus Kammer 1 (${ARTEN[P.art1].name})</span><span><span class="punkt" style="background:${color('--k2')}"></span>aus Kammer 2 (${ARTEN[P.art2].name})</span><span>${ring}</span>`;
+ else if(anz.farbe==='v')el.innerHTML=`<span>Farbe = Tempo je Teilchen:</span><span>0 m/s</span><span class="bar" style="background:${grad}"></span><span>≥ ${fnum(st.vmax*1000,0)} m/s</span><span>${ring}</span>`;
+ else el.innerHTML=`<span>Farbe = Bewegungsenergie je Teilchen:</span><span>0</span><span class="bar" style="background:${grad}"></span><span>≥ ${fnum(kenn.eMax*EJ,0)} · 10⁻²¹ J</span><span>${ring}</span>`;
+}
+
+/* ── Zeitdiagramme (SVG) ── */
+function chart(id,cfg){
+ const root=$(id);let key='',gDyn=null,cursor=null,dots=[],co=null,len=-1;
+ const pL=cfg.pL||40,pR=cfg.rechts?31:9,pT=8,pB=17;
+ function draw(){
+  const b=root.getBoundingClientRect(),w=Math.max(220,b.width),h=Math.max(120,b.height),[lo,hi]=cfg.bereich(),k=`${w}|${h}|${lo}|${hi}|${rev}`;
+  const X=t=>pL+t/TMAX*(w-pL-pR),Y=v=>pT+(hi-v)/(hi-lo)*(h-pT-pB);
+  if(k!==key){key=k;len=-1;co={X,Y};root.setAttribute('viewBox',`0 0 ${w} ${h}`);root.replaceChildren();S('rect',{width:w,height:h,fill:'white'},root);
+   gDyn=S('g',{},root);const gStat=S('g',{},root);
+   const sy=tickSchritt(hi-lo,h<150?3:4);for(let v=Math.ceil(lo/sy-1e-9)*sy;v<=hi+1e-9;v+=sy){sline(gStat,pL,Y(v),w-pR,Y(v),Math.abs(v)<1e-9?'#A89F92':'#EFEAE1',1);stxt(gStat,pL-4,Y(v),fnum(v,0),color('--muted'),9.5,'end');}
+   if(cfg.rechts){const sc=tickSchritt(hi-lo,h<150?4:6);for(let c=Math.ceil((lo-NULLPUNKT)/sc)*sc;c+NULLPUNKT<=hi+1e-9;c+=sc){if(Y(0)-Y(c+NULLPUNKT)<11)continue;sline(gStat,w-pR,Y(c+NULLPUNKT),w-pR+3,Y(c+NULLPUNKT),'#8C8273');stxt(gStat,w-pR+5,Y(c+NULLPUNKT),fnum(c,0),color('--muted'),9,'start');}
+    stxt(gStat,w-pR+5,Y(0)-1,'−273',color('--muted'),9,'start');}
+   const sx=w<300?200:100;for(let t=0;t<=TMAX;t+=sx)stxt(gStat,Math.min(w-16,Math.max(14,X(t))),h-7,`${t} ps`,color('--muted'),9,'middle');
+   sline(gStat,pL,pT,pL,h-pB,'#A89F92');sline(gStat,pL,h-pB,w-pR,h-pB,'#A89F92');
+   if(cfg.extra)cfg.extra(gStat,X,Y,w,pL,pR);
+   cursor=sline(root,0,pT,0,h-pB,'#1C1A17',1.3);dots=cfg.serien().filter(e=>!e.ohnePunkt).map(e=>({e,dot:S('circle',{cx:0,cy:0,r:3.4,fill:color(e.cc),stroke:'white','stroke-width':1},root)}));
+  }
+  if(rec.length!==len){len=rec.length;gDyn.replaceChildren();
+   let a=0;for(let i=1;i<=rec.length;i++){if(i===rec.length||rec[i].phase!==rec[a].phase){const x0=X(rec[a].t),x1=X(rec[Math.min(i,rec.length-1)].t);if(x1>x0)S('rect',{x:x0,y:pT,width:x1-x0,height:Y(lo)-pT,fill:BAND[rec[a].phase]},gDyn);a=i;}}
+   for(const e of cfg.serien()){let d='';for(let i=0;i<rec.length;i++){const v=rec[i][e.k];if(!Number.isFinite(v))continue;d+=(d?'L':'M')+X(rec[i].t).toFixed(1)+' '+Y(Math.max(lo,Math.min(hi,v))).toFixed(1);}if(d)S('path',{d,stroke:color(e.cc),fill:'none','stroke-width':e.w||1.7,'stroke-linejoin':'round'},gDyn);}
+  }
+  const i=iJetzt(),x=co.X(st.n*DT);cursor.setAttribute('x1',x);cursor.setAttribute('x2',x);for(const o of dots){const v=rec[i][o.e.k];o.dot.setAttribute('cx',x);o.dot.setAttribute('cy',co.Y(Number.isFinite(v)?Math.max(lo,Math.min(hi,v)):lo));}
+ }
+ let ziehen=false;const scrub=e=>{const b=root.getBoundingClientRect(),w=Math.max(220,b.width);pause();spule(Math.max(0,Math.min(TMAX,((e.clientX-b.left)/Math.max(1,b.width)*w-pL)/(w-pL-pR)*TMAX)));};
+ root.addEventListener('pointerdown',e=>{ziehen=true;try{root.setPointerCapture(e.pointerId);}catch(_){}scrub(e);});root.addEventListener('pointermove',e=>{if(ziehen)scrub(e);});root.addEventListener('pointerup',()=>ziehen=false);root.addEventListener('pointercancel',()=>ziehen=false);
+ return{draw,invalidate(){key='';}};
+}
+const rund=(v,s)=>Math.ceil(v/s)*s;
+const tChart=chart('tChart',{rechts:true,serien:()=>[{k:'T1',cc:'--k1'},{k:'T2',cc:'--k2'}],bereich:()=>[0,rund(kenn.maxT*1.12,100)],
+ extra:(g,X,Y,w,pL,pR)=>{if(!anz.tm)return;sline(g,pL,Y(kenn.Tm),w-pR,Y(kenn.Tm),color('--tm'),1.4,'5 4');const e=halo(stxt(g,w-pR-4,Y(kenn.Tm)-8,'',color('--tm'),10,'end',700));S('tspan',{'font-style':'italic'},e,'T');S('tspan',{'font-size':'75%','baseline-shift':'sub'},e,'m');S('tspan',{},e,` = ${fnum(kenn.Tm,0)} K`);}});
+const qBereich=()=>{const s=Math.max(kenn.Qmin,Math.abs(kenn.Qend)*1.25,kenn.maxQ*1.08,-kenn.minQ*1.08),r=tickSchritt(s,2)/2;return[-rund(kenn.Qend>0?Math.max(.4*s,-kenn.minQ*1.08):s,r),rund(kenn.Qend<0?Math.max(.4*s,kenn.maxQ*1.08):s,r)];};
+const qChart=chart('qChart',{serien:()=>[{k:'Q',cc:'--q'}],bereich:qBereich,
+ extra:(g,X,Y,w,pL,pR)=>{if(!anz.tm)return;sline(g,pL,Y(kenn.Qend),w-pR,Y(kenn.Qend),color('--tm'),1.4,'5 4');halo(stxt(g,w-pR-4,Y(kenn.Qend)+(kenn.Qend>=0?-8:9),`erwartet: ${fnum(kenn.Qend,0)}`,color('--tm'),10,'end',700));}});
+const eChart=chart('eChart',{pL:44,serien:()=>[{k:'EW',cc:'--wand',w:1.2,ohnePunkt:true},{k:'E1',cc:'--k1'},{k:'E2',cc:'--k2'},{k:'Eges',cc:'--ges',w:2}],bereich:()=>{const s=tickSchritt(kenn.E0,4);return[0,rund(kenn.E0*1.06,s/2)];}});
+let hKey='';
+function histZeichnen(){
+ const root=$('hChart'),b=root.getBoundingClientRect(),w=Math.max(220,b.width),h=Math.max(120,b.height),i=iJetzt(),k=`${w}|${h}|${rev}|${i}`;if(k===hKey)return;hKey=k;
+ const pL=30,pR=9,pT=8,pB=17,vm=st.vmax*1000,ym=kenn.hmax,X=v=>pL+v/vm*(w-pL-pR),Y=q=>pT+(1-Math.min(q,ym)/ym)*(h-pT-pB),bw=(w-pL-pR)/BINS;
+ root.setAttribute('viewBox',`0 0 ${w} ${h}`);root.replaceChildren();S('rect',{width:w,height:h,fill:'white'},root);
+ const sy=tickSchritt(ym,3);for(let q=0;q<=ym+1e-9;q+=sy){sline(root,pL,Y(q),w-pR,Y(q),'#EFEAE1');stxt(root,pL-4,Y(q),fnum(q,0),color('--muted'),9.5,'end');}
+ const sx=tickSchritt(vm,w<300?3:5);for(let v=0;v<=vm+1e-9;v+=sx)stxt(root,Math.min(w-22,X(v)),h-7,v+sx>vm+1e-9?`${fnum(v,0)} m/s`:fnum(v,0),color('--muted'),9,'middle');
+ sline(root,pL,pT,pL,h-pB,'#A89F92');sline(root,pL,h-pB,w-pR,h-pB,'#A89F92');
+ const a=Math.max(0,i-7),nr=i-a+1,m=rec[i];
+ [['h1','--k1',P.N1,ARTEN[P.art1].m,m.Ta1,m.vm1,'1'],['h2','--k2',P.N2,ARTEN[P.art2].m,m.Ta2,m.vm2,'2']].forEach(([hk,cc,N,ma,T,vmit,nr2],g)=>{
+  const c=color(cc);for(let q=0;q<BINS;q++){let s=0;for(let j=a;j<=i;j++)s+=rec[j][hk][q];const pz=100*s/(N*nr);if(pz>0)S('rect',{x:pL+q*bw+.6+g*1.2,y:Y(pz),width:Math.max(1,bw-2.4),height:Y(0)-Y(pz),fill:c,'fill-opacity':.32,stroke:c,'stroke-width':.8},root);}
+  if(Number.isFinite(T)&&T>0){let d='';for(let q=0;q<=60;q++){const v=st.vmax*q/60;d+=(q?'L':'M')+X(v*1000).toFixed(1)+' '+Y(100*anteilTheorie(v,T,ma)*st.vmax/BINS).toFixed(1);}S('path',{d,stroke:c,fill:'none','stroke-width':1.6},root);}
+  const xv=X(Math.min(vm,vmit));sline(root,xv,pT+2+g*13,xv,h-pB,c,1.2,'3 3');const e=halo(stxt(root,xv+(xv>w-70?-4:4),pT+7+g*13,'',c,10,xv>w-70?'end':'start',700));S('tspan',{'font-style':'italic'},e,'v̄');S('tspan',{'font-size':'75%','baseline-shift':'sub'},e,nr2);S('tspan',{},e,` = ${fnum(vmit,0)} m/s`);});
+}
+
+/* ── Phasenkarte, Momentanwerte, Vorhersage ── */
+let phaseKey=-1,vorhGezeigt=false;
+function phaseDraw(){const id=st.phase;if(phaseKey===id)return;phaseKey=id;const q=PHASEN[id];$('phase').style.background=q.bg;$('phaseTag').textContent=`Phase ${id+1} von 4`;$('phaseTitle').textContent=q.title;$('phaseText').textContent=q.txt;$('phaseEq').textContent=tex(q.eq);mathjax($('phaseEq'));}
+const ABLES=[['Temperatur T₁','--k1'],['Temperatur T₂','--k2'],['Unterschied T₁ − T₂','--ink'],['Wärme Q von 1 nach 2','--q'],['Wärmestrom (geglättet)','--q'],['Gesamtenergie','--ges'],['mittleres Tempo, Art 1','--k1'],['mittleres Tempo, Art 2','--k2']];
+function readings(m){
+ const tk=T=>Number.isFinite(T)?`${fnum(T,0)} K (${fnum(kelvinZuCelsius(T),0)} °C)`:'—';
+ const w=[tk(m.T1),tk(m.T2),Number.isFinite(m.T1-m.T2)?`${fnum(m.T1-m.T2,0)} K`:'—',`${fnum(st.Q*EJ,0)} · 10⁻²¹ J`,`${fnum(st.J*EJ,1)} · 10⁻²¹ J/ps`,`${fnum(m.Eges,0)} · 10⁻²¹ J`,`${fnum(m.vm1,0)} m/s`,`${fnum(m.vm2,0)} m/s`];
+ for(let k=0;k<w.length;k++)$('rd'+k).querySelector('.num').textContent=w[k];
+}
+function vorhersagePruefen(){
+ if(st.phase<2||st.n<nLive())return;const v=Number($('vorhersage').value);if(!$('vorhersage').value||!Number.isFinite(v))return;
+ let a=rec.length-1;while(a>0&&rec[a-1].phase===st.phase&&rec.length-a<80)a--;let s1=0,s2=0,c=0;for(let i=a;i<rec.length;i++){if(Number.isFinite(rec[i].T1+rec[i].T2)){s1+=rec[i].T1;s2+=rec[i].T2;c++;}}if(!c)return;
+ if(!vorhGezeigt){vorhGezeigt=true;if(!anz.tm){anz.tm=true;chipSync();rev++;}}
+ $('vorhText').textContent=`Deine Vorhersage: ${fnum(v,0)} K | Rechnung: Tm = ${fnum(kenn.Tm,0)} K (${fnum(kelvinZuCelsius(kenn.Tm),0)} °C) | Simulation, Mittel seit Erreichen der Phase: T₁ = ${fnum(s1/c,0)} K; T₂ = ${fnum(s2/c,0)} K`;
+}
+let recGesehen=-1;
+function render(){
+ if(!st)return;const m=st.n%RECN===0&&st.n/RECN<rec.length?rec[st.n/RECN]:messung(st);
+ zeichne(m);tChart.draw();qChart.draw();eChart.draw();histZeichnen();phaseDraw();readings(m);
+ if(rec.length!==recGesehen){recGesehen=rec.length;vorhersagePruefen();}
+ $('timeLabel').textContent=`t = ${fnum(st.n*DT,1)} ps`;$('timeSlider').value=st.n*DT;
+ for(let k=0;k<3;k++){const b=$('wand'+k);b.setAttribute('aria-pressed',String(st.mode===k));b.disabled=st.mode===2&&k<2;}
+}
+
+/* ── Bedienung ── */
+let chipSync=()=>{};
+function chips(){
+ const w=$('sceneChips'),B={};
+ const mk=(id,label,titel,fn,klasse='')=>{const b=document.createElement('button');b.type='button';b.className='chip '+klasse;b.textContent=label;b.title=titel;b.onclick=fn;w.append(b);B[id]=b;return b;};
+ const g=document.createElement('span');g.className='grp';g.textContent='Farbe nach:';w.append(g);
+ const farbe=f=>()=>{anz.farbe=f;chipSync();farbLegende();render();};
+ mk('E','Energie','Teilchen nach ihrer Bewegungsenergie einfärben',farbe('E'));mk('v','Tempo','Teilchen nach ihrem Tempo einfärben',farbe('v'));mk('H','Herkunft','Teilchen nach ihrer Startkammer einfärben',farbe('H'));
+ mk('spur','Spur','Spur des markierten Teilchens ein- oder ausblenden',()=>{anz.spur=!anz.spur;chipSync();render();},'luecke');
+ mk('pfeil','Wärmepfeil','Pfeil für die Wärme Q ein- oder ausblenden',()=>{anz.pfeil=!anz.pfeil;chipSync();render();});
+ mk('tm','Vorhersage','Berechnete Mischtemperatur Tm und erwartete Wärme einblenden',()=>{anz.tm=!anz.tm;chipSync();rev++;render();});
+ mk('text','Beschriftung','Beschriftung in der Szene ein- oder ausblenden',()=>{anz.text=!anz.text;chipSync();render();});
+ chipSync=()=>{for(const f of ['E','v','H'])B[f].setAttribute('aria-pressed',String(anz.farbe===f));for(const k of ['spur','pfeil','tm','text'])B[k].setAttribute('aria-pressed',String(anz[k]));};chipSync();
+}
+const questions=[
+['Was misst die Temperatur im Teilchenmodell?',String.raw`Die Temperatur ist ein Mass für die <em>mittlere</em> Bewegungsenergie der Teilchen: \(\bar E_{\mathrm{kin}}\propto T\), mit \(T\) in Kelvin. Doppelte Kelvin-Temperatur heisst doppelte mittlere Bewegungsenergie. Sie misst weder die Energie eines einzelnen Teilchens noch die gesamte Energie einer Kammer. Prüfe es mit der Farbe «Bewegungsenergie»: In der heissen Kammer gibt es mehr energiereiche Teilchen, aber auch dort langsame.</p><p><strong>Weiterführend:</strong> Der Proportionalitätsfaktor hängt davon ab, in wie viele Richtungen sich die Teilchen bewegen können. Im ebenen Modell dieser Simulation gilt \(\bar E_{\mathrm{kin}}=k_{\mathrm B}T\), im Raum \(\bar E_{\mathrm{kin}}=\tfrac32 k_{\mathrm B}T\), mit der Boltzmann-Konstante \(k_{\mathrm B}=1.38\cdot10^{-23}\;\text{J/K}\). An allen Aussagen dieser Seite ändert das nichts.`],
+['Die Wand isoliert. Die Teilchen prallen trotzdem dauernd dagegen – warum ändert sich keine Temperatur?',String.raw`Die isolierende Wand ist starr. Ein Teilchen, das elastisch an einer ruhenden, starren Wand abprallt, ändert nur seine Richtung, nicht sein Tempo. Seine Bewegungsenergie bleibt gleich, und auf der anderen Seite kommt nichts an. Darum bleiben \(E_1\) und \(E_2\) je für sich konstant und mit ihnen \(T_1\) und \(T_2\). Energie geht erst über, wenn die Wand selbst mitschwingen kann.`],
+['Was genau ist die Wärme \\(Q\\) in dieser Simulation?',String.raw`\(Q\) ist die Energie, die durch Stösse über die Wand von einer Kammer in die andere gelangt. Sie ist eine übertragene Energiemenge (Prozessgrösse): Eine Kammer «enthält» keine Wärme, sondern innere Energie, hier \(E_1\) und \(E_2\). Kein Teilchen wechselt dabei die Seite. Was die heisse Kammer abgibt, nimmt die kalte auf, \(Q_{\mathrm{ab}}=Q_{\mathrm{auf}}\); deshalb bleibt \(E_{\mathrm{ges}}\) im vierten Diagramm waagrecht. Entfernst du die Wand, tragen die Teilchen ihre Energie selbst hinüber. Das ist dann Durchmischung, und \(Q\) wird nicht mehr weitergezählt.`],
+['Die heisse Kammer kühlt ab. Fliesst «Kälte» von rechts nach links?',String.raw`Nein. Übertragen wird immer nur Energie, und zwar von der heissen zur kalten Seite. Die schnelleren Teilchen der heissen Kammer geben über die Wand im Mittel Bewegungsenergie ab und werden dabei langsamer. «Kälte» ist kein Stoff und keine eigene Grösse: Abkühlen heisst, dass Wärme abfliesst. Der Pfeil \(Q\) zeigt deshalb stets von heiss nach kalt, nie umgekehrt.`],
+['Szenario «Gleich viel: heiss trifft kalt»: Welche Temperatur stellt sich ein?',String.raw`Ansatz: Die Energie bleibt erhalten, und jedes Teilchen trägt im Mittel gleich viel bei. Daraus folgt die Mischtemperatur</p><p>\[T_{\mathrm m}=\frac{N_1T_1+N_2T_2}{N_1+N_2}=\frac{200\cdot 600\;\text{K}+200\cdot 300\;\text{K}}{200+200}=450\;\text{K}\]</p><p>In Grad Celsius: \(\vartheta_{\mathrm m}=T_{\mathrm m}-273.15=176.85\,^\circ\text{C}\). Bei gleich vielen Teilchen liegt sie genau in der Mitte.</p><p><strong>Weiterführend:</strong> Das ist dieselbe Formel wie \(\vartheta_{\mathrm m}=\dfrac{m_1c_1\vartheta_1+m_2c_2\vartheta_2}{m_1c_1+m_2c_2}\) auf der Themenseite 5.2. Im Modellgas nimmt jedes Teilchen pro Kelvin gleich viel Energie auf, also ist \(m\cdot c\) proportional zur Teilchenzahl \(N\) – auch für Helium und Argon.`],
+['Szenario «Wenig Heisses trifft viel Kaltes»: Wo liegt die Endtemperatur, und welche Kammer hat am Anfang mehr Energie?',String.raw`Ansatz wie vorher:</p><p>\[T_{\mathrm m}=\frac{N_1T_1+N_2T_2}{N_1+N_2}=\frac{40\cdot 900\;\text{K}+200\cdot 300\;\text{K}}{40+200}=400\;\text{K}\]</p><p>Das sind rund \(127\,^\circ\text{C}\) – viel näher bei der kalten Kammer, weil sie fünfmal so viele Teilchen hat. Die Energie einer Kammer ist proportional zu \(N\cdot T\): \(40\cdot 900=36\,000\) gegenüber \(200\cdot 300=60\,000\). Die <em>kalte</em> Kammer hat also rund 1.7-mal so viel Energie, und trotzdem fliesst die Wärme von der heissen zur kalten. Über die Richtung entscheidet die Temperatur, nicht die Energiemenge.`],
+['Wann hört der Wärmefluss auf: wenn beide Kammern gleich viel Energie haben oder wenn sie gleich warm sind?',String.raw`Wenn sie gleich warm sind. Im thermischen Gleichgewicht gilt \(T_1=T_2\), also gleiche <em>mittlere</em> Bewegungsenergie je Teilchen. Die Energien der Kammern bleiben verschieden, sobald die Teilchenzahlen verschieden sind: Im Szenario «Wenig Heisses trifft viel Kaltes» stehen sie am Ende im Verhältnis \(E_1:E_2=N_1:N_2=40:200\), also \(1:5\). Lies das im Diagramm \(E(t)\) ab.`],
+['Im Gleichgewicht: Stehen die Teilchen jetzt still, und wird gar keine Energie mehr übertragen?',String.raw`Weder noch. Die Teilchen bewegen sich so heftig wie zuvor; die Temperatur ist ja nicht null. Auch an der Wand wird bei jedem Stoss Energie ausgetauscht, einmal in die eine, einmal in die andere Richtung. Im Mittel hebt sich das auf: \(Q_{\mathrm{netto}}=0\). Die Kurve \(Q(t)\) steigt deshalb nicht weiter, sondern schwankt um einen festen Wert. Gleichgewicht ist ein Zustand voller Bewegung, in dem sich nur die Mittelwerte nicht mehr ändern.`],
+['Warum zappeln die Temperaturkurven, statt glatt zu verlaufen?',String.raw`Weil die Kammern nur wenige Teilchen enthalten. Mittelt man über 200 Teilchen, fällt es ins Gewicht, wenn ein paar davon gerade besonders viel oder wenig Energie haben. Für den Temperaturunterschied im Gleichgewicht gilt als Faustregel \(\Delta T\approx T_{\mathrm m}\sqrt{\tfrac1{N_1}+\tfrac1{N_2}}\) (weiterführend); mit \(N_1=N_2=200\) und \(T_{\mathrm m}=450\;\text{K}\) sind das rund \(45\;\text{K}\). Stelle je 20 Teilchen ein und vergleiche. In einem Glas Wasser stecken etwa \(10^{25}\) Teilchen: Dort sind die Schwankungen unmessbar klein, und das Thermometer steht still.`],
+['Szenario «Leicht und schwer, gleiche Temperatur»: Die Heliumteilchen sind viel schneller als die Argonteilchen. Fliesst Wärme vom Helium zum Argon?',String.raw`Nein, es fliesst netto keine Wärme. Gleiche Temperatur heisst gleiche mittlere Bewegungsenergie \(\bar E_{\mathrm{kin}}=\overline{\tfrac12 m v^2}\), nicht gleiches Tempo. Ein leichtes Teilchen braucht für dieselbe Bewegungsenergie ein höheres Tempo: Der Faktor ist \(\sqrt{m_{\mathrm{Ar}}/m_{\mathrm{He}}}=\sqrt{39.95/4.003}\approx 3.2\). Bei \(400\;\text{K}\) zeigt das Histogramm im Modell ein mittleres Tempo von rund \(1140\;\text{m/s}\) für Helium und \(360\;\text{m/s}\) für Argon. Schalte die Farbe von «Tempo» auf «Bewegungsenergie» um: Erst dann sehen beide Kammern gleich aus.`],
+['Haben bei einer festen Temperatur alle Teilchen dasselbe Tempo?',String.raw`Nein. Das Histogramm zeigt eine breite Verteilung: Es gibt fast ruhende und sehr schnelle Teilchen, und durch die Stösse wechselt jedes Teilchen ständig seinen Platz in der Verteilung. Verfolge das markierte Teilchen mit seiner Zickzack-Spur. Die Temperatur beschreibt nur den Mittelwert über sehr viele Teilchen; ein einzelnes Teilchen hat eine Bewegungsenergie, aber keine Temperatur.`],
+['Die Temperatur steigt von \\(300\\;\\text{K}\\) auf \\(600\\;\\text{K}\\). Verdoppelt sich damit das mittlere Tempo?',String.raw`Nein. Es verdoppelt sich die mittlere Bewegungsenergie, \(\bar E_{\mathrm{kin}}\propto T\). Weil \(E_{\mathrm{kin}}=\tfrac12 m v^2\) vom Quadrat des Tempos abhängt, wächst das Tempo nur mit der Wurzel: \(v\propto\sqrt{T}\). Der Faktor ist \(\sqrt{2}\approx 1.41\). Prüfe es an den Kennwerten: Neon bei \(300\;\text{K}\) rund \(440\;\text{m/s}\), bei \(600\;\text{K}\) rund \(620\;\text{m/s}\).`],
+['Ist ein Gas bei \\(60\\,^\\circ\\text{C}\\) doppelt so heiss wie eines bei \\(30\\,^\\circ\\text{C}\\)?',String.raw`Nein. Die Proportionalität \(\bar E_{\mathrm{kin}}\propto T\) gilt nur für die Kelvin-Temperatur. Umrechnung: \(T=\vartheta+273.15\), also \(303.15\;\text{K}\) und \(333.15\;\text{K}\). Das Verhältnis ist \(\dfrac{333.15\;\text{K}}{303.15\;\text{K}}\approx 1.10\): Die mittlere Bewegungsenergie ist nur um etwa \(10\;\%\) grösser. Der Nullpunkt der Celsius-Skala ist willkürlich (Schmelzpunkt von Eis), deshalb sagen Verhältnisse von Celsius-Werten physikalisch nichts aus. Ein Temperatur<em>unterschied</em> ist dagegen in beiden Skalen gleich gross: \(30\,^\circ\text{C}\) Unterschied sind \(30\;\text{K}\).`],
+['Was bedeutet \\(0\\;\\text{K}\\) in diesem Modell, und warum geht es nicht kälter?',String.raw`Aus \(\bar E_{\mathrm{kin}}\propto T\) folgt: Bei \(T=0\;\text{K}\) ist die mittlere Bewegungsenergie null, die Teilchen im Modell ruhen. Weniger Bewegung als keine gibt es nicht, also auch keine tiefere Temperatur. Genau dort setzt die Kelvin-Skala ihren Nullpunkt: \(0\;\text{K}=-273.15\,^\circ\text{C}\), auf beiden Thermometern ganz unten. Negative Kelvin-Werte kommen deshalb nicht vor. In der Wirklichkeit lässt sich der absolute Nullpunkt nur annähern, nie ganz erreichen, und die Bewegung wird dort minimal, nicht exakt null.`]
+];
+function startup(){
+ const rd=$('readout');ABLES.forEach(([name,cc],i)=>{const e=document.createElement('div');e.className='value';e.id='rd'+i;e.innerHTML='<div class="name"></div><div class="num"></div>';e.querySelector('.name').textContent=name;e.querySelector('.num').style.color=color(cc);rd.append(e);});
+ SZENARIEN.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.id='szen'+i;b.textContent=s.name;b.setAttribute('aria-pressed','false');b.onclick=()=>{Object.assign(P,s.p);rebuild();};$('szenBtns').append(b);});
+ const glossary=[['\\(T\\)','Temperatur in Kelvin (K), absolute Skala'],['\\(\\vartheta\\)','Temperatur in Grad Celsius; \\(\\vartheta=T-273.15\\)'],['\\(N_1,\\;N_2\\)','Teilchenzahlen der Kammern'],['\\(\\bar E_{\\mathrm{kin}}\\)','mittlere Bewegungsenergie eines Teilchens'],['\\(E_1,\\;E_2\\)','innere Energie einer Kammer: Summe aller Bewegungsenergien'],['\\(E_{\\mathrm{Wand}}\\)','Schwingungsenergie der Wandteilchen'],['\\(E_{\\mathrm{ges}}\\)','\\(E_1+E_2+E_{\\mathrm{Wand}}\\), bleibt erhalten'],['\\(Q\\)','Wärme: durch Stösse übertragene Energie, positiv von Kammer 1 nach Kammer 2'],['\\(T_{\\mathrm m}\\)','berechnete Mischtemperatur (Vorhersage)'],['\\(v,\\;\\bar v\\)','Tempo eines Teilchens (Betrag der Geschwindigkeit) und sein Mittelwert'],['ps; nm; u','Pikosekunde \\(10^{-12}\\;\\text{s}\\); Nanometer \\(10^{-9}\\;\\text{m}\\); atomare Masseneinheit \\(1.66\\cdot10^{-27}\\;\\text{kg}\\)'],['Wärmestrom','pro Zeit übertragene Wärme, über 6 ps geglättet; bestimmt die Dicke des Pfeils']];
+ $('glossary').innerHTML=glossary.map(([a,b])=>`<div class="entry"><strong>${a}</strong><p>${b}</p></div>`).join('');
+ $('questions').innerHTML=questions.map(([q,a],i)=>`<details><summary>${i+1}. ${q}</summary><div class="answer"><p>${a}</p></div></details>`).join('');
+ chips();masse();rebuild();mathjax($('glossary'));mathjax($('questions'));
+ for(const [id,key] of [['n1','N1'],['n2','N2'],['t1','T1'],['t2','T2']])$(id).addEventListener('input',e=>{P[key]=Number(e.target.value);rebuild();});
+ for(const id of ['art1','art2'])$(id).addEventListener('change',e=>{P[id]=e.target.value;rebuild();});
+ $('seed').addEventListener('change',e=>{seed=Math.max(1,Math.min(9999,Math.round(Number(e.target.value))||1));rebuild();});
+ $('wuerfelBtn').onclick=()=>{seed=seed%9999+1;rebuild();};
+ $('playBtn').onclick=()=>{if(!playing&&st.n>=NMAX)spule(0);playing=!playing;rest=0;$('playBtn').textContent=playing?'❚❚ Pause':'▶ Abspielen';};
+ $('resetBtn').onclick=()=>{pause();spule(0);};$('neuBtn').onclick=()=>rebuild();
+ $('speedSel').onchange=e=>speed=Number(e.target.value);$('timeSlider').oninput=e=>{pause();spule(Number(e.target.value));};
+ for(let k=0;k<3;k++)$('wand'+k).onclick=()=>wandSetzen(k);
+ $('vorhersage').addEventListener('input',()=>{recGesehen=-1;if(st.phase<2)$('vorhText').textContent='';render();});
+ cv.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();$('playBtn').click();}});
+ window.addEventListener('resize',()=>{masse();tChart.invalidate();qChart.invalidate();eChart.invalidate();hKey='';render();});
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{masse();render();}).catch(()=>{});
+ requestAnimationFrame(tick);
+}
+function tick(stamp){
+ if(lastStamp!==null&&playing){rest+=Math.min(.08,(stamp-lastStamp)/1000)*speed*BASIS/DT;const k=Math.floor(rest);rest-=k;
+  if(k>0){vor(Math.min(NMAX,st.n+k));if(st.n>=NMAX)pause();render();}}
+ lastStamp=stamp;requestAnimationFrame(tick);}
+startup();
+</script>
+</body>
+</html>

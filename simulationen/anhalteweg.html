@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anhalteweg – Reaktion und Bremsen</title>
+<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<meta name="description" content="Anhalteweg simulieren: Reaktionsweg und Bremsweg eines Autos, Aufprallgeschwindigkeit am Hindernis, Vergleichsfahrzeug und Diagramme s(t), v(t), a(t), v(s).">
+<meta name="author" content="Raphael Arnold Kohler">
+<link rel="canonical" href="https://physik.begreifbar.ch/simulationen/anhalteweg.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Physik begreifbar">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Anhalteweg – Reaktion und Bremsen">
+<meta property="og:description" content="Anhalteweg simulieren: Reaktionsweg und Bremsweg eines Autos, Aufprallgeschwindigkeit am Hindernis, Vergleichsfahrzeug und Diagramme s(t), v(t), a(t), v(s).">
+<meta property="og:url" content="https://physik.begreifbar.ch/simulationen/anhalteweg.html">
+<meta property="og:image" content="https://physik.begreifbar.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://physik.begreifbar.ch/simulationen/anhalteweg.html#inhalt",
+   "url": "https://physik.begreifbar.ch/simulationen/anhalteweg.html",
+   "name": "Anhalteweg – Reaktion und Bremsen",
+   "description": "Anhalteweg simulieren: Reaktionsweg und Bremsweg eines Autos, Aufprallgeschwindigkeit am Hindernis, Vergleichsfahrzeug und Diagramme s(t), v(t), a(t), v(s).",
+   "inLanguage": "de-CH",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+   "creator": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "dateModified": "2026-08-01",
+   "isPartOf": {
+    "@id": "https://physik.begreifbar.ch/#website"
+   },
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "name": "Anhalteweg"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Reaktionsweg"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Bremsweg"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Reaktionszeit"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Gleichförmige Bewegung"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Gleichmässig beschleunigte Bewegung"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Bewegungsdiagramme"
+    }
+   ],
+   "keywords": "Anhalteweg, Reaktionsweg, Bremsweg, Reaktionszeit, Gleichförmige Bewegung, Gleichmässig beschleunigte Bewegung, Bewegungsdiagramme",
+   "learningResourceType": "Simulation",
+   "educationalLevel": "Sekundarstufe II — Berufsmaturität (Schweiz)",
+   "typicalAgeRange": "16-20",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "interactivityType": "active"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://physik.begreifbar.ch/#website",
+   "url": "https://physik.begreifbar.ch/",
+   "name": "Physik begreifbar"
+  }
+ ]
+}
+</script>
+<!-- SEO:ENDE -->
+<link rel="stylesheet" href="../schriften.css">
+<link rel="stylesheet" href="../style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}};</script><script defer src="../vendor/mathjax/tex-svg.js"></script>
+<style>
+:root{--paper:#F8F6F1;--ink:#1C1A17;--muted:#5A5040;--border:#D8D0C4;--grid:#EFEAE1;--akzent:#8A4A0E;--akzent-hell:#FBECD2;--akzent-rand:#C98028;--s:#8A4A0E;--v:#1F6B3A;--a:#5B2D8E;--hind:#9B1C1C;--reak:#F2C879;--brems:#E9A79B}
+*{box-sizing:border-box}body{background:var(--paper)}.wrap{color:var(--ink);font:14px/1.4 "Source Sans 3",system-ui,sans-serif}:where(.wrap) a{color:var(--akzent)}:where(.wrap) :is(button,select,input){font:inherit}:where(.wrap) button{cursor:pointer}:where(.wrap) :is(button,select,input,summary,svg):focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+.wrap{max-width:1800px;margin:auto;padding:7px 12px 26px}:where(.wrap) header{border-bottom:2px solid var(--akzent);padding-bottom:5px;margin-bottom:6px}:where(.wrap) h1{font:800 21px "Source Serif 4",serif;letter-spacing:-.025em;margin:0}:where(.wrap) header .sub{color:var(--muted);font-size:11px;margin:0}
+.headline{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px}.headline .hinweise{display:flex;gap:16px;flex:none;align-items:baseline}
+.card{background:#fff;border:1px solid var(--border);border-radius:9px;padding:8px;min-width:0;box-shadow:0 2px 10px #1c1a1709}
+.phase{border-left:5px solid var(--akzent);min-height:66px;display:grid;grid-template-columns:minmax(185px,24%) minmax(220px,1fr) auto;grid-template-rows:auto 1fr;align-items:center;column-gap:12px;padding:5px 10px}
+.phase .tag{font-size:10px;letter-spacing:.09em;color:var(--muted);grid-column:1;text-transform:uppercase}.phase h2{font:700 14px "Source Serif 4",serif;margin:0;grid-column:1;grid-row:2}.phase p{font-size:11.8px;line-height:1.26;margin:0;grid-column:2;grid-row:1/span 2}.phase .equation{font-size:10.5px;white-space:nowrap;background:#ffffffb0;border:1px solid var(--border);border-radius:6px;padding:3px 7px;grid-column:3;grid-row:1/span 2;max-width:100%;overflow-x:auto}
+.szenarien{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:7px;font-size:12px}.szenarien .lab{font-weight:700;color:var(--muted);margin-right:2px}
+.pille{background:#fff;border:1px solid var(--akzent-rand);border-radius:999px;padding:2px 11px;min-height:26px;font-size:12px;font-weight:600;color:var(--ink)}.pille[aria-pressed="true"]{background:var(--akzent);border-color:var(--akzent);color:#fff}
+.layout{display:grid;grid-template-columns:minmax(385px,45%) minmax(0,55%);gap:10px;margin-top:7px;align-items:start}.stack{display:grid;gap:8px;min-width:0}
+.chips{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}.chip{display:inline-flex;align-items:center;justify-content:center;gap:3px;background:white;border:1px solid var(--border);border-radius:6px;padding:2px 7px;min-height:25px;font-weight:700;font-size:11.5px;color:var(--ink);white-space:nowrap}.chip[aria-pressed="true"]{background:var(--akzent-hell);border:2px solid var(--akzent);box-shadow:inset 0 0 0 1px var(--akzent-rand)}.chip[aria-pressed="false"]{background:#f1f2f4;border:1px solid #c5ccd3;opacity:.78}.chip[aria-pressed="false"] .sym{color:#667483}.chip .sym{color:var(--cc)}.chip.toggle{margin-left:auto;font-size:10.5px}
+svg.diagram{width:100%;display:block;border:1px solid var(--border);border-radius:7px;background:white;overflow:hidden;touch-action:none}#mainSvg{height:clamp(262px,calc(100dvh - 500px),400px);background:var(--paper);touch-action:auto}.chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.chart-grid .dia{min-width:0}.dtitle{font-weight:700;font-size:12px;margin-bottom:2px}.dtitle .unit{font-weight:400;color:var(--muted)}.dia > svg.diagram{height:clamp(150px,calc((100dvh - 392px)/2),330px);cursor:ew-resize}.chart-chips{margin:0 0 5px}
+.readout{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:3px 4px;margin-top:6px;font-size:11.5px;align-items:stretch}.readout .kopf{font-size:10.5px;color:var(--muted);align-self:end;line-height:1.15}.readout .wer{font-weight:700;align-self:center;padding-right:2px}.readout .zelle{border:1px solid var(--border);background:var(--paper);border-radius:6px;padding:2px 5px;min-width:0;font:600 12.5px "Source Sans 3",sans-serif;font-variant-numeric:tabular-nums;line-height:1.2}.readout .zelle small{display:block;font-weight:500;font-size:10.5px;color:var(--muted)}
+.controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:6px}.action{border:2px solid var(--akzent);border-radius:7px;background:var(--akzent);color:white;font-weight:700;padding:4px 11px}.action.alt{background:white;color:var(--akzent)}:where(.wrap) select{border:1px solid var(--border);border-radius:6px;background:white;padding:5px 6px}.time{margin-left:auto;font:600 12px "Source Sans 3",sans-serif;font-variant-numeric:tabular-nums}.time-slider{width:100%;accent-color:var(--akzent);margin:5px 0 0}.hint{font-size:11px;color:var(--muted);margin:3px 0}
+.params{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}.param{min-width:0}.param label{display:block;font-size:12px;font-weight:700}.param input[type=range]{display:block;width:100%;accent-color:var(--akzent)}.param select{width:100%;margin:3px 0}.param .explain{font-size:11px;line-height:1.35;color:var(--muted)}.param .bahn{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 2px}.param .bahn .pille{font-size:11px;min-height:23px;padding:1px 8px}.param.breit{grid-column:1/-1;border-top:1px solid var(--border);padding-top:8px}
+.parameters h3,.qa h3{font:700 16px "Source Serif 4",serif;margin:2px 0 7px}.foot{font-size:11.5px;color:var(--muted);line-height:1.6;border-top:1px solid var(--border);margin-top:10px;padding-top:7px}.foot summary{font-weight:700;color:var(--ink);cursor:pointer}.foot p{margin:4px 0}.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:9px}.legend .entry{border:1px solid var(--border);border-radius:6px;padding:6px;background:var(--paper)}.legend strong{font-size:11.5px}.legend p{margin:3px 0 0;font-size:11px;color:var(--muted)}
+.qa{margin-top:0;padding:13px}.bottom-layout{display:grid;grid-template-columns:minmax(385px,45%) minmax(0,55%);gap:10px;margin-top:10px;align-items:start}.bottom-layout>.card{min-width:0}.qa .lead{font-size:12px;color:var(--muted);margin:0 0 10px}.qa details{border:1px solid var(--border);border-radius:7px;padding:8px 11px;margin-bottom:7px;background:#fff}.qa summary{font-weight:700;cursor:pointer;font-size:13px}.qa .answer{font-size:13px;margin-top:7px;overflow-x:auto}.qa .answer p{margin:4px 0 8px}
+svg.diagram text{font-family:"Source Sans 3",system-ui,sans-serif}.wrap mjx-container{margin:0!important}.wrap mjx-container[display="true"]{margin:6px 0!important;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 0}.wrap mjx-container svg{width:auto!important;height:auto!important;max-width:none!important;display:inline!important;overflow:visible!important;touch-action:auto!important}
+@media(max-width:1010px){.bottom-layout{grid-template-columns:1fr}.phase{grid-template-columns:1fr;grid-template-rows:auto;gap:3px}.phase .tag,.phase h2,.phase p,.phase .equation{grid-column:1;grid-row:auto}.phase .equation{justify-self:start}.layout{grid-template-columns:1fr}#mainSvg{height:300px}.dia > svg.diagram{height:185px}}
+@media(max-width:600px){.wrap{padding:7px}.params,.legend{grid-template-columns:1fr}.chart-grid{grid-template-columns:1fr}.chip.toggle{margin-left:0}.readout{font-size:10.5px}.readout .zelle{font-size:11px;padding:2px 3px}.readout .zelle small{font-size:9.5px}.headline .hinweise{gap:12px}}
+</style>
+</head>
+<body>
+
+<div id="nav-root"></div>
+
+<div class="wrap">
+<header>
+  <div class="headline"><h1>Anhalteweg – Reaktion und Bremsen</h1>
+    <div class="hinweise">
+      <div class="anim-hinweis links">
+        <span class="ah-trigger" tabindex="0" role="button" aria-haspopup="true" aria-label="Worauf achten? zur Simulation Anhalteweg">💡 Worauf achten?</span>
+        <div class="ah-pop" role="tooltip">
+          <span class="ah-titel">Worauf achten?</span>
+          <div class="ah-text"><ul><li>Wie weit fährt das Auto, bevor es überhaupt bremst? Vergleiche die Abstände der Zeitmarken in beiden Phasen.</li><li>Welche Form haben \(s(t)\) und \(v(t)\) während der Reaktionszeit, welche beim Bremsen? Wann ist \(a\) von null verschieden?</li><li>Auf welchem Teil des Bremswegs verliert das Auto am meisten Geschwindigkeit? Lies es im \(v(s)\)-Diagramm ab.</li></ul></div>
+        </div>
+      </div>
+      <div class="anim-hinweis rechts">
+        <span class="ah-trigger" tabindex="0" role="button" aria-haspopup="true" aria-label="Erkenntnis zur Simulation Anhalteweg">✓ Erkenntnis</span>
+        <div class="ah-pop" role="tooltip">
+          <span class="ah-titel">Erkenntnis</span>
+          <div class="ah-text"><ul><li>Anhalteweg = Reaktionsweg + Bremsweg: \(s_{\mathrm A} = v_0 \cdot t_{\mathrm R} + \dfrac{v_0^{2}}{2\,|a|}\).</li><li>Doppelte Geschwindigkeit: doppelter Reaktionsweg, aber vierfacher Bremsweg.</li><li>Die Fläche unter \(v(t)\) ist der Weg. Nach dem halben Bremsweg ist das Auto noch mit 71 % von \(v_0\) unterwegs.</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="sub">Geradlinige Bewegung in zwei Phasen | positive Richtung: Fahrtrichtung, \(s = 0\) an der Fahrzeugfront bei \(t = 0\) | Modell: konstante Geschwindigkeit während der Reaktionszeit, danach konstante Bremsbeschleunigung \(a \lt 0\) (die Bremse wirkt sofort voll)</p>
+  <p class="sub">Themenseite: <a href="../themen/p4-1-kinematik.html#darstellungen">4.1 Geradlinig gleichförmige Bewegung</a> und <a href="../themen/p4-1-kinematik.html#theorie">4.1 Gleichmässig beschleunigte Bewegung</a></p>
+</header>
+<div id="phase" class="card phase" aria-live="polite"><div id="phaseTag" class="tag"></div><h2 id="phaseTitle"></h2><p id="phaseText"></p><div id="phaseEq" class="equation"></div></div>
+<div class="szenarien" id="szenarien" role="group" aria-label="Szenarien wählen"><span class="lab">Szenarien:</span></div>
+<div class="layout">
+ <div class="stack">
+  <section class="card"><div id="vectorChips" class="chips" role="group" aria-label="Grössen in der Szene ein- und ausschalten"></div><svg id="mainSvg" class="diagram" role="img" aria-label="Strasse in Seitenansicht: Auto fährt auf ein Hindernis zu, reagiert und bremst"></svg>
+   <div class="readout" id="readout" aria-label="Momentanwerte"></div>
+   <div class="controls"><button class="action" id="playBtn" type="button">▶ Abspielen</button><button class="action alt" id="resetBtn" type="button">⟲ Zurück</button><select id="speedSel" aria-label="Abspielgeschwindigkeit"><option value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="0.5" selected>0.5× Zeitlupe</option><option value="1">1× Echtzeit</option><option value="2">2×</option></select><span id="timeLabel" class="time">t = 0.00 s</span></div>
+   <input id="timeSlider" class="time-slider" aria-label="Zeitpunkt" type="range" min="0" max="4" step="0.01" value="0"><div class="hint" id="sceneHint">Zeitregler ziehen oder in einem Diagramm klicken und ziehen.</div>
+  </section>
+ </div>
+ <div class="stack"><section class="card"><div id="chartChips" class="chips chart-chips" role="group" aria-label="Darstellung der Diagramme"></div><div class="chart-grid">
+  <div class="dia"><div class="dtitle">\(s(t)\) <span class="unit">| Weg in m</span></div><svg id="sChart" class="diagram" role="img" tabindex="0" aria-label="Weg-Zeit-Diagramm; Pfeiltasten links und rechts spulen"></svg></div>
+  <div class="dia"><div class="dtitle">\(v(t)\) <span class="unit">| Geschwindigkeit in m/s</span></div><svg id="vChart" class="diagram" role="img" tabindex="0" aria-label="Geschwindigkeit-Zeit-Diagramm; Pfeiltasten links und rechts spulen"></svg></div>
+  <div class="dia"><div class="dtitle">\(a(t)\) <span class="unit">| Beschleunigung in m/s²</span></div><svg id="aChart" class="diagram" role="img" tabindex="0" aria-label="Beschleunigung-Zeit-Diagramm; Pfeiltasten links und rechts spulen"></svg></div>
+  <div class="dia"><div class="dtitle">\(v(s)\) <span class="unit">| Geschwindigkeit in m/s über dem Weg in m</span></div><svg id="vsChart" class="diagram" role="img" tabindex="0" aria-label="Geschwindigkeit-Weg-Diagramm; Pfeiltasten links und rechts spulen"></svg></div>
+ </div><p class="hint">Hintergrundfarben: Reaktionszeit (gelb), Bremsen (rötlich), danach Stillstand (grün) oder Aufprall | rot gestrichelt: Hindernis | durchgezogen: Fahrzeug A, gestrichelt: Vergleichsfahrzeug B | Punkt = aktueller Zeitpunkt</p></section></div>
+</div>
+<div class="bottom-layout">
+  <section class="card parameters"><h3>Parameter der Simulation</h3><div class="params">
+   <div class="param"><label for="v0">Anfangsgeschwindigkeit \(v_0\) = <span id="v0Val">50</span> km/h</label><input id="v0" type="range" min="10" max="140" step="5" value="50"><div class="explain">Umrechnung: <span id="v0Um"></span>. In allen Formeln wird mit m/s gerechnet.</div></div>
+   <div class="param"><label for="tR">Reaktionszeit \(t_{\mathrm R}\) = <span id="tRVal">1.0</span> s</label><input id="tR" type="range" min="0.2" max="3" step="0.1" value="1"><div class="explain">Zeit vom Auftauchen des Hindernisses bis zum Tritt auf die Bremse. Richtwert: rund 1 s; wer abgelenkt ist, braucht deutlich länger.</div></div>
+   <div class="param"><label for="aB">Beschleunigung beim Bremsen \(a\) = <span id="aBVal">−8.0</span> m/s²</label><input id="aB" type="range" min="1" max="10" step="0.5" value="8" aria-label="Betrag der Bremsbeschleunigung in m/s²"><div class="bahn" id="bahn" role="group" aria-label="Fahrbahnzustand"></div><div class="explain">Negativ, weil sie gegen die Fahrtrichtung zeigt. Die Fahrbahnwerte sind Richtwerte für eine Vollbremsung; Reifen, Belag und Fahrzeug verändern sie.</div></div>
+   <div class="param"><label for="dist">Abstand zum Hindernis \(d\) = <span id="distVal">30</span> m</label><input id="dist" type="range" min="5" max="200" step="1" value="30"><div class="explain">Ort des Hindernisses, gemessen ab der Fahrzeugfront im Moment, in dem es auftaucht (\(t = 0\)).</div></div>
+   <div class="param breit"><label for="cmpMode">Vergleichsfahrzeug B</label><select id="cmpMode"><option value="aus">kein Vergleichsfahrzeug</option><option value="v">andere Anfangsgeschwindigkeit</option><option value="tR">andere Reaktionszeit</option><option value="a">andere Fahrbahn (Bremsbeschleunigung)</option></select><div id="cmpBox"><label for="cmpVal"><span id="cmpName"></span> = <span id="cmpValTxt"></span></label><input id="cmpVal" type="range" min="10" max="140" step="5" value="30"></div><div class="explain">Fahrzeug B startet gleichzeitig am selben Ort auf einer zweiten Spur und unterscheidet sich in genau einer Grösse. So zeigt sich, was diese eine Grösse ausmacht.</div></div>
+  </div>
+  <details class="foot" id="factsBox"><summary>Aktuelle Kennwerte (verraten das Ergebnis – zuerst vorhersagen)</summary><div id="facts"></div></details>
+  <div class="legend" id="glossary"></div></section>
+<section class="card qa"><h3>Verständnisfragen</h3><p class="lead">Zuerst selbst vorhersagen, dann mit den Reglern und Szenarien prüfen. Antworten einzeln aufklappen.</p><div id="questions"></div></section>
+</div>
+</div>
+
+<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<footer class="site-footer">
+  <p><strong>Physik begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
+  <p>Simulationen · Anhalteweg</p>
+  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+  <p><a href="../feedback.html">Kontakt &amp; Feedback</a> · <a href="../rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p>Keine Cookies · Kein Tracking · Version 2.0 · Stand 10. Oktober 2026</p>
+</footer>
+<!-- FUSS:ENDE -->
+
+<script src="../nav.js"></script>
+<script src="../suche.js"></script>
+<script src="../physiklib.js"></script>
+<script src="../anim-hinweise.js"></script>
+<script>
+buildNav({ id:'simulationen' });
+</script>
+<script>
+'use strict';
+const NS='http://www.w3.org/2000/svg', G_ERDE=9.81;
+const COL={s:'#8A4A0E',v:'#1F6B3A',a:'#5B2D8E',hind:'#9B1C1C',ink:'#1C1A17',muted:'#5A5040',grid:'#EFEAE1',reak:'#F2C879',brems:'#E9A79B',bandR:'#fdf3dc',bandB:'#fbe4de',bandS:'#e6f3e9',bandX:'#f3d3cf',autoA:'#E3A64B',autoB:'#9DB2C6'};
+const P={v0kmh:50,tR:1,aB:8,d:30,cmp:'aus',cmpVal:30};
+let sim=null,tNow=0,playing=false,speed=0.5,lastStamp=null;
+const $=id=>document.getElementById(id);
+/* Zahl mit Dezimalpunkt; echtes Minuszeichen, nie «−0.00» */
+const fnum=(v,n=1)=>{let z=Number(v).toFixed(n);if(Number(z)===0)z=(0).toFixed(n);return z.replace('-','−');};
+const tnum=(v,n=1)=>fnum(v,n).replace('−','-');
+function S(tag,attrs={},parent,inhalt){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(inhalt!==undefined)e.textContent=inhalt;if(parent)parent.appendChild(e);return e;}
+const txt=(p,x,y,s,c=COL.muted,sz=11,anchor='start',weight=500)=>S('text',{x,y,fill:c,'font-size':sz,'font-weight':weight,'text-anchor':anchor,'dominant-baseline':'middle'},p,s);
+const halo=e=>{e.setAttribute('paint-order','stroke');e.setAttribute('stroke','#fff');e.setAttribute('stroke-width','3.2');e.setAttribute('stroke-linejoin','round');return e;};
+const line=(p,x1,y1,x2,y2,c,w=1,dash='')=>S('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,...(dash?{'stroke-dasharray':dash}:{})},p);
+function symText(p,x,y,sym,sub,suffix,c,anchor='start',sz=11){const e=txt(p,x,y,'',c,sz,anchor,650);S('tspan',{'font-style':'italic'},e,sym);if(sub)S('tspan',{'font-size':'75%','baseline-shift':'sub'},e,sub);if(suffix)S('tspan',{},e,suffix);return e;}
+function pfeil(p,x1,y1,x2,y2,col,w=3){const dx=x2-x1,dy=y2-y1,d=Math.hypot(dx,dy);if(d<3)return false;const ux=dx/d,uy=dy/d;line(p,x1,y1,x2-ux*6,y2-uy*6,col,w);S('path',{d:`M ${x2} ${y2} L ${x2-ux*9-uy*4.5} ${y2-uy*9+ux*4.5} L ${x2-ux*9+uy*4.5} ${y2-uy*9-ux*4.5} Z`,fill:col},p);return true;}
+function schritt(spanne,ziel){const roh=spanne/Math.max(1,ziel),pot=Math.pow(10,Math.floor(Math.log10(roh))),f=roh/pot;return (f<1.5?1:f<3.5?2:f<7.5?5:10)*pot;}
+const tickTxt=(x,st)=>fnum(x,st<0.1?2:st<1?1:0);
+
+/* ───────── Modell (reine Funktionen; der Selbsttest ruft sie von aussen auf) ─────────
+   p = { v0kmh, tR, aB, d }: Anfangsgeschwindigkeit in km/h, Reaktionszeit in s,
+   Betrag der Bremsbeschleunigung in m/s² (a = −aB), Abstand zum Hindernis in m. */
+function model(p){
+ const v0=p.v0kmh/3.6,aB=Math.abs(p.aB),a=-aB,tR=p.tR,d=p.d;
+ const sR=v0*tR,tB=v0/aB,sB=v0*v0/(2*aB),sA=sR+sB,tStop=tR+tB;
+ const crash=sA>d+1e-9;
+ let tHit=Infinity,vHit=0,dsBrems=0,crashInReaktion=false;
+ if(crash){
+  if(d<=sR){crashInReaktion=true;tHit=d/v0;vHit=v0;}
+  else{dsBrems=d-sR;vHit=Math.sqrt(Math.max(0,v0*v0+2*a*dsBrems));tHit=tR+(v0-vHit)/aB;}
+ }
+ const tEnd=crash?tHit:tStop,sEnd=crash?d:sA,hFall=crash?vHit*vHit/(2*G_ERDE):0;
+ const m={v0,aB,a,tR,d,sR,tB,sB,sA,tStop,crash,crashInReaktion,tHit,vHit,dsBrems,tEnd,sEnd,hFall,rest:crash?0:d-sA,v0kmh:p.v0kmh};
+ const N=601,horizon=tEnd+1,t=new Float64Array(N),s=new Float64Array(N),v=new Float64Array(N),acc=new Float64Array(N);
+ for(let i=0;i<N;i++){const ti=horizon*i/(N-1),z=zustand(m,ti);t[i]=ti;s[i]=z.s;v[i]=z.v;acc[i]=z.a;}
+ return Object.assign(m,{N,horizon,t,s,v,acc});
+}
+/* Bahn bis zum Ende des Vorgangs (ohne Stillstand danach) */
+function bahn(m,t){const tt=Math.max(0,Math.min(t,m.tEnd));if(tt<=m.tR)return{s:m.v0*tt,v:m.v0};const dt=tt-m.tR;return{s:m.sR+m.v0*dt+.5*m.a*dt*dt,v:Math.max(0,m.v0+m.a*dt)};}
+/* Zustand zur Zeit t: Reaktion (gleichförmig), Bremsen (gleichmässig verzögert), danach Stillstand oder Aufprall */
+function zustand(m,t){
+ if(t>=m.tEnd)return{s:m.sEnd,v:0,a:0,phase:m.crash?'aufprall':'stillstand'};
+ if(t<m.tR)return{s:m.v0*t,v:m.v0,a:0,phase:'reaktion'};
+ const b=bahn(m,t);return{s:b.s,v:b.v,a:m.a,phase:'bremsen'};
+}
+/* Geschwindigkeit am Ort s (zeitlose Bewegungsgleichung) und Zeit, zu der s erreicht wird */
+function vVonS(m,s){if(s<=m.sR)return m.v0;return Math.sqrt(Math.max(0,m.v0*m.v0+2*m.a*(s-m.sR)));}
+function tVonS(m,s){if(s<=0)return 0;if(s>=m.sEnd)return m.tEnd;if(s<=m.sR)return s/m.v0;return m.tR+(m.v0-vVonS(m,s))/m.aB;}
+function vergleich(p){if(p.cmp==='aus')return null;const q={v0kmh:p.v0kmh,tR:p.tR,aB:p.aB,d:p.d};if(p.cmp==='v')q.v0kmh=p.cmpVal;else if(p.cmp==='tR')q.tR=p.cmpVal;else if(p.cmp==='a')q.aB=p.cmpVal;return q;}
+function simulate(p){
+ const A=model(p),q=vergleich(p),B=q?model(q):null,cars=B?[A,B]:[A];
+ const tMax=Math.max(...cars.map(m=>m.tEnd)),horizon=Math.ceil((tMax*1.12+0.4)*2)/2;
+ const sWeit=Math.max(p.d,Math.min(3*p.d,Math.max(...cars.map(m=>m.sA))));
+ return{A,B,cars,horizon,sWeit,vMax:Math.max(...cars.map(m=>m.v0)),aMin:Math.min(...cars.map(m=>m.a))};
+}
+
+/* ───────── Kurven als Polygonzüge [t, x, y], abgeschnitten beim aktuellen Zeitpunkt ───────── */
+function stuetz(m){const T=[0,Math.min(m.tR,m.tEnd)];if(m.tEnd>m.tR)for(let k=1;k<=60;k++)T.push(m.tR+(m.tEnd-m.tR)*k/60);return T;}
+const kurveS=m=>{const E=stuetz(m).map(t=>[t,t,bahn(m,t).s]);if(!m.crash)E.push([sim.horizon,sim.horizon,m.sEnd]);return E;};
+const kurveV=m=>{const E=stuetz(m).map(t=>[t,t,bahn(m,t).v]);if(!m.crash)E.push([sim.horizon,sim.horizon,0]);return E;};
+const kurveA=m=>{const tr=Math.min(m.tR,m.tEnd),E=[[0,0,0],[tr,tr,0]];if(m.tEnd>m.tR){E.push([m.tR,m.tR,m.a],[m.tEnd,m.tEnd,m.a]);if(!m.crash)E.push([m.tEnd,m.tEnd,0]);}if(!m.crash)E.push([sim.horizon,sim.horizon,0]);return E;};
+const kurveVS=m=>stuetz(m).map(t=>{const b=bahn(m,t);return[t,b.s,b.v];});
+function kappen(E,tMax){const out=[];for(let i=0;i<E.length;i++){if(E[i][0]<=tMax+1e-12){out.push(E[i]);continue;}const p0=E[i-1],p1=E[i],f=(tMax-p0[0])/(p1[0]-p0[0]);out.push([tMax,p0[1]+f*(p1[1]-p0[1]),p0[2]+f*(p1[2]-p0[2])]);break;}return out;}
+function zug(root,E,X,Y,col,w,dash,op=1){if(E.length<2)return;let d='';for(const e of E)d+=(d?' L ':'M ')+X(e[1]).toFixed(2)+' '+Y(e[2]).toFixed(2);S('path',{d,stroke:col,fill:'none','stroke-width':w,'stroke-linejoin':'round',opacity:op,...(dash?{'stroke-dasharray':dash}:{})},root);}
+
+const VECS=[{id:'v',tex:'v',cc:'--v',titel:'Geschwindigkeitspfeil ein- oder ausblenden'},{id:'a',tex:'a',cc:'--a',titel:'Beschleunigungspfeil ein- oder ausblenden'},{id:'weg',tex:'s_{\\mathrm R},\\;s_{\\mathrm B}',cc:'--s',titel:'Reaktionsweg und Bremsweg auf der Fahrbahn markieren'},{id:'marken',text:'Zeitmarken',titel:'Ort des Fahrzeugs in gleichen Zeitabständen markieren'}];
+const enabled={v:true,a:true,weg:true,marken:true};let labelsOn=true,flaecheOn=true,ganzOn=false;
+function setze(node){if(window.MathJax&&window.MathJax.typesetPromise)window.MathJax.typesetPromise([node]).catch(()=>{});}
+let formelKette=Promise.resolve();
+function setzeFormel(node,tex){formelKette=formelKette.then(()=>{node.textContent='\\('+tex+'\\)';if(window.MathJax&&window.MathJax.typesetPromise){if(window.MathJax.typesetClear)window.MathJax.typesetClear([node]);return window.MathJax.typesetPromise([node]);}}).catch(()=>{});}
+function schalter(parent,html,titel,lesen,schreiben,klasse='chip'){const b=document.createElement('button');b.type='button';b.className=klasse;b.innerHTML=html;b.title=titel;const sync=()=>b.setAttribute('aria-pressed',String(lesen()));b.onclick=()=>{schreiben(!lesen());sync();render();};sync();parent.append(b);return b;}
+function chips(){
+ const w=$('vectorChips');
+ for(const meta of VECS){const b=schalter(w,meta.tex?`<span class="sym">\\(${meta.tex}\\)</span>`:meta.text,meta.titel,()=>enabled[meta.id],x=>enabled[meta.id]=x);if(meta.cc)b.style.setProperty('--cc',`var(${meta.cc})`);}
+ const lb=schalter(w,'Beschriftung: an','Beschriftungen in der Szene ein- oder ausblenden',()=>labelsOn,x=>{labelsOn=x;lb.textContent='Beschriftung: '+(x?'an':'aus');},'chip toggle');
+ const c=$('chartChips');
+ schalter(c,'Fläche unter <span class="sym" style="--cc:var(--v)">\\(v(t)\\)</span> = Weg','Rechteck (Reaktionsweg) und Dreieck (Bremsweg) im v(t)-Diagramm von Fahrzeug A einfärben',()=>flaecheOn,x=>flaecheOn=x);
+ schalter(c,'Ganze Kurven vorab zeigen','Aus: Die Kurven entstehen beim Abspielen (zuerst vorhersagen). Ein: Der ganze Verlauf ist von Anfang an sichtbar.',()=>ganzOn,x=>ganzOn=x);
+ setze(w);setze(c);
+}
+
+/* ───────── Szene ───────── */
+function auto(root,x,y,len,fill,bremst,name){
+ const k=len/100,g=S('g',{transform:`translate(${x.toFixed(2)},${y.toFixed(2)}) scale(${k.toFixed(4)})`},root),sw=1.5/k;
+ if(bremst)S('circle',{cx:-99,cy:-24,r:9,fill:'#E0261B',opacity:.35},g);
+ S('path',{d:'M -98 -10 L -98 -24 Q -97 -29 -90 -30 L -74 -31 L -62 -44 Q -60 -46 -56 -46 L -30 -46 Q -26 -46 -23 -43 L -13 -31 L -4 -28 Q -1 -27 -1 -22 L -1 -12 Q -1 -10 -4 -10 Z',fill,stroke:COL.ink,'stroke-width':sw,'stroke-linejoin':'round'},g);
+ S('path',{d:'M -70 -31 L -61 -42.5 L -46 -42.5 L -46 -31 Z M -42.5 -31 L -42.5 -42.5 L -30 -42.5 Q -27.5 -42.5 -26 -41 L -17.5 -31 Z',fill:'#DCE9F1',stroke:COL.ink,'stroke-width':sw*.6},g);
+ S('rect',{x:-5.5,y:-26,width:4.5,height:5.5,rx:1,fill:'#FFE08A',stroke:COL.ink,'stroke-width':sw*.4},g);
+ S('rect',{x:-98,y:-28,width:4,height:7,rx:1,fill:bremst?'#E0261B':'#7A2A22'},g);
+ for(const cx of [-78,-22]){S('circle',{cx,cy:-9,r:9,fill:'#2A2723'},g);S('circle',{cx,cy:-9,r:3.6,fill:'#C9C2B6'},g);}
+ S('text',{x:-58,y:-19,'font-size':13,'font-weight':800,fill:COL.ink,'text-anchor':'middle','dominant-baseline':'middle'},g,name);
+}
+function drawMain(){
+ const root=$('mainSvg'),r=root.getBoundingClientRect(),w=Math.max(300,r.width),h=Math.max(255,r.height);root.setAttribute('viewBox',`0 0 ${w} ${h}`);root.replaceChildren();
+ const cars=sim.cars,nL=cars.length,top=24,axisH=32,Hl=(h-top-axisH)/nL;
+ const rohScale=(w-80)/P.d,carPx=Math.max(44,Math.min(4.5*rohScale,.2*w,(Math.min(Hl,150)-76)/.46)),x0=carPx+10,scale=(w-x0-26)/P.d,X=s=>x0+s*scale,ch=.46*carPx;
+ S('rect',{width:w,height:h,fill:COL.paper||'#F8F6F1'},root);
+ const st=schritt(P.d,w<420?4:7),axY=h-axisH+6;
+ for(let k=0;k*st<=P.d+1e-9;k++){const x=X(k*st);line(root,x,top,x,axY,COL.grid);line(root,x,axY,x,axY+4,COL.muted);txt(root,x,axY+12,tickTxt(k*st,st),COL.muted,9.5,'middle');}
+ line(root,X(0),axY,X(P.d),axY,COL.muted,1);txt(root,X(P.d)/2+x0/2,h-5,'Weg s in m',COL.muted,9.5,'middle',600);
+ const xH=X(P.d);
+ cars.forEach((m,i)=>{
+  const y0=top+i*Hl,roadY=y0+Hl-30,z=zustand(m,tNow),x=X(z.s),name=i?'B':'A',col=i?COL.autoB:COL.autoA,vorbei=tNow>=m.tEnd;
+  S('rect',{x:0,y:roadY,width:w,height:7,fill:'#B9B0A2'},root);line(root,0,roadY,w,roadY,'#8C8273',1.5);
+  if(enabled.weg){
+   const xr=X(Math.min(z.s,m.sR));if(xr>X(0))S('rect',{x:X(0),y:roadY+10,width:xr-X(0),height:7,fill:COL.reak,stroke:'#B98A2E','stroke-width':.6},root);
+   if(z.s>m.sR)S('rect',{x:X(m.sR),y:roadY+10,width:x-X(m.sR),height:7,fill:COL.brems,stroke:'#B4574A','stroke-width':.6},root);
+   if(labelsOn){
+    const reDone=z.s>=Math.min(m.sR,m.sEnd)-1e-9,wR=X(Math.min(m.sR,m.sEnd))-X(0);
+    if(reDone&&!m.crashInReaktion)symText(root,X(0)+wR/2,roadY+24,'s','R',wR>74?` = ${fnum(m.sR,2)} m`:'',COL.s,'middle',10);
+    if(vorbei&&m.tEnd>m.tR){const wB=x-X(m.sR);if(m.crash)symText(root,X(m.sR)+wB/2,roadY+24,'Δs','',wB>74?` = ${fnum(m.dsBrems,2)} m`:'',COL.hind,'middle',10);else symText(root,X(m.sR)+wB/2,roadY+24,'s','B',wB>74?` = ${fnum(m.sB,2)} m`:'',COL.s,'middle',10);}
+   }
+  }
+  if(enabled.marken){const dtM=sim.horizon<=12?.5:1;for(let k=0;k*dtM<=Math.min(tNow,m.tEnd)+1e-9;k++)S('circle',{cx:X(bahn(m,k*dtM).s),cy:roadY+3.5,r:2.3,fill:COL.ink},root);}
+  /* Hindernis: Ball auf der Fahrbahn */
+  S('circle',{cx:xH+6,cy:roadY-6,r:6,fill:'#C8382B',stroke:COL.ink,'stroke-width':1},root);S('path',{d:`M ${xH+1.2} ${roadY-9} Q ${xH+6} ${roadY-5} ${xH+10.8} ${roadY-9}`,stroke:'#fff','stroke-width':1.4,fill:'none'},root);
+  auto(root,x,roadY,carPx,col,z.phase==='bremsen',name);
+  if(m.crash&&vorbei){let d='';for(let k=0;k<12;k++){const rr=k%2?5:12,an=k*Math.PI/6;d+=(k?' L ':'M ')+(xH+rr*Math.cos(an)).toFixed(1)+' '+(roadY-ch*.5+rr*Math.sin(an)).toFixed(1);}S('path',{d:d+' Z',fill:'#F6B21B',stroke:COL.hind,'stroke-width':1.2},root);}
+  const roofY=roadY-ch;
+  if(enabled.v&&z.v>1e-6){const len=Math.max(8,z.v/sim.vMax*Math.min(62,carPx+14)),xa=x-carPx,xb=xa+len,yv=roofY-8;pfeil(root,xa,yv,xb,yv,COL.v,2.7);if(labelsOn){const s=` = ${fnum(z.v,2)} m/s`;if(xb+84<w)symText(root,xb+5,yv,'v','',s,COL.v,'start',10.5);else symText(root,xa-5,yv,'v','',s,COL.v,'end',10.5);}}
+  if(enabled.a&&z.a<0){const len=Math.max(8,-z.a*5),xa=x,xb=x-len,ya=roofY-21;pfeil(root,xa,ya,xb,ya,COL.a,2.7);if(labelsOn){const s=` = ${fnum(z.a,1)} m/s²`;if(xb-90>0)symText(root,xb-5,ya,'a','',s,COL.a,'end',10.5);else symText(root,xa+5,ya,'a','',s,COL.a,'start',10.5);}}
+  /* Kopfzeile der Spur: links Einstellungen, rechts Zustand */
+  const kurz=w<470,kopf=kurz?`Fahrzeug ${name}: `+(P.cmp==='tR'?`Reaktionszeit ${fnum(m.tR,1)} s`:P.cmp==='a'?`a = ${fnum(m.a,1)} m/s²`:`${fnum(m.v0kmh,0)} km/h`):`Fahrzeug ${name}: ${fnum(m.v0kmh,0)} km/h; Reaktionszeit ${fnum(m.tR,1)} s; a = ${fnum(m.a,1)} m/s²`;
+  txt(root,6,y0+8,kopf,COL.ink,10.5,'start',700);
+  let status='',sc=COL.muted;
+  if(z.phase==='stillstand'){status=`steht ${fnum(m.rest,2)} m vor dem Hindernis`;sc=COL.v;}
+  else if(z.phase==='aufprall'){status=`Aufprall mit ${fnum(m.vHit,2)} m/s (${fnum(m.vHit*3.6,0)} km/h)`;sc=COL.hind;}
+  else if(tNow>0)status=z.phase==='reaktion'?'reagiert, bremst noch nicht':'bremst';
+  if(status){if(kurz)txt(root,6,y0+21,status,sc,10.5,'start',700);else halo(txt(root,w-6,y0+8,status,sc,10.5,'end',700));}
+ });
+ /* Hindernislinie über alle Spuren */
+ line(root,xH,3,xH,axY,COL.hind,1.4,'5 4');
+ if(labelsOn)halo(txt(root,xH-4,9,`Hindernis: d = ${fnum(P.d,0)} m`,COL.hind,10,'end',700));
+}
+
+/* ───────── Diagramme ───────── */
+function diagramm(id,cfg){
+ const root=$(id);let geo=null;
+ function draw(){
+  const r=root.getBoundingClientRect(),w=Math.max(220,r.width),h=Math.max(130,r.height),pL=40,pR=13,pT=18,pB=30;
+  root.setAttribute('viewBox',`0 0 ${w} ${h}`);root.replaceChildren();
+  const [xa,xb]=cfg.x(),[ya,yb]=cfg.y(),X=x=>pL+(x-xa)/(xb-xa)*(w-pL-pR),Y=y=>pT+(yb-y)/(yb-ya)*(h-pT-pB);geo={xa,xb,pL,pR,w};
+  S('rect',{width:w,height:h,fill:'#fff'},root);
+  for(const [lo,hi,c] of cfg.baender()){const a=Math.max(lo,xa),b=Math.min(hi,xb);if(b>a)S('rect',{x:X(a),y:pT,width:X(b)-X(a),height:h-pT-pB,fill:c},root);}
+  const sx=schritt(xb-xa,w<300?4:6),sy=schritt(yb-ya,h<170?3:4);
+  for(let k=Math.ceil(xa/sx-1e-9);k*sx<=xb+1e-9;k++){const x=k*sx;line(root,X(x),pT,X(x),h-pB,'#1c1a1712');txt(root,X(x),h-pB+9,tickTxt(x,sx),COL.muted,9.5,'middle');}
+  for(let k=Math.ceil(ya/sy-1e-9);k*sy<=yb+1e-9;k++){const y=k*sy;line(root,pL,Y(y),w-pR,Y(y),'#1c1a1712');txt(root,pL-5,Y(y),tickTxt(y,sy),COL.muted,9.5,'end');}
+  line(root,pL,pT,pL,h-pB,'#8C8273',1);line(root,pL,h-pB,w-pR,h-pB,'#8C8273',1);
+  if(ya<0)line(root,pL,Y(0),w-pR,Y(0),'#8C8273',1,'5 4');
+  txt(root,4,8,cfg.yName,COL.muted,9.5,'start',600);txt(root,w-pR,h-5,cfg.xName,COL.muted,9.5,'end',600);
+  cfg.paint(root,X,Y,{w,h,pL,pR,pT,pB});
+  if(!ganzOn&&tNow===0)txt(root,(pL+w-pR)/2,pT+(h-pT-pB)*.55,'Kurve entsteht beim Abspielen',COL.muted,10,'middle');
+ }
+ let dragging=false;
+ const scrub=e=>{if(!geo)return;const b=root.getBoundingClientRect(),k=b.width/geo.w,xv=geo.xa+(e.clientX-b.left-geo.pL*k)/(b.width-(geo.pL+geo.pR)*k)*(geo.xb-geo.xa);pause();setTime(cfg.zeit(xv));};
+ root.addEventListener('pointerdown',e=>{dragging=true;if(root.setPointerCapture)root.setPointerCapture(e.pointerId);scrub(e);});
+ root.addEventListener('pointermove',e=>{if(dragging)scrub(e);});root.addEventListener('pointerup',()=>dragging=false);root.addEventListener('pointercancel',()=>dragging=false);
+ root.addEventListener('keydown',e=>{const dt=e.shiftKey?.5:.05;if(e.key==='ArrowLeft'){e.preventDefault();pause();setTime(tNow-dt);}else if(e.key==='ArrowRight'){e.preventDefault();pause();setTime(tNow+dt);}else if(e.key==='Home'){e.preventDefault();pause();setTime(0);}else if(e.key==='End'){e.preventDefault();pause();setTime(sim.horizon);}});
+ return{draw};
+}
+function marke(root,x,y,col){S('path',{d:`M ${x-4.5} ${y-4.5} L ${x+4.5} ${y+4.5} M ${x-4.5} ${y+4.5} L ${x+4.5} ${y-4.5}`,stroke:col,'stroke-width':2.4,'stroke-linecap':'round'},root);}
+function punktText(root,x,y,s,col,G){const breite=s.length*5.4,rechts=x+8+breite<G.w-G.pR,oben=y-11>G.pT+2;halo(txt(root,rechts?x+8:x-8,oben?y-10:y+12,s,col,10,rechts?'start':'end',700));}
+/* Phasenbänder von Fahrzeug A; ohne «Ganze Kurven» wachsen sie mit der Zeit (sonst verrieten sie das Ergebnis) */
+function baenderZeit(){const A=sim.A,tr=Math.min(A.tR,A.tEnd),bis=ganzOn?sim.horizon:tNow;return[[0,tr,COL.bandR],[tr,A.tEnd,COL.bandB],[A.tEnd,sim.horizon,A.crash?COL.bandX:COL.bandS]].map(([lo,hi,c])=>[lo,Math.min(hi,bis),c]);}
+function zeitDiagramm(id,yName,yBereich,kurve,wert,col,einheit,stellen,extra){
+ return diagramm(id,{x:()=>[0,sim.horizon],y:yBereich,xName:'t in s',yName,baender:baenderZeit,zeit:x=>x,paint(root,X,Y,G){
+  if(extra)extra(root,X,Y,G);
+  sim.cars.forEach((m,i)=>{const E=kurve(m);if(ganzOn)zug(root,E,X,Y,col,1.5,i?'5 4':'',.3);zug(root,kappen(E,tNow),X,Y,col,i?1.9:2.5,i?'6 4':'');});
+  line(root,X(tNow),G.pT,X(tNow),G.h-G.pB,COL.ink,1.2);
+  for(let i=sim.cars.length-1;i>=0;i--){const m=sim.cars[i],ende=m.crash&&tNow>=m.tEnd,tt=ende?m.tEnd:tNow,y=ende?wert(m,m.tEnd,true):wert(m,tNow,false);
+   if(ende)marke(root,X(tt),Y(y),COL.hind);else S('circle',{cx:X(tt),cy:Y(y),r:i?3.2:4,fill:i?'#fff':col,stroke:i?col:'#fff','stroke-width':i?1.8:1},root);
+   if(i===0&&tNow>0)punktText(root,X(tt),Y(y),`(${fnum(tt,2)} s; ${fnum(y,stellen)} ${einheit})`,col,G);}
+ }});
+}
+function flaeche(root,X,Y,G){
+ if(!flaecheOn)return;const A=sim.A,tr=Math.min(A.tR,A.tEnd),t1=Math.min(tNow,tr);
+ if(t1>0)S('rect',{x:X(0),y:Y(A.v0),width:X(t1)-X(0),height:Y(0)-Y(A.v0),fill:COL.reak,opacity:.85},root);
+ if(tNow>A.tR&&A.tEnd>A.tR){const t2=Math.min(tNow,A.tEnd),v2=bahn(A,t2).v;S('path',{d:`M ${X(A.tR)} ${Y(0)} L ${X(A.tR)} ${Y(A.v0)} L ${X(t2)} ${Y(v2)} L ${X(t2)} ${Y(0)} Z`,fill:COL.brems,opacity:.85},root);}
+ if(tNow>=tr&&!A.crashInReaktion){const br=X(tr)-X(0);symText(root,X(tr/2),Y(A.v0*.45),'s','R',br>80?` = ${fnum(A.sR,2)} m`:'',COL.ink,'middle',10);}
+ if(tNow>=A.tEnd&&A.tEnd>A.tR){const br=X(A.tEnd)-X(A.tR);
+  if(A.crash)symText(root,X((A.tR+A.tEnd)/2),Y(A.vHit*.45),'Δs','',br>84?` = ${fnum(A.dsBrems,2)} m`:'',COL.ink,'middle',10);
+  else symText(root,X(A.tR+(A.tEnd-A.tR)*(br>150?.3:.24)),Y(A.v0*.22),'s','B',br>150?` = ${fnum(A.sB,2)} m`:'',COL.ink,'middle',10);}
+}
+function hindernisS(root,X,Y,G){line(root,G.pL,Y(P.d),G.w-G.pR,Y(P.d),COL.hind,1.2,'5 4');halo(txt(root,G.pL+5,Y(P.d)-7,'Hindernis',COL.hind,9.5,'start',700));}
+const sChart=zeitDiagramm('sChart','s in m',()=>[0,P.d*1.12],kurveS,(m,t)=>zustand(m,t).s,COL.s,'m',2,hindernisS);
+const vChart=zeitDiagramm('vChart','v in m/s',()=>[0,sim.vMax*1.14],kurveV,(m,t,ende)=>ende?m.vHit:zustand(m,t).v,COL.v,'m/s',2,flaeche);
+const aChart=zeitDiagramm('aChart','a in m/s²',()=>[sim.aMin*1.18,-sim.aMin*.22],kurveA,(m,t,ende)=>ende?(m.crashInReaktion?0:m.a):zustand(m,t).a,COL.a,'m/s²',1,null);
+const vsChart=diagramm('vsChart',{x:()=>[0,sim.sWeit*1.06],y:()=>[0,sim.vMax*1.14],xName:'s in m',yName:'v in m/s',
+ baender(){const A=sim.A,sr=Math.min(A.sR,A.sEnd),bis=ganzOn?A.sEnd:zustand(A,tNow).s;return[[0,Math.min(sr,bis),COL.bandR],[sr,Math.min(A.sEnd,bis),COL.bandB]];},
+ zeit:s=>tVonS(sim.A,Math.max(0,s)),
+ paint(root,X,Y,G){
+  line(root,X(P.d),G.pT,X(P.d),G.h-G.pB,COL.hind,1.2,'5 4');halo(txt(root,X(P.d)-4,G.pT+7,'Hindernis',COL.hind,9.5,'end',700));
+  sim.cars.forEach((m,i)=>{const E=kurveVS(m);if(ganzOn)zug(root,E,X,Y,COL.v,1.5,i?'5 4':'',.3);zug(root,kappen(E,tNow),X,Y,COL.v,i?1.9:2.5,i?'6 4':'');
+   /* nach dem Aufprall: wie es ohne Hindernis weiterginge */
+   if(m.crash&&(tNow>=m.tEnd||ganzOn)){const G2=[];for(let k=0;k<=40;k++){const s=m.d+(Math.min(m.sA,sim.sWeit*1.06)-m.d)*k/40;G2.push([0,s,vVonS(m,s)]);}zug(root,G2,X,Y,'#7d8a80',1.3,'2 3');}});
+  const zA=zustand(sim.A,tNow);line(root,X(zA.s),G.pT,X(zA.s),G.h-G.pB,COL.ink,1.2);
+  for(let i=sim.cars.length-1;i>=0;i--){const m=sim.cars[i],ende=m.crash&&tNow>=m.tEnd,z=zustand(m,tNow),x=X(z.s),y=Y(ende?m.vHit:z.v);
+   if(ende)marke(root,x,y,COL.hind);else S('circle',{cx:x,cy:y,r:i?3.2:4,fill:i?'#fff':COL.v,stroke:i?COL.v:'#fff','stroke-width':i?1.8:1},root);
+   if(i===0&&tNow>0)punktText(root,x,y,`(${fnum(z.s,2)} m; ${fnum(ende?m.vHit:z.v,2)} m/s)`,COL.v,G);}
+  if(sim.cars.some(m=>m.crash&&tNow>=m.tEnd))halo(txt(root,G.w-G.pR-3,G.pT+19,'punktiert: ohne Hindernis',COL.muted,9.5,'end'));
+ }});
+
+/* ───────── Phasenkarte ───────── */
+function phaseId(){if(tNow<=0)return'start';return zustand(sim.A,tNow).phase;}
+function phaseInfo(id){
+ const A=sim.A,v0=tnum(A.v0,2);
+ if(id==='start')return{tag:'Vor dem Start',title:'Vorhersage: Reicht der Abstand?',txt:`Bei t = 0 taucht ${fnum(P.d,0)} m vor dem Auto ein Hindernis auf. Schätze zuerst: Wo kommt das Auto zum Stehen – und wie schnell wäre es am Hindernis noch? Dann abspielen.`,eq:String.raw`s_{\mathrm A}=s_{\mathrm R}+s_{\mathrm B}=v_0\cdot t_{\mathrm R}+\dfrac{v_0^{2}}{2\,|a|}`,bg:'#ffffff'};
+ if(id==='reaktion')return{tag:'Phase 1 von 3',title:'Reaktionszeit: gleichförmige Bewegung',txt:'Das Hindernis ist erkannt, der Fuss aber noch nicht auf der Bremse. Das Auto fährt mit unveränderter Geschwindigkeit weiter: in gleichen Zeiten gleiche Strecken.',eq:String.raw`s_{\mathrm R}=v_0\cdot t_{\mathrm R}=${v0}\;\text{m/s}\cdot ${tnum(A.tR,1)}\;\text{s}=${tnum(A.sR,2)}\;\text{m}`,bg:COL.bandR};
+ if(id==='bremsen')return{tag:'Phase 2 von 3',title:'Bremsen: gleichmässig verzögerte Bewegung',txt:`Die Geschwindigkeit nimmt in jeder Sekunde um ${fnum(A.aB,1)} m/s ab. Die Beschleunigung ist negativ: Sie zeigt gegen die Fahrtrichtung. Die Zeitmarken rücken zusammen.`,eq:String.raw`s_{\mathrm B}=\dfrac{v_0^{2}}{2\,|a|}=\dfrac{(${v0}\;\text{m/s})^{2}}{2\cdot ${tnum(A.aB,1)}\;\text{m/s}^{2}}=${tnum(A.sB,2)}\;\text{m}`,bg:COL.bandB};
+ if(id==='stillstand')return{tag:'Phase 3 von 3',title:'Stillstand vor dem Hindernis',txt:`Das Auto steht ${fnum(A.rest,2)} m vor dem Hindernis. Der Anhalteweg ist die Summe aus Reaktionsweg und Bremsweg – im v(t)-Diagramm Rechteck plus Dreieck.`,eq:String.raw`s_{\mathrm A}=s_{\mathrm R}+s_{\mathrm B}=${tnum(A.sR,2)}\;\text{m}+${tnum(A.sB,2)}\;\text{m}=${tnum(A.sA,2)}\;\text{m}`,bg:COL.bandS};
+ const fall=`Ein Aufprall mit ${fnum(A.vHit,2)} m/s (${fnum(A.vHit*3.6,0)} km/h) entspricht einem freien Fall aus ${fnum(A.hFall,2)} m Höhe.`;
+ if(A.crashInReaktion)return{tag:'Aufprall',title:'Aufprall noch während der Reaktionszeit',txt:`Der Reaktionsweg (${fnum(A.sR,2)} m) ist länger als der Abstand: Das Auto erreicht das Hindernis ungebremst. ${fall}`,eq:String.raw`s_{\mathrm R}=${tnum(A.sR,2)}\;\text{m}>d=${tnum(A.d,0)}\;\text{m}\quad|\quad v=v_0=${v0}\;\text{m/s}`,bg:COL.bandX};
+ return{tag:'Aufprall',title:'Aufprall mit Restgeschwindigkeit',txt:`Der Anhalteweg (${fnum(A.sA,2)} m) ist länger als der Abstand. Zum Bremsen bleiben nur ${fnum(A.dsBrems,2)} m. ${fall}`,eq:String.raw`v=\sqrt{v_0^{2}+2\cdot a\cdot\Delta s}=\sqrt{(${v0}\;\text{m/s})^{2}+2\cdot(${tnum(A.a,1)}\;\text{m/s}^{2})\cdot ${tnum(A.dsBrems,2)}\;\text{m}}=${tnum(A.vHit,2)}\;\text{m/s}`,bg:COL.bandX};
+}
+let phaseKey='';
+function phaseDraw(){const id=phaseId(),key=id+'|'+sim.revision;if(phaseKey===key)return;phaseKey=key;const q=phaseInfo(id);$('phase').style.background=q.bg;$('phaseTag').textContent=q.tag;$('phaseTitle').textContent=q.title;$('phaseText').textContent=q.txt;setzeFormel($('phaseEq'),q.eq);}
+
+/* ───────── Momentanwerte, Kennwerte ───────── */
+function readings(){
+ sim.cars.forEach((m,i)=>{const z=zustand(m,tNow),auf=z.phase==='aufprall',n=i?'B':'A';
+  $('rdS'+n).innerHTML=`${fnum(z.s,2)} m`;
+  $('rdV'+n).innerHTML=auf?`${fnum(m.vHit,2)} m/s<small>beim Aufprall; ${fnum(m.vHit*3.6,0)} km/h</small>`:`${fnum(z.v,2)} m/s<small>${fnum(z.v*3.6,0)} km/h</small>`;
+  $('rdA'+n).innerHTML=`${fnum(z.a,1)} m/s²`;
+  $('rdD'+n).innerHTML=`${fnum(m.d-z.s,2)} m`;});
+ for(const e of document.querySelectorAll('#readout .zeileB'))e.hidden=!sim.B;
+}
+function kennzeile(m,name){
+ const ende=m.crash?(m.crashInReaktion?`Aufprall nach ${fnum(m.tHit,2)} s, ungebremst mit ${fnum(m.vHit,2)} m/s (${fnum(m.vHit*3.6,0)} km/h); Fallhöhen-Vergleich: ${fnum(m.hFall,2)} m`:`Aufprall nach ${fnum(m.tHit,2)} s mit ${fnum(m.vHit,2)} m/s (${fnum(m.vHit*3.6,0)} km/h); Bremsstrecke bis zum Hindernis Δ<i>s</i> = ${fnum(m.dsBrems,2)} m; Fallhöhen-Vergleich: ${fnum(m.hFall,2)} m`):`steht nach ${fnum(m.tStop,2)} s, ${fnum(m.rest,2)} m vor dem Hindernis`;
+ return `<p><strong>Fahrzeug ${name}</strong> | <i>v</i><sub>0</sub> = ${fnum(m.v0kmh,0)} km/h = ${fnum(m.v0,2)} m/s | Reaktionsweg <i>s</i><sub>R</sub> = ${fnum(m.sR,2)} m | Bremszeit bis zum Stillstand = ${fnum(m.tB,2)} s | Bremsweg <i>s</i><sub>B</sub> = ${fnum(m.sB,2)} m | Anhalteweg <i>s</i><sub>A</sub> = ${fnum(m.sA,2)} m | ${ende}.</p>`;
+}
+const CMP={v:{min:10,max:140,step:5,name:'Anfangsgeschwindigkeit von B',zeig:x=>`${fnum(x,0)} km/h`},tR:{min:.2,max:3,step:.1,name:'Reaktionszeit von B',zeig:x=>`${fnum(x,1)} s`},a:{min:1,max:10,step:.5,name:'Beschleunigung beim Bremsen von B',zeig:x=>`${fnum(-x,1)} m/s²`}};
+const BAHNEN=[['trocken',8],['nass',5],['Schnee',2.5],['Eis',1]];
+const SZENARIEN=[
+ {name:'Ball im Quartier',titel:'50 km/h, trockene Fahrbahn, Ball in 30 m Abstand',p:{v0kmh:50,tR:1,aB:8,d:30,cmp:'aus',cmpVal:30}},
+ {name:'30 statt 50',titel:'Kind in 13 m Abstand: Fahrzeug A mit 50 km/h, Fahrzeug B mit 30 km/h',p:{v0kmh:50,tR:1,aB:8,d:13,cmp:'v',cmpVal:30}},
+ {name:'Abgelenkt ausserorts',titel:'80 km/h, Hindernis in 60 m: Fahrzeug B reagiert erst nach 2.0 s statt nach 1.0 s',p:{v0kmh:80,tR:1,aB:8,d:60,cmp:'tR',cmpVal:2}},
+ {name:'Autobahn: trocken und nass',titel:'120 km/h, Stauende in 110 m: Fahrzeug A auf trockener, Fahrzeug B auf nasser Fahrbahn',p:{v0kmh:120,tR:1,aB:8,d:110,cmp:'a',cmpVal:5}}];
+function syncUI(){
+ $('v0').value=P.v0kmh;$('v0Val').textContent=fnum(P.v0kmh,0);$('v0Um').textContent=`${fnum(P.v0kmh,0)} km/h = (${fnum(P.v0kmh,0)} : 3.6) m/s = ${fnum(P.v0kmh/3.6,2)} m/s`;
+ $('tR').value=P.tR;$('tRVal').textContent=fnum(P.tR,1);$('aB').value=P.aB;$('aBVal').textContent=fnum(-P.aB,1);$('dist').value=P.d;$('distVal').textContent=fnum(P.d,0);
+ $('cmpMode').value=P.cmp;const an=P.cmp!=='aus';$('cmpBox').hidden=!an;
+ if(an){const c=CMP[P.cmp],e=$('cmpVal');e.min=c.min;e.max=c.max;e.step=c.step;e.value=P.cmpVal;$('cmpName').textContent=c.name;$('cmpValTxt').textContent=c.zeig(P.cmpVal);}
+ for(const b of $('bahn').children)b.setAttribute('aria-pressed',String(Number(b.dataset.a)===P.aB));
+ for(const b of $('szenarien').querySelectorAll('button')){const q=SZENARIEN[Number(b.dataset.i)].p;b.setAttribute('aria-pressed',String(['v0kmh','tR','aB','d','cmp'].every(k=>q[k]===P[k])&&(q.cmp==='aus'||q.cmpVal===P.cmpVal)));}
+}
+let revision=0;
+function rebuild(){
+ sim=simulate(P);sim.revision=++revision;phaseKey='';$('timeSlider').max=sim.horizon;syncUI();
+ $('facts').innerHTML=kennzeile(sim.A,'A')+(sim.B?kennzeile(sim.B,'B'):'')+'<p>Gerechnet wird mit ungerundeten Zwischenwerten, gerundet erst am Schluss. Summen gerundeter Werte können darum in der letzten Stelle abweichen.</p>';
+ $('sceneHint').textContent=`Zeitregler ziehen oder in einem Diagramm klicken und ziehen. Zeitmarken auf der Fahrbahn: alle ${sim.horizon<=12?'0.5':'1'} s. Die Autos sind Symbole; gemessen wird an der Fahrzeugfront.`;
+ tNow=0;pause();render();
+}
+function render(){if(!sim)return;drawMain();sChart.draw();vChart.draw();aChart.draw();vsChart.draw();phaseDraw();readings();$('timeLabel').textContent=`t = ${fnum(tNow,2)} s`;$('timeSlider').value=tNow;}
+function setTime(t){tNow=Math.max(0,Math.min(sim.horizon,t));render();}
+function pause(){playing=false;$('playBtn').textContent='▶ Abspielen';}
+function bedienung(){
+ $('v0').addEventListener('input',e=>{P.v0kmh=Number(e.target.value);rebuild();});
+ $('tR').addEventListener('input',e=>{P.tR=Number(e.target.value);rebuild();});
+ $('aB').addEventListener('input',e=>{P.aB=Number(e.target.value);rebuild();});
+ $('dist').addEventListener('input',e=>{P.d=Number(e.target.value);rebuild();});
+ $('cmpVal').addEventListener('input',e=>{P.cmpVal=Number(e.target.value);rebuild();});
+ $('cmpMode').addEventListener('change',e=>{P.cmp=e.target.value;if(P.cmp==='v')P.cmpVal=Math.max(10,P.v0kmh-20);else if(P.cmp==='tR')P.cmpVal=Math.min(3,Math.round(P.tR*20)/10);else if(P.cmp==='a')P.cmpVal=Math.max(1,Math.round(P.aB)/2);rebuild();});
+ for(const [name,a] of BAHNEN){const b=document.createElement('button');b.type='button';b.className='pille';b.dataset.a=a;b.textContent=`${name}: ${fnum(-a,1)} m/s²`;b.title=`Richtwert für eine Vollbremsung auf ${name==='trocken'?'trockener Fahrbahn':name==='nass'?'nasser Fahrbahn':name}`;b.onclick=()=>{P.aB=a;rebuild();};$('bahn').append(b);}
+ SZENARIEN.forEach((sz,i)=>{const b=document.createElement('button');b.type='button';b.className='pille';b.dataset.i=i;b.textContent=sz.name;b.title=sz.titel;b.onclick=()=>{Object.assign(P,sz.p);rebuild();};$('szenarien').append(b);});
+ $('playBtn').onclick=()=>{if(!playing&&tNow>=sim.horizon-.01)tNow=0;playing=!playing;$('playBtn').textContent=playing?'❚❚ Pause':'▶ Abspielen';};
+ $('resetBtn').onclick=()=>{pause();setTime(0);};$('speedSel').onchange=e=>speed=Number(e.target.value);$('timeSlider').oninput=e=>{pause();setTime(Number(e.target.value));};
+ window.addEventListener('resize',render);
+}
+const questions=[
+['Aus welchen zwei Bewegungen setzt sich der Anhalteweg zusammen?',String.raw`<p>Während der Reaktionszeit fährt das Auto <em>gleichförmig</em> weiter, danach bremst es <em>gleichmässig verzögert</em>:</p>\[s_{\mathrm A}=s_{\mathrm R}+s_{\mathrm B}=v_0\cdot t_{\mathrm R}+\frac{v_0^{2}}{2\,|a|}\]<p>Im Szenario «Ball im Quartier» (\(v_0=50\;\text{km/h}=13.89\;\text{m/s}\), \(t_{\mathrm R}=1.0\;\text{s}\), \(a=-8.0\;\text{m/s}^2\)):</p>\[s_{\mathrm A}=13.89\;\text{m/s}\cdot 1.0\;\text{s}+\frac{(13.89\;\text{m/s})^{2}}{2\cdot 8.0\;\text{m/s}^{2}}=13.89\;\text{m}+12.06\;\text{m}=25.95\;\text{m}\]<p>Mehr als die Hälfte des Anhaltewegs legt das Auto also zurück, bevor es überhaupt bremst.</p>`],
+['Die Geschwindigkeit wird verdoppelt. Was geschieht mit dem Reaktionsweg?',String.raw`<p>Er verdoppelt sich, denn bei gleicher Reaktionszeit ist der Reaktionsweg proportional zur Geschwindigkeit:</p>\[s_{\mathrm R}=v_0\cdot t_{\mathrm R}\]<p>Mit \(t_{\mathrm R}=1.0\;\text{s}\): bei \(50\;\text{km/h}\) sind es \(13.89\;\text{m}\), bei \(100\;\text{km/h}\) \(27.78\;\text{m}\). Die Reaktionszeit selbst hängt nicht von der Geschwindigkeit ab – prüfe es mit dem Regler für \(v_0\).</p>`],
+['Und was geschieht bei doppelter Geschwindigkeit mit dem Bremsweg?',String.raw`<p>Er wird <strong>viermal</strong> so lang, nicht doppelt so lang. Die Geschwindigkeit steht im Quadrat:</p>\[s_{\mathrm B}=\frac{v_0^{2}}{2\,|a|}\]<p>Mit \(a=-8.0\;\text{m/s}^2\): bei \(50\;\text{km/h}\) sind es \(12.06\;\text{m}\), bei \(100\;\text{km/h}\) \(48.23\;\text{m}\). «Doppelt so schnell, doppelt so weit» gilt nur für den Reaktionsweg.</p>`],
+['Warum ist die Beschleunigung beim Bremsen negativ, obwohl das Auto vorwärtsfährt?',String.raw`<p>Das Vorzeichen gibt die Richtung an, bezogen auf die positive Achse (hier: Fahrtrichtung). Beim Bremsen nimmt die Geschwindigkeit ab:</p>\[a=\frac{\Delta v}{\Delta t}\quad\text{mit}\quad\Delta v\lt 0\]<p>Der Beschleunigungspfeil zeigt darum nach hinten, der Geschwindigkeitspfeil weiterhin nach vorn. Eine negative Beschleunigung heisst <em>nicht</em>, dass das Auto rückwärtsfährt: \(v\) bleibt positiv, bis das Auto steht. «Verzögerung \(8.0\;\text{m/s}^2\)» nennt nur den Betrag von \(a=-8.0\;\text{m/s}^2\).</p>`],
+['Wo steckt der Weg im v(t)-Diagramm?',String.raw`<p>In der Fläche zwischen Kurve und Zeitachse. Für den Anhalteweg sind es zwei Teilflächen: ein Rechteck (Reaktionsweg) und ein Dreieck (Bremsweg) mit der Bremszeit \(t_{\mathrm B}=\dfrac{v_0}{|a|}\) als Grundseite.</p>\[s_{\mathrm B}=\tfrac12\cdot v_0\cdot t_{\mathrm B}=\tfrac12\cdot 13.89\;\text{m/s}\cdot 1.736\;\text{s}=12.06\;\text{m}\]<p>Schalte «Fläche unter \(v(t)\) = Weg» ein und verfolge, wie die Fläche mit der Zeit wächst – zuerst gleichmässig, dann immer langsamer.</p>`],
+['Szenario «30 statt 50»: Wo ist das schnellere Auto, wenn das langsamere steht?',String.raw`<p>Zuerst schätzen, dann abspielen. Fahrzeug B (\(30\;\text{km/h}=8.33\;\text{m/s}\)) hat den Anhalteweg</p>\[s_{\mathrm A}=v_0\cdot t_{\mathrm R}+\frac{v_0^{2}}{2\,|a|}=8.33\;\text{m}+4.34\;\text{m}=12.67\;\text{m}\]<p>und steht knapp vor dem Hindernis in \(13\;\text{m}\) Abstand. Fahrzeug A (\(50\;\text{km/h}\)) hat allein einen Reaktionsweg von \(13.89\;\text{m}\): Es erreicht das Hindernis nach \(t=\dfrac{13\;\text{m}}{13.89\;\text{m/s}}=0.94\;\text{s}\) – <strong>ungebremst</strong>, mit vollen \(50\;\text{km/h}\).</p>`],
+['Der Abstand beträgt nur 20 m statt 30 m. Bis zum Stillstand fehlen bloss rund 6 m – ist der Aufprall also harmlos?',String.raw`<p>Nein. Stelle im Szenario «Ball im Quartier» den Abstand auf \(20\;\text{m}\). Zum Bremsen bleiben \(\Delta s=20\;\text{m}-13.89\;\text{m}=6.11\;\text{m}\). Die zeitlose Bewegungsgleichung liefert</p>\[v=\sqrt{v_0^{2}+2\cdot a\cdot\Delta s}\]\[v=\sqrt{(13.89\;\text{m/s})^{2}+2\cdot(-8.0\;\text{m/s}^{2})\cdot 6.11\;\text{m}}=9.75\;\text{m/s}\]<p>Das sind \(35\;\text{km/h}\). Obwohl schon rund die halbe Bremsstrecke hinter dem Auto liegt, sind erst rund 30 % der Geschwindigkeit abgebaut: Die Geschwindigkeit sinkt auf den <em>letzten</em> Metern am stärksten.</p>`],
+['Warum ist die v(s)-Kurve beim Bremsen keine Gerade?',String.raw`<p>Über der <em>Zeit</em> nimmt \(v\) gleichmässig ab (Gerade in \(v(t)\)). Über dem <em>Weg</em> gilt dagegen</p>\[v(s)=\sqrt{v_0^{2}+2\cdot a\cdot(s-s_{\mathrm R})}\]<p>also eine Wurzelkurve, die zuerst flach und erst am Ende steil abfällt. Der Grund: Solange das Auto schnell ist, legt es in jeder Sekunde viel Weg zurück – die gleiche Geschwindigkeitsabnahme verteilt sich auf mehr Meter. Nach dem halben Bremsweg gilt \(v=\dfrac{v_0}{\sqrt2}\approx 0.71\cdot v_0\); bei \(50\;\text{km/h}\) sind das noch \(35\;\text{km/h}\).</p>`],
+['Doppelte Geschwindigkeit: Wie ändern sich Bremszeit und Bremsweg?',String.raw`<p>Die Bremszeit verdoppelt sich, der Bremsweg vervierfacht sich:</p>\[t_{\mathrm B}=\frac{v_0}{|a|}\qquad s_{\mathrm B}=\tfrac12\cdot v_0\cdot t_{\mathrm B}\]<p>Im \(v(t)\)-Diagramm wird das Dreieck doppelt so hoch <em>und</em> doppelt so breit – seine Fläche also viermal so gross. Prüfe es mit einem Vergleichsfahrzeug «andere Anfangsgeschwindigkeit».</p>`],
+['Abgelenkt: Was ändert eine doppelte Reaktionszeit, was ändert sie nicht?',String.raw`<p>Sie verdoppelt den Reaktionsweg; Bremszeit und Bremsweg bleiben gleich. Im Szenario «Abgelenkt ausserorts» (\(80\;\text{km/h}=22.22\;\text{m/s}\)):</p>\[s_{\mathrm R}=v_0\cdot t_{\mathrm R}:\qquad 22.22\;\text{m/s}\cdot 1.0\;\text{s}=22.22\;\text{m}\qquad 22.22\;\text{m/s}\cdot 2.0\;\text{s}=44.44\;\text{m}\]<p>Mit dem Bremsweg \(30.86\;\text{m}\) wird der Anhalteweg \(53.09\;\text{m}\) beziehungsweise \(75.31\;\text{m}\). Fahrzeug A steht vor dem Hindernis in \(60\;\text{m}\), Fahrzeug B trifft es mit \(15.65\;\text{m/s}\) (\(56\;\text{km/h}\)). Im \(v(t)\)-Diagramm ist die Bremsgerade von B bloss nach rechts verschoben.</p>`],
+['Nasse Fahrbahn oder Schnee: Wie langsam musst du fahren, damit der Bremsweg gleich bleibt?',String.raw`<p>Der Bremsweg ist proportional zu \(\dfrac{v_0^{2}}{|a|}\). Er bleibt gleich, wenn</p>\[v_0'=v_0\cdot\sqrt{\frac{|a'|}{|a|}}\]<p>Statt \(50\;\text{km/h}\) auf trockener Fahrbahn (\(8.0\;\text{m/s}^2\)) sind das auf nasser Fahrbahn (\(5.0\;\text{m/s}^2\)) \(50\;\text{km/h}\cdot\sqrt{5.0/8.0}=39.5\;\text{km/h}\) und auf Schnee (\(2.5\;\text{m/s}^2\)) \(50\;\text{km/h}\cdot\sqrt{2.5/8.0}=28\;\text{km/h}\). Die Werte der Fahrbahnen sind Richtwerte.</p>`],
+['Faustformeln der Fahrschule: Welche Reaktionszeit und welche Verzögerung nehmen sie stillschweigend an?',String.raw`<p>Verbreitete Faustformeln rechnen mit der Tachoanzeige \(v\) in km/h: Reaktionsweg in m \(\approx\dfrac{v}{10}\cdot 3\), Bremsweg in m \(\approx\left(\dfrac{v}{10}\right)^{2}\). Für \(50\;\text{km/h}\) ergibt das \(15\;\text{m}+25\;\text{m}=40\;\text{m}\). Vergleich mit dem Modell (\(v\;\text{in km/h}=3.6\cdot v_0\;\text{in m/s}\)):</p>\[s_{\mathrm R}=v_0\cdot t_{\mathrm R}=0.3\cdot 3.6\cdot v_0\quad\text{also}\quad t_{\mathrm R}=1.08\;\text{s}\]\[s_{\mathrm B}=\frac{v_0^{2}}{2\,|a|}=\frac{(3.6\cdot v_0)^{2}}{100}\quad\text{also}\quad |a|=\frac{100}{2\cdot 3.6^{2}}\;\text{m/s}^{2}=3.86\;\text{m/s}^{2}\]<p>Die Faustformel rechnet also mit einer gewöhnlichen, eher sanften Bremsung. Für die Gefahrenbremsung wird der Bremsweg oft halbiert – das entspricht \(7.72\;\text{m/s}^2\), nahe am Richtwert für trockene Fahrbahn. Stelle \(t_{\mathrm R}=1.1\;\text{s}\) und \(a=-4.0\;\text{m/s}^2\) ein und vergleiche.</p>`],
+['Aufprall mit 50 km/h: Aus welcher Höhe müsste ein Körper frei fallen, um gleich schnell aufzutreffen?',String.raw`<p>Beim freien Fall aus der Ruhe gilt \(v^{2}=2\cdot g\cdot h\), also</p>\[h=\frac{v^{2}}{2\cdot g}=\frac{(13.89\;\text{m/s})^{2}}{2\cdot 9.81\;\text{m/s}^{2}}=9.83\;\text{m}\]<p>Bei \(30\;\text{km/h}\) sind es \(3.54\;\text{m}\). Auch hier steht die Geschwindigkeit im Quadrat. Die Simulation zeigt diesen Vergleich nach jedem Aufprall an; der freie Fall steht auf der Themenseite unter <a href="../themen/p4-1-kinematik.html#freier-fall">4.1 Freier Fall</a>.</p>`],
+['Wo liegen die Grenzen dieses Modells?',String.raw`<p>Das Modell kennt nur zwei Bewegungsarten: gleichförmig und gleichmässig verzögert. In Wirklichkeit baut sich die Bremswirkung erst in einigen Zehntelsekunden auf, die Verzögerung schwankt, und die Reaktionszeit ist von Mensch zu Mensch und von Situation zu Situation verschieden. Die Sprünge im \(a(t)\)-Diagramm sind darum idealisiert. Der Aufprall selbst wird nicht modelliert; die Bewegung endet am Hindernis.</p><p><strong>Weiterführend:</strong> Wie stark ein Auto höchstens bremsen kann, bestimmt die Haftreibung zwischen Reifen und Fahrbahn: \(|a|\le\mu_{\mathrm H}\cdot g\). Mit \(\mu_{\mathrm H}\approx 0.8\) auf trockenem Asphalt ergibt das \(0.8\cdot 9.81\;\text{m/s}^{2}=7.8\;\text{m/s}^{2}\) – siehe <a href="../themen/p4-2-dynamik.html#reibung">4.2 Reibung</a>.</p>`]
+];
+function startup(){
+ const rd=$('readout');let h='<span></span><span class="kopf">Weg <i>s</i></span><span class="kopf">Geschwindigkeit <i>v</i></span><span class="kopf">Beschleunigung <i>a</i></span><span class="kopf">bis zum Hindernis</span>';
+ for(const n of ['A','B']){const k=n==='B'?' zeileB':'';h+=`<span class="wer${k}">${n}</span><span class="zelle${k}" id="rdS${n}" style="color:${COL.s}"></span><span class="zelle${k}" id="rdV${n}" style="color:${COL.v}"></span><span class="zelle${k}" id="rdA${n}" style="color:${COL.a}"></span><span class="zelle${k}" id="rdD${n}" style="color:${COL.hind}"></span>`;}
+ rd.innerHTML=h;
+ const glossary=[['\\(v_0\\)','Anfangsgeschwindigkeit; eingestellt in km/h, gerechnet in m/s'],['\\(t_{\\mathrm R}\\)','Reaktionszeit: vom Auftauchen des Hindernisses bis zum Bremsbeginn'],['\\(a\\)','Beschleunigung beim Bremsen; negativ, weil gegen die Fahrtrichtung'],['\\(d\\)','Abstand zum Hindernis bei \\(t = 0\\)'],['\\(s_{\\mathrm R}\\)','Reaktionsweg: Weg während der Reaktionszeit'],['\\(s_{\\mathrm B}\\)','Bremsweg: Weg vom Bremsbeginn bis zum Stillstand'],['\\(s_{\\mathrm A}\\)','Anhalteweg: Reaktionsweg plus Bremsweg'],['\\(\\Delta s\\)','Bremsstrecke bis zum Hindernis, wenn der Abstand nicht reicht'],['\\(s(t),\\;v(t),\\;a(t)\\)','Weg, Geschwindigkeit und Beschleunigung in Abhängigkeit der Zeit'],['\\(v(s)\\)','Geschwindigkeit in Abhängigkeit des Wegs']];
+ $('glossary').innerHTML=glossary.map(([a,b])=>`<div class="entry"><strong>${a}</strong><p>${b}</p></div>`).join('');
+ $('questions').innerHTML=questions.map(([q,a],i)=>`<details><summary>${i+1}. ${q}</summary><div class="answer">${a}</div></details>`).join('');
+ chips();bedienung();rebuild();setze($('glossary'));setze($('questions'));requestAnimationFrame(tick);
+}
+function tick(stamp){if(lastStamp!==null&&playing){tNow+=Math.min(.08,(stamp-lastStamp)/1000)*speed;if(tNow>=sim.horizon){tNow=sim.horizon;pause();}render();}lastStamp=stamp;requestAnimationFrame(tick);}
+startup();
+</script>
+</body>
+</html>
