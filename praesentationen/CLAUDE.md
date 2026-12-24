@@ -90,7 +90,8 @@ Folie grau wie in Mathe; der Index im Vollbild ist für Mathe in `OFFEN` eingere
   Rücklink. Am Handy nicht lesbar.
   - `dynamik.html` (4.2, 22 Folien, Kern `window.DYK`, 552 Prüfungen): Federkraft, Gewichts- und Normalkraft, Reibung,
     Luftwiderstand, Newtons drei Gesetze, Lift, gekoppelte Körper, schiefe Ebene, Kurve, Kettenkarussell, sieben
-    Aufgaben. **Über 4.2 hinaus:** Luftwiderstand mit Grenzgeschwindigkeit (Rücklink ersatzweise `#grundgesetz`).
+    Aufgaben. **Über 4.2 hinaus:** Luftwiderstand mit Grenzgeschwindigkeit (Rücklink ersatzweise `#grundgesetz`), auf der Folie mit
+    dem grauen Etikett «Weiterführend» gekennzeichnet (Entscheid 24.12.2026).
     Reibungszahlen und Fallkörperdaten sind gesetzte Richtwerte. \(F_z\), \(a_z\) klein wie auf 4.2.
   - `energie.html` (4.3, 23 Folien, `window.ENK`, 498 Prüfungen): Goldene Regel, Arbeit als Fläche, Energieformen,
     Achterbahn mit Energiebalken, Wurf vom Turm, Federkanone, Reibung, Leistung, Kilowattstunde, Wirkungsgradkette,
@@ -98,14 +99,17 @@ Folie grau wie in Mathe; der Index im Vollbild ist für Mathe in `OFFEN` eingere
   - `statik.html` (4.4, 23 Folien, `window.STK`, 1871 Prüfungen): Wirkungslinie, Komponenten, Resultierende,
     Umlenkrolle, Lampe an zwei Seilen, Slackline, schiefe Ebene (nur Haftgrenze), Drehmoment, Hebel, Tretkurbel,
     Ausleger, Brücke, Schwerpunkt, Kippen, sechs Aufgaben. **Über 4.4 hinaus:** Umlenkrolle, Slackline, Tretkurbel,
-    Schwerpunkt, Standfestigkeit (Rücklinks auf den nächstliegenden Anker). \(F_R\) wie auf 4.4 doppelt belegt
+    Schwerpunkt, Standfestigkeit (Rücklinks auf den nächstliegenden Anker). Bewusst ohne Etikett «Weiterführend»: Es
+    sind Anwendungsbeispiele der RLP-Kompetenzen (Resultierende, Gleichgewicht der Kräfte und Momente), keine neuen
+    Gesetze (Entscheid 24.12.2026). \(F_R\) wie auf 4.4 doppelt belegt
     (Resultierende als Vektor, Reibung als Betrag).
   - `thermodynamik.html` (5.1 bis 5.3, 26 Folien, `window.THK`, 478 Prüfungen): Teilchenmodell, Aggregatzustände,
     Kelvin, absoluter Nullpunkt, Längen- und Volumenausdehnung, Anomalie, Gasgesetz, Wärmekapazität, Mischtemperatur,
     Heizkurve, Wärmetransport, Treibhaus (Ein-Schicht-Modell), Heizwert, Wärmepumpe (Gütegrad 50 % gesetzt),
     Energiesysteme, sieben Aufgaben. **Nicht belegte Richtwerte, auf der Folie so genannt:** Volllaststunden (Solar
-    1000, Wind 1800, Laufwasser 5000, Biogas 6500, Kernkraft 7800 h), Haushalt 4000 kWh, Wärme-Kraft-Kopplung 35 %
-    Strom und 50 % Wärme. Verlinkt aus 5.1, 5.2 und 5.3 mit den Foliennummern des jeweiligen Teils.
+    1000, Wind 1800, Laufwasser 5000, Biogas 6500, Kernkraft 7800 h; Websuche vom 24.12.2026 ohne belastbare Quelle),
+    Wärme-Kraft-Kopplung 35 % Strom und 50 % Wärme. Haushalt 4500 kWh = Vergleichshaushalt H4 der ElCom (5-Zimmer-Wohnung
+    mit Elektroherd und Tumbler; Entscheid 24.12.2026, vorher 4000 kWh ohne Beleg). Verlinkt aus 5.1, 5.2 und 5.3 mit den Foliennummern des jeweiligen Teils.
   - `wellen.html` (6.1 und 6.1a, 25 Folien, `window.WEK`, 725 Prüfungen): Schwingung, Zeigerbild, Quer- und
     Längswelle, Wellengleichung, Momentbild gegen Zeitverlauf, Schall, Echo, Reflexion, Überlagerung, stehende Welle,
     Saite, Spektrum, Emission und Laser, Absorption und Treibhaus (Modell von 6.1, kein Gleichgewichtsmodell), sechs

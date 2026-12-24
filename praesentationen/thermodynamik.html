@@ -851,7 +851,7 @@
     <div><small>reicht für Haushalte</small><b id="e3w4" class="fg"></b></div>
   </div>
   <p class="gilt"><b>Gilt:</b> \(E = P\cdot t\). Volllaststunden: so lange müsste die Anlage mit Nennleistung laufen, um ihre Jahresenergie zu liefern. Ein Jahr hat 8760 h.<br>
-  <b>Angenommen:</b> Richtwerte für die Schweiz, stark gerundet, je nach Standort und Jahr verschieden; ein Haushalt braucht 4000 kWh Strom im Jahr; Wärme-Kraft-Kopplung: 35 % Strom und 50 % nutzbare Wärme aus dem Brennstoff.</p>
+  <b>Angenommen:</b> Volllaststunden als gerundete Richtwerte zum Rechnen, keine Statistik: Standort, Anlage und Jahr ändern sie stark. Ein Haushalt braucht 4500 kWh Strom im Jahr (Vergleichshaushalt der Strompreisaufsicht ElCom: 5-Zimmer-Wohnung mit Elektroherd und Tumbler); Wärme-Kraft-Kopplung: 35 % Strom und 50 % nutzbare Wärme aus dem Brennstoff.</p>
 </div>
 <div class="buehne">
 <p class="status" id="e3st"></p>
@@ -1149,7 +1149,7 @@
     function treibhaus(eps) { var Te = Math.pow(1361 * 0.70 / 4 / 5.670e-8, 0.25); return Te * Math.pow(2 / (2 - eps), 0.25); }   // Boden in K, Modell mit einer Schicht
     function brenn(m, H, eta) { var Qzu = m * H; return {Qzu: Qzu, Qnutz: eta * Qzu, Qv: Qzu - eta * Qzu, liter: eta * Qzu / (C.wasser * 50)}; }
     function wp(thk, thw, guete) { var max = kelvin(thw) / (thw - thk), cop = guete * max; return {max: max, cop: cop, umg: 1 - 1 / cop}; }
-    function jahr(PkW, h) { var E = PkW * h; return {E: E, last: h / 8760, haushalte: E / 4000, waerme: E * 50 / 35}; }
+    function jahr(PkW, h) { var E = PkW * h; return {E: E, last: h / 8760, haushalte: E / 4500, waerme: E * 50 / 35}; }
     return {T0: T0, LF: LF, LV: LV, C: C, ALPHA: ALPHA, GAMMA: GAMMA, HEIZ: HEIZ, PHASEN: PHASEN, VOLLLAST: VOLLLAST, kelvin: kelvin, celsius: celsius, vN2: vN2,
       zustand: zustand, isochor: isochor, achse: achse, dl: dl, dV: dV, dichteRel: dichteRel, rhoW: rhoW, schicht: schicht, seeTemp: seeTemp, gas: gas,
       erwaermen: erwaermen, misch: misch, etappen: etappen, heizkurve: heizkurve, treibhaus: treibhaus, brenn: brenn, wp: wp, jahr: jahr};
