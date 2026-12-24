@@ -518,9 +518,9 @@
 <ol class="schritte zeig" id="f3">
 <li><span class="was">Leiterlänge: hin und zurück</span><span class="f">\(l = 2\cdot 25\,\mathrm{m} = 50\,\mathrm{m}\)</span></li>
 <li><span class="was">a) Widerstand</span><span class="f">\(R = \rho\cdot\dfrac{l}{A} = 0.017\,\dfrac{\Omega\,\mathrm{mm^2}}{\mathrm{m}}\cdot\dfrac{50\,\mathrm{m}}{1.5\,\mathrm{mm^2}} = 0.567\,\Omega \approx \underline{\underline{0.57\,\Omega}}\)</span></li>
-<li><span class="was">b) Spannungsfall</span><span class="f">\(U_V = R\cdot I = 0.567\,\Omega\cdot 8.0\,\mathrm{A} = 4.53\,\mathrm{V} \approx \underline{\underline{4.5\,\mathrm{V}}}\)</span></li>
+<li><span class="was">b) Spannungsfall</span><span class="f">\(U_V = R\cdot I = 0.567\,\Omega\cdot 8.0\,\mathrm{A} \approx \underline{\underline{4.5\,\mathrm{V}}}\)</span></li>
 <li><span class="was">c) Nach \(A\) umstellen</span><span class="f">\(A = \rho\cdot\dfrac{l}{R} = 0.017\,\dfrac{\Omega\,\mathrm{mm^2}}{\mathrm{m}}\cdot\dfrac{50\,\mathrm{m}}{0.35\,\Omega} = 2.43\,\mathrm{mm^2}\)</span></li>
-<li><span class="was">c) Wahl</span><span class="f">Der nächste handelsübliche Querschnitt ist \(\underline{\underline{2.5\,\mathrm{mm^2}}}\). Aufgerundet wird immer nach oben, sonst wird die Grenze überschritten.</span></li>
+<li><span class="was">c) Wahl</span><span class="f">Der nächste handelsübliche Querschnitt ist \(\underline{\underline{2.5\,\mathrm{mm^2}}}\). Gewählt wird immer der nächstgrössere Querschnitt: Mit einem kleineren läge der Widerstand über der Grenze.</span></li>
 <li><span class="was">Plausibel?</span><span class="f">Von 230 V kommen noch rund 225 V beim Rasenmäher an, 2 % gehen im Kabel verloren und erwärmen es.</span></li>
 </ol>
 </div>
@@ -692,7 +692,7 @@
     <div><small>Leistung zusammen</small><b id="e2w4"></b></div>
   </div>
   <p class="gilt"><b>Gilt:</b> \(P = U\cdot I\). Mit \(U = R\cdot I\) wird daraus \(P = R\cdot I^2\) (gleicher Strom: Reihe) und \(P = \dfrac{U^2}{R}\) (gleiche Spannung: parallel).<br>
-  <b>Angenommen:</b> Lampen als feste Widerstände \(R = \dfrac{U^2}{P}\) aus den Nennwerten bei \(230\,\mathrm{V}\). Echte Glühdrähte sind kühler weniger hochohmig; die Reihenfolge der Helligkeit bleibt.</p>
+  <b>Angenommen:</b> Lampen als feste Widerstände \(R = \dfrac{U^2}{P}\) aus den Nennwerten bei \(230\,\mathrm{V}\). Ein echter Glühdraht hat kühler einen kleineren Widerstand; die Reihenfolge der Helligkeit bleibt.</p>
 </div>
 <div class="buehne">
 <div class="bild"><svg viewBox="0 0 860 520" id="e2svg" role="img" aria-label="Zwei Glühlampen am Netz, wahlweise parallel oder in Reihe, mit Spannung, Strom und Leistung jeder Lampe"></svg></div>
@@ -764,14 +764,14 @@
     <div><small>Es trennt</small><b id="k2w4"></b></div>
   </div>
   <p class="gilt"><b>Gilt:</b> Der FI vergleicht Hin- und Rückstrom: \(\Delta I = I_L - I_N\). Ab \(30\,\mathrm{mA}\) muss er trennen. Der Leitungsschutzschalter (LS) überwacht nur \(I_L\).<br>
-  <b>Angenommen:</b> Gerät mit 2000 W an 230 V, LS mit 13 A, Fehlerschleife über den Schutzleiter \(2\,\Omega\), beim Kurzschluss \(0.5\,\Omega\). Werte im Moment des Fehlers, bevor ein Schalter trennt.</p>
+  <b>Angenommen:</b> Gerät mit 2000 W an 230 V, LS mit 13 A, Fehlerschleife über den Schutzleiter \(2\,\Omega\), beim Kurzschluss \(0.5\,\Omega\). Der Mensch steht barfuss auf nassem Boden: Gerechnet wird nur mit \(R_K\), der Übergangswiderstand ist vernachlässigt (in Aufgabe 7 zählt er mit). Werte im Moment des Fehlers, bevor ein Schalter trennt.</p>
 </div>
 <div class="buehne">
 <p class="status" id="k2st"></p>
 <div class="bild"><svg viewBox="0 0 860 520" id="k2svg" role="img" aria-label="Leitungsschutzschalter und FI-Schutzschalter vor einem Gerät mit Metallgehäuse, je nach Fall mit Fehlerstrom durch einen Menschen, über den Schutzleiter oder mit Kurzschluss"></svg></div>
 </div>
 </div>
-  <p class="merke">Wer die <b>Differenz</b> misst, schützt Menschen: der FI. Wer den Strom selbst überwacht, schützt die Leitung vor Überhitzung: der Leitungsschutzschalter. 30 mA sind eine Auslöseschwelle, keine Grenze für ungefährlichen Strom. Fasst jemand L und N zugleich an, sieht der FI keine Differenz.</p>
+  <p class="merke">Wer die <b>Differenz</b> misst, schützt Menschen: der FI. Wer den Strom selbst überwacht, schützt die Leitung vor Überhitzung: der Leitungsschutzschalter. 30 mA sind eine Auslöseschwelle, keine Grenze für ungefährlichen Strom. Wer isoliert steht und L und N zugleich anfasst, erzeugt keine Differenz: Der FI trennt nicht.</p>
 </section>
 
 <section class="folie" data-abschnitt="Gefahren und Schutz" data-stichwort="Aufgabe: Bohrmaschine im Keller" data-szene="">
@@ -1600,6 +1600,7 @@
       txt(svg, 772, (Y(z[0]) + Y(z[1])) / 2 + 5, 'Bereich ' + (i + 1), {'font-size': 14, fill: F.tinte});
     });
     ['0.1 mA', '1 mA', '10 mA', '100 mA', '1000 mA'].forEach(function (s, i) { var y = 460 - 100 * i; el('line', {x1: 702, x2: 710, y1: y, y2: y, stroke: F.tinte, 'stroke-width': 1.5}, svg); txt(svg, 714, y + 4, s, {'font-size': 12}); });
+    [[0.5, '0.5 mA'], [40, 'rund 40 mA']].forEach(function (q) { var y = Y(q[0]); el('line', {x1: 702, x2: 710, y1: y, y2: y, stroke: F.tinte, 'stroke-width': 1.5}, svg); txt(svg, 714, y + 4, q[1], {'font-size': 12, fill: F.tinte, 'font-weight': 600}); });   // Bereichsgrenzen wie auf der Themenseite
     txt(svg, 730, 36, 'Strom durch den Körper', {'font-size': 14, 'text-anchor': 'middle', fill: F.tinte});
     var marke = el('polygon', {fill: F.rot}, svg), mL = el('line', {stroke: F.rot, 'stroke-width': 2}, svg), mT = txt(svg, 660, 0, '', {'font-size': 16, fill: F.rot, 'text-anchor': 'end', 'font-weight': 600});
     function zeichnen() {
@@ -1628,7 +1629,7 @@
       if (fall === 'normal') { WER = 'niemand'; return 'Kein Fehler: Hin- und Rückstrom sind gleich, und ' + a + ' liegen unter 13 A. Beide Schalter bleiben ein.'; }
       if (fall === 'pe') { WER = 'FI und LS'; return 'Über den Schutzleiter fliessen ' + d + ' am Neutralleiter vorbei zurück. Der FI trennt, spätestens nach 40 ms, und auch der Leitungsschutzschalter trennt sofort: bevor jemand das Gehäuse berührt.'; }
       if (fall === 'kurz') { WER = 'LS'; return 'Sehr grosser Strom von ' + a + ', aber keine Differenz: Der FI bleibt ein. Der Leitungsschutzschalter trennt sofort.'; }
-      if (fall === 'last') { WER = 'LS, verzögert'; return a + ' sind das ' + fix(R.q, 2) + '-Fache von 13 A, ohne Differenz: Der FI bleibt ein. Der Leitungsschutzschalter trennt erst nach einiger Zeit, bevor die Leitung zu heiss wird.'; }
+      if (fall === 'last') { WER = 'LS, verzögert'; return a + ' sind das ' + fix(R.q, 2) + '-Fache von 13 A, ohne Differenz: Der FI bleibt ein. Der Leitungsschutzschalter trennt nicht sofort, sondern verzögert: über dem 1.45-Fachen innerhalb einer Stunde, je grösser die Überlast, desto früher. Bis dahin erwärmen sich Leitung und Stecker.'; }
       if (R.fi === 'muss') { WER = 'FI'; return 'Im Rückstrom fehlen ' + d + ': Der FI trennt, spätestens nach ' + R.tFI + ' ms. Der Leitungsschutzschalter bemerkt nichts, ' + a + ' liegen unter 13 A.'; }
       if (R.fi === 'darf') { WER = 'FI vielleicht'; return 'Zwischen 15 mA und 30 mA darf der FI trennen, er muss aber nicht. Die ' + d + ' durch den Körper sind trotzdem gefährlich. Der Leitungsschutzschalter bemerkt nichts.'; }
       WER = 'niemand'; return 'Unter 15 mA trennt der FI nicht, der Leitungsschutzschalter ohnehin nicht. Ungefährlich sind ' + d + ' durch den Körper deshalb nicht.';
@@ -1639,7 +1640,7 @@
       $('k2ro').textContent = fall === 'mensch' ? widT(RK) : '–'; $('k2r').disabled = fall !== 'mensch';
       leeren(g); LAUF = [];
       var mensch = fall === 'mensch', pe = !mensch, defekt = mensch || fall === 'pe', kurz = fall === 'kurz';
-      if (fall === 'mensch') { el('line', {x1: 500, x2: 850, y1: 420, y2: 420, stroke: F.tinte, 'stroke-width': 2.5}, g); txt(g, 520, 412, 'Boden', {'font-size': 13}); }
+      if (fall === 'mensch') { el('line', {x1: 500, x2: 850, y1: 420, y2: 420, stroke: F.tinte, 'stroke-width': 2.5}, g); txt(g, 520, 412, 'nasser Boden', {'font-size': 13}); }
       el('rect', {x: 560, y: 80, width: 170, height: 260, rx: 8, fill: '#e9ecf1', stroke: F.tinte, 'stroke-width': 3}, g);
       txt(g, 645, 320, fall === 'last' ? '3 Geräte, 5800 W' : 'Gerät, 2000 W', {'font-size': 14, 'text-anchor': 'middle', fill: F.tinte});
       txt(g, 645, 62, 'Metallgehäuse', {'font-size': 13, 'text-anchor': 'middle'});

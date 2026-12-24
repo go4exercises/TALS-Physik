@@ -93,7 +93,7 @@ Folie grau wie in Mathe; der Index im Vollbild ist für Mathe in `OFFEN` eingere
     Aufgaben. **Über 4.2 hinaus:** Luftwiderstand mit Grenzgeschwindigkeit (Rücklink ersatzweise `#grundgesetz`), auf der Folie mit
     dem grauen Etikett «Weiterführend» gekennzeichnet (Entscheid 24.12.2026).
     Reibungszahlen und Fallkörperdaten sind gesetzte Richtwerte. \(F_z\), \(a_z\) klein wie auf 4.2.
-  - `energie.html` (4.3, 23 Folien, `window.ENK`, 498 Prüfungen): Goldene Regel, Arbeit als Fläche, Energieformen,
+  - `energie.html` (4.3, 23 Folien, `window.ENK`, 502 Prüfungen): Goldene Regel, Arbeit als Fläche, Energieformen,
     Achterbahn mit Energiebalken, Wurf vom Turm, Federkanone, Reibung, Leistung, Kilowattstunde, Wirkungsgradkette,
     Energiebilanz der Erde (eine Temperatur für die ganze Oberfläche, Anteil «ins All» 0.61), sechs Aufgaben.
   - `statik.html` (4.4, 23 Folien, `window.STK`, 1871 Prüfungen): Wirkungslinie, Komponenten, Resultierende,
@@ -103,9 +103,9 @@ Folie grau wie in Mathe; der Index im Vollbild ist für Mathe in `OFFEN` eingere
     sind Anwendungsbeispiele der RLP-Kompetenzen (Resultierende, Gleichgewicht der Kräfte und Momente), keine neuen
     Gesetze (Entscheid 24.12.2026). \(F_R\) wie auf 4.4 doppelt belegt
     (Resultierende als Vektor, Reibung als Betrag).
-  - `thermodynamik.html` (5.1 bis 5.3, 26 Folien, `window.THK`, 478 Prüfungen): Teilchenmodell, Aggregatzustände,
+  - `thermodynamik.html` (5.1 bis 5.3, 26 Folien, `window.THK`, 485 Prüfungen): Teilchenmodell, Aggregatzustände,
     Kelvin, absoluter Nullpunkt, Längen- und Volumenausdehnung, Anomalie, Gasgesetz, Wärmekapazität, Mischtemperatur,
-    Heizkurve, Wärmetransport, Treibhaus (Ein-Schicht-Modell), Heizwert, Wärmepumpe (Gütegrad 50 % gesetzt),
+    Heizkurve, Wärmetransport, Treibhaus (Ein-Schicht-Modell), Heizwert, Wärmepumpe (Gütegrad 50 % gesetzt, Quelle nur bis 10 °C, damit die Leistungszahl unter 8 bleibt),
     Energiesysteme, sieben Aufgaben. **Nicht belegte Richtwerte, auf der Folie so genannt:** Volllaststunden (Solar
     1000, Wind 1800, Laufwasser 5000, Biogas 6500, Kernkraft 7800 h; Websuche vom 24.12.2026 ohne belastbare Quelle),
     Wärme-Kraft-Kopplung 35 % Strom und 50 % Wärme. Haushalt 4500 kWh = Vergleichshaushalt H4 der ElCom (5-Zimmer-Wohnung
@@ -119,3 +119,15 @@ Folie grau wie in Mathe; der Index im Vollbild ist für Mathe in `OFFEN` eingere
     Leistung und Energie (Beispieltarif 0.25 CHF/kWh), Körperstrom, FI und Leitungsschutzschalter, sieben Aufgaben.
     Glühlampen-Kennlinie ist eine Modellkurve. Die FI-Folie rechnet im Fall «Mensch am Gehäuse» nur mit dem
     Körperwiderstand, Aufgabe 7 zusätzlich mit dem Übergangswiderstand.
+  - **check-quali vom 24.12.2026 (alle sieben, je eine unabhängige Prüfung: jede Lösungszeile und je Szene mindestens
+    ein Zustand in python3 nachgerechnet).** Fachlich behoben: Fluidstatik – U-Rohr ohne Glycerin (mischt sich mit
+    Wasser und ist dichter; `glycerin` steht noch ungenutzt in `STOFF`), Schiff zeigt höchstens das Rumpfvolumen
+    3200 m³, gesunkener Würfel mit Normalkraft, zu schwere Scheibe am Saugheber wird nicht erst angehoben. Dynamik –
+    Statusmeldung «Keine Kraft, keine Bewegung» ersetzt, Lift-Leitfrage mit Fahrtrichtung. Energie – Federkanone
+    Kugel höchstens 100 g (sonst hebt sie bei schwacher Feder nicht ab), Hubkraft-Pfeil hiess \(F_G\). Statik –
+    Aufgabe 1 mit 340 N statt 380 N (gerundet und ungerundet gerechnet gleich), Moment um die Stütze im
+    Gegenuhrzeigersinn positiv wie 4.4, Tretkurbel bei 0° und 180° mit Kraftpfeil. Thermodynamik – Ethanol heizt nur
+    bis 78 °C, Eisblock taucht ein. Wellen – zwölf statt 15 Zehnerpotenzen, Treibhausbild sagt «kein Gleichgewicht»,
+    Schallteilchen sichtbar ausgelenkt. Elektrizität – Überlast-Text mit der 1.45-fach-Grenze von 6.2, «nasser Boden».
+    **Bewusst belassen:** Indizes im Folientext kursiv (\(F_G\), \(R_K\)), auf den Themenseiten aufrecht; «Verluste
+    multiplizieren sich» wie der Clip auf 4.3; \(y(s;\,t)\) mit Strichpunkt.
