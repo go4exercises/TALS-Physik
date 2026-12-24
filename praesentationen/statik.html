@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statik in bewegten Bildern – Kräfte, Drehmoment und Gleichgewicht | begreifbar.ch</title>
+<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<meta name="description" content="Foliensatz zur Statik: Kraftvektoren, Kräftegleichgewicht, schiefe Ebene, Drehmoment, Hebel, Auflagerkräfte und Schwerpunkt in bewegten Bildern, mit Aufgaben.">
+<meta name="author" content="Raphael Arnold Kohler">
+<link rel="canonical" href="https://physik.begreifbar.ch/praesentationen/statik.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Physik begreifbar">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Statik in bewegten Bildern — Präsentation: Kräfte, Drehmoment und Gleichgewicht">
+<meta property="og:description" content="Foliensatz zur Statik: Kraftvektoren, Kräftegleichgewicht, schiefe Ebene, Drehmoment, Hebel, Auflagerkräfte und Schwerpunkt in bewegten Bildern, mit Aufgaben.">
+<meta property="og:url" content="https://physik.begreifbar.ch/praesentationen/statik.html">
+<meta property="og:image" content="https://physik.begreifbar.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://physik.begreifbar.ch/praesentationen/statik.html#inhalt",
+   "url": "https://physik.begreifbar.ch/praesentationen/statik.html",
+   "name": "Statik in bewegten Bildern — Präsentation: Kräfte, Drehmoment und Gleichgewicht",
+   "description": "Foliensatz zur Statik: Kraftvektoren, Kräftegleichgewicht, schiefe Ebene, Drehmoment, Hebel, Auflagerkräfte und Schwerpunkt in bewegten Bildern, mit Aufgaben.",
+   "inLanguage": "de-CH",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+   "creator": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "dateModified": "2026-08-01",
+   "isPartOf": {
+    "@id": "https://physik.begreifbar.ch/#website"
+   },
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "name": "Statik"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Kraftvektor"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Resultierende"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Kräftegleichgewicht"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Drehmoment"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Hebelgesetz"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Auflagerkräfte"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Schwerpunkt"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Präsentation"
+    }
+   ],
+   "keywords": "Statik, Kraftvektor, Resultierende, Kräftegleichgewicht, Drehmoment, Hebelgesetz, Auflagerkräfte, Schwerpunkt, Präsentation",
+   "learningResourceType": "Präsentation",
+   "educationalLevel": "Sekundarstufe II — Berufsmaturität (Schweiz)",
+   "typicalAgeRange": "16-20",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "interactivityType": "active"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://physik.begreifbar.ch/#website",
+   "url": "https://physik.begreifbar.ch/",
+   "name": "Physik begreifbar"
+  }
+ ]
+}
+</script>
+<!-- SEO:ENDE -->
+<link rel="stylesheet" href="../schriften.css">
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { displayAlign: 'left', fontCache: 'none' } };
+</script>
+<style>
+  :root{--bg:#f4f3ee; --karte:#ffffff; --rahmen:#d5d2c8; --tinte:#1f2a44; --grau:#5d6679; --hell:#8b93a3;
+    --berg:#2a78d6; --tal:#1b9e6f; --mittel:#d9742b; --kraft:#2a78d6; --feder:#2a78d6; --normal:#1b9e6f; --summe:#d9534f; --beschl:#d9742b;
+    --serif:"Source Serif 4", Georgia, "Times New Roman", serif; --sans:"Source Sans 3", "Segoe UI", Arial, sans-serif}
+  *{box-sizing:border-box}
+  html{font-size:min(2.05vh,1.18vw)}
+  body{margin:0;height:100vh;overflow:hidden;background:var(--bg);color:var(--tinte);font-family:var(--sans);line-height:1.4}
+  .kopf{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.45rem 1.6rem;background:var(--tinte);color:#fff;font-size:.9rem}
+  .kopf .marke{font-weight:600;letter-spacing:.02em}
+  .kopf nav{display:flex;align-items:center;gap:.5rem}
+  .kopf button{font:600 .9rem var(--sans);color:#fff;background:transparent;border:1px solid rgba(255,255,255,.55);border-radius:.3rem;padding:.2rem .7rem;cursor:pointer}
+  .kopf button:hover{background:rgba(255,255,255,.16)}
+  .kopf .punkte{display:flex;gap:.35rem;margin:0 .4rem}
+  .kopf .punkte a{width:.7rem;height:.7rem;border-radius:50%;border:1px solid #fff;display:block;cursor:pointer}
+  .kopf .punkte a.an{background:#fff}
+  .rahmen{flex:1;min-height:0;position:relative}
+  .folie{position:absolute;inset:0;visibility:hidden;pointer-events:none;display:flex;flex-direction:column;gap:.6rem;padding:.9rem 1.6rem .8rem}
+  .folie.aktiv{visibility:visible;pointer-events:auto}
+  .folie > h2{font-family:var(--serif);font-weight:600;font-size:1.8rem;line-height:1.15;margin:0}
+  .folie > h2 small{font-family:var(--sans);font-weight:400;font-size:.95rem;color:var(--grau);margin-left:.8rem}
+  .frage{font-family:var(--serif);font-size:1.12rem;margin:0;border-left:.3rem solid var(--tinte);padding:.1rem .9rem;max-width:95rem}
+  .flaeche{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,29fr) minmax(0,71fr);gap:1.1rem}
+  .seite{display:flex;flex-direction:column;gap:.55rem;min-height:0;overflow:auto}
+  .buehne{min-height:0;min-width:0;display:flex;flex-direction:column;gap:.3rem;background:var(--karte);border:1px solid var(--rahmen);border-radius:.4rem;padding:.5rem .7rem}
+  .bild{flex:1;min-height:0;position:relative}
+  .bild > svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .bild > svg text{font-family:var(--sans)}
+  .status{font-family:var(--serif);font-size:1.12rem;font-weight:600;margin:0;min-height:2.9em;display:flex;align-items:center}
+  .gilt{font-size:.82rem;color:var(--tinte);margin:0;background:var(--karte);border:1px solid var(--rahmen);border-radius:.4rem;padding:.45rem .7rem}
+  .gilt b{font-weight:600}
+  .regler{display:flex;flex-direction:column;gap:.35rem;background:var(--karte);border:1px solid var(--rahmen);border-radius:.4rem;padding:.5rem .7rem}
+  .regler div{display:flex;align-items:center;gap:.6rem;font-size:.95rem}
+  .regler label{min-width:5.6rem;font-weight:600}
+  .regler input{flex:1;min-width:0;accent-color:var(--tinte);height:1.3rem}
+  .regler select{flex:1;min-width:0;font:.95rem var(--sans);padding:.15rem .3rem;border:1px solid var(--tinte);border-radius:.25rem;background:#fff;color:var(--tinte)}
+  .regler output{min-width:4.8rem;text-align:right;font-variant-numeric:tabular-nums}
+  .knoepfe{display:flex;gap:.45rem;flex-wrap:wrap}
+  button{font:600 .95rem var(--sans);color:#fff;background:var(--tinte);border:0;border-radius:.3rem;padding:.4rem .8rem;cursor:pointer}
+  button:hover{background:#31406a}
+  button.zweit{background:transparent;color:var(--tinte);box-shadow:inset 0 0 0 1.5px var(--tinte)}
+  button.zweit:hover{background:rgba(31,42,68,.08)}
+  .hinweis{font-size:.8rem;color:var(--grau);margin:0}
+  .werte{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+  .werte div{background:var(--karte);border:1px solid var(--rahmen);border-radius:.4rem;padding:.35rem .7rem}
+  .werte small{display:block;font-size:.8rem;color:var(--grau)}
+  .werte b{font-family:var(--serif);font-weight:600;font-size:1.45rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .werte b.ff{color:#1f5fae} .werte b.fn{color:#147a55}
+  .legende{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;font-size:.82rem;color:var(--grau)}
+  .legende span{display:inline-block}
+  .legende i{display:inline-block;width:1.4rem;height:0;border-top:.2rem solid;vertical-align:middle;margin-right:.4rem}
+  .merke{font-family:var(--serif);font-size:1rem;margin:0;background:var(--karte);border:1px solid var(--rahmen);border-left:.3rem solid var(--mittel);border-radius:.4rem;padding:.4rem .9rem}
+  .schritte{font-size:1rem;list-style:none;counter-reset:n;margin:0;padding:0;background:var(--karte);border:1px solid var(--rahmen);border-radius:.4rem;overflow:hidden}
+  .schritte li{counter-increment:n;display:grid;grid-template-columns:2.2em minmax(0,22em) minmax(0,1fr);gap:.2em .9em;align-items:center;padding:.3em 1em;border-bottom:1px solid #e6e3da}
+  .schritte li:last-child{border-bottom:0}
+  .schritte li::before{content:counter(n);font-weight:600;color:#fff;background:var(--tinte);width:1.7em;height:1.7em;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9em}
+  .schritte li.titel{counter-increment:none;display:block;font-weight:600;font-size:1em;background:#ebe8de;padding:.3em 1em}
+  .schritte li.titel::before{content:none}
+  .schritte .was{font-size:.9em;color:var(--grau)}
+  .schritte .f{font-size:1.15em;overflow:hidden;padding:.1em 0}
+  .mitte .schritte{font-size:1.3rem}
+  .mitte .merke{font-size:1.2rem}
+  .schritte mjx-container[display="true"]{margin:.25em 0 !important}
+  .mitte{flex:1;min-height:0;display:flex;flex-direction:column;gap:.7rem;justify-content:center;max-width:92rem;width:100%;margin:0 auto}
+  .aufgabe{font-family:var(--serif);font-size:1.45rem;line-height:1.45;background:var(--karte);border:1px solid var(--rahmen);border-left:.35rem solid var(--tinte);border-radius:.4rem;padding:1rem 1.6rem;margin:0}
+  .aufgabe ol{margin:.6rem 0 0;padding-left:2rem}
+  .aufgabe li{margin:.25rem 0}
+  .mitte .gilt{font-size:1rem;padding:.7rem 1.2rem}
+  .titel1{font-family:var(--serif);font-weight:600;font-size:3rem;line-height:1.15;margin:0}
+  .unter{font-family:var(--serif);font-style:italic;color:var(--grau);font-size:1.4rem;margin:0}
+  .kacheln{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+  .kacheln a{display:block;background:var(--karte);border:1px solid var(--rahmen);border-left:.35rem solid var(--tinte);border-radius:.4rem;padding:.9rem 1.3rem;color:var(--tinte);text-decoration:none;cursor:pointer}
+  .kacheln a:hover{background:#eef1f6}
+  .kacheln b{font-family:var(--serif);font-size:1.5rem;display:block}
+  .kacheln span{color:var(--grau);font-size:1rem}
+  .tasten{font-size:.95rem;color:var(--grau);margin:.6rem 0 0}
+  .folie > h2{display:flex;align-items:baseline;gap:.2rem;flex-wrap:wrap}
+  .tags{margin-left:auto;display:flex;gap:.35rem;align-self:center}
+  .tag{font-family:var(--sans);font-weight:600;font-size:.78rem;color:#fff;border-radius:1rem;padding:.12rem .6rem;white-space:nowrap}
+  .tag.ver{background:#1f2a44} .tag.all{background:#1b9e6f} .tag.her{background:#d9742b} .tag.dia{background:#2a78d6} .tag.auf{background:#9b3d78}
+  .kompetenzen{font-size:1rem;color:var(--grau);margin:1rem 0 0;line-height:2.1}
+  .kompetenzen .tag{margin:0 .35rem 0 .9rem;font-size:.9rem}
+  .kompetenzen .tag:first-child{margin-left:0}
+  .kacheln.drei{grid-template-columns:1fr 1fr 1fr}
+  .kacheln.drei b{font-size:1.3rem}
+  .werte b.ff{color:#1f5fae} .werte b.fo{color:#a8551a} .werte b.fr{color:#c0392b} .werte b.fg{color:#147a55}
+  .schritte li.zu{opacity:0;transition:opacity .35s}
+  .schritte li{transition:opacity .35s}
+  .schritte.klein{font-size:.88rem}
+  .seite .schritte li,.loesung .schritte li{grid-template-columns:2.2em minmax(0,1fr);gap:0 .8em}
+  .seite .schritte li::before,.loesung .schritte li::before{grid-row:span 2}
+  .seite .schritte .was,.loesung .schritte .was{grid-column:2;font-size:.85em}
+  .seite .schritte .f,.loesung .schritte .f{grid-column:2}
+  .aufgabenfolie{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr);gap:1.2rem;align-items:start}
+  .aufgabenfolie .aufgabe{font-size:1.25rem}
+  .aufgabenfolie .aufgabe .gilt{margin-top:.8rem;font-family:var(--sans);font-size:.95rem}
+  .aufgabenfolie .aufgabe ol{margin:.6rem 0 0}
+  .loesung{display:flex;flex-direction:column;gap:.6rem;min-height:0}
+  .loesung .schritte{font-size:1.12rem}
+  .loesung .schritte li{padding:.35em 1em}
+  svg.mini{width:20em;height:auto;display:block}
+  svg.mini text{font-family:var(--sans);fill:#5d6679}
+  .tabelle{border-collapse:collapse;background:var(--karte);font-size:.95rem;width:100%}
+  .tabelle th,.tabelle td{border:1px solid var(--rahmen);padding:.3rem .6rem;text-align:left;vertical-align:top}
+  .tabelle th{background:#ebe8de;font-weight:600}
+  #b1tab td{text-align:center;font-variant-numeric:tabular-nums;font-size:1.05rem;height:1.8em}
+  .tabelle.gross{font-size:1rem;margin-top:.8rem}
+  .buehne .schritte{flex:none}
+  .bild.halb{flex:1}
+  button.fang{background:#c0392b;font-size:1.15rem;padding:.55rem 1.6rem}
+  button.fang:hover{background:#a93226}
+  .flaeche.uebersicht{grid-template-columns:minmax(0,42fr) minmax(0,58fr)}
+  .flaeche.uebersicht .seite{justify-content:center}
+  .flaeche.uebersicht .tabelle{font-size:1.02rem}
+  .flaeche.uebersicht .tabelle td{padding:.45rem .7rem}
+.folie h2 small a,.tasten a{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}.folie h2 small a:hover,.tasten a:hover{color:#1f5fae}
+  /* Rahmen wie die Mathe-Präsentationen (30.11.2026): dunkler Rand, Blatt 16:9, Leiste unten, Folienindex rechts.
+     Die Schriftgrösse (rem) setzt das Navigationsskript aus der Höhe des Blatts, so skaliert der ganze Inhalt mit. */
+  .deck{height:100vh;display:flex;flex-direction:column;background:#2a3247}
+  #buehne{flex:1;min-height:0;display:flex}
+  #flaeche{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .blatt{position:relative;display:flex;flex-direction:column;background:var(--bg);width:100%;height:100%;overflow:hidden}
+  .blattkopf,.blattfuss{flex:none;display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--grau);padding:.4rem 1.6rem 0}
+  .blattfuss{padding:0 1.6rem .4rem}
+  .blattfuss a{color:inherit}
+  #bar{flex:none;height:46px;display:flex;align-items:center;justify-content:center;gap:14px;color:#cfd6e4;font:15px var(--sans);padding:0 16px}
+  #bar button,#bar #praes{font:600 15px var(--sans);color:#fff;background:#3d4864;border:0;border-radius:5px;height:30px;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+  #bar button:hover,#bar #praes:hover{background:#4a5675}
+  #bar button:disabled{opacity:.4;cursor:default;background:#3d4864}
+  #bar button:focus-visible,#bar #praes:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+  #zaehler{min-width:110px;text-align:center;font-variant-numeric:tabular-nums}
+  #idx[aria-pressed=true]{background:#56627f}
+  #index{flex:none;width:250px;overflow-y:auto;padding:10px 10px 12px 2px;font:15px/1.3 var(--sans);color:#cfd6e4;scrollbar-width:thin}
+  #index .sek{font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#8d97ad;margin:14px 8px 4px}
+  #index .sek:first-child{margin-top:4px}
+  #index button{display:flex;gap:8px;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;color:inherit;font:inherit;padding:5px 8px;border-radius:0 5px 5px 0;cursor:pointer}
+  #index button:hover{background:#353f58}
+  #index button[aria-current=true]{background:#3d4864;border-left-color:#ffd24d;color:#fff}
+  #index button:focus-visible{outline:3px solid #ffd24d;outline-offset:-3px}
+  #index .nr{min-width:1.6em;color:#8d97ad;font-variant-numeric:tabular-nums}
+  body.ohne-index #index{display:none}
+  /* Auswahlliste der Folien rechts neben «Präsentationen» (30.11.2026): nur ohne Index sichtbar, zeigt die aktuelle Folie */
+  #wahl{display:none;font:600 15px var(--sans);color:#fff;background:#3d4864;border:0;border-radius:5px;height:30px;padding:0 8px;max-width:340px;cursor:pointer}
+  #wahl:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+  #wahl option,#wahl optgroup{color:#1f2a44;background:#fff}
+  body.ohne-index #wahl{display:inline-block}
+  @media (max-width:700px){#bar{flex-wrap:wrap;height:auto;padding:6px 8px;gap:8px} #index{display:none} #wahl{display:inline-block;max-width:100%}}
+  .site-footer{flex:none;color:#9aa3b8;font-size:.72rem;line-height:1.5;text-align:center;padding:.1rem 1rem .3rem}
+  .site-footer p{display:inline;margin:0 .45em}.site-footer a{color:inherit}
+  html:fullscreen .site-footer{display:none}
+  @media print{.site-footer{display:none}}</style>
+</head>
+<body>
+<div class="deck" id="deck">
+  <div id="buehne"><div id="flaeche"><div class="blatt" id="blatt">
+  <div class="blattkopf"><span></span><span id="abschnitt"></span></div>
+  <div class="rahmen">
+<section class="folie" data-abschnitt="Statik" data-stichwort="Titelfolie" data-szene="">
+<div class="mitte">
+<h1 class="titel1">Statik in bewegten Bildern</h1>
+<p class="unter">4.4 Statik · Kräfte als Vektoren, Kräftegleichgewicht, Drehmoment und Gleichgewicht am starren Körper</p>
+<div class="kacheln drei">
+<a data-zu="1"><b>Kräfte als Vektoren</b><span>Angriffspunkt, Wirkungslinie, Komponenten, Resultierende</span></a>
+<a data-zu="6"><b>Kräfte im Gleichgewicht</b><span>Gewichtskraft, Normalkraft, Reibung, Seilkräfte, schiefe Ebene</span></a>
+<a data-zu="12"><b>Drehmoment und Hebel</b><span>Hebelarm, schräg angreifende Kraft, Hebelgesetz</span></a>
+<a data-zu="16"><b>Starrer Körper</b><span>zwei Gleichgewichtsbedingungen, Auflagerkräfte</span></a>
+<a data-zu="18"><b>Schwerpunkt und Standfestigkeit</b><span>wo ein Körper zu stützen ist und wann er kippt</span></a>
+<a data-zu="22"><b>Übersicht</b><span>alle Gesetze der Statik auf einer Folie</span></a>
+</div>
+<p class="kompetenzen"><span class="tag ver">Verständnis</span> was passiert und warum <span class="tag all">Alltag</span> wo es uns begegnet <span class="tag her">Herleitung</span> woher die Formel kommt <span class="tag dia">Diagramme</span> wie Formel und Graph zusammenhängen <span class="tag auf">Aufgabe</span> typische Prüfungsaufgabe</p>
+<p class="tasten">Weiter mit Pfeil rechts oder Bild ab, zurück mit Pfeil links oder Bild auf, Vollbild mit F. Theorie, Animationen, Clips und Aufgaben: <a href="../themen/p4-4-statik.html" target="_blank" rel="noopener">physik.begreifbar.ch, 4.4 Statik</a>.</p>
+</div>
+</section>
+
+<section class="folie" data-abschnitt="Kräfte als Vektoren" data-stichwort="Angriffspunkt und Wirkungslinie" data-szene="v1">
+<h2>Angriffspunkt und Wirkungslinie <small><a href="../themen/p4-4-statik.html#definition" target="_blank" rel="noopener">physik.begreifbar.ch 4.4 · Grundbegriffe</a></small><span class="tags"><span class="tag ver">Verständnis</span><span class="tag all">Alltag</span></span></h2>
+<p class="frage">Eine quadratische Holzplatte liegt auf einer Eisfläche und bekommt einen kurzen Stoss. Spielt es eine Rolle, wo die Kraft angreift? Und in welche Richtung darf der Angriffspunkt verschoben werden, ohne dass sich etwas ändert?</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="regler">
+    <div><label for="v1F">Kraft \(F\)</label><input type="range" id="v1F" min="20" max="100" step="5" value="60"><output id="v1Fo"></output></div>
+    <div><label for="v1d">quer</label><input type="range" id="v1d" min="-0.9" max="0.9" step="0.1" value="0.5"><output id="v1do"></output></div>
+    <div><label for="v1s">längs</label><input type="range" id="v1s" min="-0.9" max="0.9" step="0.1" value="-0.9"><output id="v1so"></output></div>
+  </div>
+  <div class="knoepfe"><button id="v1a" type="button">Stoss geben</button><button id="v1r" type="button" class="zweit">Zurücksetzen</button></div>
+  <div class="werte">
+    <div><small>Kraft \(F\)</small><b id="v1w1" class="fr"></b></div>
+    <div><small>Abstand \(d\) von S</small><b id="v1w2" class="fo"></b></div>
+    <div><small>Drehmoment um S</small><b id="v1w3"></b></div>
+    <div><small>Die Platte</small><b id="v1w4"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> Eine Kraft ist durch Betrag, Richtung und Angriffspunkt bestimmt. Die Gerade durch den Kraftpfeil heisst Wirkungslinie. Drehwirkung um den Schwerpunkt S: \(M = F\cdot d\).<br>
+  <b>Angenommen:</b> starre Platte, Kantenlänge 2.0 m, 50 kg, keine Reibung; Stoss von 0.5 s Dauer. Die Bewegung läuft im Zeitraffer.</p>
+</div>
+<div class="buehne">
+<p class="status" id="v1st"></p>
+<div class="bild"><svg viewBox="0 0 860 520" id="v1svg" role="img" aria-label="Quadratische Platte von oben mit Kraftpfeil, Wirkungslinie und Abstand der Wirkungslinie vom Schwerpunkt"></svg></div>
+</div>
+</div>
+  <p class="merke">Am starren Körper darf eine Kraft <b>längs</b> ihrer Wirkungslinie verschoben werden, die Wirkung bleibt dieselbe. <b>Quer</b> dazu nicht: Geht die Wirkungslinie am Schwerpunkt vorbei, dreht sich der Körper zusätzlich.</p>
+</section>
+
+<section class="folie" data-abschnitt="Kräfte als Vektoren" data-stichwort="Komponenten einer Kraft" data-szene="v2">
+<h2>Eine Kraft in Komponenten zerlegen <small><a href="../themen/p4-4-statik.html#komponenten" target="_blank" rel="noopener">physik.begreifbar.ch 4.4 · Kraft als Vektor</a></small><span class="tags"><span class="tag ver">Verständnis</span><span class="tag her">Herleitung</span></span></h2>
+<p class="frage">Ein Schlitten wird an einer Schnur gezogen, die schräg nach oben zeigt. Nur ein Teil der Kraft zieht nach vorn, der Rest hebt an. Wie gross sind die beiden Anteile, und warum ergeben sie zusammengezählt nicht die ganze Kraft?</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="regler">
+    <div><label for="v2F">Betrag \(F\)</label><input type="range" id="v2F" min="20" max="200" step="5" value="150"><output id="v2Fo"></output></div>
+    <div><label for="v2p">Winkel \(\varphi\)</label><input type="range" id="v2p" min="0" max="360" step="1" value="35"><output id="v2po"></output></div>
+  </div>
+  <div class="werte">
+    <div><small>\(F_x = F\cdot\cos\varphi\)</small><b id="v2w1" class="ff"></b></div>
+    <div><small>\(F_y = F\cdot\sin\varphi\)</small><b id="v2w2" class="fg"></b></div>
+    <div><small>\(\sqrt{F_x^2 + F_y^2}\)</small><b id="v2w3" class="fr"></b></div>
+    <div><small>\(|F_x| + |F_y|\)</small><b id="v2w4"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> \(F_x = F\cdot\cos\varphi\) und \(F_y = F\cdot\sin\varphi\) mit dem Winkel \(\varphi\) zur positiven \(x\)-Achse. Zurück: \(F = \sqrt{F_x^2 + F_y^2}\).<br>
+  <b>Angenommen:</b> Beide Achsen haben denselben Massstab, ein Häuschen entspricht 50 N.</p>
+</div>
+<div class="buehne">
+<div class="bild"><svg viewBox="0 0 860 520" id="v2svg" role="img" aria-label="Kraftpfeil im x-y-System mit seinen beiden Komponenten als rechtwinkliges Dreieck"></svg></div>
+<div class="legende"><span><i style="border-color:#d9534f"></i>Kraft \(\vec F\)</span><span><i style="border-color:#2a78d6"></i>Komponente \(F_x\)</span><span><i style="border-color:#1b9e6f"></i>Komponente \(F_y\)</span></div>
+</div>
+</div>
+  <p class="merke">Die Komponenten sind die Katheten, die Kraft ist die Hypotenuse eines rechtwinkligen Dreiecks. Darum gilt der Satz des Pythagoras und nicht \(F = F_x + F_y\). Die Vorzeichen liefern Kosinus und Sinus von selbst mit.</p>
+</section>
+
+<section class="folie" data-abschnitt="Kräfte als Vektoren" data-stichwort="Resultierende zweier Kräfte" data-szene="v3">
+<h2>Resultierende: zeichnen und rechnen <small><a href="../themen/p4-4-statik.html#resultierende" target="_blank" rel="noopener">physik.begreifbar.ch 4.4 · Resultierende</a></small><span class="tags"><span class="tag ver">Verständnis</span><span class="tag her">Herleitung</span></span></h2>
+<p class="frage">Zwei Personen ziehen an Seilen am selben Haken, die eine mit 70 N, die andere mit 60 N. Wie gross ist die Kraft auf den Haken? 130 N sind es nur in einem einzigen Fall.</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="regler">
+    <div><label for="v3a">Betrag \(F_1\)</label><input type="range" id="v3a" min="10" max="100" step="5" value="70"><output id="v3ao"></output></div>
+    <div><label for="v3b">Winkel \(\varphi_1\)</label><input type="range" id="v3b" min="0" max="360" step="1" value="20"><output id="v3bo"></output></div>
+    <div><label for="v3c">Betrag \(F_2\)</label><input type="range" id="v3c" min="10" max="100" step="5" value="60"><output id="v3co"></output></div>
+    <div><label for="v3d">Winkel \(\varphi_2\)</label><input type="range" id="v3d" min="0" max="360" step="1" value="95"><output id="v3do"></output></div>
+  </div>
+  <div class="knoepfe"><button id="v3k" type="button">Spitze an Fuss hängen</button></div>
+  <div class="werte">
+    <div><small>\(F_{R,x} = F_{1,x} + F_{2,x}\)</small><b id="v3w1"></b></div>
+    <div><small>\(F_{R,y} = F_{1,y} + F_{2,y}\)</small><b id="v3w2"></b></div>
+    <div><small>Betrag \(F_R\)</small><b id="v3w3" class="fr"></b></div>
+    <div><small>Richtung \(\varphi_R\)</small><b id="v3w4" class="fr"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> \(\vec F_R = \vec F_1 + \vec F_2\), gerechnet in Komponenten. Dann \(F_R = \sqrt{F_{R,x}^2 + F_{R,y}^2}\) und \(\tan\varphi_R = \dfrac{F_{R,y}}{F_{R,x}}\).<br>
+  <b>Angenommen:</b> Beide Kräfte greifen am selben Punkt an.</p>
+</div>
+<div class="buehne">
+<div class="bild"><svg viewBox="0 0 860 520" id="v3svg" role="img" aria-label="Zwei Kraftpfeile im x-y-System, das Kräfteparallelogramm und die Resultierende"></svg></div>
+<div class="legende"><span><i style="border-color:#2a78d6"></i>\(\vec F_1\)</span><span><i style="border-color:#1b9e6f"></i>\(\vec F_2\)</span><span><i style="border-color:#d9534f"></i>Resultierende \(\vec F_R\)</span></div>
+</div>
+</div>
+  <p class="merke">Zeichnerisch: Pfeile Spitze an Fuss hängen oder das Parallelogramm ergänzen, die Resultierende führt vom Anfang zum Ende. Rechnerisch: komponentenweise addieren. Die Beträge dürfen nur addiert werden, wenn die Kräfte gleich gerichtet sind.</p>
+</section>
+
+<section class="folie" data-abschnitt="Kräfte als Vektoren" data-stichwort="Umlenkrolle" data-szene="v4">
+<h2>Umlenkrolle: Was trägt das Lager? <small><a href="../themen/p4-4-statik.html#resultierende" target="_blank" rel="noopener">physik.begreifbar.ch 4.4 · Resultierende</a></small><span class="tags"><span class="tag all">Alltag</span><span class="tag ver">Verständnis</span></span></h2>
+<p class="frage">Ein Seil läuft über eine Rolle an der Decke. An einem Ende hängt eine Last, am anderen wird gezogen. Die Rolle lenkt die Kraft nur um. Trägt ihr Lager darum einfach die Gewichtskraft der Last?</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="regler">
+    <div><label for="v4m">Last \(m\)</label><input type="range" id="v4m" min="5" max="100" step="5" value="40"><output id="v4mo"></output></div>
+    <div><label for="v4g">Winkel \(\gamma\)</label><input type="range" id="v4g" min="0" max="150" step="5" value="60"><output id="v4go"></output></div>
+  </div>
+  <div class="werte">
+    <div><small>Seilkraft \(F_S\)</small><b id="v4w1" class="ff"></b></div>
+    <div><small>Kraft \(F\) der Seile auf die Rolle</small><b id="v4w2" class="fr"></b></div>
+    <div><small>Winkel von \(F\) zur Senkrechten</small><b id="v4w3"></b></div>
+    <div><small>\(F\) als Vielfaches von \(F_G\)</small><b id="v4w4"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> Im Seil ist die Kraft überall gleich: \(F_S = F_G = m\cdot g\). Auf die Rolle wirkt die Resultierende der zwei Seilkräfte, \(F = 2\cdot F_S\cdot\cos\dfrac{\gamma}{2}\). Das Lager hält mit der Gegenkraft.<br>
+  <b>Angenommen:</b> Rolle und Seil ohne Masse und ohne Reibung, Last in Ruhe; \(\gamma\) ist der Winkel zwischen den beiden Seilstücken.</p>
+</div>
+<div class="buehne">
+<div class="bild"><svg viewBox="0 0 860 520" id="v4svg" role="img" aria-label="Rolle an der Decke mit Seil, Last und Zugseil, daneben das Kräfteparallelogramm der beiden Seilkräfte"></svg></div>
+<div class="legende"><span><i style="border-color:#2a78d6"></i>Seilkräfte \(F_S\)</span><span><i style="border-color:#d9534f"></i>ihre Resultierende \(F\)</span><span><i style="border-color:#1b9e6f"></i>Kraft des Lagers</span></div>
+</div>
+</div>
+  <p class="merke">Wird senkrecht nach unten gezogen, trägt das Lager das <b>Doppelte</b> der Gewichtskraft. Die Resultierende liegt immer auf der Winkelhalbierenden der beiden Seilstücke. Je weiter die Seile auseinanderlaufen, desto kleiner wird sie.</p>
+</section>
+
+<section class="folie" data-abschnitt="Kräfte als Vektoren" data-stichwort="Aufgabe: Zwei Seile am Baumstamm" data-szene="">
+<h2>Typische Aufgabe 1: Zwei Seile am Baumstamm<span class="tags"><span class="tag auf">Aufgabe</span></span></h2>
+<div class="aufgabenfolie">
+<div class="aufgabe">Zwei Forstarbeiter ziehen einen Baumstamm an zwei Seilen über den Waldboden. In Wegrichtung gesehen zieht der erste mit 450 N um 20° nach links, der zweite mit 380 N um 35° nach rechts.
+<ol type="a"><li>Zerlege beide Kräfte in Komponenten.</li><li>Wie gross ist die Resultierende?</li><li>Um welchen Winkel weicht sie von der Wegrichtung ab, und auf welche Seite?</li></ol>
+<p class="gilt"><b>Gilt:</b> \(F_x = F\cdot\cos\varphi\), \(F_y = F\cdot\sin\varphi\), \(\vec F_R = \vec F_1 + \vec F_2\).<br><b>Angenommen:</b> Beide Seile greifen am selben Punkt an und liegen waagrecht.</p></div>
+<div class="loesung">
+<div class="knoepfe"><button type="button" data-schritt="f1">Nächster Schritt</button><button type="button" class="zweit" data-alle="f1">Alles zeigen</button><button type="button" class="zweit" data-neu="f1">Zurücksetzen</button></div>
+<ol class="schritte zeig" id="f1">
+<li><span class="was">Koordinatensystem</span><span class="f">\(x\)-Achse in Wegrichtung, \(y\)-Achse nach links: \(\varphi_1 = 20^\circ;\ \varphi_2 = -35^\circ\)</span></li>
+<li><span class="was">a) Kraft 1</span><span class="f">\(F_{1,x} = F_1\cdot\cos\varphi_1 = 450\,\mathrm{N}\cdot\cos 20^\circ = 422.9\,\mathrm{N};\ F_{1,y} = 450\,\mathrm{N}\cdot\sin 20^\circ = 153.9\,\mathrm{N}\)</span></li>
+<li><span class="was">a) Kraft 2</span><span class="f">\(F_{2,x} = 380\,\mathrm{N}\cdot\cos(-35^\circ) = 311.3\,\mathrm{N};\ F_{2,y} = 380\,\mathrm{N}\cdot\sin(-35^\circ) = -218.0\,\mathrm{N}\)</span></li>
+<li><span class="was">Komponenten addieren</span><span class="f">\(F_{R,x} = 422.9\,\mathrm{N} + 311.3\,\mathrm{N} = 734.2\,\mathrm{N};\ F_{R,y} = 153.9\,\mathrm{N} - 218.0\,\mathrm{N} = -64.1\,\mathrm{N}\)</span></li>
+<li><span class="was">b) Betrag</span><span class="f">\(F_R = \sqrt{F_{R,x}^2 + F_{R,y}^2} = \sqrt{(734.2\,\mathrm{N})^2 + (-64.1\,\mathrm{N})^2} = 737.0\,\mathrm{N} \approx \underline{\underline{737\,\mathrm{N}}}\)</span></li>
+<li><span class="was">c) Richtung</span><span class="f">\(\tan\varphi_R = \dfrac{F_{R,y}}{F_{R,x}} = \dfrac{-64.1\,\mathrm{N}}{734.2\,\mathrm{N}}\), also \(\varphi_R = -5.0^\circ\): \(\underline{\underline{5.0^\circ\ \text{nach rechts}}}\)</span></li>
+<li><span class="was">Plausibel?</span><span class="f">In gleicher Richtung wären es 830 N. Weil die Seile auseinanderlaufen, gehen 93 N für das Ziehen verloren.</span></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="folie" data-abschnitt="Kräfte im Gleichgewicht" data-stichwort="Kräfte am ruhenden Körper" data-szene="g1">
+<h2>Kräfte am ruhenden Körper: die Kiste am Boden <small><a href="../themen/p4-4-statik.html#definition" target="_blank" rel="noopener">physik.begreifbar.ch 4.4 · Grundbegriffe</a></small><span class="tags"><span class="tag ver">Verständnis</span><span class="tag all">Alltag</span></span></h2>
+<p class="frage">An einer Kiste auf dem Hallenboden wird schräg nach oben gezogen, sie bleibt aber liegen. Welche Kräfte wirken auf sie? Ist die Normalkraft so gross wie die Gewichtskraft, und wie gross ist die Reibungskraft, solange nichts rutscht?</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="regler">
+    <div><label for="g1F">Zugkraft \(F\)</label><input type="range" id="g1F" min="0" max="400" step="5" value="150"><output id="g1Fo"></output></div>
+    <div><label for="g1p">Winkel \(\varphi\)</label><input type="range" id="g1p" min="0" max="60" step="1" value="30"><output id="g1po"></output></div>
+    <div><label for="g1u">Haftzahl \(\mu_H\)</label><input type="range" id="g1u" min="0.1" max="0.8" step="0.05" value="0.5"><output id="g1uo"></output></div>
+  </div>
+  <div class="werte">
+    <div><small>Normalkraft \(F_N\)</small><b id="g1w1" class="fg"></b></div>
+    <div><small>Haftreibung \(F_R\), nötig</small><b id="g1w2" class="fo"></b></div>
+    <div><small>höchstens \(\mu_H\cdot F_N\)</small><b id="g1w3"></b></div>
+    <div><small>Die Kiste</small><b id="g1w4"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> senkrecht \(F_N + F\cdot\sin\varphi - F_G = 0\), waagrecht \(F\cdot\cos\varphi - F_R = 0\). Die Haftreibung stellt sich so ein, wie sie gebraucht wird, höchstens bis \(\mu_H\cdot F_N\).<br>
+  <b>Angenommen:</b> Kiste mit 40 kg, also \(F_G = 392\,\mathrm{N}\); waagrechter Boden.</p>
+</div>
+<div class="buehne">
+<p class="status" id="g1st"></p>
+<div class="bild"><svg viewBox="0 0 860 520" id="g1svg" role="img" aria-label="Kiste auf dem Boden mit den vier Kräften Gewichtskraft, Normalkraft, Haftreibung und Zugkraft"></svg></div>
+<div class="legende"><span><i style="border-color:#d9534f"></i>Gewichtskraft \(F_G\)</span><span><i style="border-color:#1b9e6f"></i>Normalkraft \(F_N\)</span><span><i style="border-color:#d9742b"></i>Haftreibung \(F_R\)</span><span><i style="border-color:#2a78d6"></i>Zugkraft \(F\)</span></div>
+</div>
+</div>
+  <p class="merke">Die Gewichtskraft greift am Schwerpunkt an und zeigt senkrecht nach unten. Die Normalkraft steht senkrecht auf der Unterlage und ist nur so gross wie nötig. Die Haftreibung wirkt längs der Fläche gegen die drohende Bewegung, \(\mu_H\cdot F_N\) ist nur ihr <b>Höchstwert</b>.</p>
+</section>
+
+<section class="folie" data-abschnitt="Kräfte im Gleichgewicht" data-stichwort="Lampe an zwei Seilen" data-szene="g2">
+<h2>Kräftegleichgewicht am Punkt: Lampe an zwei Seilen <small><a href="../themen/p4-4-statik.html#punkt" target="_blank" rel="noopener">physik.begreifbar.ch 4.4 · Kräftegleichgewicht am Punkt</a></small><span class="tags"><span class="tag ver">Verständnis</span><span class="tag her">Herleitung</span></span></h2>
+<p class="frage">Eine Lampe hängt an zwei Seilen, die schräg nach oben zu zwei Hauswänden führen. Teilen sich die Seile die Gewichtskraft einfach auf, sodass jedes höchstens die halbe Last trägt?</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="regler">
+    <div><label for="g2m">Masse \(m\)</label><input type="range" id="g2m" min="2" max="20" step="1" value="8"><output id="g2mo"></output></div>
+    <div><label for="g2a">Winkel \(\alpha\)</label><input type="range" id="g2a" min="10" max="80" step="1" value="30"><output id="g2ao"></output></div>
+    <div><label for="g2b">Winkel \(\beta\)</label><input type="range" id="g2b" min="10" max="80" step="1" value="50"><output id="g2bo"></output></div>
+  </div>
+  <div class="werte">
+    <div><small>Gewichtskraft \(F_G\)</small><b id="g2w1" class="fr"></b></div>
+    <div><small>Seilkraft links \(S_1\)</small><b id="g2w2" class="ff"></b></div>
+    <div><small>Seilkraft rechts \(S_2\)</small><b id="g2w3" class="fg"></b></div>
+    <div><small>\(S_1\cdot\sin\alpha + S_2\cdot\sin\beta\)</small><b id="g2w4"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> am Knoten \(\sum\vec F = \vec 0\), also \(S_1\cdot\cos\alpha = S_2\cdot\cos\beta\) und \(S_1\cdot\sin\alpha + S_2\cdot\sin\beta = F_G\). Daraus \(S_1 = F_G\cdot\dfrac{\cos\beta}{\sin(\alpha+\beta)}\), \(S_2 = F_G\cdot\dfrac{\cos\alpha}{\sin(\alpha+\beta)}\).<br>
+  <b>Angenommen:</b> Seile ohne Masse; \(\alpha\) und \(\beta\) gegen die Waagrechte gemessen.</p>
+</div>
+<div class="buehne">
+<div class="bild"><svg viewBox="0 0 860 520" id="g2svg" role="img" aria-label="Lampe an zwei Seilen mit den drei Kräften am Knoten, rechts das geschlossene Kräftedreieck im gleichen Massstab"></svg></div>
+</div>
+</div>
+  <p class="merke">Im Gleichgewicht bilden die drei Kräfte ein <b>geschlossenes Kräftedreieck</b>. Die senkrechten Anteile der Seilkräfte tragen zusammen die Last, die waagrechten heben sich auf. Das steilere Seil trägt mehr, und flache Seile ziehen stärker als die Last selbst.</p>
+</section>
+
+<section class="folie" data-abschnitt="Kräfte im Gleichgewicht" data-stichwort="Slackline" data-szene="g3">
+<h2>Slackline: Warum kein Seil gerade bleibt <small><a href="../themen/p4-4-statik.html#punkt" target="_blank" rel="noopener">physik.begreifbar.ch 4.4 · Kräftegleichgewicht am Punkt</a></small><span class="tags"><span class="tag dia">Diagramme</span><span class="tag all">Alltag</span><span class="tag ver">Verständnis</span></span></h2>
+<p class="frage">Eine Person steht in der Mitte einer Slackline zwischen zwei Bäumen. Je straffer das Band gespannt ist, desto weniger hängt es durch. Wie stark muss das Band ziehen, und lässt es sich so spannen, dass es gar nicht mehr durchhängt?</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="regler">
+    <div><label for="g3m">Masse \(m\)</label><input type="range" id="g3m" min="40" max="100" step="5" value="70"><output id="g3mo"></output></div>
+    <div><label for="g3h">Durchhang \(h\)</label><input type="range" id="g3h" min="0.1" max="3" step="0.05" value="0.5"><output id="g3ho"></output></div>
+  </div>
+  <div class="werte">
+    <div><small>Winkel \(\alpha\) zur Waagrechten</small><b id="g3w1"></b></div>
+    <div><small>Seilkraft \(S\)</small><b id="g3w2" class="ff"></b></div>
+    <div><small>Gewichtskraft \(F_G\)</small><b id="g3w3" class="fr"></b></div>
+    <div><small>\(S\) als Vielfaches von \(F_G\)</small><b id="g3w4"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> Beide Hälften ziehen gleich stark. Senkrecht: \(2\cdot S\cdot\sin\alpha = F_G\), also \(S = \dfrac{F_G}{2\cdot\sin\alpha}\) mit \(\tan\alpha = \dfrac{h}{10\,\mathrm{m}}\).<br>
+  <b>Angenommen:</b> Spannweite 20 m, Person in der Mitte, Band ohne Masse, beide Hälften gerade.</p>
+</div>
+<div class="buehne">
+<div class="bild"><svg viewBox="0 0 860 520" id="g3svg" role="img" aria-label="Person auf einer durchhängenden Slackline zwischen zwei Bäumen, darunter das Diagramm Seilkraft gegen Durchhang"></svg></div>
+<div class="legende"><span><i style="border-color:#2a78d6"></i>Seilkraft \(S\)</span><span><i style="border-color:#d9534f;border-top-style:dashed"></i>Gewichtskraft \(F_G\)</span></div>
+</div>
+</div>
+  <p class="merke">Nur der senkrechte Anteil \(S\cdot\sin\alpha\) trägt. Bei kleinem Winkel ist er winzig, darum muss \(S\) riesig werden. Für \(h \to 0\) wächst die Seilkraft über alle Grenzen: Ein belastetes Seil hängt immer durch.</p>
+</section>
+
+<section class="folie" data-abschnitt="Kräfte im Gleichgewicht" data-stichwort="Schiefe Ebene" data-szene="g4">
+<h2>Gleichgewicht auf der schiefen Ebene <small><a href="../themen/p4-4-statik.html#schiefe-ebene" target="_blank" rel="noopener">physik.begreifbar.ch 4.4 · Schiefe Ebene</a></small><span class="tags"><span class="tag ver">Verständnis</span><span class="tag her">Herleitung</span></span></h2>
+<p class="frage">Ein Klotz liegt auf einem Brett, das langsam steiler gestellt wird. Zuerst bleibt er liegen, plötzlich rutscht er. Was ändert sich mit dem Winkel, und rutscht ein schwerer Klotz früher als ein leichter?</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="regler">
+    <div><label for="g4a">Neigung \(\alpha\)</label><input type="range" id="g4a" min="0" max="50" step="1" value="25"><output id="g4ao"></output></div>
+    <div><label for="g4u">Haftzahl \(\mu_H\)</label><input type="range" id="g4u" min="0.1" max="1" step="0.05" value="0.5"><output id="g4uo"></output></div>
+    <div><label for="g4m">Masse \(m\)</label><input type="range" id="g4m" min="5" max="50" step="5" value="20"><output id="g4mo"></output></div>
+  </div>
+  <div class="werte">
+    <div><small>Hangabtrieb \(F_H\)</small><b id="g4w1" class="fr"></b></div>
+    <div><small>Normalkraft \(F_N\)</small><b id="g4w2" class="fg"></b></div>
+    <div><small>höchstens \(\mu_H\cdot F_N\)</small><b id="g4w3" class="fo"></b></div>
+    <div><small>Der Klotz</small><b id="g4w4"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> \(F_H = F_G\cdot\sin\alpha\), \(F_N = F_{G\perp} = F_G\cdot\cos\alpha\). Der Klotz haftet, solange \(F_H \le \mu_H\cdot F_N\), also \(\tan\alpha \le \mu_H\).<br>
+  <b>Angenommen:</b> Die Pfeile sind auf \(F_G\) bezogen gezeichnet. Das Rutschen selbst (Gleitreibung) ist Stoff von 4.2.</p>
+</div>
+<div class="buehne">
+<p class="status" id="g4st"></p>
+<div class="bild"><svg viewBox="0 0 860 520" id="g4svg" role="img" aria-label="Klotz auf einem geneigten Brett mit Gewichtskraft, ihren zwei Komponenten, Normalkraft und Haftreibung"></svg></div>
+</div>
+</div>
+  <p class="merke">Am Klotz wirken drei Kräfte: \(F_G\), \(F_N\) und \(F_R\). Die gestrichelten Pfeile sind keine zusätzlichen Kräfte, sondern die Komponenten von \(F_G\). In der Bedingung \(\tan\alpha \le \mu_H\) kommt die Masse nicht vor: Der Grenzwinkel ist für jeden Klotz gleich.</p>
+</section>
+
+<section class="folie" data-abschnitt="Kräfte im Gleichgewicht" data-stichwort="Aufgabe: Strassenlampe" data-szene="">
+<h2>Typische Aufgabe 2: Strassenlampe an zwei Seilen<span class="tags"><span class="tag auf">Aufgabe</span></span></h2>
+<div class="aufgabenfolie">
+<div class="aufgabe">Über einer Gasse hängt eine Lampe mit der Masse 12 kg an zwei Stahlseilen. Das linke Seil steigt unter \(\alpha = 15^\circ\) zur Waagrechten an, das rechte unter \(\beta = 25^\circ\).
+<ol type="a"><li>Wie gross ist die Gewichtskraft der Lampe?</li><li>Berechne die beiden Seilkräfte \(S_1\) und \(S_2\).</li><li>Warum ist jede Seilkraft grösser als die Gewichtskraft?</li></ol>
+<p class="gilt"><b>Gilt:</b> am Knoten \(\sum F_x = 0\) und \(\sum F_y = 0\).<br><b>Angenommen:</b> Seile ohne Masse, alle drei Kräfte greifen am Knoten an.</p></div>
+<div class="loesung">
+<div class="knoepfe"><button type="button" data-schritt="f2">Nächster Schritt</button><button type="button" class="zweit" data-alle="f2">Alles zeigen</button><button type="button" class="zweit" data-neu="f2">Zurücksetzen</button></div>
+<ol class="schritte zeig" id="f2">
+<li><span class="was">a) Gewichtskraft</span><span class="f">\(F_G = m\cdot g = 12\,\mathrm{kg}\cdot 9.81\,\mathrm{N/kg} = 117.7\,\mathrm{N} \approx \underline{\underline{118\,\mathrm{N}}}\)</span></li>
+<li><span class="was">Ansatz waagrecht</span><span class="f">\(\sum F_x = 0:\ S_2\cdot\cos\beta - S_1\cdot\cos\alpha = 0\)</span></li>
+<li><span class="was">Ansatz senkrecht</span><span class="f">\(\sum F_y = 0:\ S_1\cdot\sin\alpha + S_2\cdot\sin\beta - F_G = 0\)</span></li>
+<li><span class="was">b) Seil links, aus beiden Gleichungen</span><span class="f">\(S_1 = F_G\cdot\dfrac{\cos\beta}{\sin(\alpha+\beta)} = 117.7\,\mathrm{N}\cdot\dfrac{\cos 25^\circ}{\sin 40^\circ} = 166.0\,\mathrm{N} \approx \underline{\underline{166\,\mathrm{N}}}\)</span></li>
+<li><span class="was">b) Seil rechts</span><span class="f">\(S_2 = F_G\cdot\dfrac{\cos\alpha}{\sin(\alpha+\beta)} = 117.7\,\mathrm{N}\cdot\dfrac{\cos 15^\circ}{\sin 40^\circ} = 176.9\,\mathrm{N} \approx \underline{\underline{177\,\mathrm{N}}}\)</span></li>
+<li><span class="was">c) Begründung</span><span class="f">Flache Seile ziehen vor allem waagrecht. Nur \(S\cdot\sin\alpha\) trägt, hier ein Viertel bis vier Zehntel der Seilkraft.</span></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="folie" data-abschnitt="Kräfte im Gleichgewicht" data-stichwort="Aufgabe: Schlitten am Hang" data-szene="">
+<h2>Typische Aufgabe 3: Schlitten am Hang<span class="tags"><span class="tag auf">Aufgabe</span></span></h2>
+<div class="aufgabenfolie">
+<div class="aufgabe">Ein Schlitten mit einem Kind (zusammen 45 kg) steht auf einem Hang mit 18° Neigung. Die Haftreibungszahl zwischen Kufen und Schnee beträgt 0.10.
+<ol type="a"><li>Berechne Hangabtriebskraft und Normalkraft.</li><li>Bleibt der Schlitten von selbst stehen?</li><li>Mit welcher Kraft parallel zum Hang muss er mindestens festgehalten werden?</li></ol>
+<p class="gilt"><b>Gilt:</b> \(F_H = F_G\cdot\sin\alpha\), \(F_N = F_G\cdot\cos\alpha\), \(F_R \le \mu_H\cdot F_N\).<br><b>Angenommen:</b> ebener Hang, Schlitten in Ruhe.</p></div>
+<div class="loesung">
+<div class="knoepfe"><button type="button" data-schritt="f3">Nächster Schritt</button><button type="button" class="zweit" data-alle="f3">Alles zeigen</button><button type="button" class="zweit" data-neu="f3">Zurücksetzen</button></div>
+<ol class="schritte zeig" id="f3">
+<li><span class="was">Gewichtskraft</span><span class="f">\(F_G = m\cdot g = 45\,\mathrm{kg}\cdot 9.81\,\mathrm{N/kg} = 441.5\,\mathrm{N}\)</span></li>
+<li><span class="was">a) Hangabtriebskraft</span><span class="f">\(F_H = F_G\cdot\sin\alpha = 441.5\,\mathrm{N}\cdot\sin 18^\circ = 136.4\,\mathrm{N} \approx \underline{\underline{136\,\mathrm{N}}}\)</span></li>
+<li><span class="was">a) Normalkraft</span><span class="f">\(F_N = F_G\cdot\cos\alpha = 441.5\,\mathrm{N}\cdot\cos 18^\circ = 419.8\,\mathrm{N} \approx \underline{\underline{420\,\mathrm{N}}}\)</span></li>
+<li><span class="was">b) Grösste Haftreibung</span><span class="f">\(F_{R,\max} = \mu_H\cdot F_N = 0.10\cdot 419.8\,\mathrm{N} = 42.0\,\mathrm{N}\). Das ist weniger als \(F_H\): \(\underline{\underline{\text{Er rutscht.}}}\)</span></li>
+<li><span class="was">c) Gleichgewicht parallel zum Hang</span><span class="f">\(F + F_{R,\max} - F_H = 0\), also \(F = F_H - F_{R,\max} = 136.4\,\mathrm{N} - 42.0\,\mathrm{N} = 94.4\,\mathrm{N} \approx \underline{\underline{94\,\mathrm{N}}}\)</span></li>
+<li><span class="was">Plausibel?</span><span class="f">Von selbst hält der Schlitten nur bis \(\tan\alpha = \mu_H\), also bis \(\alpha = 5.7^\circ\). Bei 18° hilft die Reibung mit, reicht aber nicht.</span></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="folie" data-abschnitt="Drehmoment und Hebel" data-stichwort="Drehmoment am Schraubenschlüssel" data-szene="m1">
+<h2>Drehmoment: Kraft mal wirksamer Hebelarm <small><a href="../themen/p4-4-statik.html#drehmoment" target="_blank" rel="noopener">physik.begreifbar.ch 4.4 · Drehmoment</a></small><span class="tags"><span class="tag her">Herleitung</span><span class="tag dia">Diagramme</span><span class="tag all">Alltag</span></span></h2>
+<p class="frage">Eine festsitzende Mutter wird mit dem Schraubenschlüssel gelöst. Warum hilft ein längerer Schlüssel, und warum bringt dieselbe Kraft weniger, wenn sie schräg am Griff zieht?</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="regler">
+    <div><label for="m1F">Kraft \(F\)</label><input type="range" id="m1F" min="50" max="300" step="10" value="200"><output id="m1Fo"></output></div>
+    <div><label for="m1l">Länge \(l\)</label><input type="range" id="m1l" min="0.1" max="0.4" step="0.01" value="0.3"><output id="m1lo"></output></div>
+    <div><label for="m1a">Winkel \(\alpha\)</label><input type="range" id="m1a" min="0" max="180" step="1" value="60"><output id="m1ao"></output></div>
+  </div>
+  <div class="werte">
+    <div><small>Drehmoment \(M\)</small><b id="m1w1" class="fr"></b></div>
+    <div><small>wirksamer Hebelarm \(r\)</small><b id="m1w2" class="fo"></b></div>
+    <div><small>senkrechter Anteil \(F_\perp\)</small><b id="m1w3" class="fg"></b></div>
+    <div><small>Anteil des grössten Moments</small><b id="m1w4"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> \(M = F\cdot r\) mit dem wirksamen Hebelarm \(r = l\cdot\sin\alpha\), dem Abstand der Drehachse D von der Wirkungslinie. Gleichwertig: \(M = F_\perp\cdot l\) mit \(F_\perp = F\cdot\sin\alpha\). Einheit Nm.<br>
+  <b>Angenommen:</b> \(\alpha\) ist der Winkel zwischen Hebel und Kraft.</p>
+</div>
+<div class="buehne">
+<div class="bild"><svg viewBox="0 0 860 520" id="m1svg" role="img" aria-label="Schraubenschlüssel an einer Mutter mit Kraftpfeil, Wirkungslinie und wirksamem Hebelarm, rechts das Diagramm Drehmoment gegen Winkel"></svg></div>
+</div>
+</div>
+  <p class="merke">Für die Drehwirkung zählt nicht die Länge des Hebels, sondern der Abstand der <b>Wirkungslinie</b> von der Drehachse. Am grössten ist das Drehmoment bei \(\alpha = 90^\circ\). Zeigt die Kraft auf die Drehachse, dreht sie gar nicht.</p>
+</section>
+
+<section class="folie" data-abschnitt="Drehmoment und Hebel" data-stichwort="Hebelgesetz" data-szene="m2">
+<h2>Hebelgesetz: Brechstange und Schubkarre <small><a href="../themen/p4-4-statik.html#hebel" target="_blank" rel="noopener">physik.begreifbar.ch 4.4 · Hebelgesetz</a></small><span class="tags"><span class="tag ver">Verständnis</span><span class="tag all">Alltag</span></span></h2>
+<p class="frage">Mit einer Brechstange oder einer Schubkarre lässt sich eine Last bewegen, die von Hand nicht zu heben wäre. Woher kommt die Kraft, was kostet sie, und was muss die Drehachse dabei aushalten?</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="regler">
+    <div><label for="m2t">Hebel</label><select id="m2t"><option value="0">zweiarmig: Brechstange</option><option value="1">einarmig: Schubkarre</option></select></div>
+    <div><label for="m2m">Last \(m\)</label><input type="range" id="m2m" min="10" max="200" step="10" value="80"><output id="m2mo"></output></div>
+    <div><label for="m2a">Lastarm \(r_1\)</label><input type="range" id="m2a" min="0.05" max="0.5" step="0.01" value="0.2"><output id="m2ao"></output></div>
+    <div><label for="m2b">Kraftarm \(r_2\)</label><input type="range" id="m2b" min="0.2" max="1.5" step="0.05" value="1"><output id="m2bo"></output></div>
+  </div>
+  <div class="knoepfe"><button id="m2k" type="button">Last anheben</button></div>
+  <div class="werte">
+    <div><small>Moment der Last \(F_1\cdot r_1\)</small><b id="m2w1" class="fr"></b></div>
+    <div><small>nötige Kraft \(F_2\)</small><b id="m2w2" class="ff"></b></div>
+    <div><small>Kraft an der Drehachse</small><b id="m2w3" class="fg"></b></div>
+    <div><small>\(F_1 : F_2 = r_2 : r_1\)</small><b id="m2w4"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> im Gleichgewicht \(F_1\cdot r_1 = F_2\cdot r_2\). Die Drehachse nimmt auf, was den Kräften fehlt: zweiarmig \(F_1 + F_2\), einarmig \(F_1 - F_2\).<br>
+  <b>Angenommen:</b> gerader Hebel ohne Masse, Kräfte senkrecht zum Hebel, \(F_1 = m\cdot g\).</p>
+</div>
+<div class="buehne">
+<p class="status" id="m2st"></p>
+<div class="bild"><svg viewBox="0 0 860 520" id="m2svg" role="img" aria-label="Hebel mit Drehachse, Last am kurzen und Handkraft am langen Arm, dazu die Kraft an der Drehachse"></svg></div>
+</div>
+</div>
+  <p class="merke">Ein langer Kraftarm spart Kraft im Verhältnis der Hebelarme. Geschenkt ist nichts: Die Hand legt den entsprechend längeren Weg zurück. Beim zweiarmigen Hebel trägt die Drehachse mehr als die Last, beim einarmigen weniger.</p>
+</section>
+
+<section class="folie" data-abschnitt="Drehmoment und Hebel" data-stichwort="Tretkurbel am Velo" data-szene="m3">
+<h2>Tretkurbel: Das Drehmoment ändert sich beim Treten <small><a href="../themen/p4-4-statik.html#drehmoment" target="_blank" rel="noopener">physik.begreifbar.ch 4.4 · Drehmoment</a></small><span class="tags"><span class="tag dia">Diagramme</span><span class="tag all">Alltag</span><span class="tag ver">Verständnis</span></span></h2>
+<p class="frage">Beim Velofahren drückt der Fuss mit etwa gleicher Kraft senkrecht auf das Pedal. Trotzdem treibt er das Velo nicht in jeder Stellung der Kurbel gleich stark an. Wo wirkt die Kraft am besten, und wie gross wird die Kraft in der Kette?</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="regler">
+    <div><label for="m3F">Pedalkraft \(F\)</label><input type="range" id="m3F" min="100" max="800" step="50" value="400"><output id="m3Fo"></output></div>
+    <div><label for="m3k">Kettenblatt</label><select id="m3k"><option value="0.07">Radius 7 cm</option><option value="0.09" selected>Radius 9 cm</option><option value="0.11">Radius 11 cm</option></select></div>
+    <div><label for="m3w">Kurbelwinkel</label><input type="range" id="m3w" min="0" max="360" step="1" value="60"><output id="m3wo"></output></div>
+  </div>
+  <div class="knoepfe"><button id="m3s" type="button">Treten</button></div>
+  <div class="werte">
+    <div><small>Kurbelwinkel</small><b id="m3w1"></b></div>
+    <div><small>wirksamer Hebelarm \(r\)</small><b id="m3w2" class="fo"></b></div>
+    <div><small>Drehmoment \(M\)</small><b id="m3w3" class="fr"></b></div>
+    <div><small>Kettenkraft \(F_K\)</small><b id="m3w4" class="ff"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> \(M = F\cdot r\) mit \(r = l\cdot\sin\alpha\). Am Kettenblatt hält die Kette das Gleichgewicht: \(F_K\cdot r_K = M\).<br>
+  <b>Angenommen:</b> Kurbellänge \(l = 17.5\,\mathrm{cm}\); Kraft senkrecht nach unten, nur am Pedal, das gerade abwärts läuft; gleichmässige Drehung. Kurbelwinkel ab der obersten Stellung.</p>
+</div>
+<div class="buehne">
+<div class="bild"><svg viewBox="0 0 860 520" id="m3svg" role="img" aria-label="Tretkurbel mit Kettenblatt und Kette, Pedalkraft und wirksamem Hebelarm, rechts das Diagramm Drehmoment gegen Kurbelwinkel"></svg></div>
+</div>
+</div>
+  <p class="merke">In der obersten und in der untersten Stellung zeigt die Kraft auf die Drehachse, das Drehmoment ist null. Bei waagrechter Kurbel ist es am grössten. Weil das Kettenblatt kleiner ist als die Kurbel lang, ist die Kettenkraft grösser als die Pedalkraft.</p>
+</section>
+
+<section class="folie" data-abschnitt="Drehmoment und Hebel" data-stichwort="Aufgabe: Brecheisen" data-szene="">
+<h2>Typische Aufgabe 4: Kistendeckel aufhebeln<span class="tags"><span class="tag auf">Aufgabe</span></span></h2>
+<div class="aufgabenfolie">
+<div class="aufgabe">Ein Kistendeckel wird mit einem Brecheisen aufgehebelt. Das Eisen liegt auf der Kistenkante auf. Die Spitze unter dem Deckel ist 4.0 cm von der Kante entfernt, die Hand drückt 56 cm von der Kante entfernt mit 180 N.
+<ol type="a"><li>Die Hand drückt senkrecht zum Eisen. Welche Kraft wirkt an der Spitze auf den Deckel?</li><li>Wie gross ist diese Kraft, wenn die Hand unter 50° zum Eisen drückt?</li><li>Welche Kraft muss die Kistenkante in a) aufnehmen?</li></ol>
+<p class="gilt"><b>Gilt:</b> \(M = F\cdot r\), \(r = l\cdot\sin\alpha\), \(F_1\cdot r_1 = F_2\cdot r_2\).<br><b>Angenommen:</b> gerades Eisen ohne Masse; die Kraft an der Spitze steht senkrecht zum Eisen.</p></div>
+<div class="loesung">
+<div class="knoepfe"><button type="button" data-schritt="f4">Nächster Schritt</button><button type="button" class="zweit" data-alle="f4">Alles zeigen</button><button type="button" class="zweit" data-neu="f4">Zurücksetzen</button></div>
+<ol class="schritte zeig" id="f4">
+<li><span class="was">Gegeben, in SI-Einheiten</span><span class="f">\(r_1 = 4.0\,\mathrm{cm} = 0.040\,\mathrm{m};\ l = 56\,\mathrm{cm} = 0.56\,\mathrm{m};\ F_2 = 180\,\mathrm{N}\)</span></li>
+<li><span class="was">a) Drehmoment der Hand</span><span class="f">\(M = F_2\cdot l = 180\,\mathrm{N}\cdot 0.56\,\mathrm{m} = 100.8\,\mathrm{Nm}\)</span></li>
+<li><span class="was">a) Hebelgesetz</span><span class="f">\(F_1\cdot r_1 = M\), also \(F_1 = \dfrac{M}{r_1} = \dfrac{100.8\,\mathrm{Nm}}{0.040\,\mathrm{m}} = 2520\,\mathrm{N} \approx \underline{\underline{2.5\,\mathrm{kN}}}\)</span></li>
+<li><span class="was">b) Wirksamer Hebelarm</span><span class="f">\(r = l\cdot\sin\alpha = 0.56\,\mathrm{m}\cdot\sin 50^\circ = 0.429\,\mathrm{m}\)</span></li>
+<li><span class="was">b) Kraft an der Spitze</span><span class="f">\(F_1 = \dfrac{F_2\cdot r}{r_1} = \dfrac{180\,\mathrm{N}\cdot 0.429\,\mathrm{m}}{0.040\,\mathrm{m}} = 1930\,\mathrm{N} \approx \underline{\underline{1.9\,\mathrm{kN}}}\)</span></li>
+<li><span class="was">c) Kräftegleichgewicht am Eisen</span><span class="f">Spitze und Hand drücken in dieselbe Richtung, die Kante hält dagegen: \(F_D = F_1 + F_2 = 2520\,\mathrm{N} + 180\,\mathrm{N} = \underline{\underline{2700\,\mathrm{N}}}\)</span></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="folie" data-abschnitt="Starrer Körper" data-stichwort="Ausleger mit Halteseil" data-szene="s1">
+<h2>Zwei Bedingungen: der Ausleger mit Halteseil <small><a href="../themen/p4-4-statik.html#auflager" target="_blank" rel="noopener">physik.begreifbar.ch 4.4 · Gleichgewicht am starren Körper</a></small><span class="tags"><span class="tag her">Herleitung</span><span class="tag ver">Verständnis</span><span class="tag all">Alltag</span></span></h2>
+<p class="frage">Ein Wirtshausschild hängt an einem Balken, der mit einem Gelenk an der Hauswand sitzt und von einem schrägen Seil gehalten wird. Wie stark zieht das Seil, und in welche Richtung drückt die Wand auf den Balken?</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="regler">
+    <div><label for="s1m">Schild \(m\)</label><input type="range" id="s1m" min="5" max="60" step="5" value="30"><output id="s1mo"></output></div>
+    <div><label for="s1x">Abstand \(x\)</label><input type="range" id="s1x" min="0.4" max="1.6" step="0.05" value="1.2"><output id="s1xo"></output></div>
+    <div><label for="s1t">Seilwinkel \(\theta\)</label><input type="range" id="s1t" min="15" max="45" step="1" value="30"><output id="s1to"></output></div>
+  </div>
+  <div class="werte">
+    <div><small>Seilkraft \(F_S\)</small><b id="s1w1" class="ff"></b></div>
+    <div><small>Gelenk waagrecht \(F_{A,x}\)</small><b id="s1w2" class="fg"></b></div>
+    <div><small>Gelenk senkrecht \(F_{A,y}\)</small><b id="s1w3" class="fg"></b></div>
+    <div><small>Gelenkkraft \(F_A\)</small><b id="s1w4" class="fg"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> Drehachse im Gelenk A, dann fällt \(F_A\) weg: \(F_S\cdot\sin\theta\cdot L - F_G\cdot x - F_{G,\text{Balken}}\cdot\dfrac{L}{2} = 0\). Danach \(\sum F_x = 0\) und \(\sum F_y = 0\) für \(F_{A,x}\) und \(F_{A,y}\).<br>
+  <b>Angenommen:</b> Balken \(L = 1.6\,\mathrm{m}\), 10 kg, waagrecht; Seil am Balkenende.</p>
+</div>
+<div class="buehne">
+<div class="bild"><svg viewBox="0 0 860 520" id="s1svg" role="img" aria-label="Balken an einer Wand mit Halteseil und angehängtem Schild, alle Kräfte eingezeichnet, rechts der geschlossene Kräfteplan"></svg></div>
+</div>
+</div>
+  <p class="merke">Am starren Körper braucht es <b>beide</b> Bedingungen: \(\sum\vec F = \vec 0\) und \(\sum M = 0\). Die Drehachse ist frei wählbar. Geschickt liegt sie dort, wo eine unbekannte Kraft angreift. Ein flaches Seil muss viel stärker ziehen, als das Schild wiegt.</p>
+</section>
+
+<section class="folie" data-abschnitt="Starrer Körper" data-stichwort="Brücke auf zwei Lagern" data-szene="s2">
+<h2>Auflagerkräfte: Ein Lastwagen fährt über die Brücke <small><a href="../themen/p4-4-statik.html#auflager" target="_blank" rel="noopener">physik.begreifbar.ch 4.4 · Auflagerkräfte</a></small><span class="tags"><span class="tag dia">Diagramme</span><span class="tag her">Herleitung</span><span class="tag all">Alltag</span></span></h2>
+<p class="frage">Eine Brücke liegt auf zwei Lagern A und B. Ein Lastwagen fährt von A nach B. Wie teilen sich die beiden Lager die Last, während er fährt, und was bleibt die ganze Zeit gleich?</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="regler">
+    <div><label for="s2m">Lastwagen</label><input type="range" id="s2m" min="2" max="30" step="1" value="12"><output id="s2mo"></output></div>
+    <div><label for="s2b">Brücke</label><input type="range" id="s2b" min="10" max="60" step="5" value="20"><output id="s2bo"></output></div>
+    <div><label for="s2x">Ort \(x\)</label><input type="range" id="s2x" min="0" max="20" step="0.1" value="5"><output id="s2xo"></output></div>
+  </div>
+  <div class="knoepfe"><button id="s2f" type="button">Fahren</button></div>
+  <div class="werte">
+    <div><small>Auflagerkraft \(F_A\)</small><b id="s2w1" class="ff"></b></div>
+    <div><small>Auflagerkraft \(F_B\)</small><b id="s2w2" class="fg"></b></div>
+    <div><small>Summe \(F_A + F_B\)</small><b id="s2w3"></b></div>
+    <div><small>B trägt vom Lastwagen</small><b id="s2w4"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> Drehachse bei A: \(F_B\cdot L - F_G\cdot x - F_{G,\text{Brücke}}\cdot\dfrac{L}{2} = 0\). Dann \(F_A = F_G + F_{G,\text{Brücke}} - F_B\).<br>
+  <b>Angenommen:</b> Spannweite \(L = 20\,\mathrm{m}\); Lastwagen als eine Kraft in seinem Schwerpunkt; Gewichtskraft der Brücke in ihrer Mitte.</p>
+</div>
+<div class="buehne">
+<div class="bild"><svg viewBox="0 0 860 520" id="s2svg" role="img" aria-label="Brücke auf zwei Lagern mit Lastwagen, darunter das Diagramm der beiden Auflagerkräfte gegen den Ort des Lastwagens"></svg></div>
+<div class="legende"><span><i style="border-color:#2a78d6"></i>Auflagerkraft \(F_A\)</span><span><i style="border-color:#1b9e6f"></i>Auflagerkraft \(F_B\)</span><span><i style="border-color:#8b93a3;border-top-style:dashed"></i>Summe</span></div>
+</div>
+</div>
+  <p class="merke">Das nähere Lager trägt den grösseren Teil des Lastwagens, im Verhältnis der Abstände. Die Summe der Auflagerkräfte ist immer gleich der ganzen Gewichtskraft. Das Eigengewicht der Brücke verteilt sich je zur Hälfte.</p>
+</section>
+
+<section class="folie" data-abschnitt="Starrer Körper" data-stichwort="Schwerpunkt" data-szene="s3">
+<h2>Schwerpunkt: Wo ist der Balken zu stützen? <small><a href="../themen/p4-4-statik.html#definition" target="_blank" rel="noopener">physik.begreifbar.ch 4.4 · Grundbegriffe</a></small><span class="tags"><span class="tag ver">Verständnis</span><span class="tag her">Herleitung</span></span></h2>
+<p class="frage">Auf einem Brett stehen zwei verschieden schwere Kisten. Das Brett soll auf einer einzigen Stütze im Gleichgewicht liegen. Wo muss die Stütze stehen, und lässt sich dieser Punkt ausrechnen statt ausprobieren?</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="regler">
+    <div><label for="s3m">Kiste 1 \(m_1\)</label><input type="range" id="s3m" min="1" max="20" step="1" value="12"><output id="s3mo"></output></div>
+    <div><label for="s3x">Ort \(x_1\)</label><input type="range" id="s3x" min="0.1" max="1.5" step="0.05" value="0.3"><output id="s3xo"></output></div>
+    <div><label for="s3n">Kiste 2 \(m_2\)</label><input type="range" id="s3n" min="1" max="20" step="1" value="4"><output id="s3no"></output></div>
+    <div><label for="s3s">Stütze</label><input type="range" id="s3s" min="0.1" max="1.9" step="0.01" value="1"><output id="s3so"></output></div>
+  </div>
+  <div class="knoepfe"><button id="s3k" type="button">Stütze unter den Schwerpunkt</button></div>
+  <div class="werte">
+    <div><small>Schwerpunkt \(x_S\)</small><b id="s3w1" class="fr"></b></div>
+    <div><small>Moment um die Stütze</small><b id="s3w2"></b></div>
+    <div><small>Kraft der Stütze</small><b id="s3w3" class="fg"></b></div>
+    <div><small>Das Brett</small><b id="s3w4"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> \(x_S = \dfrac{m_1\cdot x_1 + m_2\cdot x_2 + m_3\cdot x_3}{m_1 + m_2 + m_3}\). Die ganze Gewichtskraft wirkt so, als greife sie im Schwerpunkt S an.<br>
+  <b>Angenommen:</b> Brett 2.0 m lang, \(m_3 = 4\,\mathrm{kg}\), Schwerpunkt in der Mitte (\(x_3 = 1.0\,\mathrm{m}\)); Kiste 2 bei \(x_2 = 1.8\,\mathrm{m}\).</p>
+</div>
+<div class="buehne">
+<p class="status" id="s3st"></p>
+<div class="bild"><svg viewBox="0 0 860 520" id="s3svg" role="img" aria-label="Brett mit zwei Kisten auf einer Stütze, der Schwerpunkt ist markiert"></svg></div>
+</div>
+</div>
+  <p class="merke">Der Schwerpunkt ist der Punkt, um den sich alle Drehmomente der Gewichtskräfte aufheben. Steht die Stütze genau darunter, bleibt das Brett in Ruhe. Steht sie daneben, dreht die Gewichtskraft das Brett auf die Seite des Schwerpunkts.</p>
+</section>
+
+<section class="folie" data-abschnitt="Starrer Körper" data-stichwort="Standfestigkeit und Kippen" data-szene="s4">
+<h2>Standfestigkeit: Wann kippt ein Körper? <small><a href="../themen/p4-4-statik.html#drehmoment" target="_blank" rel="noopener">physik.begreifbar.ch 4.4 · Drehmoment</a></small><span class="tags"><span class="tag ver">Verständnis</span><span class="tag all">Alltag</span></span></h2>
+<p class="frage">Ein Schrank steht auf einer Ladefläche, die langsam geneigt wird. Eine Leiste verhindert, dass er rutscht. Bei welcher Neigung kippt er, und kippt ein schwerer Schrank später als ein leichter?</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="regler">
+    <div><label for="s4a">Neigung \(\alpha\)</label><input type="range" id="s4a" min="0" max="40" step="1" value="10"><output id="s4ao"></output></div>
+    <div><label for="s4b">Breite \(b\)</label><input type="range" id="s4b" min="0.2" max="1" step="0.05" value="0.6"><output id="s4bo"></output></div>
+    <div><label for="s4h">Höhe \(h_S\)</label><input type="range" id="s4h" min="0.2" max="0.9" step="0.05" value="0.8"><output id="s4ho"></output></div>
+  </div>
+  <div class="werte">
+    <div><small>Kippwinkel \(\alpha_K\)</small><b id="s4w1" class="fo"></b></div>
+    <div><small>Wirkungslinie bis Kippkante</small><b id="s4w2"></b></div>
+    <div><small>Moment von \(F_G\) um die Kippkante</small><b id="s4w3" class="fr"></b></div>
+    <div><small>Der Schrank</small><b id="s4w4"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> Der Körper steht, solange die Wirkungslinie von \(F_G\) die Standfläche trifft. Er kippt, sobald \(\tan\alpha \gt \dfrac{b}{2\cdot h_S}\).<br>
+  <b>Angenommen:</b> Schrank mit 60 kg, Schwerpunkt S in der Mitte auf der Höhe \(h_S\) über der Ladefläche; kein Rutschen.</p>
+</div>
+<div class="buehne">
+<p class="status" id="s4st"></p>
+<div class="bild"><svg viewBox="0 0 860 520" id="s4svg" role="img" aria-label="Schrank auf einer geneigten Ladefläche mit Schwerpunkt, Wirkungslinie der Gewichtskraft, Standfläche und Kippkante"></svg></div>
+</div>
+</div>
+  <p class="merke">Solange die Wirkungslinie der Gewichtskraft durch die Standfläche geht, dreht \(F_G\) den Körper zurück auf seine Standfläche. Geht sie an der Kippkante vorbei, kippt er. Die Masse spielt keine Rolle: Breite Standfläche und tiefer Schwerpunkt machen standfest.</p>
+</section>
+
+<section class="folie" data-abschnitt="Starrer Körper" data-stichwort="Aufgabe: Sprungbrett" data-szene="">
+<h2>Typische Aufgabe 5: Sprungbrett<span class="tags"><span class="tag auf">Aufgabe</span></span></h2>
+<div class="aufgabenfolie">
+<div class="aufgabe">Ein 4.0 m langes Sprungbrett (30 kg) ist am hinteren Ende A festgeschraubt und liegt 1.5 m davor auf der Stütze B auf. Am freien Ende steht eine Springerin (58 kg).
+<ol type="a"><li>Wie gross ist die Kraft der Stütze B?</li><li>Wie gross ist die Kraft bei A, und in welche Richtung zeigt sie?</li><li>Warum muss das Brett bei A verschraubt sein?</li></ol>
+<p class="gilt"><b>Gilt:</b> \(\sum M = 0\) und \(\sum F_y = 0\).<br><b>Angenommen:</b> Brett waagrecht und starr, sein Schwerpunkt liegt in der Mitte; nach oben positiv, Drehung im Gegenuhrzeigersinn positiv.</p></div>
+<div class="loesung">
+<div class="knoepfe"><button type="button" data-schritt="f5">Nächster Schritt</button><button type="button" class="zweit" data-alle="f5">Alles zeigen</button><button type="button" class="zweit" data-neu="f5">Zurücksetzen</button></div>
+<ol class="schritte zeig" id="f5">
+<li><span class="was">Gewichtskräfte und Abstände von A</span><span class="f">Brett: \(F_1 = 30\,\mathrm{kg}\cdot 9.81\,\mathrm{N/kg} = 294.3\,\mathrm{N}\) bei 2.0 m; Springerin: \(F_2 = 58\,\mathrm{kg}\cdot 9.81\,\mathrm{N/kg} = 569.0\,\mathrm{N}\) bei 4.0 m</span></li>
+<li><span class="was">Ansatz, Drehachse bei A</span><span class="f">\(\sum M_A = 0:\ F_B\cdot 1.5\,\mathrm{m} - F_1\cdot 2.0\,\mathrm{m} - F_2\cdot 4.0\,\mathrm{m} = 0\)</span></li>
+<li><span class="was">a) Stütze B</span><span class="f">\(F_B = \dfrac{294.3\,\mathrm{N}\cdot 2.0\,\mathrm{m} + 569.0\,\mathrm{N}\cdot 4.0\,\mathrm{m}}{1.5\,\mathrm{m}} = 1910\,\mathrm{N} \approx \underline{\underline{1.9\,\mathrm{kN}}}\)</span></li>
+<li><span class="was">b) Ansatz senkrecht</span><span class="f">\(\sum F_y = 0:\ F_A + F_B - F_1 - F_2 = 0\)</span></li>
+<li><span class="was">b) Kraft bei A</span><span class="f">\(F_A = F_1 + F_2 - F_B = 294.3\,\mathrm{N} + 569.0\,\mathrm{N} - 1909.7\,\mathrm{N} = -1046\,\mathrm{N}\): \(\underline{\underline{1.0\,\mathrm{kN}\ \text{nach unten}}}\)</span></li>
+<li><span class="was">c) Deutung</span><span class="f">Das Minus heisst: A muss das Brett nach unten halten, sonst klappt es um B hoch. Die Stütze trägt darum mehr als das Doppelte der ganzen Gewichtskraft von 863 N.</span></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="folie" data-abschnitt="Starrer Körper" data-stichwort="Aufgabe: Leiter an der Wand" data-szene="">
+<h2>Typische Aufgabe 6: Leiter an der Wand<span class="tags"><span class="tag auf">Aufgabe</span></span></h2>
+<div class="aufgabenfolie">
+<div class="aufgabe">Eine 5.0 m lange Leiter (14 kg) lehnt unter 65° zum Boden an einer glatten Wand. Auf ihr steht ein Maler (75 kg), entlang der Leiter gemessen 3.5 m vom Fusspunkt entfernt.
+<ol type="a"><li>Mit welcher Kraft drückt die Wand gegen die Leiter?</li><li>Wie gross sind Normalkraft und Haftreibungskraft am Boden?</li><li>Wie gross muss die Haftreibungszahl am Boden mindestens sein?</li></ol>
+<p class="gilt"><b>Gilt:</b> \(\sum M = 0\), \(\sum F_x = 0\), \(\sum F_y = 0\), \(F_R \le \mu_H\cdot F_N\).<br><b>Angenommen:</b> Wand ohne Reibung, ihre Kraft \(F_W\) steht darum senkrecht auf der Wand; Schwerpunkt der Leiter in ihrer Mitte.</p></div>
+<div class="loesung">
+<div class="knoepfe"><button type="button" data-schritt="f6">Nächster Schritt</button><button type="button" class="zweit" data-alle="f6">Alles zeigen</button><button type="button" class="zweit" data-neu="f6">Zurücksetzen</button></div>
+<ol class="schritte zeig" id="f6">
+<li><span class="was">Gewichtskräfte</span><span class="f">Leiter: \(F_1 = 14\,\mathrm{kg}\cdot 9.81\,\mathrm{N/kg} = 137.3\,\mathrm{N}\); Maler: \(F_2 = 75\,\mathrm{kg}\cdot 9.81\,\mathrm{N/kg} = 735.8\,\mathrm{N}\)</span></li>
+<li><span class="was">Ansatz, Drehachse im Fusspunkt</span><span class="f">\(\sum M = 0:\ F_W\cdot 5.0\,\mathrm{m}\cdot\sin 65^\circ - F_1\cdot 2.5\,\mathrm{m}\cdot\cos 65^\circ - F_2\cdot 3.5\,\mathrm{m}\cdot\cos 65^\circ = 0\)</span></li>
+<li><span class="was">a) Kraft der Wand</span><span class="f">\(F_W = \dfrac{(137.3\,\mathrm{N}\cdot 2.5\,\mathrm{m} + 735.8\,\mathrm{N}\cdot 3.5\,\mathrm{m})\cdot\cos 65^\circ}{5.0\,\mathrm{m}\cdot\sin 65^\circ} = 272.2\,\mathrm{N} \approx \underline{\underline{270\,\mathrm{N}}}\)</span></li>
+<li><span class="was">b) Senkrecht</span><span class="f">\(\sum F_y = 0:\ F_N = F_1 + F_2 = 137.3\,\mathrm{N} + 735.8\,\mathrm{N} = 873.1\,\mathrm{N} \approx \underline{\underline{870\,\mathrm{N}}}\)</span></li>
+<li><span class="was">b) Waagrecht</span><span class="f">\(\sum F_x = 0:\ F_R = F_W = 272.2\,\mathrm{N} \approx \underline{\underline{270\,\mathrm{N}}}\), zur Wand hin</span></li>
+<li><span class="was">c) Haftbedingung</span><span class="f">\(F_R \le \mu_H\cdot F_N\), also \(\mu_H \ge \dfrac{F_R}{F_N} = \dfrac{272.2\,\mathrm{N}}{873.1\,\mathrm{N}} = \underline{\underline{0.31}}\)</span></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="folie" data-abschnitt="Übersicht" data-stichwort="Übersicht" data-szene="">
+<h2>Übersicht: Statik auf einer Folie <small><a href="../themen/p4-4-statik.html#zusammenfassung" target="_blank" rel="noopener">physik.begreifbar.ch 4.4 · Zusammenfassung</a></small><span class="tags"><span class="tag ver">Verständnis</span><span class="tag her">Herleitung</span></span></h2>
+<div class="flaeche uebersicht">
+<div class="buehne">
+<div class="bild"><svg viewBox="0 0 560 520" id="usvg" role="img" aria-label="Oben drei Kräfte an einem Knoten mit geschlossenem Kräftedreieck, unten ein Balken auf zwei Lagern mit Last und Auflagerkräften"></svg></div>
+</div>
+<div class="seite">
+<table class="tabelle gross">
+<tr><th>Begriff</th><th>Gesetz</th><th>Merkpunkt</th></tr>
+<tr><td>Kraft als Vektor</td><td>\(F_x = F\cdot\cos\varphi\), \(F_y = F\cdot\sin\varphi\)</td><td>Betrag, Richtung, Angriffspunkt; längs der Wirkungslinie verschiebbar</td></tr>
+<tr><td>Resultierende</td><td>\(\vec F_R = \vec F_1 + \vec F_2 + \dots\)</td><td>Spitze an Fuss oder komponentenweise; Beträge nicht einfach addieren</td></tr>
+<tr><td>Gleichgewicht am Punkt</td><td>\(\sum\vec F = \vec 0\)</td><td>geschlossenes Krafteck; flache Seile ziehen stärker als die Last</td></tr>
+<tr><td>Schiefe Ebene</td><td>\(F_H = F_G\cdot\sin\alpha\), \(F_N = F_G\cdot\cos\alpha\)</td><td>haftet, solange \(\tan\alpha \le \mu_H\); die Masse spielt keine Rolle</td></tr>
+<tr><td>Drehmoment</td><td>\(M = F\cdot r = F\cdot l\cdot\sin\alpha\)</td><td>\(r\): Abstand der Wirkungslinie von der Drehachse; Einheit Nm</td></tr>
+<tr><td>Hebelgesetz</td><td>\(F_1\cdot r_1 = F_2\cdot r_2\)</td><td>Kraft gespart, Weg verlängert</td></tr>
+<tr><td>Starrer Körper</td><td>\(\sum\vec F = \vec 0\) und \(\sum M = 0\)</td><td>Drehachse dorthin legen, wo eine unbekannte Kraft angreift</td></tr>
+<tr><td>Schwerpunkt</td><td>\(x_S = \dfrac{m_1\cdot x_1 + m_2\cdot x_2}{m_1 + m_2}\)</td><td>dort greift \(F_G\) an; kippt, wenn die Wirkungslinie die Standfläche verlässt</td></tr>
+</table>
+<p class="merke">Vor jeder Rechnung: Körper freischneiden und alle Kräfte mit Angriffspunkt einzeichnen. Dann die Ansätze \(\sum F_x = 0\), \(\sum F_y = 0\) und \(\sum M = 0\) hinschreiben und erst danach Werte einsetzen.</p>
+</div>
+</div>
+</section>
+  </div>
+  <div class="blattfuss"><a href="https://physik.begreifbar.ch/">physik.begreifbar.ch</a><span id="nr"></span></div>
+  </div></div><nav id="index" aria-label="Folienindex"></nav></div>
+  <nav id="bar" aria-label="Navigation"><button id="zurueck" type="button" title="Zurück (Pfeil links, Bild auf)">‹ Zurück</button><span id="zaehler"></span><button id="vor" type="button" title="Weiter (Pfeil rechts, Bild ab)">Weiter ›</button><button id="idx" type="button" aria-pressed="true" title="Folienindex ein- und ausblenden">Index</button><button id="voll" type="button" title="Vollbild (Taste F)">Vollbild</button><a id="praes" href="../praesentationen.html">Präsentationen</a><select id="wahl" aria-label="Folie wählen" title="Folie wählen"></select></nav>
+<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<footer class="site-footer">
+  <p><strong>Physik begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
+  <p>Präsentationen · Statik in bewegten Bildern</p>
+  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+  <p><a href="../feedback.html">Kontakt &amp; Feedback</a> · <a href="../rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p>Keine Cookies · Kein Tracking · Version 2.0 · Stand 10. Oktober 2026</p>
+</footer>
+<!-- FUSS:ENDE -->
+</div>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var NS = 'http://www.w3.org/2000/svg';
+  var G = 9.81;
+  var FARBE = {tinte: '#1f2a44', grau: '#5d6679', hell: '#8b93a3', linie: '#d5d2c8', gitter: '#ebe8de',
+    blau: '#2a78d6', gruen: '#1b9e6f', orange: '#d9742b', rot: '#d9534f', dblau: '#1f5fae', dgruen: '#147a55', dorange: '#a8551a'};
+  window.KIN = {};
+
+  /* ------------------------------------------------------------ Hilfen */
+  function zahl(x, n) {                       // n signifikante Stellen, Dezimalpunkt, typografisches Minus
+    x = Number(x); if (!isFinite(x)) return '–';
+    if (Math.abs(x) < 1e-9) x = 0;
+    var s = Math.abs(x) >= Math.pow(10, n) ? x.toFixed(0) : x.toPrecision(n || 3);
+    if (s.indexOf('e') >= 0) s = x.toFixed(0);
+    return s.replace('-', '−');
+  }
+  function fix(x, d) { x = Number(x); if (Math.abs(x) < Math.pow(10, -d) / 2) x = 0; return x.toFixed(d).replace('-', '−'); }
+  function el(name, attrs, parent) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function txt(parent, x, y, html, attrs) {
+    var a = {x: x, y: y, 'font-size': 15, fill: FARBE.grau}; for (var k in attrs) a[k] = attrs[k];
+    var t = el('text', a, parent); lab(t, html); return t;
+  }
+  function it(v, idx) {                        // Formelzeichen mit Index als TeX, wird in SVG-Beschriftungen gesetzt
+    if (idx) idx = (idx === 'max' || /[A-Z]/.test(idx) || idx.length > 3) ? '\\mathrm{' + idx + '}' : idx;
+    v = {'φ': '\\varphi', 'ω': '\\omega', 'α': '\\alpha', 'v̄': '\\bar v'}[v] || v;
+    return '$' + v + (idx ? '_{' + idx + '}' : '') + '$';
+  }
+
+  /* ------------------------------------------------------------ LaTeX in SVG-Beschriftungen
+     Beschriftungen mit Formelteilen ($…$ oder ½ · ² Δ =) werden mit MathJax gesetzt.
+     Das <text>-Element bleibt als Anker (Lage, Farbe, Grösse), daneben liegt die gesetzte Formel. */
+  var TEX_ZEICHEN = /[$½·²³Δ=↑↓≈]/, TEX_CACHE = {}, TEX_WARTE = [];
+  function texAus(s) {
+    var M = {'½': '\\tfrac12', '·': '\\cdot ', '²': '^{2}', '³': '^{3}', 'Δ': '\\Delta ', '−': '-', '=': '=', '+': '+',
+      '↑': '\\uparrow ', '↓': '\\downarrow ', '°': '^{\\circ}', '→': '\\rightarrow ', '≈': '\\approx '}, OP = /^[=+−·≈→]$/, out = '';
+    s.split(/(\$[^$]*\$)/).forEach(function (p) {
+      if (!p) return;
+      if (p.charAt(0) === '$') { out += '{' + p.slice(1, -1) + '}'; return; }
+      var toks = p.match(/[½·²³Δ−=+↑↓°→≈]|[^½·²³Δ−=+↑↓°→≈]+/g) || [];
+      toks.forEach(function (t, i) {
+        if (M[t] !== undefined) { out += M[t]; return; }
+        if (i > 0 && OP.test(toks[i - 1])) t = t.replace(/^\s+/, '');
+        if (i < toks.length - 1 && OP.test(toks[i + 1])) t = t.replace(/\s+$/, '');
+        if (!t) return;
+        t = t.replace(/[\\{}]/g, '').replace(/%/g, '\\%');
+        t.split(/([äöüÄÖÜ])/).forEach(function (u) {     // Umlaute als Akzent, sonst setzt MathJax sie mit Ersatzschrift
+          var U = {'ä': 'a', 'ö': 'o', 'ü': 'u', 'Ä': 'A', 'Ö': 'O', 'Ü': 'U'}[u];
+          if (U) out += '\\ddot{\\text{' + U + '}}'; else if (u) out += '\\text{' + u + '}';
+        });
+      });
+    });
+    return out;
+  }
+  function texBereit() { return !!(window.MathJax && MathJax.tex2svg && MathJax.startup && MathJax.startup.document); }
+  function texSetzen(t) {
+    var d = t.__tex; if (!d) return;
+    if (d.g) { d.g.parentNode && d.g.parentNode.removeChild(d.g); d.g = null; }
+    if (!d.src || !t.parentNode) return;
+    if (!texBereit()) { if (TEX_WARTE.indexOf(t) < 0) TEX_WARTE.push(t); return; }
+    var c = TEX_CACHE[d.src];
+    if (!c) { try { c = TEX_CACHE[d.src] = MathJax.tex2svg(d.src, {display: false}).querySelector('svg'); } catch (e) { return; } }
+    var s = c.cloneNode(true), fs = parseFloat(t.getAttribute('font-size')) || 15, ex = fs * 0.442;
+    var w = parseFloat(s.getAttribute('width')) * ex, h = parseFloat(s.getAttribute('height')) * ex;
+    var va = parseFloat(((s.getAttribute('style') || '').match(/vertical-align:\s*(-?[\d.]+)ex/) || [0, 0])[1]);
+    var x = parseFloat(t.getAttribute('x')) || 0, y = parseFloat(t.getAttribute('y')) || 0, an = t.getAttribute('text-anchor');
+    x -= an === 'middle' ? w / 2 : an === 'end' ? w : 0;
+    setze(s, {x: x, y: y - h - va * ex, width: w, height: h, overflow: 'visible'});
+    s.removeAttribute('style'); s.style.color = t.getAttribute('fill') || FARBE.grau;
+    t.parentNode.insertBefore(s, t.nextSibling); d.g = s;
+  }
+  function lab(t, html) {                      // Inhalt einer Beschriftung setzen, Formeln mit MathJax
+    html = html === undefined || html === null ? '' : String(html);
+    var d = t.__tex || (t.__tex = {});
+    if (TEX_ZEICHEN.test(html)) {
+      t.textContent = '';
+      var src = texAus(html);
+      if (src !== d.src || !d.g || !d.g.parentNode) { d.src = src; texSetzen(t); }
+    } else {
+      d.src = ''; if (d.g) texSetzen(t);
+      t.textContent = html;
+    }
+    return t;
+  }
+  (function warte() {                          // Beschriftungen nachholen, sobald MathJax bereit ist
+    if (!texBereit()) { setTimeout(warte, 100); return; }
+    MathJax.startup.promise.then(function () { var q = TEX_WARTE; TEX_WARTE = []; q.forEach(texSetzen); });
+  })();
+  document.querySelectorAll('svg text[data-tex]').forEach(function (t) { lab(t, t.getAttribute('data-tex')); });
+  function setze(e, attrs) {
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (e.__tex && e.__tex.g && ('x' in attrs || 'y' in attrs)) texSetzen(e);
+    return e;
+  }
+  function nett(x) { if (x <= 0) return 1; var p = Math.pow(10, Math.floor(Math.log10(x))), f = x / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p; }
+  function schrittweite(spanne, n) { return nett(spanne / (n || 5)); }
+  function leeren(g) { while (g.firstChild) g.removeChild(g.firstChild); }
+
+  var kette = Promise.resolve();
+  function setzeTeX(id, html) {               // Inhalt mit Formeln ersetzen und neu setzen
+    var e = $(id); if (!e) return;
+    kette = kette.then(function () {
+      if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([e]);
+      e.innerHTML = html;
+      if (window.MathJax && MathJax.typesetPromise) return MathJax.typesetPromise([e]);
+    }).catch(function () {});
+  }
+  function werte(obj) { for (var k in obj) { var e = $(k); if (e) e.textContent = obj[k]; } }
+
+  /* Pfeil: Gruppe mit Linie und Spitze */
+  function pfeil(parent, farbe, breite) {
+    var g = el('g', {}, parent);
+    el('line', {stroke: farbe, 'stroke-width': breite || 3.5, 'stroke-linecap': 'round'}, g);
+    el('polygon', {fill: farbe}, g);
+    return g;
+  }
+  function setzePfeil(g, x1, y1, x2, y2, spitze) {
+    var l = g.firstElementChild, k = g.lastElementChild;
+    var dx = x2 - x1, dy = y2 - y1, len = Math.sqrt(dx * dx + dy * dy);
+    if (len < 2) { g.style.display = 'none'; return; }
+    g.style.display = '';
+    var ux = dx / len, uy = dy / len, h = Math.min(spitze || 12, len), bx = x2 - ux * h, by = y2 - uy * h, b = h * 0.5;
+    setze(l, {x1: x1, y1: y1, x2: x2 - ux * h * 0.8, y2: y2 - uy * h * 0.8});
+    k.setAttribute('points', (bx - uy * b) + ',' + (by + ux * b) + ' ' + (bx + uy * b) + ',' + (by - ux * b) + ' ' + x2 + ',' + y2);
+  }
+
+  /* Diagramm mit Gitter, Achsen, Beschriftung */
+  function Plot(parent, o) {
+    var g = el('g', {}, parent), P = {o: o, g: g};
+    P.X = function (x) { return o.x + (x - o.xmin) / (o.xmax - o.xmin) * o.w; };
+    P.Y = function (y) { return o.y + o.h - (y - o.ymin) / (o.ymax - o.ymin) * o.h; };
+    P.zeichne = function () {
+      leeren(g);
+      var xs = o.xs || schrittweite(o.xmax - o.xmin, 6), ys = o.ys || schrittweite(o.ymax - o.ymin, 4);
+      var gg = el('g', {stroke: FARBE.gitter, 'stroke-width': 1}, g), i, v;
+      for (v = Math.ceil(o.xmin / xs - 1e-9) * xs; v <= o.xmax + 1e-9; v += xs) el('line', {x1: P.X(v), x2: P.X(v), y1: o.y, y2: o.y + o.h}, gg);
+      for (v = Math.ceil(o.ymin / ys - 1e-9) * ys; v <= o.ymax + 1e-9; v += ys) el('line', {x1: o.x, x2: o.x + o.w, y1: P.Y(v), y2: P.Y(v)}, gg);
+      var y0 = (o.ymin <= 0 && o.ymax >= 0) ? P.Y(0) : o.y + o.h;
+      var ax = el('g', {stroke: FARBE.tinte, 'stroke-width': 1.6}, g);
+      el('line', {x1: o.x, x2: o.x + o.w + 14, y1: y0, y2: y0}, ax);
+      el('line', {x1: o.x, x2: o.x, y1: o.y + o.h, y2: o.y - 12}, ax);
+      el('polygon', {points: (o.x + o.w + 18) + ',' + y0 + ' ' + (o.x + o.w + 8) + ',' + (y0 - 4.5) + ' ' + (o.x + o.w + 8) + ',' + (y0 + 4.5), fill: FARBE.tinte}, g);
+      el('polygon', {points: o.x + ',' + (o.y - 16) + ' ' + (o.x - 4.5) + ',' + (o.y - 6) + ' ' + (o.x + 4.5) + ',' + (o.y - 6), fill: FARBE.tinte}, g);
+      var fs = o.fs || 13;
+      for (v = Math.ceil(o.xmin / xs - 1e-9) * xs; v <= o.xmax + 1e-9; v += xs) {
+        if (Math.abs(v) < 1e-9 && !o.null) continue;
+        txt(g, P.X(v), y0 + fs + 4, rund(v), {'font-size': fs, 'text-anchor': 'middle'});
+      }
+      for (v = Math.ceil(o.ymin / ys - 1e-9) * ys; v <= o.ymax + 1e-9; v += ys) {
+        if (Math.abs(v) < 1e-9 && y0 !== o.y + o.h) { txt(g, o.x - 6, P.Y(v) + 4, '0', {'font-size': fs, 'text-anchor': 'end'}); continue; }
+        txt(g, o.x - 6, P.Y(v) + 4, rund(v), {'font-size': fs, 'text-anchor': 'end'});
+      }
+      if (o.xl) txt(g, o.x + o.w + 18, y0 - 8, o.xl, {'font-size': fs + 1, 'text-anchor': 'end', fill: FARBE.tinte});
+      if (o.yl) txt(g, o.x + 10, o.y - 4, o.yl, {'font-size': fs + 1, fill: FARBE.tinte});
+      var id = 'cl' + (++Plot.n), cp = el('clipPath', {id: id}, g);
+      el('rect', {x: o.x - 2, y: o.y - 2, width: o.w + 4, height: o.h + 4}, cp);
+      P.c = el('g', {'clip-path': 'url(#' + id + ')'}, g);
+      P.k = el('g', {}, g);
+      return P;
+    };
+    P.zeichne();
+    return P;
+  }
+  Plot.n = 0;
+  function rund(v) { var s = (Math.round(v * 1000) / 1000).toString(); return s.replace('-', '−'); }
+  function bahn(P, f, a, b, n) {               // SVG-Pfad einer Funktion zwischen a und b
+    n = n || 120; var d = '';
+    for (var i = 0; i <= n; i++) { var x = a + (b - a) * i / n; d += (i ? 'L' : 'M') + P.X(x).toFixed(1) + ',' + P.Y(f(x)).toFixed(1); }
+    return d;
+  }
+  function klemme(x, a, b) { return Math.max(a, Math.min(b, x)); }
+
+  function status(id, html) { var e = $(id); if (!e || e.__s === html) return; e.__s = html; if (html.indexOf('\\(') < 0) e.textContent = html; else setzeTeX(id, '<span>' + html + '</span>'); }
+  window.KH = {status: status, lab: lab, $: $, el: el, txt: txt, it: it, setze: setze, zahl: zahl, fix: fix, nett: nett, leeren: leeren, setzeTeX: setzeTeX,
+    werte: werte, pfeil: pfeil, setzePfeil: setzePfeil, Plot: Plot, bahn: bahn, klemme: klemme, F: FARBE, G: G};
+
+  /* ------------------------------------------------------------ Schritt-für-Schritt-Listen */
+  document.querySelectorAll('ol.zeig').forEach(function (ol) { [].forEach.call(ol.children, function (li) { li.classList.add('zu'); }); });
+  document.querySelectorAll('[data-schritt]').forEach(function (b) {
+    b.addEventListener('click', function () { var n = $(b.getAttribute('data-schritt')).querySelector('li.zu'); if (n) n.classList.remove('zu'); });
+  });
+  document.querySelectorAll('[data-alle]').forEach(function (b) {
+    b.addEventListener('click', function () { [].forEach.call($(b.getAttribute('data-alle')).children, function (li) { li.classList.remove('zu'); }); });
+  });
+  document.querySelectorAll('[data-neu]').forEach(function (b) {
+    b.addEventListener('click', function () { [].forEach.call($(b.getAttribute('data-neu')).children, function (li) { li.classList.add('zu'); }); });
+  });
+
+  // ── KERN:ANFANG  (Rechnung der Statik, ohne DOM; geprüft von scripts/verify_statik.js)
+  var STK = (function () {
+    var RAD = Math.PI / 180;
+    function komp(F, phi) { return {x: F * Math.cos(phi * RAD), y: F * Math.sin(phi * RAD)}; }
+    function summe(liste) {                     // Vektorsumme von Kräften [Betrag, Winkel in Grad]
+      var x = 0, y = 0; liste.forEach(function (k) { var c = komp(k[0], k[1]); x += c.x; y += c.y; });
+      var F = Math.sqrt(x * x + y * y);
+      return {x: x, y: y, F: F, phi: F < 1e-9 ? NaN : (Math.atan2(y, x) / RAD + 360) % 360};
+    }
+    function stoss(F, d, m, a, t) {             // quadratische Platte (Kante a), Kraft F während t im Abstand d vom Schwerpunkt
+      var J = m * a * a / 6; return {M: F * Math.abs(d), v: F * t / m, om: F * d * t / J};
+    }
+    function rolle(FG, gamma) { var F = 2 * FG * Math.cos(gamma / 2 * RAD); return {S: FG, F: F, w: gamma / 2, q: F / FG}; }
+    function boden(m, F, phi, mu) {             // Kiste am Boden, Zug schräg nach oben
+      var FG = m * G, c = komp(F, phi), FN = FG - c.y, max = mu * FN;
+      return {FG: FG, FN: FN, zug: c.x, max: max, haftet: c.x <= max + 1e-9};
+    }
+    function seile(FG, a, b) { var n = Math.sin((a + b) * RAD); return {S1: FG * Math.cos(b * RAD) / n, S2: FG * Math.cos(a * RAD) / n}; }
+    function leine(FG, L, h) { var al = Math.atan(h / (L / 2)); return {alpha: al / RAD, S: FG / (2 * Math.sin(al))}; }
+    function ebene(m, al, mu) {
+      var FG = m * G, FH = FG * Math.sin(al * RAD), FN = FG * Math.cos(al * RAD), max = mu * FN;
+      return {FG: FG, FH: FH, FN: FN, max: max, haftet: FH <= max + 1e-9, grenz: Math.atan(mu) / RAD};
+    }
+    function moment(F, l, al) { var s = Math.sin(al * RAD); return {M: F * l * s, r: l * s, Fs: F * s, anteil: s}; }
+    function hebel(F1, r1, r2, einarmig) { var F2 = F1 * r1 / r2; return {M: F1 * r1, F2: F2, FD: einarmig ? F1 - F2 : F1 + F2, q: r2 / r1}; }
+    function kurbel(F, l, w, rK) {              // Kraft senkrecht nach unten, wirkt nur in der Abwärtsbewegung (0° bis 180°)
+      var s = Math.sin(w * RAD), M = s > 1e-12 ? F * l * s : 0; return {r: l * Math.abs(s), M: M, FK: M / rK};
+    }
+    function ausleger(FG, FB, x, L, th) {       // waagrechter Balken, Gelenk A links, Seil am Ende unter th zum Balken
+      var S = (FG * x + FB * L / 2) / (L * Math.sin(th * RAD)), Ax = S * Math.cos(th * RAD), Ay = FG + FB - S * Math.sin(th * RAD);
+      return {S: S, Ax: Ax, Ay: Ay, A: Math.sqrt(Ax * Ax + Ay * Ay)};
+    }
+    function balken(L, lasten) {                // Lasten [Kraft, Abstand von A]; Lager A bei 0, B bei L
+      var sum = 0, mom = 0; lasten.forEach(function (k) { sum += k[0]; mom += k[0] * k[1]; });
+      return {FB: mom / L, FA: sum - mom / L, sum: sum};
+    }
+    function schwerpunkt(teile) {               // Teile [Masse, Ort]
+      var m = 0, mx = 0; teile.forEach(function (k) { m += k[0]; mx += k[0] * k[1]; });
+      return {m: m, xS: mx / m, FG: m * G};
+    }
+    function momentUm(teile, x0) { var M = 0; teile.forEach(function (k) { M += k[0] * G * (k[1] - x0); }); return M; }
+    function kipp(m, b, h, al) {
+      var a = b / 2 - h * Math.tan(al * RAD);
+      return {grenz: Math.atan(b / (2 * h)) / RAD, abstand: a, M: m * G * (b / 2 * Math.cos(al * RAD) - h * Math.sin(al * RAD)), steht: a >= -1e-9};
+    }
+    return {komp: komp, summe: summe, stoss: stoss, rolle: rolle, boden: boden, seile: seile, leine: leine, ebene: ebene, moment: moment, hebel: hebel,
+      kurbel: kurbel, ausleger: ausleger, balken: balken, schwerpunkt: schwerpunkt, momentUm: momentUm, kipp: kipp};
+  })();
+  // ── KERN:ENDE
+  window.STK = STK;
+
+  var K = STK, C = FARBE, RAD = Math.PI / 180;
+  function ein(ids, fn) {
+    ids.forEach(function (id) { var e = $(id); if (!e) return;
+      if (e.tagName === 'BUTTON') e.addEventListener('click', fn); else { e.addEventListener('input', fn); if (e.tagName === 'SELECT') e.addEventListener('change', fn); } });
+  }
+  function pts(a) { var s = ''; for (var i = 0; i < a.length; i += 2) s += (i ? ' ' : '') + a[i].toFixed(1) + ',' + a[i + 1].toFixed(1); return s; }
+  function pf(g, x1, y1, x2, y2, farbe, breite, spitze) { var p = pfeil(g, farbe, breite || 3.5); setzePfeil(p, x1, y1, x2, y2, spitze); return p; }
+  function li(g, x1, y1, x2, y2, farbe, breite, strich) {
+    var a = {x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1), stroke: farbe, 'stroke-width': breite || 1.5, 'stroke-linecap': 'round'};
+    if (strich) a['stroke-dasharray'] = strich; return el('line', a, g);
+  }
+  function bogen(g, cx, cy, r, w0, w1, farbe) {  // Kreisbogen von w0 nach w1 (Grad, mathematischer Drehsinn)
+    var a = w0 * RAD, b = w1 * RAD;
+    return el('path', {d: 'M' + (cx + r * Math.cos(a)).toFixed(1) + ',' + (cy - r * Math.sin(a)).toFixed(1) + 'A' + r + ',' + r + ' 0 ' + (Math.abs(w1 - w0) > 180 ? 1 : 0) + ' ' + (w1 > w0 ? 0 : 1) + ' ' +
+      (cx + r * Math.cos(b)).toFixed(1) + ',' + (cy - r * Math.sin(b)).toFixed(1), fill: 'none', stroke: farbe || C.tinte, 'stroke-width': 1.5}, g);
+  }
+  function kreuz(g, cx, cy, k, max, step, xl, yl) {   // x-y-System mit gleichem Massstab auf beiden Achsen, k Pixel je Einheit
+    var R = max * k, v, gg = el('g', {stroke: C.gitter, 'stroke-width': 1}, g);
+    for (v = -max; v <= max + 1e-9; v += step) {
+      el('line', {x1: cx + v * k, x2: cx + v * k, y1: cy - R, y2: cy + R}, gg); el('line', {x1: cx - R, x2: cx + R, y1: cy - v * k, y2: cy - v * k}, gg);
+    }
+    li(g, cx - R, cy, cx + R + 14, cy, C.tinte, 1.6); li(g, cx, cy + R, cx, cy - R - 12, C.tinte, 1.6);
+    el('polygon', {points: pts([cx + R + 18, cy, cx + R + 8, cy - 4.5, cx + R + 8, cy + 4.5]), fill: C.tinte}, g);
+    el('polygon', {points: pts([cx, cy - R - 16, cx - 4.5, cy - R - 6, cx + 4.5, cy - R - 6]), fill: C.tinte}, g);
+    for (v = -max; v <= max + 1e-9; v += step) {
+      if (Math.abs(v) < 1e-9) continue;
+      txt(g, cx + v * k, cy + 16, rund(v), {'font-size': 12, 'text-anchor': 'middle'}); txt(g, cx - 6, cy - v * k + 4, rund(v), {'font-size': 12, 'text-anchor': 'end'});
+    }
+    txt(g, cx + R + 24, cy + 5, xl, {'font-size': 14, fill: C.tinte}); txt(g, cx + 10, cy - R - 8, yl, {'font-size': 14, fill: C.tinte});
+  }
+  function grad(x) { return Math.round(x) + '°'; }
+
+  /* ============================================================ V1 Angriffspunkt und Wirkungslinie */
+  KIN.v1 = (function () {
+    var svg = $('v1svg'), PX = 90, MASSE = 50, KANTE = 2.0, DAUER = 0.5, X0 = 215, Y0 = 265, H = KANTE * PX / 2;
+    el('rect', {x: 0, y: 0, width: 860, height: 520, fill: '#eef5fb'}, svg);
+    txt(svg, 20, 30, 'Blick von oben auf die Eisfläche', {'font-size': 14});
+    var g = el('g', {}, svg), lauf = false, fertig = false, x = 0, w = 0, uhr = 0, R = null, D = null, spur = [];
+    function platte(px, wi, op) {
+      var p = el('g', {transform: 'translate(' + px.toFixed(1) + ',' + Y0 + ') rotate(' + wi.toFixed(1) + ')', opacity: op}, g);
+      el('rect', {x: -H, y: -H, width: 2 * H, height: 2 * H, rx: 6, fill: '#d9b77c', stroke: C.tinte, 'stroke-width': 1.5}, p);
+      el('line', {x1: -H, x2: H, y1: 0, y2: 0, stroke: C.tinte, 'stroke-width': 0.8, 'stroke-dasharray': '3 4'}, p);
+      el('line', {y1: -H, y2: H, x1: 0, x2: 0, stroke: C.tinte, 'stroke-width': 0.8, 'stroke-dasharray': '3 4'}, p);
+      el('circle', {r: 6, fill: C.tinte}, p);
+    }
+    function zeichnen() {
+      D = {F: +$('v1F').value, d: +$('v1d').value, s: +$('v1s').value}; R = K.stoss(D.F, D.d, MASSE, KANTE, DAUER); leeren(g);
+      $('v1Fo').textContent = D.F + ' N'; $('v1do').textContent = fix(D.d, 1) + ' m'; $('v1so').textContent = fix(D.s, 1) + ' m';
+      var py = Y0 - D.d * PX, px = X0 + D.s * PX, len = 30 + D.F * 0.7, ruhe = !lauf && !fertig;
+      spur.forEach(function (q) { platte(X0 + q[0], q[1], 0.22); });
+      platte(X0 + x, w, 1);
+      li(g, 10, py, 850, py, C.rot, 1.5, '8 6'); txt(g, 846, py - 8, 'Wirkungslinie', {fill: C.rot, 'text-anchor': 'end', 'font-size': 14});
+      if (ruhe) {
+        if (Math.abs(D.d) > 0.01) { li(g, X0, Y0, X0, py, C.dorange, 3); txt(g, X0 + 9, (Y0 + py) / 2 + 5, '$d$ = ' + fix(Math.abs(D.d), 2) + ' m', {fill: C.dorange}); }
+        txt(g, X0 - 22, Y0 + 22, 'S', {fill: C.tinte, 'font-size': 16});
+        pf(g, px - len, py, px, py, C.rot, 5, 14);
+        el('circle', {cx: px, cy: py, r: 5, fill: '#fff', stroke: C.rot, 'stroke-width': 2}, g);
+        txt(g, px - len, py + (D.d >= 0 ? -10 : 22), '$F$ = ' + D.F + ' N', {fill: C.rot});
+      }
+      werte({v1w1: D.F + ' N', v1w2: fix(Math.abs(D.d), 2) + ' m', v1w3: zahl(R.M, 3) + ' Nm', v1w4: Math.abs(D.d) < 0.01 ? 'dreht nicht' : 'dreht sich'});
+      status('v1st', ruhe ? 'Der Angriffspunkt (weisser Punkt) liegt irgendwo auf der Wirkungslinie. Wo genau, ändert nichts.' :
+        'Die Platte gleitet nach rechts' + (Math.abs(D.d) < 0.01 ? ', ohne sich zu drehen.' : ' und dreht sich im ' + (D.d > 0 ? 'Uhrzeigersinn.' : 'Gegenuhrzeigersinn.')));
+    }
+    function neu() { lauf = false; fertig = false; x = 0; w = 0; uhr = 0; spur = []; zeichnen(); }
+    $('v1a').addEventListener('click', function () { neu(); lauf = true; zeichnen(); });
+    $('v1r').addEventListener('click', neu); ein(['v1F', 'v1d', 'v1s'], neu); neu();
+    return {neu: neu, schritt: function (dt) {
+      if (!lauf) return;
+      var alt = Math.floor(uhr / 0.9); uhr += dt; if (Math.floor(uhr / 0.9) > alt) spur.push([x, w]);
+      x += R.v * PX * 2.5 * dt; w += R.om / RAD * 2.5 * dt;
+      if (x >= 440) { x = 440; lauf = false; fertig = true; }
+      zeichnen();
+    }};
+  })();
+
+  /* ============================================================ V2 Komponenten */
+  KIN.v2 = (function () {
+    var svg = $('v2svg'), CX = 430, CY = 262, KF = 1.05;
+    kreuz(svg, CX, CY, KF, 200, 50, '$F_x$ in N', '$F_y$ in N');
+    var g = el('g', {}, svg);
+    function zeichnen() {
+      var Fk = +$('v2F').value, ph = +$('v2p').value, k = K.komp(Fk, ph), x = CX + k.x * KF, y = CY - k.y * KF, c = Math.cos(ph * RAD), s = Math.sin(ph * RAD); leeren(g);
+      $('v2Fo').textContent = Fk + ' N'; $('v2po').textContent = ph + '°';
+      li(g, CX, y, x, y, C.hell, 1, '4 4');
+      pf(g, CX, CY, x, CY, C.blau, 4, 11); pf(g, x, CY, x, y, C.gruen, 4, 11); pf(g, CX, CY, x, y, C.rot, 5, 14);
+      if (ph > 4) { bogen(g, CX, CY, 30, 0, ph); txt(g, CX + 46 * Math.cos(ph / 2 * RAD), CY - 46 * Math.sin(ph / 2 * RAD) + 5, '$\\varphi$', {'text-anchor': 'middle', fill: C.tinte}); }
+      if (Math.abs(k.x) * KF > 24) txt(g, (CX + x) / 2, CY + (k.y >= 0 ? 34 : -10), '$F_x$', {fill: C.dblau, 'text-anchor': 'middle', 'font-size': 16});
+      if (Math.abs(k.y) * KF > 24) txt(g, x + (k.x >= 0 ? 9 : -9), (CY + y) / 2 + 5, '$F_y$', {fill: C.dgruen, 'text-anchor': k.x >= 0 ? 'start' : 'end', 'font-size': 16});
+      var seite = c * s >= 0 ? 1 : -1;
+      txt(g, (CX + x) / 2 - seite * 18 * s, (CY + y) / 2 - seite * 18 * c + 5, '$\\vec F$', {fill: C.rot, 'text-anchor': 'middle', 'font-size': 17});
+      werte({v2w1: zahl(k.x, 3) + ' N', v2w2: zahl(k.y, 3) + ' N', v2w3: zahl(Math.sqrt(k.x * k.x + k.y * k.y), 3) + ' N', v2w4: zahl(Math.abs(k.x) + Math.abs(k.y), 3) + ' N'});
+    }
+    ein(['v2F', 'v2p'], zeichnen); zeichnen();
+    return {neu: zeichnen};
+  })();
+
+  /* ============================================================ V3 Resultierende */
+  KIN.v3 = (function () {
+    var svg = $('v3svg'), CX = 430, CY = 262, KF = 1.05, u = 0, ziel = 0;
+    kreuz(svg, CX, CY, KF, 200, 50, '$F_x$ in N', '$F_y$ in N');
+    var g = el('g', {}, svg);
+    function marke(x1, y1, x2, y2, seite, s, farbe) {
+      var dx = x2 - x1, dy = y2 - y1, l = Math.sqrt(dx * dx + dy * dy) || 1;
+      txt(g, (x1 + x2) / 2 + seite * 17 * dy / l, (y1 + y2) / 2 - seite * 17 * dx / l + 5, s, {fill: farbe, 'text-anchor': 'middle', 'font-size': 16});
+    }
+    function zeichnen() {
+      var F1 = +$('v3a').value, p1 = +$('v3b').value, F2 = +$('v3c').value, p2 = +$('v3d').value, a = K.komp(F1, p1), b = K.komp(F2, p2), R = K.summe([[F1, p1], [F2, p2]]); leeren(g);
+      $('v3ao').textContent = F1 + ' N'; $('v3bo').textContent = p1 + '°'; $('v3co').textContent = F2 + ' N'; $('v3do').textContent = p2 + '°';
+      var ax = CX + a.x * KF, ay = CY - a.y * KF, qx = CX + b.x * KF, qy = CY - b.y * KF, rx = CX + R.x * KF, ry = CY - R.y * KF;
+      var bx0 = CX + u * a.x * KF, by0 = CY - u * a.y * KF, kreuzp = a.x * b.y - a.y * b.x, s1 = kreuzp >= 0 ? -1 : 1;
+      li(g, ax, ay, rx, ry, C.hell, 1.3, '5 4'); li(g, qx, qy, rx, ry, C.hell, 1.3, '5 4');
+      if (u > 0.02) pf(g, CX, CY, qx, qy, '#a9d8c5', 3, 10);
+      pf(g, CX, CY, ax, ay, C.blau, 4, 12); pf(g, bx0, by0, bx0 + b.x * KF, by0 - b.y * KF, C.gruen, 4, 12); pf(g, CX, CY, rx, ry, C.rot, 5, 14);
+      marke(CX, CY, ax, ay, s1, '$\\vec F_1$', C.dblau); marke(bx0, by0, bx0 + b.x * KF, by0 - b.y * KF, u > 0.5 ? s1 : -s1, '$\\vec F_2$', C.dgruen);
+      if (R.F > 12) txt(g, rx + 20 * R.x / R.F, ry - 20 * R.y / R.F + 5, '$\\vec F_R$', {fill: C.rot, 'text-anchor': 'middle', 'font-size': 17});
+      werte({v3w1: zahl(R.x, 3) + ' N', v3w2: zahl(R.y, 3) + ' N', v3w3: zahl(R.F, 3) + ' N', v3w4: R.F < 0.05 ? '–' : fix(R.phi, 1) + '°'});
+    }
+    $('v3k').addEventListener('click', function () { ziel = ziel ? 0 : 1; this.textContent = ziel ? 'Parallelogramm zeigen' : 'Spitze an Fuss hängen'; });
+    ein(['v3a', 'v3b', 'v3c', 'v3d'], zeichnen); zeichnen();
+    return {neu: zeichnen, schritt: function (dt) { if (u === ziel) return; u += (ziel > u ? 1 : -1) * dt * 1.4; if ((ziel === 1 && u >= 1) || (ziel === 0 && u <= 0)) u = ziel; zeichnen(); }};
+  })();
+
+  /* ============================================================ V4 Umlenkrolle */
+  KIN.v4 = (function () {
+    var svg = $('v4svg'), CX = 290, CY = 215, R0 = 46, LP = 75, OX = 650, OY = 185, LQ = 90;
+    el('rect', {x: 60, y: 22, width: 460, height: 14, fill: '#cfcdc4', stroke: C.tinte, 'stroke-width': 1.5}, svg);
+    el('path', {d: 'M' + (CX - 9) + ',36L' + (CX - 9) + ',' + CY + 'M' + (CX + 9) + ',36L' + (CX + 9) + ',' + CY, stroke: C.tinte, 'stroke-width': 3, fill: 'none'}, svg);
+    txt(svg, OX + 40, 56, 'Kräfteplan', {'font-size': 15, 'text-anchor': 'middle', fill: C.tinte});
+    var g = el('g', {}, svg);
+    function zeichnen() {
+      var m = +$('v4m').value, ga = +$('v4g').value, r = K.rolle(m * G, ga), ux = Math.sin(ga * RAD), uy = Math.cos(ga * RAD), tx = CX + R0 * uy, ty = CY - R0 * ux; leeren(g);
+      $('v4mo').textContent = m + ' kg'; $('v4go').textContent = ga + '°';
+      // Seil: Last links senkrecht, über die Rolle, rechts unter dem Winkel gamma zur Senkrechten
+      el('path', {d: 'M' + (CX - R0) + ',400L' + (CX - R0) + ',' + CY + 'A' + R0 + ',' + R0 + ' 0 0 1 ' + tx.toFixed(1) + ',' + ty.toFixed(1) + 'L' + (tx + 190 * ux).toFixed(1) + ',' + (ty + 190 * uy).toFixed(1),
+        fill: 'none', stroke: '#7a5a2e', 'stroke-width': 3.5, 'stroke-linejoin': 'round'}, g);
+      el('circle', {cx: CX, cy: CY, r: R0 - 2, fill: '#e3e0d6', stroke: C.tinte, 'stroke-width': 2}, g); el('circle', {cx: CX, cy: CY, r: 6, fill: C.tinte}, g);
+      var bw = 44 + m * 0.5; el('rect', {x: CX - R0 - bw / 2, y: 400, width: bw, height: bw, rx: 4, fill: '#c9a66b', stroke: C.tinte, 'stroke-width': 1.5}, g);
+      txt(g, CX - R0, 400 + bw / 2 + 5, m + ' kg', {'font-size': 14, 'text-anchor': 'middle', fill: C.tinte});
+      el('circle', {cx: tx + 190 * ux, cy: ty + 190 * uy, r: 7, fill: '#fff', stroke: C.tinte, 'stroke-width': 2}, g);
+      txt(g, tx + 190 * ux + 12, ty + 190 * uy + 5, 'Zug', {'font-size': 14});
+      // Kräfte auf die Rolle, bezogen auf die Seilkraft gezeichnet
+      var fx = LP * ux, fy = LP * (1 + uy);
+      pf(g, CX, CY, CX, CY + LP, C.blau, 3.5, 11); pf(g, CX, CY, CX + LP * ux, CY + LP * uy, C.blau, 3.5, 11);
+      pf(g, CX, CY, CX + fx, CY + fy, C.rot, 5, 14); pf(g, CX, CY, CX - fx, CY - fy, C.gruen, 5, 14);
+      if (ga > 12) { bogen(g, CX, CY, 28, -90, -90 + ga); txt(g, CX + 42 * Math.sin(ga / 2 * RAD) + 4, CY + 42 * Math.cos(ga / 2 * RAD) + 6, '$\\gamma$', {'text-anchor': 'middle', fill: C.tinte}); }
+      // Kräfteplan rechts: Parallelogramm im selben Verhältnis
+      var a = [0, LQ], b = [LQ * ux, LQ * uy], s = [a[0] + b[0], a[1] + b[1]];
+      li(g, OX + a[0], OY + a[1], OX + s[0], OY + s[1], C.hell, 1.3, '5 4'); li(g, OX + b[0], OY + b[1], OX + s[0], OY + s[1], C.hell, 1.3, '5 4');
+      pf(g, OX, OY, OX + a[0], OY + a[1], C.blau, 4, 12); pf(g, OX, OY, OX + b[0], OY + b[1], C.blau, 4, 12); pf(g, OX, OY, OX + s[0], OY + s[1], C.rot, 5, 14);
+      txt(g, OX - 10, OY + LQ / 2 + 5, '$F_S$', {fill: C.dblau, 'text-anchor': 'end', 'font-size': 16});
+      txt(g, OX + b[0] + 12 * ux + 8, OY + b[1] + 12 * uy + 5, '$F_S$', {fill: C.dblau, 'font-size': 16});
+      txt(g, OX + s[0] + 10, OY + s[1] + 18, '$F$', {fill: C.rot, 'font-size': 17});
+      txt(g, OX + 40, 432, '$F_S$ = ' + zahl(r.S, 3) + ' N', {fill: C.dblau, 'text-anchor': 'middle', 'font-size': 16});
+      txt(g, OX + 40, 458, '$F$ = ' + zahl(r.F, 3) + ' N', {fill: C.rot, 'text-anchor': 'middle', 'font-size': 16});
+      txt(g, OX + 40, 484, 'Lager: ' + zahl(r.F, 3) + ' N, entgegengesetzt', {fill: C.dgruen, 'text-anchor': 'middle', 'font-size': 15});
+      werte({v4w1: zahl(r.S, 3) + ' N', v4w2: zahl(r.F, 3) + ' N', v4w3: fix(r.w, 1) + '°', v4w4: fix(r.q, 2) + '-fach'});
+    }
+    ein(['v4m', 'v4g'], zeichnen); zeichnen();
+    return {neu: zeichnen};
+  })();
+
+  /* ============================================================ G1 Kiste am Boden */
+  KIN.g1 = (function () {
+    var svg = $('g1svg'), YB = 430, BW = 260, BH = 210, X0 = 120, KF = 0.24, MASSE = 40;
+    el('rect', {x: 0, y: YB, width: 860, height: 90, fill: '#e8e5db'}, svg); el('line', {x1: 0, x2: 860, y1: YB, y2: YB, stroke: C.tinte, 'stroke-width': 2}, svg);
+    var g = el('g', {}, svg), weg = 0, v = 0, r = null;
+    function zeichnen() {
+      var Fk = +$('g1F').value, ph = +$('g1p').value, mu = +$('g1u').value; r = K.boden(MASSE, Fk, ph, mu); leeren(g);
+      $('g1Fo').textContent = Fk + ' N'; $('g1po').textContent = ph + '°'; $('g1uo').textContent = fix(mu, 2);
+      var x = X0 + weg, cx = x + BW / 2, cy = YB - BH / 2, c = Math.cos(ph * RAD), s = Math.sin(ph * RAD), hx = x + BW, hy = cy;
+      el('rect', {x: x, y: YB - BH, width: BW, height: BH, rx: 5, fill: '#d9b77c', stroke: C.tinte, 'stroke-width': 1.5}, g);
+      el('circle', {cx: cx, cy: cy, r: 5, fill: C.tinte}, g);
+      li(g, hx, hy, hx + 150 * c, hy - 150 * s, '#7a5a2e', 3);
+      if (ph > 5) { li(g, hx, hy, hx + 70, hy, C.hell, 1, '4 4'); bogen(g, hx, hy, 46, 0, ph); txt(g, hx + 60 * Math.cos(ph / 2 * RAD), hy - 60 * Math.sin(ph / 2 * RAD) + 5, '$\\varphi$', {'text-anchor': 'middle', fill: C.tinte}); }
+      pf(g, cx, cy, cx, cy + KF * r.FG, C.rot, 5, 13); txt(g, cx + 10, cy + KF * r.FG - 4, '$F_G$ = ' + zahl(r.FG, 3) + ' N', {fill: C.rot});
+      pf(g, cx - 60, YB, cx - 60, YB - KF * r.FN, C.gruen, 5, 13); txt(g, x - 8, Math.min(YB - KF * r.FN / 2 + 5, YB - 24), '$F_N$ = ' + zahl(r.FN, 3) + ' N', {fill: C.dgruen, 'text-anchor': 'end'});
+      pf(g, hx, hy, hx + KF * Fk * c, hy - KF * Fk * s, C.blau, 5, 13); txt(g, hx + 156 * c + 8, hy - 156 * s + 5, '$F$ = ' + Fk + ' N', {fill: C.dblau});
+      var fr = r.haftet ? r.zug : r.max;
+      pf(g, x, YB - 6, x - KF * fr, YB - 6, C.orange, 5, 13);
+      txt(g, x - 6, YB + 24, (r.haftet ? '$F_R$ = ' : 'höchstens ') + zahl(fr, 3) + ' N', {fill: C.dorange, 'text-anchor': 'end'});
+      werte({g1w1: zahl(r.FN, 3) + ' N', g1w2: zahl(r.zug, 3) + ' N', g1w3: zahl(r.max, 3) + ' N', g1w4: r.haftet ? 'haftet' : 'rutscht'});
+      $('g1w4').className = r.haftet ? 'fg' : 'fr';
+      status('g1st', r.haftet ? 'Die Haftreibung ist genau so gross wie der waagrechte Anteil der Zugkraft: ' + zahl(r.zug, 3) + ' N von höchstens ' + zahl(r.max, 3) + ' N.' :
+        'Nötig wären ' + zahl(r.zug, 3) + ' N Haftreibung, möglich sind höchstens ' + zahl(r.max, 3) + ' N: Die Kiste rutscht.');
+    }
+    function neu() { weg = 0; v = 0; zeichnen(); }
+    ein(['g1F', 'g1p', 'g1u'], neu); neu();
+    return {neu: neu, schritt: function (dt) { if (!r || r.haftet || weg >= 300) return; v = Math.min(v + 160 * dt, 220); weg = Math.min(300, weg + v * dt); zeichnen(); }};
+  })();
+
+  /* ============================================================ G2 Lampe an zwei Seilen */
+  KIN.g2 = (function () {
+    var svg = $('g2svg'), KX = 225, KY = 235, SL = 185, OX = 610, OY = 95, g = el('g', {}, svg);
+    function zeichnen() {
+      var m = +$('g2m').value, al = +$('g2a').value, be = +$('g2b').value, FG = m * G, r = K.seile(FG, al, be), k = Math.min(2.2, 170 / Math.max(r.S1, r.S2, FG)); leeren(g);
+      $('g2mo').textContent = m + ' kg'; $('g2ao').textContent = al + '°'; $('g2bo').textContent = be + '°';
+      var ca = Math.cos(al * RAD), sa = Math.sin(al * RAD), cb = Math.cos(be * RAD), sb = Math.sin(be * RAD);
+      var lx = KX - SL * ca, ly = KY - SL * sa, rx = KX + SL * cb, ry = KY - SL * sb;
+      li(g, KX - 150, KY, KX + 150, KY, C.hell, 1, '4 4');
+      li(g, KX, KY, lx, ly, '#7a5a2e', 3); li(g, KX, KY, rx, ry, '#7a5a2e', 3);
+      [[lx, ly], [rx, ry]].forEach(function (p) { el('rect', {x: p[0] - 7, y: p[1] - 7, width: 14, height: 14, fill: C.tinte}, g); });
+      bogen(g, KX, KY, 50, 180, 180 - al); txt(g, KX - 66 * Math.cos(al / 2 * RAD), KY - 66 * Math.sin(al / 2 * RAD) + 5, '$\\alpha$', {'text-anchor': 'middle', fill: C.tinte});
+      bogen(g, KX, KY, 50, 0, be); txt(g, KX + 66 * Math.cos(be / 2 * RAD), KY - 66 * Math.sin(be / 2 * RAD) + 5, '$\\beta$', {'text-anchor': 'middle', fill: C.tinte});
+      li(g, KX, KY, KX, KY + 190, C.grau, 2);
+      el('polygon', {points: pts([KX - 16, KY + 190, KX + 16, KY + 190, KX + 34, KY + 232, KX - 34, KY + 232]), fill: '#f0d48a', stroke: C.tinte, 'stroke-width': 1.5}, g);
+      txt(g, KX, KY + 254, m + ' kg', {'font-size': 14, 'text-anchor': 'middle', fill: C.tinte});
+      pf(g, KX, KY, KX - k * r.S1 * ca, KY - k * r.S1 * sa, C.blau, 5, 13); pf(g, KX, KY, KX + k * r.S2 * cb, KY - k * r.S2 * sb, C.gruen, 5, 13); pf(g, KX, KY, KX, KY + k * FG, C.rot, 5, 13);
+      el('circle', {cx: KX, cy: KY, r: 5, fill: C.tinte}, g);
+      txt(g, lx - (al > 60 ? 14 : 4), ly - (al > 60 ? 2 : 14), '$S_1$ = ' + zahl(r.S1, 3) + ' N', {fill: C.dblau, 'text-anchor': al > 60 ? 'end' : 'middle'}); txt(g, rx + (be > 60 ? 14 : 4), ry - (be > 60 ? 2 : 14), '$S_2$ = ' + zahl(r.S2, 3) + ' N', {fill: C.dgruen, 'text-anchor': be > 60 ? 'start' : 'middle'});
+      txt(g, KX + 12, KY + k * FG + 4, '$F_G$ = ' + zahl(FG, 3) + ' N', {fill: C.rot});
+      // Kräftedreieck: F_G, daran S_2, daran S_1 zurück zum Anfang
+      var x1 = OX, y1 = OY + k * FG, x2 = x1 + k * r.S2 * cb, y2 = y1 - k * r.S2 * sb;
+      txt(g, OX + 60, 50, 'Kräftedreieck im gleichen Massstab', {'font-size': 15, 'text-anchor': 'middle', fill: C.tinte});
+      pf(g, OX, OY, x1, y1, C.rot, 5, 13); pf(g, x1, y1, x2, y2, C.gruen, 5, 13); pf(g, x2, y2, OX, OY, C.blau, 5, 13);
+      txt(g, OX - 10, (OY + y1) / 2 + 5, '$F_G$', {fill: C.rot, 'text-anchor': 'end', 'font-size': 16});
+      txt(g, (x1 + x2) / 2 + 12, (y1 + y2) / 2 + 20, '$S_2$', {fill: C.dgruen, 'font-size': 16});
+      txt(g, (x2 + OX) / 2 + 8, (y2 + OY) / 2 - 10, '$S_1$', {fill: C.dblau, 'font-size': 16});
+      var e = nett(60 / k); li(g, 560, 470, 560 + e * k, 470, C.tinte, 3); li(g, 560, 464, 560, 476, C.tinte, 2); li(g, 560 + e * k, 464, 560 + e * k, 476, C.tinte, 2);
+      txt(g, 560 + e * k + 10, 475, 'Massstab: ' + e + ' N', {'font-size': 13});
+      werte({g2w1: zahl(FG, 3) + ' N', g2w2: zahl(r.S1, 3) + ' N', g2w3: zahl(r.S2, 3) + ' N', g2w4: zahl(r.S1 * sa + r.S2 * sb, 3) + ' N'});
+    }
+    ein(['g2m', 'g2a', 'g2b'], zeichnen); zeichnen();
+    return {neu: zeichnen};
+  })();
+
+  /* ============================================================ G3 Slackline */
+  KIN.g3 = (function () {
+    var svg = $('g3svg'), XL = 90, XR = 770, YA = 78, PXM = 34, SPANN = 20;
+    [XL, XR].forEach(function (x) {
+      el('rect', {x: x - 9, y: 40, width: 18, height: 190, fill: '#8a6a45', stroke: C.tinte, 'stroke-width': 1.2}, svg);
+      el('ellipse', {cx: x, cy: 30, rx: 44, ry: 26, fill: '#9cc79a', stroke: '#5c8f5a', 'stroke-width': 1.2}, svg);
+    });
+    el('line', {x1: 20, x2: 840, y1: 230, y2: 230, stroke: C.tinte, 'stroke-width': 2}, svg);
+    var P = Plot(svg, {x: 90, y: 280, w: 680, h: 190, xmin: 0, xmax: 3, ymin: 0, ymax: 50, xs: 0.5, ys: 10, xl: '$h$ in m', yl: '$S$ in kN'});
+    var g = el('g', {}, svg);
+    function zeichnen() {
+      var m = +$('g3m').value, h = +$('g3h').value, FG = m * G, r = K.leine(FG, SPANN, h), xm = (XL + XR) / 2, ym = YA + h * PXM; leeren(g); leeren(P.c); leeren(P.k);
+      $('g3mo').textContent = m + ' kg'; $('g3ho').textContent = fix(h, 2) + ' m';
+      li(g, XL, YA, XR, YA, C.hell, 1, '4 4');
+      el('polyline', {points: pts([XL, YA, xm, ym, XR, YA]), fill: 'none', stroke: C.orange, 'stroke-width': 4, 'stroke-linejoin': 'round'}, g);
+      // Person
+      el('path', {d: 'M' + (xm - 7) + ',' + ym + 'L' + xm + ',' + (ym - 26) + 'L' + (xm + 7) + ',' + ym + 'M' + xm + ',' + (ym - 26) + 'L' + xm + ',' + (ym - 50) + 'M' + (xm - 20) + ',' + (ym - 46) + 'L' + (xm + 20) + ',' + (ym - 46),
+        fill: 'none', stroke: C.tinte, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, g);
+      el('circle', {cx: xm, cy: ym - 58, r: 8, fill: C.tinte}, g);
+      var d = Math.sqrt(h * h + 100), ux = 10 / d, uy = h / d;
+      pf(g, xm, ym, xm - 120 * ux, ym - 120 * uy, C.blau, 4.5, 13); pf(g, xm, ym, xm + 120 * ux, ym - 120 * uy, C.blau, 4.5, 13); pf(g, xm, ym, xm, ym + 30, C.rot, 4.5, 11);
+      txt(g, xm - 150, ym - 150 * uy + 22, '$S$ = ' + zahl(r.S / 1000, 3) + ' kN', {fill: C.dblau, 'text-anchor': 'end'}); txt(g, xm + 150, ym - 150 * uy + 22, '$S$ = ' + zahl(r.S / 1000, 3) + ' kN', {fill: C.dblau});
+      txt(g, xm + 12, ym + 30, '$F_G$ = ' + zahl(FG / 1000, 3) + ' kN', {fill: C.rot});
+      txt(g, XL + 62, YA - 8, '$\\alpha$ = ' + fix(r.alpha, 1) + '°', {fill: C.tinte, 'font-size': 14});
+      li(g, xm + 60, YA, xm + 60, ym, C.tinte, 1.2); txt(g, xm + 66, Math.min(YA + 16, (YA + ym) / 2 + 5), '$h$', {fill: C.tinte, 'font-size': 14});
+      txt(g, 112, 222, 'Pfeile nicht im gleichen Massstab', {'font-size': 12});
+      // Diagramm
+      el('path', {d: bahn(P, function (x) { return Math.min(80, K.leine(FG, SPANN, x).S / 1000); }, 0.06, 3, 200), fill: 'none', stroke: C.blau, 'stroke-width': 3}, P.c);
+      el('line', {x1: P.X(0), x2: P.X(3), y1: P.Y(FG / 1000), y2: P.Y(FG / 1000), stroke: C.rot, 'stroke-width': 2, 'stroke-dasharray': '8 5'}, P.c);
+      var py = P.Y(Math.min(50, r.S / 1000));
+      el('line', {x1: P.X(h), x2: P.X(h), y1: P.Y(0), y2: py, stroke: C.rot, 'stroke-width': 1.2, 'stroke-dasharray': '4 4'}, P.k);
+      el('circle', {cx: P.X(h), cy: py, r: 6, fill: C.rot}, P.k);
+      var links = h > 2.2;
+      txt(P.k, P.X(h) + (links ? -12 : 14), Math.max(py - (links ? 26 : 8), P.Y(50) + 16), '(' + fix(h, 2) + ' m; ' + zahl(r.S / 1000, 3) + ' kN)', {'font-size': 14, fill: C.rot, 'text-anchor': links ? 'end' : 'start'});
+      werte({g3w1: fix(r.alpha, 1) + '°', g3w2: zahl(r.S / 1000, 3) + ' kN', g3w3: zahl(FG, 3) + ' N', g3w4: zahl(r.S / FG, 3) + '-fach'});
+    }
+    ein(['g3m', 'g3h'], zeichnen); zeichnen();
+    return {neu: zeichnen};
+  })();
+
+  /* ============================================================ G4 Schiefe Ebene */
+  KIN.g4 = (function () {
+    var svg = $('g4svg'), PX0 = 80, PY0 = 428, LEN = 520, BL = 130, BH = 84, L0 = 112, g = el('g', {}, svg), s = 300, v = 0, r = null;
+    function zeichnen() {
+      var al = +$('g4a').value, mu = +$('g4u').value, m = +$('g4m').value; r = K.ebene(m, al, mu); leeren(g);
+      $('g4ao').textContent = al + '°'; $('g4uo').textContent = fix(mu, 2); $('g4mo').textContent = m + ' kg';
+      var ex = Math.cos(al * RAD), ey = -Math.sin(al * RAD), nx = -Math.sin(al * RAD), ny = -Math.cos(al * RAD);
+      var tx = PX0 + LEN * ex, ty = PY0 + LEN * ey, bx = PX0 + s * ex, by = PY0 + s * ey, cx = bx + BH / 2 * nx, cy = by + BH / 2 * ny;
+      li(g, PX0, PY0, 700, PY0, C.tinte, 2); li(g, tx, ty, tx, PY0, C.hell, 1.5, '5 4');
+      li(g, PX0, PY0, tx, ty, '#8a6a45', 8);
+      if (al > 5) { bogen(g, PX0, PY0, 70, 0, al); txt(g, PX0 + 92 * Math.cos(al / 2 * RAD), PY0 - 92 * Math.sin(al / 2 * RAD) + 5, '$\\alpha$', {'text-anchor': 'middle', fill: C.tinte}); }
+      var h = BL / 2;
+      el('polygon', {points: pts([bx - h * ex + 4 * nx, by - h * ey + 4 * ny, bx + h * ex + 4 * nx, by + h * ey + 4 * ny, bx + h * ex + (BH + 4) * nx, by + h * ey + (BH + 4) * ny, bx - h * ex + (BH + 4) * nx, by - h * ey + (BH + 4) * ny]),
+        fill: '#d9b77c', stroke: C.tinte, 'stroke-width': 1.5, 'stroke-linejoin': 'round'}, g);
+      cx += 4 * nx; cy += 4 * ny;
+      var lh = L0 * r.FH / r.FG, ln = L0 * r.FN / r.FG;
+      // Komponenten von F_G (gestrichelt)
+      var hx = cx - lh * ex, hy = cy - lh * ey, qx = cx - ln * nx, qy = cy - ln * ny;
+      li(g, hx, hy, cx, cy + L0, C.hell, 1, '3 4'); li(g, qx, qy, cx, cy + L0, C.hell, 1, '3 4');
+      var p1 = pf(g, cx, cy, hx, hy, C.rot, 3, 10), p2 = pf(g, cx, cy, qx, qy, C.rot, 3, 10);
+      [p1, p2].forEach(function (p) { p.firstElementChild.setAttribute('stroke-dasharray', '6 5'); p.setAttribute('opacity', 0.75); });
+      pf(g, cx, cy, cx, cy + L0, C.rot, 5, 14); pf(g, cx, cy, cx + ln * nx, cy + ln * ny, C.gruen, 5, 14);
+      var fr = (r.haftet ? r.FH : r.max) / r.FG * L0, rx0 = bx + 4 * nx, ry0 = by + 4 * ny;
+      pf(g, rx0, ry0, rx0 + fr * ex, ry0 + fr * ey, C.orange, 5, 14);
+      el('circle', {cx: cx, cy: cy, r: 4.5, fill: C.tinte}, g);
+      txt(g, cx - 10, cy + L0 + 10, '$F_G$', {fill: C.rot, 'font-size': 16, 'text-anchor': 'end'});
+      txt(g, cx + (ln + 14) * nx - 4, cy + (ln + 14) * ny + 5, '$F_N$', {fill: C.dgruen, 'font-size': 16, 'text-anchor': 'end'});
+      if (lh > 18) txt(g, hx - 8, hy + 20, '$F_H$', {fill: C.rot, 'font-size': 15, 'text-anchor': 'end'});
+      txt(g, qx + 10, qy + 14, '$F_{G\\perp}$', {fill: C.rot, 'font-size': 15});
+      if (fr > 12) txt(g, rx0 + (fr + 10) * ex + 4, ry0 + (fr + 10) * ey + 16, '$F_R$', {fill: C.dorange, 'font-size': 16});
+      // Vergleich als Balken
+      var kb = 230 / r.FG, X = 590;
+      txt(g, X, 60, 'Hangabtrieb $F_H$ = ' + zahl(r.FH, 3) + ' N', {fill: C.rot, 'font-size': 14}); el('rect', {x: X, y: 68, width: Math.max(1, r.FH * kb), height: 18, fill: C.rot}, g);
+      txt(g, X, 116, 'grösste Haftreibung = ' + zahl(r.max, 3) + ' N', {fill: C.dorange, 'font-size': 14}); el('rect', {x: X, y: 124, width: Math.max(1, Math.min(250, r.max * kb)), height: 18, fill: C.orange}, g);
+      txt(g, X, 172, 'tan $\\alpha$ = ' + fix(Math.tan(al * RAD), 3) + ';  $\\mu_H$ = ' + fix(mu, 2), {fill: C.tinte, 'font-size': 14});
+      werte({g4w1: zahl(r.FH, 3) + ' N', g4w2: zahl(r.FN, 3) + ' N', g4w3: zahl(r.max, 3) + ' N', g4w4: r.haftet ? 'haftet' : 'rutscht'});
+      $('g4w4').className = r.haftet ? 'fg' : 'fr';
+      status('g4st', 'Grenzwinkel ' + fix(r.grenz, 1) + '°. ' + (r.haftet ? 'Haftreibung im Moment ' + zahl(r.FH, 3) + ' N von höchstens ' + zahl(r.max, 3) + ' N.' : 'Der Hangabtrieb ist grösser als die grösste Haftreibung: Der Klotz rutscht.'));
+    }
+    function neu() { s = 300; v = 0; zeichnen(); }
+    ein(['g4a', 'g4u', 'g4m'], neu); neu();
+    return {neu: neu, schritt: function (dt) { if (!r || r.haftet || s <= 90) return; v = Math.min(v + 200 * dt, 260); s = Math.max(90, s - v * dt); zeichnen(); }};
+  })();
+
+  /* ============================================================ M1 Drehmoment am Schraubenschlüssel */
+  KIN.m1 = (function () {
+    var svg = $('m1svg'), DX = 110, DY = 300, PXM = 700, KF = 0.33;
+    var P = Plot(svg, {x: 590, y: 70, w: 225, h: 250, xmin: 0, xmax: 180, ymin: 0, ymax: 120, xs: 45, ys: 20, xl: '$\\alpha$ in °', yl: '$M$ in Nm'});
+    var g = el('g', {}, svg);
+    function zeichnen() {
+      var Fk = +$('m1F').value, l = +$('m1l').value, al = +$('m1a').value, r = K.moment(Fk, l, al), lp = l * PXM, ex = DX + lp, ux = Math.cos(al * RAD), uy = -Math.sin(al * RAD); leeren(g); leeren(P.c); leeren(P.k);
+      $('m1Fo').textContent = Fk + ' N'; $('m1lo').textContent = fix(l, 2) + ' m'; $('m1ao').textContent = al + '°';
+      // Wirkungslinie und wirksamer Hebelarm
+      li(g, ex - 330 * ux, DY - 330 * uy, ex + 165 * ux, DY + 165 * uy, C.rot, 1.3, '8 6');
+      var fx = ex - lp * ux * ux, fy = DY - lp * ux * uy;
+      // Schlüssel
+      li(g, DX, DY, ex, DY, '#8a94a6', 16); li(g, DX, DY, ex, DY, '#b9c0cc', 8);
+      el('polygon', {points: pts([DX + 20, DY, DX + 10, DY - 17.3, DX - 10, DY - 17.3, DX - 20, DY, DX - 10, DY + 17.3, DX + 10, DY + 17.3]), fill: '#5d6679', stroke: C.tinte, 'stroke-width': 1.5}, g);
+      el('circle', {cx: DX, cy: DY, r: 5, fill: '#fff'}, g); txt(g, DX - 8, DY + 42, 'D', {fill: C.tinte, 'font-size': 16});
+      li(g, ex, DY, ex + 60, DY, C.hell, 1.2, '4 4');
+      if (r.r * PXM > 6) {
+        li(g, DX, DY, fx, fy, C.orange, 4);
+        var wx = (DX - fx), wy = (DY - fy), wl = Math.sqrt(wx * wx + wy * wy), q = 11, sgn = ux >= 0 ? 1 : -1;
+        el('path', {d: 'M' + (fx + q * wx / wl).toFixed(1) + ',' + (fy + q * wy / wl).toFixed(1) + 'l' + (sgn * q * ux).toFixed(1) + ',' + (sgn * q * uy).toFixed(1) + 'l' + (-q * wx / wl).toFixed(1) + ',' + (-q * wy / wl).toFixed(1), fill: 'none', stroke: C.dorange, 'stroke-width': 1.5}, g);
+        txt(g, (DX + fx) / 2 - 12, (Math.abs(fy - DY) < 40 ? DY - 16 : (DY + fy) / 2 + (fy < DY ? -10 : 24)), '$r$ = ' + zahl(r.r * 100, 3) + ' cm', {fill: C.dorange, 'text-anchor': 'end'});
+      }
+      txt(g, (DX + ex) / 2, DY + 30, '$l$ = ' + fix(l, 2) + ' m', {fill: C.grau, 'text-anchor': 'middle'});
+      if (al > 8) { bogen(g, ex, DY, 30, 0, al); txt(g, ex + 46 * Math.cos(al / 2 * RAD), DY - 46 * Math.sin(al / 2 * RAD) + 5, '$\\alpha$', {'text-anchor': 'middle', fill: C.tinte}); }
+      var px = ex + KF * Fk * ux, py = DY + KF * Fk * uy;
+      if (r.Fs * KF > 6 && Math.abs(ux) > 0.05) { pf(g, ex, DY, ex, DY - KF * r.Fs, C.gruen, 3.5, 11); li(g, ex, DY - KF * r.Fs, px, py, C.hell, 1, '3 4'); txt(g, ex - 8, DY - KF * r.Fs - 6, '$F_\\perp$', {fill: C.dgruen, 'text-anchor': 'end'}); }
+      pf(g, ex, DY, px, py, C.rot, 5, 14); txt(g, px + 10 * ux + (ux >= 0 ? 6 : -6), py + 10 * uy + 5, '$F$', {fill: C.rot, 'font-size': 17, 'text-anchor': ux >= 0 ? 'start' : 'end'});
+      txt(g, ex + 165 * ux + 6, DY + 165 * uy - 6, 'Wirkungslinie', {fill: C.rot, 'font-size': 13, 'text-anchor': ux > 0.3 ? 'end' : 'start'});
+      // Diagramm
+      el('path', {d: bahn(P, function (x) { return K.moment(Fk, l, x).M; }, 0, 180, 90), fill: 'none', stroke: C.blau, 'stroke-width': 3}, P.c);
+      el('line', {x1: P.X(al), x2: P.X(al), y1: P.Y(0), y2: P.Y(r.M), stroke: C.rot, 'stroke-width': 1.2, 'stroke-dasharray': '4 4'}, P.k);
+      el('circle', {cx: P.X(al), cy: P.Y(r.M), r: 6, fill: C.rot}, P.k);
+      txt(g, 702, 392, '$M$ = $F$ · $r$', {fill: C.tinte, 'text-anchor': 'middle', 'font-size': 16});
+      txt(g, 702, 420, '= ' + Fk + ' N · ' + zahl(r.r, 3) + ' m', {fill: C.tinte, 'text-anchor': 'middle', 'font-size': 16});
+      txt(g, 702, 448, '= ' + zahl(r.M, 3) + ' Nm', {fill: C.rot, 'text-anchor': 'middle', 'font-size': 17});
+      werte({m1w1: zahl(r.M, 3) + ' Nm', m1w2: zahl(r.r * 100, 3) + ' cm', m1w3: zahl(r.Fs, 3) + ' N', m1w4: fix(r.anteil * 100, 0) + ' %'});
+    }
+    ein(['m1F', 'm1l', 'm1a'], zeichnen); zeichnen();
+    return {neu: zeichnen};
+  })();
+
+  /* ============================================================ M2 Hebelgesetz */
+  KIN.m2 = (function () {
+    var svg = $('m2svg'), PXM = 380, Y = 250, g = el('g', {}, svg), u = 0, phase = 0, warte = 0;
+    function mass(x1, x2, y, s, farbe) {
+      li(g, x1, y, x2, y, farbe, 2); li(g, x1, y - 6, x1, y + 6, farbe, 2); li(g, x2, y - 6, x2, y + 6, farbe, 2);
+      txt(g, (x1 + x2) / 2, y - 8, s, {fill: farbe, 'text-anchor': 'middle', 'font-size': 14});
+    }
+    function zeichnen() {
+      var ein1 = $('m2t').value === '1', m = +$('m2m').value, r1 = +$('m2a').value, r2 = +$('m2b').value, F1 = m * G, r = K.hebel(F1, r1, r2, ein1); leeren(g);
+      $('m2mo').textContent = m + ' kg'; $('m2ao').textContent = fix(r1, 2) + ' m'; $('m2bo').textContent = fix(r2, 2) + ' m';
+      var dx = ein1 ? 110 : 230, x1 = ein1 ? dx + r1 * PXM : dx - r1 * PXM, x2 = dx + r2 * PXM, k = 125 / Math.max(F1, r.F2, Math.abs(r.FD));
+      var xa = Math.min(dx, x1, x2) - 24, xb = Math.max(dx, x1, x2) + 24, wi = (ein1 ? -1 : 1) * 5 * u;
+      el('polygon', {points: pts([dx, Y + 7, dx - 26, Y + 62, dx + 26, Y + 62]), fill: '#e3e0d6', stroke: C.tinte, 'stroke-width': 1.5}, g);
+      txt(g, dx, Y + 84, 'D', {fill: C.tinte, 'font-size': 16, 'text-anchor': 'middle'});
+      var h = el('g', {transform: 'rotate(' + wi.toFixed(2) + ',' + dx + ',' + Y + ')'}, g), bw = 40 + m * 0.18;
+      li(h, xa, Y, xb, Y, '#8a6a45', 12);
+      el('rect', {x: x1 - bw / 2, y: Y - 6 - bw, width: bw, height: bw, rx: 4, fill: '#c9a66b', stroke: C.tinte, 'stroke-width': 1.5}, h);
+      pf(h, x1, Y + 8, x1, Y + 8 + k * F1, C.rot, 5, 13);
+      if (ein1) pf(h, x2, Y - 8, x2, Y - 8 - k * r.F2, C.blau, 5, 13); else pf(h, x2, Y + 8, x2, Y + 8 + k * r.F2, C.blau, 5, 13);
+      var oben = r.FD >= 0, ld = k * Math.abs(r.FD);
+      if (oben) pf(g, dx, Y - 8, dx, Y - 8 - ld, C.gruen, 5, 13); else pf(g, dx, Y + 70, dx, Y + 70 + ld, C.gruen, 5, 13);
+      el('circle', {cx: dx, cy: Y, r: 5, fill: C.tinte}, g);
+      txt(g, x1 + (ein1 ? 10 : -10), Y + 26 + k * F1, '$F_1$ = ' + zahl(F1, 3) + ' N', {fill: C.rot, 'text-anchor': ein1 ? 'start' : 'end'});
+      txt(g, x2 - 10, ein1 ? Y - 16 - k * r.F2 : Y + 26 + k * r.F2, '$F_2$ = ' + zahl(r.F2, 3) + ' N', {fill: C.dblau, 'text-anchor': 'end'});
+      txt(g, dx + (ein1 ? -12 : 12), oben ? Y - 14 - ld : Y + 86 + ld, zahl(Math.abs(r.FD), 3) + ' N', {fill: C.dgruen, 'text-anchor': ein1 ? 'middle' : 'start'});
+      mass(Math.min(dx, x1), Math.max(dx, x1), 440, '$r_1$ = ' + fix(r1, 2) + ' m', C.rot); mass(dx, x2, 484, '$r_2$ = ' + fix(r2, 2) + ' m', C.dblau);
+      werte({m2w1: zahl(r.M, 3) + ' Nm', m2w2: zahl(r.F2, 3) + ' N', m2w3: zahl(Math.abs(r.FD), 3) + ' N', m2w4: fix(r.q, 2) + '-fach'});
+      status('m2st', u > 0.02 ? 'Weg der Hand = ' + fix(r.q, 2) + ' mal Weg der Last. Was an Kraft gespart wird, kommt als Weg dazu.' :
+        ein1 ? 'Einarmiger Hebel: Last und Hand greifen auf derselben Seite der Drehachse an, die Hand zieht nach oben.' :
+          'Zweiarmiger Hebel: Last und Hand greifen auf verschiedenen Seiten der Drehachse an, beide drücken nach unten.');
+    }
+    function neu() { u = 0; phase = 0; zeichnen(); }
+    $('m2k').addEventListener('click', function () { if (!phase) { phase = 1; warte = 0; } });
+    ein(['m2t', 'm2m', 'm2a', 'm2b'], neu); neu();
+    return {neu: neu, schritt: function (dt) {
+      if (phase === 1) { u = Math.min(1, u + dt / 0.9); if (u >= 1) phase = 2; zeichnen(); }
+      else if (phase === 2) { warte += dt; if (warte > 1.6) phase = 3; }
+      else if (phase === 3) { u = Math.max(0, u - dt / 0.6); if (u <= 0) phase = 0; zeichnen(); }
+    }};
+  })();
+
+  /* ============================================================ M3 Tretkurbel */
+  KIN.m3 = (function () {
+    var svg = $('m3svg'), DX = 330, DY = 255, PXM = 800, LK = 0.175, KF = 0.1, lauf = false;
+    var P = Plot(svg, {x: 580, y: 80, w: 240, h: 250, xmin: 0, xmax: 360, ymin: 0, ymax: 150, xs: 90, ys: 50, xl: 'Winkel in °', yl: '$M$ in Nm'});
+    var g = el('g', {}, svg);
+    function zeichnen() {
+      var Fk = +$('m3F').value, rK = +$('m3k').value, w = +$('m3w').value, r = K.kurbel(Fk, LK, w, rK), lp = LK * PXM, rp = rK * PXM; leeren(g); leeren(P.c); leeren(P.k);
+      $('m3Fo').textContent = Fk + ' N'; $('m3wo').textContent = w + '°';
+      var px = DX + lp * Math.sin(w * RAD), py = DY - lp * Math.cos(w * RAD), qx = 2 * DX - px, qy = 2 * DY - py, zieht = r.M > 0;
+      // Kette zum Ritzel hinten (links), oberer Strang gespannt
+      el('circle', {cx: 70, cy: DY, r: 26, fill: '#e3e0d6', stroke: C.tinte, 'stroke-width': 1.5}, g);
+      li(g, DX, DY - rp, 70, DY - 26, zieht ? C.dblau : C.grau, zieht ? 4 : 2.5); li(g, DX, DY + rp, 70, DY + 26, C.grau, 2.5);
+      el('circle', {cx: DX, cy: DY, r: rp, fill: '#f1f0ea', stroke: C.tinte, 'stroke-width': 2.5, 'stroke-dasharray': '5 3'}, g);
+      txt(g, 70, DY + 52, 'Ritzel', {'font-size': 13, 'text-anchor': 'middle'}); txt(g, DX, DY + rp + 22, 'Kettenblatt', {'font-size': 13, 'text-anchor': 'middle'});
+      // Kurbeln und Pedale
+      li(g, DX, DY, qx, qy, '#b9c0cc', 9); el('rect', {x: qx - 22, y: qy - 5, width: 44, height: 10, rx: 3, fill: '#b9c0cc'}, g);
+      li(g, px, 20, px, 500, C.rot, 1.2, '8 6');
+      li(g, DX, DY, px, py, '#5d6679', 10); el('rect', {x: px - 22, y: py - 5, width: 44, height: 10, rx: 3, fill: C.tinte}, g);
+      el('circle', {cx: DX, cy: DY, r: 7, fill: C.tinte}, g); txt(g, DX - 20, DY + 6, 'D', {fill: C.tinte, 'font-size': 15, 'text-anchor': 'end'});
+      if (r.r * PXM > 8) { li(g, DX, DY, px, DY, C.orange, 4); txt(g, (DX + px) / 2, DY + 22, '$r$', {fill: C.dorange, 'text-anchor': 'middle', 'font-size': 16}); }
+      if (zieht) {
+        pf(g, px, py, px, py + KF * Fk, C.rot, 5, 14); txt(g, px + 12, py + KF * Fk * 0.6 + 5, '$F$ = ' + Fk + ' N', {fill: C.rot});
+        var lk = Math.min(190, 0.045 * r.FK); pf(g, DX - 40, DY - rp - 16, DX - 40 - lk, DY - rp - 16 + lk * (rp - 26) / (DX - 70), C.blau, 4.5, 13);
+        txt(g, DX - 40, DY - rp - 28, '$F_K$ = ' + zahl(r.FK, 3) + ' N', {fill: C.dblau, 'text-anchor': 'end'});
+      } else txt(g, 20, 500, 'Pedal läuft aufwärts: keine Kraft', {'font-size': 14});
+      txt(g, px + 6, 34, 'Wirkungslinie', {fill: C.rot, 'font-size': 13});
+      // Diagramm
+      el('path', {d: bahn(P, function (x) { return K.kurbel(Fk, LK, x, rK).M; }, 0, 360, 180), fill: 'none', stroke: C.blau, 'stroke-width': 3}, P.c);
+      el('line', {x1: P.X(w), x2: P.X(w), y1: P.Y(0), y2: P.Y(r.M), stroke: C.rot, 'stroke-width': 1.2, 'stroke-dasharray': '4 4'}, P.k);
+      el('circle', {cx: P.X(w), cy: P.Y(r.M), r: 6, fill: C.rot}, P.k);
+      txt(g, 700, 400, '$M$ = $F$ · $r$ = ' + zahl(r.M, 3) + ' Nm', {fill: C.rot, 'text-anchor': 'middle', 'font-size': 16});
+      txt(g, 700, 430, '$F_K$ = $M$ : $r_K$ = ' + zahl(r.FK, 3) + ' N', {fill: C.dblau, 'text-anchor': 'middle', 'font-size': 16});
+      werte({m3w1: w + '°', m3w2: zahl(r.r * 100, 3) + ' cm', m3w3: zahl(r.M, 3) + ' Nm', m3w4: zahl(r.FK, 3) + ' N'});
+    }
+    $('m3s').addEventListener('click', function () { lauf = !lauf; this.textContent = lauf ? 'Anhalten' : 'Treten'; });
+    ein(['m3F', 'm3k', 'm3w'], zeichnen); zeichnen();
+    var wf = 60;
+    return {neu: function () { wf = +$('m3w').value; zeichnen(); }, schritt: function (dt) {
+      if (!lauf) { wf = +$('m3w').value; return; }
+      wf = (wf + 75 * dt) % 360; $('m3w').value = Math.round(wf); zeichnen();
+    }};
+  })();
+
+  /* ============================================================ S1 Ausleger mit Halteseil */
+  KIN.s1 = (function () {
+    var svg = $('s1svg'), AX = 110, AY = 300, PXM = 175, LB = 1.6, MB = 10, OX = 700, OY = 70;
+    el('rect', {x: 50, y: 0, width: 60, height: 520, fill: '#e3e0d6'}, svg); el('line', {x1: 110, x2: 110, y1: 0, y2: 520, stroke: C.tinte, 'stroke-width': 2}, svg);
+    for (var i = 0; i < 13; i++) el('line', {x1: 50, x2: 110, y1: 60 + i * 40, y2: i * 40, stroke: '#c9c5b8', 'stroke-width': 1.5}, svg);
+    var g = el('g', {}, svg);
+    function zeichnen() {
+      var m = +$('s1m').value, x = +$('s1x').value, th = +$('s1t').value, FG = m * G, FB = MB * G, r = K.ausleger(FG, FB, x, LB, th); leeren(g);
+      $('s1mo').textContent = m + ' kg'; $('s1xo').textContent = fix(x, 2) + ' m'; $('s1to').textContent = th + '°';
+      var bx = AX + LB * PXM, cy = AY - LB * PXM * Math.tan(th * RAD), lx = AX + x * PXM, mx = AX + LB * PXM / 2, k = 105 / Math.max(r.S, FG, FB, r.A), c = Math.cos(th * RAD), s = Math.sin(th * RAD);
+      li(g, bx, AY, AX, cy, '#7a5a2e', 3); el('circle', {cx: AX, cy: cy, r: 6, fill: C.tinte}, g);
+      li(g, AX, AY, bx, AY, '#8a6a45', 12);
+      el('circle', {cx: AX, cy: AY, r: 8, fill: '#fff', stroke: C.tinte, 'stroke-width': 2.5}, g); txt(g, AX - 14, AY + 26, 'A', {fill: C.tinte, 'font-size': 16, 'text-anchor': 'end'});
+      bogen(g, bx, AY, 52, 180, 180 - th); txt(g, bx - 70 * Math.cos(th / 2 * RAD), AY - 70 * Math.sin(th / 2 * RAD) + 5, '$\\theta$', {'text-anchor': 'middle', fill: C.tinte});
+      // Schild
+      li(g, lx - 22, AY + 6, lx - 22, AY + 30, C.grau, 2); li(g, lx + 22, AY + 6, lx + 22, AY + 30, C.grau, 2);
+      el('rect', {x: lx - 40, y: AY + 30, width: 80, height: 46, rx: 5, fill: '#f0d48a', stroke: C.tinte, 'stroke-width': 1.5}, g);
+      txt(g, lx, AY + 58, m + ' kg', {'font-size': 14, 'text-anchor': 'middle', fill: C.tinte});
+      // Kräfte
+      pf(g, lx, AY + 76, lx, AY + 76 + k * FG, C.rot, 5, 13); txt(g, lx + 10, AY + 76 + k * FG, '$F_G$ = ' + zahl(FG, 3) + ' N', {fill: C.rot});
+            pf(g, mx, AY + 8, mx, AY + 8 + Math.max(10, k * FB), '#e08f8c', 4, 11);
+      pf(g, bx, AY, bx - k * r.S * c, AY - k * r.S * s, C.blau, 5, 13); txt(g, bx + 12, AY - 14, '$F_S$ = ' + zahl(r.S, 3) + ' N', {fill: C.dblau});
+      var ax2 = AX + k * r.Ax, ay2 = AY - k * r.Ay;
+      li(g, AX, AY - k * r.Ay, ax2, ay2, C.hell, 1, '3 4'); li(g, ax2, AY, ax2, ay2, C.hell, 1, '3 4');
+      pf(g, AX, AY, ax2, ay2, C.gruen, 5, 13); txt(g, ax2 + 8, ay2 - 8, '$F_A$ = ' + zahl(r.A, 3) + ' N', {fill: C.dgruen});
+      li(g, AX, 470, lx, 470, C.tinte, 1.5); li(g, AX, 464, AX, 476, C.tinte, 1.5); li(g, lx, 464, lx, 476, C.tinte, 1.5); txt(g, (AX + lx) / 2, 492, '$x$ = ' + fix(x, 2) + ' m', {fill: C.tinte, 'text-anchor': 'middle', 'font-size': 14});
+      // Kräfteplan: F_G, Balken, F_S, F_A schliessen sich
+      txt(g, OX - 30, 40, 'Kräfteplan, geschlossen', {'font-size': 15, 'text-anchor': 'middle', fill: C.tinte});
+      var kq = 1.6 * k, y1 = OY + kq * FG, y2 = y1 + kq * FB, x3 = OX - kq * r.S * c, y3 = y2 - kq * r.S * s;
+      pf(g, OX, OY, OX, y1, C.rot, 5, 13); pf(g, OX, y1, OX, y2, '#e08f8c', 4, 11); pf(g, OX, y2, x3, y3, C.blau, 5, 13); pf(g, x3, y3, OX, OY, C.gruen, 5, 13);
+      txt(g, OX + 10, (OY + y1) / 2 + 5, '$F_G$', {fill: C.rot, 'font-size': 16}); txt(g, OX + 10, (y1 + y2) / 2 + 5, 'Balken ' + zahl(FB, 3) + ' N', {fill: C.rot, 'font-size': 13});
+      txt(g, (OX + x3) / 2 - 6, (y2 + y3) / 2 + 22, '$F_S$', {fill: C.dblau, 'font-size': 16, 'text-anchor': 'end'}); txt(g, (OX + x3) / 2 - 4, (OY + y3) / 2 - 10, '$F_A$', {fill: C.dgruen, 'font-size': 16, 'text-anchor': 'end'});
+      werte({s1w1: zahl(r.S, 3) + ' N', s1w2: zahl(r.Ax, 3) + ' N', s1w3: zahl(r.Ay, 3) + ' N', s1w4: zahl(r.A, 3) + ' N'});
+    }
+    ein(['s1m', 's1x', 's1t'], zeichnen); zeichnen();
+    return {neu: zeichnen};
+  })();
+
+  /* ============================================================ S2 Brücke auf zwei Lagern */
+  KIN.s2 = (function () {
+    var svg = $('s2svg'), XA = 90, PXM = 34, LB = 20, YD = 112, KF = 70 / 600, lauf = false, xf = 5;
+    var P = Plot(svg, {x: XA, y: 290, w: LB * PXM, h: 180, xmin: 0, xmax: 20, ymin: 0, ymax: 1000, xs: 5, ys: 200, xl: '$x$ in m', yl: 'Kraft in kN', null: true});
+    el('rect', {x: XA - 14, y: YD, width: LB * PXM + 28, height: 14, fill: '#b9b9b4', stroke: C.tinte, 'stroke-width': 1.5}, svg);
+    [XA, XA + LB * PXM].forEach(function (x, i) {
+      el('polygon', {points: pts([x, YD + 14, x - 16, YD + 40, x + 16, YD + 40]), fill: '#e3e0d6', stroke: C.tinte, 'stroke-width': 1.5}, svg);
+      txt(svg, x + (i ? 24 : -24), YD + 36, i ? 'B' : 'A', {fill: C.tinte, 'font-size': 16, 'text-anchor': 'middle'});
+    });
+    var g = el('g', {}, svg);
+    function zeichnen() {
+      var mf = +$('s2m').value, mb = +$('s2b').value, x = +$('s2x').value, FF = mf * G, FBr = mb * G, r = K.balken(LB, [[FF, x], [FBr, LB / 2]]), xp = XA + x * PXM, xm = XA + LB * PXM / 2; leeren(g); leeren(P.c); leeren(P.k);
+      $('s2mo').textContent = mf + ' t'; $('s2bo').textContent = mb + ' t'; $('s2xo').textContent = fix(x, 1) + ' m';
+      // Lastwagen
+      el('rect', {x: xp - 38, y: YD - 36, width: 52, height: 28, rx: 3, fill: '#c9d6e6', stroke: C.tinte, 'stroke-width': 1.5}, g);
+      el('rect', {x: xp + 14, y: YD - 28, width: 22, height: 20, rx: 3, fill: '#8a94a6', stroke: C.tinte, 'stroke-width': 1.5}, g);
+      el('circle', {cx: xp - 24, cy: YD - 6, r: 6, fill: C.tinte}, g); el('circle', {cx: xp + 22, cy: YD - 6, r: 6, fill: C.tinte}, g);
+      var lf = Math.max(10, KF * FF);
+      pf(g, xp, YD - 40 - lf, xp, YD - 40, C.rot, 5, 12); txt(g, xp + (x > 14 ? -10 : 10), YD - 44 - lf / 2, '$F_G$ = ' + zahl(FF, 3) + ' kN', {fill: C.rot, 'text-anchor': x > 14 ? 'end' : 'start', 'font-size': 14});
+      pf(g, xm, YD + 16, xm, YD + 16 + KF * FBr, '#e08f8c', 4.5, 12); txt(g, xm + 10, YD + 30 + KF * FBr / 2, 'Brücke ' + zahl(FBr, 3) + ' kN', {fill: C.rot, 'font-size': 13});
+      pf(g, XA, YD + 42 + KF * r.FA, XA, YD + 42, C.blau, 5, 13); txt(g, XA + 12, YD + 58 + KF * r.FA / 2, '$F_A$ = ' + zahl(r.FA, 3) + ' kN', {fill: C.dblau, 'font-size': 14});
+      pf(g, XA + LB * PXM, YD + 42 + KF * r.FB, XA + LB * PXM, YD + 42, C.gruen, 5, 13); txt(g, XA + LB * PXM - 12, YD + 58 + KF * r.FB / 2, '$F_B$ = ' + zahl(r.FB, 3) + ' kN', {fill: C.dgruen, 'text-anchor': 'end', 'font-size': 14});
+      // Diagramm: Auflagerkräfte gegen den Ort des Lastwagens
+      var a0 = K.balken(LB, [[FF, 0], [FBr, LB / 2]]), a1 = K.balken(LB, [[FF, LB], [FBr, LB / 2]]);
+      el('line', {x1: P.X(0), y1: P.Y(a0.FA), x2: P.X(20), y2: P.Y(a1.FA), stroke: C.blau, 'stroke-width': 3}, P.c);
+      el('line', {x1: P.X(0), y1: P.Y(a0.FB), x2: P.X(20), y2: P.Y(a1.FB), stroke: C.gruen, 'stroke-width': 3}, P.c);
+      el('line', {x1: P.X(0), y1: P.Y(r.sum), x2: P.X(20), y2: P.Y(r.sum), stroke: C.hell, 'stroke-width': 2, 'stroke-dasharray': '8 5'}, P.c);
+      el('line', {x1: P.X(x), x2: P.X(x), y1: P.Y(0), y2: P.Y(r.sum), stroke: C.rot, 'stroke-width': 1.2, 'stroke-dasharray': '4 4'}, P.k);
+      el('circle', {cx: P.X(x), cy: P.Y(r.FA), r: 6, fill: C.blau}, P.k); el('circle', {cx: P.X(x), cy: P.Y(r.FB), r: 6, fill: C.gruen}, P.k);
+      werte({s2w1: zahl(r.FA, 3) + ' kN', s2w2: zahl(r.FB, 3) + ' kN', s2w3: zahl(r.FA + r.FB, 3) + ' kN', s2w4: fix(x / LB * 100, 1) + ' %'});
+    }
+    $('s2f').addEventListener('click', function () { lauf = !lauf; if (lauf && +$('s2x').value >= 20) { xf = 0; } else xf = +$('s2x').value; this.textContent = lauf ? 'Anhalten' : 'Fahren'; });
+    ein(['s2m', 's2b', 's2x'], zeichnen); zeichnen();
+    return {neu: zeichnen, schritt: function (dt) {
+      if (!lauf) return;
+      xf = Math.min(20, xf + 2.5 * dt); $('s2x').value = (Math.round(xf * 10) / 10).toFixed(1); zeichnen();
+      if (xf >= 20) { lauf = false; $('s2f').textContent = 'Fahren'; }
+    }};
+  })();
+
+  /* ============================================================ S3 Schwerpunkt */
+  KIN.s3 = (function () {
+    var svg = $('s3svg'), X0 = 100, PXM = 330, Y = 290, YG = 400, MB = 4, X2 = 1.8, wi = 0, ziel = 0;
+    el('rect', {x: 0, y: YG, width: 860, height: 120, fill: '#e8e5db'}, svg); el('line', {x1: 0, x2: 860, y1: YG, y2: YG, stroke: C.tinte, 'stroke-width': 2}, svg);
+    var g = el('g', {}, svg), D = null;
+    function rechne() {
+      var m1 = +$('s3m').value, x1 = +$('s3x').value, m2 = +$('s3n').value, xs = +$('s3s').value, teile = [[m1, x1], [m2, X2], [MB, 1.0]];
+      D = {m1: m1, x1: x1, m2: m2, xs: xs, S: K.schwerpunkt(teile), M: K.momentUm(teile, xs)};
+      D.ruht = Math.abs(D.S.xS - xs) < 0.006;
+      // Neigung, bis das tiefere Ende den Boden berührt (Uhrzeigersinn positiv, wenn der Schwerpunkt rechts der Stütze liegt)
+      var rechts = D.S.xS > xs, arm = (rechts ? 2.0 - xs : xs) * PXM;
+      ziel = D.ruht ? 0 : (rechts ? 1 : -1) * Math.asin(Math.min(0.5, (YG - Y - 8) / arm)) / RAD;
+    }
+    function kiste(h, x, m, farbe) {
+      var b = 26 + 2.4 * m, px = X0 + x * PXM;
+      el('rect', {x: px - b / 2, y: Y - 7 - b, width: b, height: b, rx: 4, fill: farbe, stroke: C.tinte, 'stroke-width': 1.5}, h);
+      var t = el('text', {x: px, y: Y - 7 - b - 8, 'font-size': 14, 'text-anchor': 'middle', fill: C.tinte}, h); t.textContent = m + ' kg';
+    }
+    function zeichnen() {
+      rechne(); leeren(g);
+      $('s3mo').textContent = D.m1 + ' kg'; $('s3xo').textContent = fix(D.x1, 2) + ' m'; $('s3no').textContent = D.m2 + ' kg'; $('s3so').textContent = fix(D.xs, 2) + ' m';
+      var sx = X0 + D.xs * PXM, px = X0 + D.S.xS * PXM;
+      el('polygon', {points: pts([sx, Y + 8, sx - 30, YG, sx + 30, YG]), fill: '#e3e0d6', stroke: C.tinte, 'stroke-width': 1.5}, g);
+      var h = el('g', {transform: 'rotate(' + wi.toFixed(2) + ',' + sx.toFixed(1) + ',' + (Y + 8) + ')'}, g);
+      el('rect', {x: X0, y: Y - 7, width: 2 * PXM, height: 14, rx: 3, fill: '#d9b77c', stroke: C.tinte, 'stroke-width': 1.5}, h);
+      for (var i = 0; i <= 4; i++) { el('line', {x1: X0 + i * PXM / 2, x2: X0 + i * PXM / 2, y1: Y + 7, y2: Y + 14, stroke: C.tinte, 'stroke-width': 1.2}, h); var t = el('text', {x: X0 + i * PXM / 2, y: Y + 28, 'font-size': 12, 'text-anchor': 'middle', fill: C.grau}, h); t.textContent = fix(i * 0.5, 1) + ' m'; }
+      kiste(h, D.x1, D.m1, '#c9a66b'); kiste(h, X2, D.m2, '#9cc7ef');
+      el('circle', {cx: px, cy: Y, r: 7, fill: C.rot, stroke: '#fff', 'stroke-width': 1.5}, h);
+      var cw = Math.cos(wi * RAD), sw = Math.sin(wi * RAD), rx = sx + (px - sx) * cw + 8 * sw, ry = Y + 8 + (px - sx) * sw - 8 * cw;
+      li(g, rx, ry - 120, rx, ry, C.rot, 1.3, '6 5'); txt(g, rx + 10, ry - 104, 'S', {fill: C.rot, 'font-size': 16});
+      pf(g, rx, ry + 12, rx, ry + 62, C.rot, 5, 13); txt(g, rx + 10, ry + 56, '$F_G$', {fill: C.rot, 'font-size': 16});
+      txt(g, 430, 60, '$x_S$ = ' + fix(D.S.xS, 3) + ' m;  Stütze bei ' + fix(D.xs, 2) + ' m', {fill: C.tinte, 'text-anchor': 'middle', 'font-size': 16});
+      pf(g, sx, Y + 8, sx, Y - 62, C.gruen, 5, 13); txt(g, sx - 10, Y - 66, zahl(D.S.FG, 3) + ' N', {fill: C.dgruen, 'text-anchor': 'end'});
+      werte({s3w1: fix(D.S.xS, 3) + ' m', s3w2: fix(D.M, 1) + ' Nm', s3w3: zahl(D.S.FG, 3) + ' N', s3w4: D.ruht ? 'ruht' : 'kippt'});
+      $('s3w4').className = D.ruht ? 'fg' : 'fr';
+      var ab = Math.abs(D.S.xS - D.xs) * 100;
+      status('s3st', D.ruht ? 'Die Stütze steht unter dem Schwerpunkt: Die Drehmomente heben sich auf, das Brett bleibt in Ruhe.' :
+        'Die Stütze steht ' + zahl(ab, 3) + ' cm ' + (D.S.xS > D.xs ? 'links' : 'rechts') + ' vom Schwerpunkt: Das Brett kippt nach ' + (D.S.xS > D.xs ? 'rechts.' : 'links.'));
+    }
+    $('s3k').addEventListener('click', function () { rechne(); $('s3s').value = D.S.xS.toFixed(2); zeichnen(); });
+    ein(['s3m', 's3x', 's3n', 's3s'], zeichnen); zeichnen(); wi = ziel; zeichnen();
+    return {neu: zeichnen, schritt: function (dt) {
+      if (Math.abs(ziel - wi) < 0.05) { if (wi !== ziel) { wi = ziel; zeichnen(); } return; }
+      wi += (ziel - wi) * Math.min(1, dt * 5); zeichnen();
+    }};
+  })();
+
+  /* ============================================================ S4 Standfestigkeit und Kippen */
+  KIN.s4 = (function () {
+    var svg = $('s4svg'), PX0 = 70, PY0 = 440, LEN = 620, PXM = 150, SC = 400, MASSE = 60, g = el('g', {}, svg), psi = 0, om = 0, r = null;
+    function zeichnen() {
+      var al = +$('s4a').value, b = +$('s4b').value, hs = +$('s4h').value; r = K.kipp(MASSE, b, hs, al); leeren(g);
+      $('s4ao').textContent = al + '°'; $('s4bo').textContent = fix(b, 2) + ' m'; $('s4ho').textContent = fix(hs, 2) + ' m';
+      var ex = Math.cos(al * RAD), ey = -Math.sin(al * RAD), nx = -Math.sin(al * RAD), ny = -Math.cos(al * RAD), bp = b * PXM, hp = 2 * hs * PXM;
+      var tx = PX0 + LEN * ex, ty = PY0 + LEN * ey, cx = PX0 + SC * ex, cy = PY0 + SC * ey, kx = cx - bp / 2 * ex, ky = cy - bp / 2 * ey;
+      li(g, PX0, PY0, 760, PY0, C.tinte, 2); li(g, PX0, PY0, tx, ty, '#8a6a45', 8); li(g, tx, ty, tx, PY0, C.hell, 1.5, '5 4');
+      if (al > 4) { bogen(g, PX0, PY0, 80, 0, al); txt(g, PX0 + 102 * Math.cos(al / 2 * RAD), PY0 - 102 * Math.sin(al / 2 * RAD) + 5, '$\\alpha$', {'text-anchor': 'middle', fill: C.tinte}); }
+      // Anschlagleiste an der Kippkante
+      el('polygon', {points: pts([kx + 4 * nx, ky + 4 * ny, kx - 12 * ex + 4 * nx, ky - 12 * ey + 4 * ny, kx - 12 * ex + 16 * nx, ky - 12 * ey + 16 * ny, kx + 16 * nx, ky + 16 * ny]), fill: C.tinte}, g);
+      // Schrank, um die Kippkante gedreht (psi im Gegenuhrzeigersinn auf dem Bildschirm)
+      var h = el('g', {transform: 'rotate(' + (-psi).toFixed(2) + ',' + (kx + 4 * nx).toFixed(1) + ',' + (ky + 4 * ny).toFixed(1) + ')'}, g);
+      var ox = kx + 4 * nx, oy = ky + 4 * ny;
+      el('polygon', {points: pts([ox, oy, ox + bp * ex, oy + bp * ey, ox + bp * ex + hp * nx, oy + bp * ey + hp * ny, ox + hp * nx, oy + hp * ny]), fill: '#d9b77c', 'fill-opacity': 0.85, stroke: C.tinte, 'stroke-width': 1.5, 'stroke-linejoin': 'round'}, h);
+      var sx0 = ox + bp / 2 * ex + hp / 2 * nx, sy0 = oy + bp / 2 * ey + hp / 2 * ny;
+      el('circle', {cx: sx0, cy: sy0, r: 6, fill: C.rot, stroke: '#fff', 'stroke-width': 1.5}, h);
+      if (psi === 0) {
+        // Standfläche, Wirkungslinie von F_G, Durchstosspunkt
+        li(g, ox, oy, ox + bp * ex, oy + bp * ey, C.gruen, 5);
+        var t = -hs * PXM * Math.tan(al * RAD), qx = cx + 4 * nx + t * ex, qy = cy + 4 * ny + t * ey;
+        li(g, sx0, sy0, sx0, Math.max(qy, sy0 + 100) + 26, C.rot, 1.3, '6 5');
+        pf(g, sx0, sy0, sx0, sy0 + 90, C.rot, 5, 14); txt(g, sx0 + 10, sy0 + 84, '$F_G$', {fill: C.rot, 'font-size': 16});
+        el('circle', {cx: qx, cy: qy, r: 6, fill: r.steht ? C.dgruen : C.rot, stroke: '#fff', 'stroke-width': 1.5}, g);
+        txt(g, sx0 - 12, sy0 + 5, 'S', {fill: C.rot, 'font-size': 16, 'text-anchor': 'end'});
+        txt(g, kx - 16 * ex + 26 * nx - 4, ky - 16 * ey + 26 * ny, 'Kippkante', {'font-size': 13, 'text-anchor': 'end', fill: C.tinte});
+      }
+      txt(g, 640, 60, 'tan $\\alpha$ = ' + fix(Math.tan(al * RAD), 3), {fill: C.tinte, 'font-size': 16});
+      txt(g, 640, 96, '$\\dfrac{b}{2 \\cdot h_S}$ = ' + fix(b / (2 * hs), 3), {fill: C.dorange, 'font-size': 16});
+      werte({s4w1: fix(r.grenz, 1) + '°', s4w2: fix(r.abstand * 100, 1) + ' cm', s4w3: fix(r.M, 0) + ' Nm', s4w4: r.steht ? 'steht' : 'kippt'});
+      $('s4w4').className = r.steht ? 'fg' : 'fr';
+      status('s4st', r.steht ? 'Die Wirkungslinie trifft die Standfläche ' + fix(r.abstand * 100, 1) + ' cm neben der Kippkante: Der Schrank steht.' :
+        'Die Wirkungslinie geht ' + fix(-r.abstand * 100, 1) + ' cm an der Kippkante vorbei: Der Schrank kippt.');
+    }
+    function neu() { psi = 0; om = 0; zeichnen(); }
+    ein(['s4a', 's4b', 's4h'], neu); neu();
+    return {neu: neu, schritt: function (dt) { if (!r || r.steht || psi >= 90) return; om += 140 * dt; psi = Math.min(90, psi + (12 + om) * dt); zeichnen(); }};
+  })();
+
+  /* ============================================================ Übersichtsbild */
+  (function () {
+    var svg = $('usvg'); if (!svg) return;
+    // oben: drei Kräfte am Knoten und das geschlossene Kräftedreieck
+    var kx = 160, ky = 100, a = 35 * RAD, b = 55 * RAD, FG = 90, S1 = FG * Math.cos(b) / Math.sin(a + b), S2 = FG * Math.cos(a) / Math.sin(a + b);
+    li(svg, kx, ky, kx - 150 * Math.cos(a), ky - 150 * Math.sin(a), '#7a5a2e', 2.5); li(svg, kx, ky, kx + 105 * Math.cos(b), ky - 105 * Math.sin(b), '#7a5a2e', 2.5);
+    pf(svg, kx, ky, kx - S1 * Math.cos(a), ky - S1 * Math.sin(a), C.blau, 4.5, 12); pf(svg, kx, ky, kx + S2 * Math.cos(b), ky - S2 * Math.sin(b), C.gruen, 4.5, 12); pf(svg, kx, ky, kx, ky + FG, C.rot, 4.5, 12);
+    el('circle', {cx: kx, cy: ky, r: 5, fill: C.tinte}, svg);
+    txt(svg, kx - S1 * Math.cos(a) - 6, ky - S1 * Math.sin(a) + 24, '$S_1$', {fill: C.dblau, 'font-size': 16, 'text-anchor': 'end'}); txt(svg, kx + S2 * Math.cos(b) + 10, ky - S2 * Math.sin(b) + 16, '$S_2$', {fill: C.dgruen, 'font-size': 16});
+    txt(svg, kx + 10, ky + FG, '$F_G$', {fill: C.rot, 'font-size': 16});
+    var ox = 400, oy = 50, x2 = ox + S2 * Math.cos(b), y2 = oy + FG - S2 * Math.sin(b);
+    pf(svg, ox, oy, ox, oy + FG, C.rot, 4.5, 12); pf(svg, ox, oy + FG, x2, y2, C.gruen, 4.5, 12); pf(svg, x2, y2, ox, oy, C.blau, 4.5, 12);
+    txt(svg, ox - 8, oy + FG / 2 + 5, '$F_G$', {fill: C.rot, 'font-size': 15, 'text-anchor': 'end'}); txt(svg, x2 + 4, y2 + 34, '$S_2$', {fill: C.dgruen, 'font-size': 15}); txt(svg, x2 - 6, y2 - 22, '$S_1$', {fill: C.dblau, 'font-size': 15});
+    txt(svg, 280, 222, 'am Punkt: $\\sum \\vec F$ = $\\vec 0$, das Krafteck schliesst sich', {'font-size': 16, 'text-anchor': 'middle', fill: C.tinte});
+    li(svg, 30, 238, 530, 238, C.linie, 1.5);
+    // unten: Balken auf zwei Lagern, Last bei x = 0.3 L
+    var xa = 90, xb = 470, y = 350, xl = xa + 0.3 * (xb - xa), L0 = 54;
+    el('rect', {x: xa - 14, y: y - 7, width: xb - xa + 28, height: 14, fill: '#d9b77c', stroke: C.tinte, 'stroke-width': 1.5}, svg);
+    [xa, xb].forEach(function (x, i) { el('polygon', {points: pts([x, y + 7, x - 15, y + 34, x + 15, y + 34]), fill: '#e3e0d6', stroke: C.tinte, 'stroke-width': 1.5}, svg); txt(svg, x + (i ? 26 : -26), y + 32, i ? 'B' : 'A', {fill: C.tinte, 'font-size': 16, 'text-anchor': 'middle'}); });
+    el('rect', {x: xl - 22, y: y - 51, width: 44, height: 44, rx: 4, fill: '#c9a66b', stroke: C.tinte, 'stroke-width': 1.5}, svg);
+    pf(svg, xl, y - 55 - L0, xl, y - 55, C.rot, 4.5, 12); txt(svg, xl + 10, y - 76, '$F_G$', {fill: C.rot, 'font-size': 16});
+    pf(svg, xa, y + 38 + 0.7 * L0, xa, y + 38, C.blau, 4.5, 12); txt(svg, xa + 10, y + 68, '$F_A$', {fill: C.dblau, 'font-size': 16});
+    pf(svg, xb, y + 38 + 0.3 * L0, xb, y + 38, C.gruen, 4.5, 11); txt(svg, xb - 10, y + 62, '$F_B$', {fill: C.dgruen, 'font-size': 16, 'text-anchor': 'end'});
+    li(svg, xa, y + 92, xl, y + 92, C.tinte, 1.5); li(svg, xa, y + 86, xa, y + 98, C.tinte, 1.5); li(svg, xl, y + 86, xl, y + 98, C.tinte, 1.5); txt(svg, (xa + xl) / 2, y + 86, '$x$', {fill: C.tinte, 'text-anchor': 'middle'});
+    li(svg, xa, y + 114, xb, y + 114, C.tinte, 1.5); li(svg, xa, y + 108, xa, y + 120, C.tinte, 1.5); li(svg, xb, y + 108, xb, y + 120, C.tinte, 1.5); txt(svg, (xa + xb) / 2, y + 108, '$L$', {fill: C.tinte, 'text-anchor': 'middle'});
+    txt(svg, 280, 500, 'am starren Körper zusätzlich: $\\sum M$ = 0, hier $F_B$ · $L$ = $F_G$ · $x$', {'font-size': 16, 'text-anchor': 'middle', fill: C.tinte});
+  })();
+
+  /* ============================================================ Ablauf */
+  var zuletzt = null;
+  function lauf(ts) {
+    if (zuletzt === null) zuletzt = ts;
+    var dt = Math.min(0.05, (ts - zuletzt) / 1000); zuletzt = ts;
+    var s = KIN[KIN.aktiv]; if (s && s.schritt) s.schritt(dt);
+    requestAnimationFrame(lauf);
+  }
+  requestAnimationFrame(lauf);
+  document.addEventListener('folie', function (e) { KIN.aktiv = e.detail; var s = KIN[e.detail]; if (s && s.neu) s.neu(); });
+})();
+
+</script>
+<script>
+(function () {
+  // Navigation wie die Mathe-Präsentationen: Leiste unten, Folienindex rechts (Abschnitt und Stichwort jeder Folie)
+  var folien = [].slice.call(document.querySelectorAll('.folie')), idx = document.getElementById('index'), wahl = document.getElementById('wahl'), gruppe = null, eintraege = [], i = -1, sek = '';
+  folien.forEach(function (f, k) {
+    var s = f.getAttribute('data-abschnitt') || '';
+    if (s !== sek) { sek = s; var h = document.createElement('div'); h.className = 'sek'; h.textContent = s; idx.appendChild(h);
+      gruppe = document.createElement('optgroup'); gruppe.label = s; wahl.appendChild(gruppe); }
+    var o = document.createElement('option'); o.value = k; o.textContent = (k + 1) + ' · ' + (f.getAttribute('data-stichwort') || 'Folie ' + (k + 1)); gruppe.appendChild(o);
+    var b = document.createElement('button'); b.type = 'button';
+    var nr = document.createElement('span'); nr.className = 'nr'; nr.textContent = k + 1;
+    var tx = document.createElement('span'); tx.textContent = f.getAttribute('data-stichwort') || 'Folie ' + (k + 1);
+    b.appendChild(nr); b.appendChild(tx);
+    b.addEventListener('click', function () { zeige(k); });
+    idx.appendChild(b); eintraege.push(b);
+  });
+  function zeige(k) {
+    k = Math.max(0, Math.min(folien.length - 1, k)); if (k === i) return; i = k;
+    folien.forEach(function (f, j) { f.classList.toggle('aktiv', j === k); });
+    eintraege.forEach(function (b, j) {
+      if (j === k) { b.setAttribute('aria-current', 'true'); if (b.scrollIntoView) b.scrollIntoView({block: 'nearest'}); }
+      else b.removeAttribute('aria-current');
+    });
+    document.getElementById('zaehler').textContent = 'Folie ' + (k + 1) + ' / ' + folien.length;
+    // wie in Mathe: «Zurück» auf der ersten, «Weiter» auf der letzten Folie grau (09.12.2026)
+    document.getElementById('zurueck').disabled = k === 0; document.getElementById('vor').disabled = k === folien.length - 1;
+    wahl.value = String(k);
+    document.getElementById('nr').textContent = (k + 1) + ' / ' + folien.length;
+    document.getElementById('abschnitt').textContent = folien[k].getAttribute('data-abschnitt') || '';
+    try { history.replaceState(null, '', '#' + (k + 1)); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('folie', {detail: folien[k].getAttribute('data-szene') || ''}));
+  }
+  window.zeigeFolie = zeige;
+  // Blatt 16:9 in die freie Fläche einpassen; rem aus der Blatthöhe, damit der Inhalt mitskaliert
+  function passe() {
+    var fl = document.getElementById('flaeche'), bl = document.getElementById('blatt');
+    var W = fl.clientWidth, H = fl.clientHeight; if (!W || !H) return;
+    var w = Math.min(W, H * 16 / 9), h = w * 9 / 16;
+    bl.style.width = w + 'px'; bl.style.height = h + 'px';
+    document.documentElement.style.fontSize = (h * 0.02) + 'px';
+  }
+  window.addEventListener('resize', passe);
+  var indexVorher = null;      // im Vollbild Index aus: grösseres Blatt, Auswahlliste sichtbar; danach wie vorher
+  document.addEventListener('fullscreenchange', function () {
+    var b = document.body, knopf = document.getElementById('idx');
+    if (document.fullscreenElement) { indexVorher = !b.classList.contains('ohne-index'); b.classList.add('ohne-index'); }
+    else if (indexVorher !== null) { b.classList.toggle('ohne-index', !indexVorher); indexVorher = null; }
+    knopf.setAttribute('aria-pressed', String(!b.classList.contains('ohne-index')));
+    passe();
+  });
+  document.getElementById('vor').addEventListener('click', function () { zeige(i + 1); });
+  wahl.addEventListener('change', function () { zeige(+wahl.value); wahl.blur(); });
+  document.getElementById('zurueck').addEventListener('click', function () { zeige(i - 1); });
+  document.getElementById('idx').addEventListener('click', function () {
+    var aus = document.body.classList.toggle('ohne-index'); this.setAttribute('aria-pressed', String(!aus)); passe();
+  });
+  document.getElementById('voll').addEventListener('click', function () {
+    if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+  });
+  document.addEventListener('keydown', function (e) {
+    var feld = /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName);
+    if (e.key === 'PageDown' || (!feld && (e.key === 'ArrowRight' || e.key === ' '))) { e.preventDefault(); zeige(i + 1); }
+    else if (e.key === 'PageUp' || (!feld && e.key === 'ArrowLeft')) { e.preventDefault(); zeige(i - 1); }
+    else if (!feld && e.key === 'Home') zeige(0); else if (!feld && e.key === 'End') zeige(folien.length - 1);
+    else if (!feld && (e.key === 'f' || e.key === 'F')) document.getElementById('voll').click();
+  });
+  document.querySelectorAll('[data-zu]').forEach(function (a) { a.addEventListener('click', function () { zeige(+a.getAttribute('data-zu')); }); });
+  var h = parseInt(location.hash.slice(1), 10);
+  window.addEventListener('hashchange', function () { var n = parseInt(location.hash.slice(1), 10); if (n > 0) zeige(n - 1); });   // Sprung über die Adresse auch bei offener Präsentation
+  passe();
+  window.addEventListener('load', function () { passe(); zeige(h > 0 ? h - 1 : 0); });
+})();
+</script>
+<script src="../vendor/mathjax/tex-svg.js"></script>
+</body>
+</html>

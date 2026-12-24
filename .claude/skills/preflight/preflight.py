@@ -351,7 +351,8 @@ def run_deep(file_args, rep):
     # verify_praesentationen.js prueft alle Praesentationen (Laufzeit, Formelsatz der Skript-Texte)
     # und laeuft erst, wenn es praesentationen/ gibt (HOWTO-praesentationen.md)
     for name in ("einheitentrainer", "freischneiden", "schaltungen", "bewegungsdiagramme", "formeln", "fall_und_wurf", "bungee", "schiefe_ebene", "elektrolabor",
-                 "praesentationen", "kinematik", "kreisbewegung", "fluidstatik"):
+                 "praesentationen", "kinematik", "kreisbewegung", "fluidstatik",
+                 "dynamik", "energie", "statik", "thermodynamik", "wellen", "elektrizitaet"):
         et = scripts / f"verify_{name}.js"
         if not et.is_file():
             continue

@@ -4,7 +4,7 @@ Lädt nur, wenn Claude an Dateien in `praesentationen/` arbeitet. Aufbau, Eintra
 `HOWTO-praesentationen.md`; der Ablauf für eine neue Datei im Skill `/einbau`. Hier: die einzelnen
 Präsentationen. Die Regeln der Wurzel-`CLAUDE.md` gelten weiter; bei Widerspruch gilt STYLEGUIDE.md.
 
-Kinematik und Kreisbewegung sind extern gebaut und mit wenig Eingriff übernommen, die Fluidstatik ist im Haus gebaut. Alle haben ihr eigenes Aussehen, kein `style.css`,
+Kinematik und Kreisbewegung sind extern gebaut und mit wenig Eingriff übernommen, die übrigen sieben sind im Haus gebaut. Alle haben ihr eigenes Aussehen, kein `style.css`,
 kein `nav.js`, und öffnen sich in einem neuen Fenster (Kachel in `praesentationen.html`, Baustein
 «📽 Präsentation:» auf der Themenseite, beide mit `target="_blank"`). Selbsttest für alle:
 `scripts/verify_praesentationen.js` (sucht den Foliensatz unter `#deck`). Seit 30.11.2026 haben alle den **Rahmen der
@@ -83,3 +83,35 @@ Folie grau wie in Mathe; der Index im Vollbild ist für Mathe in `OFFEN` eingere
   Weg — Schweredruck und Gefässinhalt als Summen, Presse aus Volumen- und Energiebilanz, Säulenhöhen per Halbierung,
   Tellerfläche aus Kreisringen, Auftrieb über das verdrängte Wasser, Runden mit `decimal`. Gegenprobe mit \(p_0\)
   +1 %, Schweredruck +1 %, Rundungsgrenze «> 5» und falschem Kegelstumpf schlägt an.
+- **Sechs weitere im Haus gebaute Foliensätze (seit 24.12.2026), alle nach dem Muster der Fluidstatik:** Rahmen, CSS,
+  Hilfsfunktionen und Navigation zeilengenau aus der Kinematik; Rechenkern ohne DOM zwischen `// ── KERN:ANFANG` und
+  `// ── KERN:ENDE`; Lehrbuch nur als Themenraster, eigene Texte, Zahlen und Bilder; Notation der Themenseite; je ein
+  Selbsttest im Pre-Flight mit python3-Sollwerten auf anderem Weg und Gegenprobe. Die Aufgabenfolien tragen keinen
+  Rücklink. Am Handy nicht lesbar.
+  - `dynamik.html` (4.2, 22 Folien, Kern `window.DYK`, 552 Prüfungen): Federkraft, Gewichts- und Normalkraft, Reibung,
+    Luftwiderstand, Newtons drei Gesetze, Lift, gekoppelte Körper, schiefe Ebene, Kurve, Kettenkarussell, sieben
+    Aufgaben. **Über 4.2 hinaus:** Luftwiderstand mit Grenzgeschwindigkeit (Rücklink ersatzweise `#grundgesetz`).
+    Reibungszahlen und Fallkörperdaten sind gesetzte Richtwerte. \(F_z\), \(a_z\) klein wie auf 4.2.
+  - `energie.html` (4.3, 23 Folien, `window.ENK`, 498 Prüfungen): Goldene Regel, Arbeit als Fläche, Energieformen,
+    Achterbahn mit Energiebalken, Wurf vom Turm, Federkanone, Reibung, Leistung, Kilowattstunde, Wirkungsgradkette,
+    Energiebilanz der Erde (eine Temperatur für die ganze Oberfläche, Anteil «ins All» 0.61), sechs Aufgaben.
+  - `statik.html` (4.4, 23 Folien, `window.STK`, 1871 Prüfungen): Wirkungslinie, Komponenten, Resultierende,
+    Umlenkrolle, Lampe an zwei Seilen, Slackline, schiefe Ebene (nur Haftgrenze), Drehmoment, Hebel, Tretkurbel,
+    Ausleger, Brücke, Schwerpunkt, Kippen, sechs Aufgaben. **Über 4.4 hinaus:** Umlenkrolle, Slackline, Tretkurbel,
+    Schwerpunkt, Standfestigkeit (Rücklinks auf den nächstliegenden Anker). \(F_R\) wie auf 4.4 doppelt belegt
+    (Resultierende als Vektor, Reibung als Betrag).
+  - `thermodynamik.html` (5.1 bis 5.3, 26 Folien, `window.THK`, 478 Prüfungen): Teilchenmodell, Aggregatzustände,
+    Kelvin, absoluter Nullpunkt, Längen- und Volumenausdehnung, Anomalie, Gasgesetz, Wärmekapazität, Mischtemperatur,
+    Heizkurve, Wärmetransport, Treibhaus (Ein-Schicht-Modell), Heizwert, Wärmepumpe (Gütegrad 50 % gesetzt),
+    Energiesysteme, sieben Aufgaben. **Nicht belegte Richtwerte, auf der Folie so genannt:** Volllaststunden (Solar
+    1000, Wind 1800, Laufwasser 5000, Biogas 6500, Kernkraft 7800 h), Haushalt 4000 kWh, Wärme-Kraft-Kopplung 35 %
+    Strom und 50 % Wärme. Verlinkt aus 5.1, 5.2 und 5.3 mit den Foliennummern des jeweiligen Teils.
+  - `wellen.html` (6.1 und 6.1a, 25 Folien, `window.WEK`, 725 Prüfungen): Schwingung, Zeigerbild, Quer- und
+    Längswelle, Wellengleichung, Momentbild gegen Zeitverlauf, Schall, Echo, Reflexion, Überlagerung, stehende Welle,
+    Saite, Spektrum, Emission und Laser, Absorption und Treibhaus (Modell von 6.1, kein Gleichgewichtsmodell), sechs
+    Aufgaben. Laufende Wellen über `schritt(dt)` mit «Anhalten». Keine Pendelformeln (6.1 trägt sie nicht).
+  - `elektrizitaet.html` (6.2, 23 Folien, `window.ELK`, 704 Prüfungen): Ladung, Stromstärke, Spannung, Wasserkreis
+    als Modell, ohmsches Gesetz und Kennlinie, Messen, Leiterwiderstand, Reihen-, Parallel- und gemischte Schaltung,
+    Leistung und Energie (Beispieltarif 0.25 CHF/kWh), Körperstrom, FI und Leitungsschutzschalter, sieben Aufgaben.
+    Glühlampen-Kennlinie ist eine Modellkurve. Die FI-Folie rechnet im Fall «Mensch am Gehäuse» nur mit dem
+    Körperwiderstand, Aufgabe 7 zusätzlich mit dem Übergangswiderstand.

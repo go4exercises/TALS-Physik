@@ -397,6 +397,42 @@ SEITEN = {
    titel='Fluidstatik in bewegten Bildern — Präsentation: Dichte, Druck und Auftrieb',
    beschreibung='Foliensatz zur Hydrostatik: Dichte, Druck, Hebebühne, Schweredruck, Paradoxon, Barometer, Auftrieb und Schwimmen in bewegten Bildern, mit typischen Aufgaben.',
    themen=['Hydrostatik', 'Dichte', 'Druck', 'Schweredruck', 'Luftdruck', 'Pascal', 'Auftrieb', 'Archimedes', 'Präsentation']),
+ 'praesentationen/dynamik.html': dict(
+   ort='Präsentationen · Dynamik in bewegten Bildern',
+   typ='article', lrt='Präsentation',
+   titel='Dynamik in bewegten Bildern — Präsentation: Kräfte, Newtons Gesetze und Kreisbewegung',
+   beschreibung='Foliensatz zur Dynamik: Federkraft, Reibung, Luftwiderstand, Newtons Gesetze, Lift, schiefe Ebene und Zentripetalkraft in bewegten Bildern, mit typischen Aufgaben.',
+   themen=['Dynamik', 'Federkraft', 'Reibung', 'Luftwiderstand', 'Newtonsche Gesetze', 'Schiefe Ebene', 'Zentripetalkraft', 'Präsentation']),
+ 'praesentationen/energie.html': dict(
+   ort='Präsentationen · Energie in bewegten Bildern',
+   typ='article', lrt='Präsentation',
+   titel='Energie in bewegten Bildern — Präsentation: Arbeit, Energieerhaltung und Leistung',
+   beschreibung='Foliensatz zur Energie: Arbeit, Energieformen, Energieerhaltung mit Reibung, Leistung, Wirkungsgrad und Energiebilanz der Erde in bewegten Bildern, mit Aufgaben.',
+   themen=['Energie', 'Arbeit', 'Potentielle Energie', 'Kinetische Energie', 'Spannenergie', 'Energieerhaltung', 'Leistung', 'Wirkungsgrad', 'Energiebilanz der Erde', 'Präsentation']),
+ 'praesentationen/statik.html': dict(
+   ort='Präsentationen · Statik in bewegten Bildern',
+   typ='article', lrt='Präsentation',
+   titel='Statik in bewegten Bildern — Präsentation: Kräfte, Drehmoment und Gleichgewicht',
+   beschreibung='Foliensatz zur Statik: Kraftvektoren, Kräftegleichgewicht, schiefe Ebene, Drehmoment, Hebel, Auflagerkräfte und Schwerpunkt in bewegten Bildern, mit Aufgaben.',
+   themen=['Statik', 'Kraftvektor', 'Resultierende', 'Kräftegleichgewicht', 'Drehmoment', 'Hebelgesetz', 'Auflagerkräfte', 'Schwerpunkt', 'Präsentation']),
+ 'praesentationen/thermodynamik.html': dict(
+   ort='Präsentationen · Thermodynamik in bewegten Bildern',
+   typ='article', lrt='Präsentation',
+   titel='Thermodynamik in bewegten Bildern — Präsentation: Temperatur, Wärme und Gase',
+   beschreibung='Foliensatz zur Wärmelehre: Teilchenmodell, Kelvin, Wärmeausdehnung, Gasgesetz, Wärmebilanz, Heizkurve, Wärmetransport und Wärmepumpe in bewegten Bildern.',
+   themen=['Thermodynamik', 'Temperatur', 'Wärmeausdehnung', 'Gasgesetz', 'Wärmekapazität', 'Mischtemperatur', 'Heizkurve', 'Wärmetransport', 'Wirkungsgrad', 'Wärmepumpe', 'Präsentation']),
+ 'praesentationen/wellen.html': dict(
+   ort='Präsentationen · Schwingungen und Wellen in bewegten Bildern',
+   typ='article', lrt='Präsentation',
+   titel='Schwingungen und Wellen in bewegten Bildern — Präsentation: Schall, Licht und stehende Wellen',
+   beschreibung='Foliensatz zu Schwingungen und Wellen: laufende und stehende Wellen, Schall, Echo, elektromagnetisches Spektrum, Laser und Treibhauseffekt in bewegten Bildern.',
+   themen=['Schwingung', 'Welle', 'Wellengleichung', 'Schall', 'Echo', 'Stehende Welle', 'Elektromagnetisches Spektrum', 'Laser', 'Treibhauseffekt', 'Präsentation']),
+ 'praesentationen/elektrizitaet.html': dict(
+   ort='Präsentationen · Elektrizität in bewegten Bildern',
+   typ='article', lrt='Präsentation',
+   titel='Elektrizität in bewegten Bildern — Präsentation: Strom, Spannung, Widerstand und Schutz',
+   beschreibung='Foliensatz zur Elektrizität: Ladung, Stromstärke, Spannung, Widerstand, Reihen- und Parallelschaltung, Leistung, Energie und FI-Schutzschalter in bewegten Bildern.',
+   themen=['Elektrizität', 'Stromstärke', 'Spannung', 'Widerstand', 'Ohmsches Gesetz', 'Reihenschaltung', 'Parallelschaltung', 'Elektrische Leistung', 'FI-Schutzschalter', 'Präsentation']),
  'werkzeuge.html': dict(
    ort='Nachschlagen · Werkzeuge',
    typ='article', lrt='Werkzeug',
