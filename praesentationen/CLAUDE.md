@@ -4,13 +4,13 @@ Lädt nur, wenn Claude an Dateien in `praesentationen/` arbeitet. Aufbau, Eintra
 `HOWTO-praesentationen.md`; der Ablauf für eine neue Datei im Skill `/einbau`. Hier: die einzelnen
 Präsentationen. Die Regeln der Wurzel-`CLAUDE.md` gelten weiter; bei Widerspruch gilt STYLEGUIDE.md.
 
-Alle sind extern gebaut und mit wenig Eingriff übernommen. Sie haben ihr eigenes Aussehen, kein `style.css`,
+Kinematik und Kreisbewegung sind extern gebaut und mit wenig Eingriff übernommen, die Fluidstatik ist im Haus gebaut. Alle haben ihr eigenes Aussehen, kein `style.css`,
 kein `nav.js`, und öffnen sich in einem neuen Fenster (Kachel in `praesentationen.html`, Baustein
 «📽 Präsentation:» auf der Themenseite, beide mit `target="_blank"`). Selbsttest für alle:
-`scripts/verify_praesentationen.js` (sucht den Foliensatz unter `#deck`). Seit 30.11.2026 haben beide den **Rahmen der
+`scripts/verify_praesentationen.js` (sucht den Foliensatz unter `#deck`). Seit 30.11.2026 haben alle den **Rahmen der
 Mathe-Präsentationen** (HOWTO §3): Blatt 16:9 auf dunklem Rand, Leiste unten mit Taste «Präsentationen» und, wenn der Index aus ist, einer Auswahlliste der Folien, Folienindex
 rechts aus `data-abschnitt` und `data-stichwort`; die frühere Kopfzeile mit den Folienpunkten ist weg (ihre CSS-Regeln
-`.kopf` stehen noch, ungenutzt). Das Navigationsskript ist in beiden gleich; wer es ändert, ändert es in beiden.
+`.kopf` stehen noch, ungenutzt). Das Navigationsskript ist in allen gleich; wer es ändert, ändert es in allen.
 **check-quali vom 08.12.2026:** Kinematik einheitlich \(z\), \(z_0\) für die senkrechte Koordinate (vorher auf drei
 Folien \(s_z\), \(s_{0,z}\)); der Satz «Formeln und Formelzeichen wie in der Formelsammlung» und die übrigen «wie in der
 Formelsammlung» gestrichen (die Formelsammlung der Site schreibt \(x\), \(y\), \(h\), \(a_\mathrm{z}\), die Aussage stimmte
@@ -64,3 +64,22 @@ Folie grau wie in Mathe; der Index im Vollbild ist für Mathe in `OFFEN` eingere
   Bogen als Polygonsumme, Winkel aufsummiert, \(|\Delta\vec v|/\Delta t\) aus Vektoren, Absturzpunkt der ISS-Szene
   analytisch aus der Kepler-Ellipse (1381 km; Seite integriert numerisch, darum 1 % Toleranz). Gegenprobe mit \(g\)
   +1 %, \(|\Delta\vec v|\) +1 % und Komma als Trennzeichen schlägt an.
+- `praesentationen/fluidstatik.html` — «Fluidstatik in bewegten Bildern» (4.5, seit 24.12.2026). **Im Haus gebaut,
+  nicht extern:** Rahmen, CSS, Hilfsfunktionen (`lab`, `texAus`, `setzeTeX`, `Plot`, `pfeil` …) und Navigationsskript
+  Zeichen für Zeichen aus der Kinematik-Präsentation, Folien und Szenen neu. Pilot einer Reihe von sieben Foliensätzen
+  (Auftrag 24.12.2026; es folgen Thermodynamik, Dynamik, Statik, Energie, Schwingungen und Wellen, Elektrizität).
+  Das Lehrbuch des Auftraggebers diente nur als Themenraster: Texte, Beispiele, Zahlen und Bilder sind eigene, keine
+  Kapitel- oder Seitenverweise darauf, **die Scans liegen nicht im Repo**. 24 Folien: Titel mit Kacheln (Sprung auf
+  Folie 2, 6, 12, 16, 22, 24), Grundbegriffe (Dichte, Masse und Gewichtskraft, Druck), Druck in Flüssigkeiten
+  (Hebebühne, Schweredruck, Paradoxon, U-Rohr), Luftdruck (Barometer, Höhe, Saugheber), Auftrieb (Druckunterschied,
+  Überlaufgefäss, Schwimmen/Schweben/Sinken, Frachtschiff), Zahlen und Einheiten (signifikante Ziffern, Flächen und
+  Volumen umrechnen; Rücklinks nach 0.1 `#runden` und 0.2 `#umrechnen`), sechs typische Aufgaben, Übersicht. Verlinkt
+  aus 4.5 direkt vor `#zusammenfassung`. Notation wie 4.5 (\(p_S\), \(\rho_{\text{Fl}}\), \(V_e\), \(p_0 = 1013\) hPa).
+  Die Rechnung steht ohne DOM zwischen `// ── KERN:ANFANG` und `// ── KERN:ENDE` (`window.FLK`). **Modellannahmen,
+  auf den Folien genannt:** Luftdruck halbiert sich alle 5.5 km (überall gleiche Temperatur); Gefässe des Paradoxons
+  rund mit Bodenradius 10 cm; Schiff als Kasten 100 m × 10 m, Seitenhöhe 3.2 m, Leermasse 400 t; gerundet wird
+  kaufmännisch über die Ziffern, nie auf mehr Ziffern, als die Angabe hat. Farben wie die Kinematik. Am Handy nicht
+  lesbar. Selbsttest `scripts/verify_fluidstatik.js` im Pre-Flight (421 Prüfungen): Sollwerte aus python3 auf anderem
+  Weg — Schweredruck und Gefässinhalt als Summen, Presse aus Volumen- und Energiebilanz, Säulenhöhen per Halbierung,
+  Tellerfläche aus Kreisringen, Auftrieb über das verdrängte Wasser, Runden mit `decimal`. Gegenprobe mit \(p_0\)
+  +1 %, Schweredruck +1 %, Rundungsgrenze «> 5» und falschem Kegelstumpf schlägt an.

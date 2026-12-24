@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluidstatik in bewegten Bildern – Dichte, Druck und Auftrieb | begreifbar.ch</title>
+<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<meta name="description" content="Foliensatz zur Hydrostatik: Dichte, Druck, Hebebühne, Schweredruck, Paradoxon, Barometer, Auftrieb und Schwimmen in bewegten Bildern, mit typischen Aufgaben.">
+<meta name="author" content="Raphael Arnold Kohler">
+<link rel="canonical" href="https://physik.begreifbar.ch/praesentationen/fluidstatik.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Physik begreifbar">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Fluidstatik in bewegten Bildern — Präsentation: Dichte, Druck und Auftrieb">
+<meta property="og:description" content="Foliensatz zur Hydrostatik: Dichte, Druck, Hebebühne, Schweredruck, Paradoxon, Barometer, Auftrieb und Schwimmen in bewegten Bildern, mit typischen Aufgaben.">
+<meta property="og:url" content="https://physik.begreifbar.ch/praesentationen/fluidstatik.html">
+<meta property="og:image" content="https://physik.begreifbar.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://physik.begreifbar.ch/praesentationen/fluidstatik.html#inhalt",
+   "url": "https://physik.begreifbar.ch/praesentationen/fluidstatik.html",
+   "name": "Fluidstatik in bewegten Bildern — Präsentation: Dichte, Druck und Auftrieb",
+   "description": "Foliensatz zur Hydrostatik: Dichte, Druck, Hebebühne, Schweredruck, Paradoxon, Barometer, Auftrieb und Schwimmen in bewegten Bildern, mit typischen Aufgaben.",
+   "inLanguage": "de-CH",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+   "creator": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "dateModified": "2026-08-01",
+   "isPartOf": {
+    "@id": "https://physik.begreifbar.ch/#website"
+   },
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "name": "Hydrostatik"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Dichte"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Druck"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Schweredruck"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Luftdruck"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Pascal"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Auftrieb"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Archimedes"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Präsentation"
+    }
+   ],
+   "keywords": "Hydrostatik, Dichte, Druck, Schweredruck, Luftdruck, Pascal, Auftrieb, Archimedes, Präsentation",
+   "learningResourceType": "Präsentation",
+   "educationalLevel": "Sekundarstufe II — Berufsmaturität (Schweiz)",
+   "typicalAgeRange": "16-20",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "interactivityType": "active"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://physik.begreifbar.ch/#website",
+   "url": "https://physik.begreifbar.ch/",
+   "name": "Physik begreifbar"
+  }
+ ]
+}
+</script>
+<!-- SEO:ENDE -->
+<link rel="stylesheet" href="../schriften.css">
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { displayAlign: 'left', fontCache: 'none' } };
+</script>
+<style>
+  :root{--bg:#f4f3ee; --karte:#ffffff; --rahmen:#d5d2c8; --tinte:#1f2a44; --grau:#5d6679; --hell:#8b93a3;
+    --berg:#2a78d6; --tal:#1b9e6f; --mittel:#d9742b; --kraft:#2a78d6; --feder:#2a78d6; --normal:#1b9e6f; --summe:#d9534f; --beschl:#d9742b;
+    --serif:"Source Serif 4", Georgia, "Times New Roman", serif; --sans:"Source Sans 3", "Segoe UI", Arial, sans-serif}
+  *{box-sizing:border-box}
+  html{font-size:min(2.05vh,1.18vw)}
+  body{margin:0;height:100vh;overflow:hidden;background:var(--bg);color:var(--tinte);font-family:var(--sans);line-height:1.4}
+  .kopf{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.45rem 1.6rem;background:var(--tinte);color:#fff;font-size:.9rem}
+  .kopf .marke{font-weight:600;letter-spacing:.02em}
+  .kopf nav{display:flex;align-items:center;gap:.5rem}
+  .kopf button{font:600 .9rem var(--sans);color:#fff;background:transparent;border:1px solid rgba(255,255,255,.55);border-radius:.3rem;padding:.2rem .7rem;cursor:pointer}
+  .kopf button:hover{background:rgba(255,255,255,.16)}
+  .kopf .punkte{display:flex;gap:.35rem;margin:0 .4rem}
+  .kopf .punkte a{width:.7rem;height:.7rem;border-radius:50%;border:1px solid #fff;display:block;cursor:pointer}
+  .kopf .punkte a.an{background:#fff}
+  .rahmen{flex:1;min-height:0;position:relative}
+  .folie{position:absolute;inset:0;visibility:hidden;pointer-events:none;display:flex;flex-direction:column;gap:.6rem;padding:.9rem 1.6rem .8rem}
+  .folie.aktiv{visibility:visible;pointer-events:auto}
+  .folie > h2{font-family:var(--serif);font-weight:600;font-size:1.8rem;line-height:1.15;margin:0}
+  .folie > h2 small{font-family:var(--sans);font-weight:400;font-size:.95rem;color:var(--grau);margin-left:.8rem}
+  .frage{font-family:var(--serif);font-size:1.12rem;margin:0;border-left:.3rem solid var(--tinte);padding:.1rem .9rem;max-width:95rem}
+  .flaeche{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,29fr) minmax(0,71fr);gap:1.1rem}
+  .seite{display:flex;flex-direction:column;gap:.55rem;min-height:0;overflow:auto}
+  .buehne{min-height:0;min-width:0;display:flex;flex-direction:column;gap:.3rem;background:var(--karte);border:1px solid var(--rahmen);border-radius:.4rem;padding:.5rem .7rem}
+  .bild{flex:1;min-height:0;position:relative}
+  .bild > svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .bild > svg text{font-family:var(--sans)}
+  .status{font-family:var(--serif);font-size:1.12rem;font-weight:600;margin:0;min-height:2.9em;display:flex;align-items:center}
+  .gilt{font-size:.82rem;color:var(--tinte);margin:0;background:var(--karte);border:1px solid var(--rahmen);border-radius:.4rem;padding:.45rem .7rem}
+  .gilt b{font-weight:600}
+  .regler{display:flex;flex-direction:column;gap:.35rem;background:var(--karte);border:1px solid var(--rahmen);border-radius:.4rem;padding:.5rem .7rem}
+  .regler div{display:flex;align-items:center;gap:.6rem;font-size:.95rem}
+  .regler label{min-width:5.6rem;font-weight:600}
+  .regler input{flex:1;min-width:0;accent-color:var(--tinte);height:1.3rem}
+  .regler select{flex:1;min-width:0;font:.95rem var(--sans);padding:.15rem .3rem;border:1px solid var(--tinte);border-radius:.25rem;background:#fff;color:var(--tinte)}
+  .regler output{min-width:4.8rem;text-align:right;font-variant-numeric:tabular-nums}
+  .knoepfe{display:flex;gap:.45rem;flex-wrap:wrap}
+  button{font:600 .95rem var(--sans);color:#fff;background:var(--tinte);border:0;border-radius:.3rem;padding:.4rem .8rem;cursor:pointer}
+  button:hover{background:#31406a}
+  button.zweit{background:transparent;color:var(--tinte);box-shadow:inset 0 0 0 1.5px var(--tinte)}
+  button.zweit:hover{background:rgba(31,42,68,.08)}
+  .hinweis{font-size:.8rem;color:var(--grau);margin:0}
+  .werte{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+  .werte div{background:var(--karte);border:1px solid var(--rahmen);border-radius:.4rem;padding:.35rem .7rem}
+  .werte small{display:block;font-size:.8rem;color:var(--grau)}
+  .werte b{font-family:var(--serif);font-weight:600;font-size:1.45rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .werte b.ff{color:#1f5fae} .werte b.fn{color:#147a55}
+  .legende{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;font-size:.82rem;color:var(--grau)}
+  .legende span{display:inline-block}
+  .legende i{display:inline-block;width:1.4rem;height:0;border-top:.2rem solid;vertical-align:middle;margin-right:.4rem}
+  .merke{font-family:var(--serif);font-size:1rem;margin:0;background:var(--karte);border:1px solid var(--rahmen);border-left:.3rem solid var(--mittel);border-radius:.4rem;padding:.4rem .9rem}
+  .schritte{font-size:1rem;list-style:none;counter-reset:n;margin:0;padding:0;background:var(--karte);border:1px solid var(--rahmen);border-radius:.4rem;overflow:hidden}
+  .schritte li{counter-increment:n;display:grid;grid-template-columns:2.2em minmax(0,22em) minmax(0,1fr);gap:.2em .9em;align-items:center;padding:.3em 1em;border-bottom:1px solid #e6e3da}
+  .schritte li:last-child{border-bottom:0}
+  .schritte li::before{content:counter(n);font-weight:600;color:#fff;background:var(--tinte);width:1.7em;height:1.7em;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9em}
+  .schritte li.titel{counter-increment:none;display:block;font-weight:600;font-size:1em;background:#ebe8de;padding:.3em 1em}
+  .schritte li.titel::before{content:none}
+  .schritte .was{font-size:.9em;color:var(--grau)}
+  .schritte .f{font-size:1.15em;overflow:hidden;padding:.1em 0}
+  .mitte .schritte{font-size:1.3rem}
+  .mitte .merke{font-size:1.2rem}
+  .schritte mjx-container[display="true"]{margin:.25em 0 !important}
+  .mitte{flex:1;min-height:0;display:flex;flex-direction:column;gap:.7rem;justify-content:center;max-width:92rem;width:100%;margin:0 auto}
+  .aufgabe{font-family:var(--serif);font-size:1.45rem;line-height:1.45;background:var(--karte);border:1px solid var(--rahmen);border-left:.35rem solid var(--tinte);border-radius:.4rem;padding:1rem 1.6rem;margin:0}
+  .aufgabe ol{margin:.6rem 0 0;padding-left:2rem}
+  .aufgabe li{margin:.25rem 0}
+  .mitte .gilt{font-size:1rem;padding:.7rem 1.2rem}
+  .titel1{font-family:var(--serif);font-weight:600;font-size:3rem;line-height:1.15;margin:0}
+  .unter{font-family:var(--serif);font-style:italic;color:var(--grau);font-size:1.4rem;margin:0}
+  .kacheln{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+  .kacheln a{display:block;background:var(--karte);border:1px solid var(--rahmen);border-left:.35rem solid var(--tinte);border-radius:.4rem;padding:.9rem 1.3rem;color:var(--tinte);text-decoration:none;cursor:pointer}
+  .kacheln a:hover{background:#eef1f6}
+  .kacheln b{font-family:var(--serif);font-size:1.5rem;display:block}
+  .kacheln span{color:var(--grau);font-size:1rem}
+  .tasten{font-size:.95rem;color:var(--grau);margin:.6rem 0 0}
+  .folie > h2{display:flex;align-items:baseline;gap:.2rem;flex-wrap:wrap}
+  .tags{margin-left:auto;display:flex;gap:.35rem;align-self:center}
+  .tag{font-family:var(--sans);font-weight:600;font-size:.78rem;color:#fff;border-radius:1rem;padding:.12rem .6rem;white-space:nowrap}
+  .tag.ver{background:#1f2a44} .tag.all{background:#1b9e6f} .tag.her{background:#d9742b} .tag.dia{background:#2a78d6} .tag.auf{background:#9b3d78}
+  .kompetenzen{font-size:1rem;color:var(--grau);margin:1rem 0 0;line-height:2.1}
+  .kompetenzen .tag{margin:0 .35rem 0 .9rem;font-size:.9rem}
+  .kompetenzen .tag:first-child{margin-left:0}
+  .kacheln.drei{grid-template-columns:1fr 1fr 1fr}
+  .kacheln.drei b{font-size:1.3rem}
+  .werte b.ff{color:#1f5fae} .werte b.fo{color:#a8551a} .werte b.fr{color:#c0392b} .werte b.fg{color:#147a55}
+  .schritte li.zu{opacity:0;transition:opacity .35s}
+  .schritte li{transition:opacity .35s}
+  .schritte.klein{font-size:.88rem}
+  .seite .schritte li,.loesung .schritte li{grid-template-columns:2.2em minmax(0,1fr);gap:0 .8em}
+  .seite .schritte li::before,.loesung .schritte li::before{grid-row:span 2}
+  .seite .schritte .was,.loesung .schritte .was{grid-column:2;font-size:.85em}
+  .seite .schritte .f,.loesung .schritte .f{grid-column:2}
+  .aufgabenfolie{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr);gap:1.2rem;align-items:start}
+  .aufgabenfolie .aufgabe{font-size:1.25rem}
+  .aufgabenfolie .aufgabe .gilt{margin-top:.8rem;font-family:var(--sans);font-size:.95rem}
+  .aufgabenfolie .aufgabe ol{margin:.6rem 0 0}
+  .loesung{display:flex;flex-direction:column;gap:.6rem;min-height:0}
+  .loesung .schritte{font-size:1.12rem}
+  .loesung .schritte li{padding:.35em 1em}
+  svg.mini{width:20em;height:auto;display:block}
+  svg.mini text{font-family:var(--sans);fill:#5d6679}
+  .tabelle{border-collapse:collapse;background:var(--karte);font-size:.95rem;width:100%}
+  .tabelle th,.tabelle td{border:1px solid var(--rahmen);padding:.3rem .6rem;text-align:left;vertical-align:top}
+  .tabelle th{background:#ebe8de;font-weight:600}
+  #b1tab td{text-align:center;font-variant-numeric:tabular-nums;font-size:1.05rem;height:1.8em}
+  .tabelle.gross{font-size:1rem;margin-top:.8rem}
+  .buehne .schritte{flex:none}
+  .bild.halb{flex:1}
+  button.fang{background:#c0392b;font-size:1.15rem;padding:.55rem 1.6rem}
+  button.fang:hover{background:#a93226}
+  .flaeche.uebersicht{grid-template-columns:minmax(0,42fr) minmax(0,58fr)}
+  .flaeche.uebersicht .seite{justify-content:center}
+  .flaeche.uebersicht .tabelle{font-size:1.02rem}
+  .flaeche.uebersicht .tabelle td{padding:.45rem .7rem}
+.folie h2 small a,.tasten a{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}.folie h2 small a:hover,.tasten a:hover{color:#1f5fae}
+  /* Rahmen wie die Mathe-Präsentationen (30.11.2026): dunkler Rand, Blatt 16:9, Leiste unten, Folienindex rechts.
+     Die Schriftgrösse (rem) setzt das Navigationsskript aus der Höhe des Blatts, so skaliert der ganze Inhalt mit. */
+  .deck{height:100vh;display:flex;flex-direction:column;background:#2a3247}
+  #buehne{flex:1;min-height:0;display:flex}
+  #flaeche{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .blatt{position:relative;display:flex;flex-direction:column;background:var(--bg);width:100%;height:100%;overflow:hidden}
+  .blattkopf,.blattfuss{flex:none;display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--grau);padding:.4rem 1.6rem 0}
+  .blattfuss{padding:0 1.6rem .4rem}
+  .blattfuss a{color:inherit}
+  #bar{flex:none;height:46px;display:flex;align-items:center;justify-content:center;gap:14px;color:#cfd6e4;font:15px var(--sans);padding:0 16px}
+  #bar button,#bar #praes{font:600 15px var(--sans);color:#fff;background:#3d4864;border:0;border-radius:5px;height:30px;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+  #bar button:hover,#bar #praes:hover{background:#4a5675}
+  #bar button:disabled{opacity:.4;cursor:default;background:#3d4864}
+  #bar button:focus-visible,#bar #praes:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+  #zaehler{min-width:110px;text-align:center;font-variant-numeric:tabular-nums}
+  #idx[aria-pressed=true]{background:#56627f}
+  #index{flex:none;width:250px;overflow-y:auto;padding:10px 10px 12px 2px;font:15px/1.3 var(--sans);color:#cfd6e4;scrollbar-width:thin}
+  #index .sek{font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#8d97ad;margin:14px 8px 4px}
+  #index .sek:first-child{margin-top:4px}
+  #index button{display:flex;gap:8px;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;color:inherit;font:inherit;padding:5px 8px;border-radius:0 5px 5px 0;cursor:pointer}
+  #index button:hover{background:#353f58}
+  #index button[aria-current=true]{background:#3d4864;border-left-color:#ffd24d;color:#fff}
+  #index button:focus-visible{outline:3px solid #ffd24d;outline-offset:-3px}
+  #index .nr{min-width:1.6em;color:#8d97ad;font-variant-numeric:tabular-nums}
+  body.ohne-index #index{display:none}
+  /* Auswahlliste der Folien rechts neben «Präsentationen» (30.11.2026): nur ohne Index sichtbar, zeigt die aktuelle Folie */
+  #wahl{display:none;font:600 15px var(--sans);color:#fff;background:#3d4864;border:0;border-radius:5px;height:30px;padding:0 8px;max-width:340px;cursor:pointer}
+  #wahl:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+  #wahl option,#wahl optgroup{color:#1f2a44;background:#fff}
+  body.ohne-index #wahl{display:inline-block}
+  @media (max-width:700px){#bar{flex-wrap:wrap;height:auto;padding:6px 8px;gap:8px} #index{display:none} #wahl{display:inline-block;max-width:100%}}
+  .site-footer{flex:none;color:#9aa3b8;font-size:.72rem;line-height:1.5;text-align:center;padding:.1rem 1rem .3rem}
+  .site-footer p{display:inline;margin:0 .45em}.site-footer a{color:inherit}
+  html:fullscreen .site-footer{display:none}
+  @media print{.site-footer{display:none}}</style>
+</head>
+<body>
+<div class="deck" id="deck">
+  <div id="buehne"><div id="flaeche"><div class="blatt" id="blatt">
+  <div class="blattkopf"><span></span><span id="abschnitt"></span></div>
+  <div class="rahmen">
+<section class="folie" data-abschnitt="Fluidstatik" data-stichwort="Titelfolie" data-szene="">
+<div class="mitte">
+<h1 class="titel1">Fluidstatik in bewegten Bildern</h1>
+<p class="unter">4.5 Hydrostatik · Dichte, Druck, Schweredruck, Luftdruck und Auftrieb verstehen und berechnen</p>
+<div class="kacheln drei">
+<a data-zu="1"><b>Grundbegriffe</b><span>Dichte, Masse und Gewichtskraft, Druck zwischen festen Körpern</span></a>
+<a data-zu="5"><b>Druck in Flüssigkeiten</b><span>Prinzip von Pascal, Schweredruck, Paradoxon, U-Rohr</span></a>
+<a data-zu="11"><b>Luftdruck</b><span>Barometer, Luftdruck und Höhe, Saugheber</span></a>
+<a data-zu="15"><b>Auftrieb</b><span>Druckunterschied, Archimedes, Schwimmen, Schweben, Sinken</span></a>
+<a data-zu="21"><b>Zahlen und Einheiten</b><span>signifikante Ziffern, Vorsätze, Flächen und Volumen umrechnen</span></a>
+<a data-zu="23"><b>Übersicht</b><span>alle Gesetze der Fluidstatik auf einer Folie</span></a>
+</div>
+<p class="kompetenzen"><span class="tag ver">Verständnis</span> was passiert und warum <span class="tag all">Alltag</span> wo es uns begegnet <span class="tag her">Herleitung</span> woher die Formel kommt <span class="tag dia">Diagramme</span> wie Formel und Graph zusammenhängen <span class="tag auf">Aufgabe</span> typische Prüfungsaufgabe</p>
+<p class="tasten">Weiter mit Pfeil rechts oder Bild ab, zurück mit Pfeil links oder Bild auf, Vollbild mit F. Theorie, Animationen, Clips und Aufgaben: <a href="../themen/p4-5-hydrostatik.html" target="_blank" rel="noopener">physik.begreifbar.ch, 4.5 Hydrostatik</a>.</p>
+</div>
+</section>
+
+<section class="folie" data-abschnitt="Grundbegriffe" data-stichwort="Dichte" data-szene="d1">
+<h2>Dichte: gleich viel Masse, verschieden viel Platz <small><a href="../themen/p4-5-hydrostatik.html#definition" target="_blank" rel="noopener">physik.begreifbar.ch 4.5 · Grundbegriffe</a></small><span class="tags"><span class="tag ver">Verständnis</span><span class="tag all">Alltag</span></span></h2>
+<p class="frage">Fünf massive Würfel aus Fichtenholz, Wasser (als Eisblock gedacht, aber mit der Dichte von Wasser), Beton, Eisen und Gold. Wie gross sind sie, wenn alle gleich viel Masse haben? Und wie viel Masse haben sie, wenn alle gleich gross sind?</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="knoepfe"><button id="d1a" type="button">Gleiche Masse</button><button id="d1b" type="button" class="zweit">Gleiches Volumen</button></div>
+  <div class="regler">
+    <div><label for="d1x" id="d1xl">Masse \(m\)</label><input type="range" id="d1x" min="1" max="20" step="1" value="5"><output id="d1xo"></output></div>
+  </div>
+  <div class="werte">
+    <div><small>Volumen Fichtenholz</small><b id="d1w1"></b></div>
+    <div><small>Volumen Gold</small><b id="d1w2"></b></div>
+    <div><small>Masse Fichtenholz</small><b id="d1w3"></b></div>
+    <div><small>Masse Gold</small><b id="d1w4"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> \(\rho = \dfrac{m}{V}\), Einheit \(\mathrm{kg/m^3}\). Es ist \(1\,\mathrm{g/cm^3} = 1\,\mathrm{kg/l} = 1000\,\mathrm{kg/m^3}\).<br>
+  <b>Angenommen:</b> massive Würfel ohne Hohlräume, Kantenlänge \(a = \sqrt[3]{V}\).</p>
+</div>
+<div class="buehne">
+<div class="bild"><svg viewBox="0 0 860 520" id="d1svg" role="img" aria-label="Fünf Würfel aus verschiedenen Stoffen im gleichen Massstab, darunter Dichte, Masse, Volumen und Kantenlänge"></svg></div>
+</div>
+</div>
+  <p class="merke">Die Dichte ist eine Eigenschaft des <b>Stoffs</b>, nicht des Körpers. Ein Dachbalken hat viel mehr Masse als ein Goldring und trotzdem die kleinere Dichte: Massgebend ist die Masse <b>pro Volumen</b>.</p>
+</section>
+
+<section class="folie" data-abschnitt="Grundbegriffe" data-stichwort="Masse und Gewichtskraft" data-szene="d2">
+<h2>Masse und Gewichtskraft sind nicht dasselbe <small><a href="../themen/p4-5-hydrostatik.html#definition" target="_blank" rel="noopener">physik.begreifbar.ch 4.5 · Grundbegriffe</a></small><span class="tags"><span class="tag ver">Verständnis</span><span class="tag all">Alltag</span></span></h2>
+<p class="frage">Derselbe Körper hängt an einer Federwaage und liegt auf einer Balkenwaage, zuerst auf der Erde, dann auf dem Mond, dem Mars und dem Jupiter. Welche Waage zeigt überall dasselbe, welche nicht?</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="regler">
+    <div><label for="d2o">Ort</label><select id="d2o"><option value="0">Erde</option><option value="1">Mond</option><option value="2">Mars</option><option value="3">Jupiter</option></select></div>
+    <div><label for="d2m">Masse \(m\)</label><input type="range" id="d2m" min="0.5" max="5" step="0.5" value="2"><output id="d2mo"></output></div>
+  </div>
+  <div class="werte">
+    <div><small>Masse \(m\)</small><b id="d2w1"></b></div>
+    <div><small>Ortsfaktor \(g\)</small><b id="d2w2"></b></div>
+    <div><small>Gewichtskraft \(F_G\)</small><b id="d2w3" class="fr"></b></div>
+    <div><small>Balkenwaage zeigt</small><b id="d2w4" class="fg"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> \(F_G = m \cdot g\) mit dem Ortsfaktor \(g\) in \(\mathrm{N/kg} = \mathrm{m/s^2}\), auf der Erde \(g = 9.81\,\mathrm{N/kg}\).<br>
+  <b>Angenommen:</b> Ortsfaktoren an der Oberfläche: Mond 1.62, Mars 3.71, Jupiter 24.8 N/kg.</p>
+</div>
+<div class="buehne">
+<div class="bild"><svg viewBox="0 0 860 520" id="d2svg" role="img" aria-label="Links eine Federwaage mit angehängtem Körper, rechts eine Balkenwaage mit demselben Körper"></svg></div>
+</div>
+</div>
+  <p class="merke">Die <b>Masse</b> gehört zum Körper und ist überall gleich (Einheit kg). Die <b>Gewichtskraft</b> ist die Kraft, mit der ein Himmelskörper an ihm zieht (Einheit N). Eine Küchenwaage misst eine Kraft und rechnet sie mit dem Ortsfaktor der Erde in Kilogramm um.</p>
+</section>
+
+<section class="folie" data-abschnitt="Grundbegriffe" data-stichwort="Druck" data-szene="d3">
+<h2>Druck: Kraft pro Fläche <small><a href="../themen/p4-5-hydrostatik.html#definition" target="_blank" rel="noopener">physik.begreifbar.ch 4.5 · Grundbegriffe</a></small><span class="tags"><span class="tag ver">Verständnis</span><span class="tag all">Alltag</span></span></h2>
+<p class="frage">Ein Reissnagel wird mit dem Daumen in ein Brett gedrückt. Am Kopf und an der Spitze wirkt dieselbe Kraft. Warum dringt die Spitze ins Holz ein und der Kopf nicht in den Daumen?</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="regler">
+    <div><label for="d3f">Beispiel</label><select id="d3f"><option value="0">Reissnagel: Kopf am Daumen</option><option value="1">Reissnagel: Spitze im Holz</option><option value="2">Person (75 kg) auf einer Schuhsohle</option><option value="3">Person (75 kg) auf einem spitzen Absatz</option><option value="4">Person (75 kg) auf zwei Skis</option><option value="5">Messer: Schneide auf Brot</option></select></div>
+    <div><label for="d3F">Kraft \(F\)</label><input type="range" id="d3F" min="1" max="2000" step="1" value="20"><output id="d3Fo"></output></div>
+    <div><label for="d3A">Fläche \(A\)</label><input type="range" id="d3A" min="-3" max="4" step="any" value="0"><output id="d3Ao"></output></div>
+  </div>
+  <div class="werte">
+    <div><small>Kraft \(F\)</small><b id="d3w1"></b></div>
+    <div><small>Fläche \(A\)</small><b id="d3w2"></b></div>
+    <div><small>Druck \(p = \frac{F}{A}\)</small><b id="d3w3" class="fr"></b></div>
+    <div><small>Druck in bar</small><b id="d3w4" class="fr"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> \(p = \dfrac{F}{A}\), Einheit Pascal: \(1\,\mathrm{Pa} = 1\,\mathrm{N/m^2}\). Dazu \(1\,\mathrm{bar} = 10^5\,\mathrm{Pa}\), \(1\,\mathrm{hPa} = 1\,\mathrm{mbar} = 100\,\mathrm{Pa}\).<br>
+  <b>Angenommen:</b> Die Kraft wirkt senkrecht und verteilt sich gleichmässig auf die Fläche.</p>
+</div>
+<div class="buehne">
+<div class="bild"><svg viewBox="0 0 860 520" id="d3svg" role="img" aria-label="Ein Stempel drückt auf eine weiche Unterlage, rechts eine Druckskala von 1 Millibar bis 10000 bar"></svg></div>
+</div>
+</div>
+  <p class="merke">Dieselbe Kraft erzeugt auf einer 1000-mal kleineren Fläche einen 1000-mal grösseren Druck. Nadeln, Messer und Nägel machen die Fläche klein, Skis, Raupen und Fundamente machen sie gross.</p>
+</section>
+
+<section class="folie" data-abschnitt="Grundbegriffe" data-stichwort="Aufgabe: Bagger auf weichem Boden" data-szene="">
+<h2>Typische Aufgabe 1: Bagger auf weichem Boden<span class="tags"><span class="tag auf">Aufgabe</span></span></h2>
+<div class="aufgabenfolie">
+<div class="aufgabe">Ein Raupenbagger mit der Masse 18 t steht auf zwei Raupen. Jede Raupe liegt auf einer Fläche von 0.60 m mal 3.20 m auf.
+<ol type="a"><li>Wie gross ist der Druck auf den Boden?</li><li>Vergleiche mit einer Person (75 kg), die auf einem Fuss steht (Sohle 250 cm²).</li><li>Der Boden erträgt höchstens 30 kPa. Wie gross muss die Auflagefläche mindestens sein?</li></ol>
+<p class="gilt"><b>Gilt:</b> \(p = \dfrac{F}{A}\), \(F_G = m\cdot g\).<br><b>Angenommen:</b> waagrechter Boden, die Gewichtskraft verteilt sich gleichmässig auf beide Raupen.</p></div>
+<div class="loesung">
+<div class="knoepfe"><button type="button" data-schritt="f1">Nächster Schritt</button><button type="button" class="zweit" data-alle="f1">Alles zeigen</button><button type="button" class="zweit" data-neu="f1">Zurücksetzen</button></div>
+<ol class="schritte zeig" id="f1">
+<li><span class="was">Gegeben, in SI-Einheiten</span><span class="f">\(m = 18\,\mathrm{t} = 18\,000\,\mathrm{kg};\ A = 2\cdot 0.60\,\mathrm{m}\cdot 3.20\,\mathrm{m} = 3.84\,\mathrm{m^2}\)</span></li>
+<li><span class="was">Gewichtskraft</span><span class="f">\(F_G = m\cdot g = 18\,000\,\mathrm{kg}\cdot 9.81\,\mathrm{N/kg} = 176\,580\,\mathrm{N}\)</span></li>
+<li><span class="was">a) Druck</span><span class="f">\(p = \dfrac{F_G}{A} = \dfrac{176\,580\,\mathrm{N}}{3.84\,\mathrm{m^2}} = 45\,984\,\mathrm{Pa} \approx \underline{\underline{46\,\mathrm{kPa}}}\)</span></li>
+<li><span class="was">b) Person auf einem Fuss</span><span class="f">\(p = \dfrac{m\cdot g}{A} = \dfrac{75\,\mathrm{kg}\cdot 9.81\,\mathrm{N/kg}}{0.0250\,\mathrm{m^2}} = 29\,430\,\mathrm{Pa} \approx \underline{\underline{29\,\mathrm{kPa}}}\)</span></li>
+<li><span class="was">Vergleich</span><span class="f">Der Bagger hat 240-mal mehr Masse, drückt aber nur 1.6-mal stärker auf den Boden: Die Raupen verteilen die Kraft.</span></li>
+<li><span class="was">c) Mindestfläche</span><span class="f">\(A = \dfrac{F_G}{p} = \dfrac{176\,580\,\mathrm{N}}{30\,000\,\mathrm{Pa}} = 5.886\,\mathrm{m^2} \approx \underline{\underline{5.9\,\mathrm{m^2}}}\)</span></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="folie" data-abschnitt="Druck in Flüssigkeiten" data-stichwort="Prinzip von Pascal" data-szene="p1">
+<h2>Das Prinzip von Pascal: die Hebebühne <small><a href="../themen/p4-5-hydrostatik.html#pascal" target="_blank" rel="noopener">physik.begreifbar.ch 4.5 · Prinzip von Pascal</a></small><span class="tags"><span class="tag ver">Verständnis</span><span class="tag all">Alltag</span><span class="tag her">Herleitung</span></span></h2>
+<p class="frage">In der Garage hebt eine Handpumpe ein ganzes Auto. Wie wird aus einer kleinen Kraft am Pumpenkolben eine grosse Kraft am Hubkolben, und was kostet dieser Gewinn?</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="regler">
+    <div><label for="p1F">Kraft \(F_1\)</label><input type="range" id="p1F" min="50" max="500" step="10" value="200"><output id="p1Fo"></output></div>
+    <div><label for="p1a">Fläche \(A_1\)</label><input type="range" id="p1a" min="2" max="20" step="1" value="5"><output id="p1ao"></output></div>
+    <div><label for="p1b">Fläche \(A_2\)</label><input type="range" id="p1b" min="50" max="500" step="10" value="250"><output id="p1bo"></output></div>
+  </div>
+  <div class="knoepfe"><button id="p1p" type="button">Pumpen (1 Hub)</button><button id="p1r" type="button" class="zweit">Zurücksetzen</button></div>
+  <div class="werte">
+    <div><small>Druck im Öl \(p\)</small><b id="p1w1"></b></div>
+    <div><small>Kraft \(F_2\) am Hubkolben</small><b id="p1w2" class="fr"></b></div>
+    <div><small>Weg der Last je Hub</small><b id="p1w3"></b></div>
+    <div><small>Arbeit je Hub</small><b id="p1w4"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> \(p = \dfrac{F_1}{A_1} = \dfrac{F_2}{A_2}\) und \(A_1\cdot s_1 = A_2\cdot s_2\) (das Öl ist nicht zusammendrückbar).<br>
+  <b>Angenommen:</b> Hub am Pumpenkolben \(s_1 = 20\,\mathrm{cm}\), keine Reibung, Schweredruck des Öls vernachlässigt.</p>
+</div>
+<div class="buehne">
+<p class="status" id="p1st"></p>
+<div class="bild"><svg viewBox="0 0 860 520" id="p1svg" role="img" aria-label="Hydraulische Hebebühne mit kleinem Pumpenkolben links und grossem Hubkolben rechts"></svg></div>
+</div>
+</div>
+  <p class="merke">Ein Druck auf eine eingeschlossene Flüssigkeit wirkt überall gleich und in alle Richtungen. Die Kraft wächst im Verhältnis der Flächen, der Weg schrumpft im selben Verhältnis: Die Arbeit \(F_1\cdot s_1 = F_2\cdot s_2\) bleibt gleich.</p>
+</section>
+
+<section class="folie" data-abschnitt="Druck in Flüssigkeiten" data-stichwort="Schweredruck" data-szene="p2">
+<h2>Schweredruck: mit der Tiefe wächst der Druck <small><a href="../themen/p4-5-hydrostatik.html#schweredruck" target="_blank" rel="noopener">physik.begreifbar.ch 4.5 · Schweredruck</a></small><span class="tags"><span class="tag her">Herleitung</span><span class="tag dia">Diagramme</span><span class="tag ver">Verständnis</span></span></h2>
+<p class="frage">Ein Drucksensor sinkt in einer Flüssigkeit ab. Über ihm lastet eine immer höhere Flüssigkeitssäule. Wie hängt der Druck von der Tiefe ab, und was ändert sich mit einer anderen Flüssigkeit?</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="regler">
+    <div><label for="p2f">Flüssigkeit</label><select id="p2f"><option value="wasser">Süsswasser, 1000 kg/m³</option><option value="meer">Meerwasser, 1025 kg/m³</option><option value="benzin">Benzin, 750 kg/m³</option><option value="hg">Quecksilber, 13600 kg/m³</option></select></div>
+    <div><label for="p2h">Tiefe \(h\)</label><input type="range" id="p2h" min="0" max="40" step="0.5" value="10"><output id="p2ho"></output></div>
+  </div>
+  <div class="knoepfe"><button id="p2l" type="button" class="zweit">Luftdruck mitrechnen</button></div>
+  <div class="werte">
+    <div><small>Schweredruck \(p_S\)</small><b id="p2w1" class="ff"></b></div>
+    <div><small>Gesamtdruck \(p_0 + p_S\)</small><b id="p2w2" class="fo"></b></div>
+    <div><small>Kraft von \(p_S\) auf 1 cm²</small><b id="p2w3"></b></div>
+    <div><small>Gesamtdruck als Vielfaches von \(p_0\)</small><b id="p2w4"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> Auf der Fläche \(A\) lastet die Säule mit \(F_G = \rho\cdot A\cdot h\cdot g\), also \(p_S = \dfrac{F_G}{A} = \rho\cdot g\cdot h\).<br>
+  <b>Angenommen:</b> Dichte überall gleich, Luftdruck \(p_0 = 1013\,\mathrm{hPa}\).</p>
+</div>
+<div class="buehne">
+<div class="bild"><svg viewBox="0 0 860 520" id="p2svg" role="img" aria-label="Flüssigkeitssäule mit Drucksensor in der Tiefe h, rechts das Diagramm Druck gegen Tiefe"></svg></div>
+<div class="legende"><span><i style="border-color:#2a78d6"></i>Schweredruck \(p_S\)</span><span><i style="border-color:#d9742b;border-top-style:dashed"></i>Gesamtdruck \(p_0 + p_S\)</span></div>
+</div>
+</div>
+  <p class="merke">Der Schweredruck wächst <b>proportional</b> zur Tiefe und wirkt in alle Richtungen gleich. In Wasser kommt je 10 m rund 1 bar dazu, so viel wie der ganze Luftdruck.</p>
+</section>
+
+<section class="folie" data-abschnitt="Druck in Flüssigkeiten" data-stichwort="Hydrostatisches Paradoxon" data-szene="p3">
+<h2>Hydrostatisches Paradoxon <small><a href="../themen/p4-5-hydrostatik.html#paradoxon" target="_blank" rel="noopener">physik.begreifbar.ch 4.5 · Hydrostatisches Paradoxon</a></small><span class="tags"><span class="tag ver">Verständnis</span><span class="tag her">Herleitung</span></span></h2>
+<p class="frage">Drei Gefässe mit gleicher Bodenfläche sind gleich hoch mit Wasser gefüllt, enthalten aber sehr verschieden viel Wasser. In welchem ist der Druck am Boden am grössten?</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="regler">
+    <div><label for="p3h">Füllhöhe \(h\)</label><input type="range" id="p3h" min="5" max="30" step="1" value="20"><output id="p3ho"></output></div>
+  </div>
+  <div class="knoepfe"><button id="p3w" type="button" class="zweit">Kräfte der Wände zeigen</button></div>
+  <div class="werte">
+    <div><small>Bodendruck \(p_S\), überall</small><b id="p3w1" class="ff"></b></div>
+    <div><small>Kraft auf den Boden</small><b id="p3w2" class="ff"></b></div>
+    <div><small>Gewichtskraft Wasser, weit</small><b id="p3w3" class="fr"></b></div>
+    <div><small>Gewichtskraft Wasser, eng</small><b id="p3w4" class="fr"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> \(p_S = \rho\cdot g\cdot h\) und \(F = p_S\cdot A\). Die Form des Gefässes kommt in beiden Formeln nicht vor.<br>
+  <b>Angenommen:</b> runde Gefässe, Bodenradius 10 cm, also \(A = 314\,\mathrm{cm^2}\); Wasser.</p>
+</div>
+<div class="buehne">
+<div class="bild"><svg viewBox="0 0 860 520" id="p3svg" role="img" aria-label="Drei Gefässe im Schnitt: zylindrisch, nach oben weiter, nach oben enger, alle gleich hoch gefüllt"></svg></div>
+</div>
+</div>
+  <p class="merke">Der Bodendruck hängt nur von der Füllhöhe ab. Im weiten Gefäss tragen die schrägen Wände einen Teil des Wassers, im engen drücken sie zusätzlich nach unten. Darum ist die Kraft auf den Boden nicht gleich der Gewichtskraft des Wassers.</p>
+</section>
+
+<section class="folie" data-abschnitt="Druck in Flüssigkeiten" data-stichwort="U-Rohr mit zwei Flüssigkeiten" data-szene="p4">
+<h2>U-Rohr: zwei Flüssigkeiten im Gleichgewicht <small><a href="../themen/p4-5-hydrostatik.html#u-rohr" target="_blank" rel="noopener">physik.begreifbar.ch 4.5 · U-Rohr</a></small><span class="tags"><span class="tag her">Herleitung</span><span class="tag ver">Verständnis</span></span></h2>
+<p class="frage">In ein U-Rohr mit Wasser wird links eine zweite Flüssigkeit gegossen, die sich nicht mit Wasser mischt. Warum stehen die beiden Spiegel danach nicht mehr gleich hoch?</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="regler">
+    <div><label for="p4f">Flüssigkeit 2</label><select id="p4f"><option value="oel">Öl, 850 kg/m³</option><option value="benzin">Benzin, 750 kg/m³</option><option value="glycerin">Glycerin, 1260 kg/m³</option></select></div>
+    <div><label for="p4h">Säule \(h_2\)</label><input type="range" id="p4h" min="2" max="20" step="0.5" value="12"><output id="p4ho"></output></div>
+  </div>
+  <div class="werte">
+    <div><small>Wassersäule \(h_1\) über der Grenze</small><b id="p4w1" class="ff"></b></div>
+    <div><small>Spiegel links höher um</small><b id="p4w2"></b></div>
+    <div><small>Schweredruck an der Grenze</small><b id="p4w3"></b></div>
+    <div><small>Dichteverhältnis \(\rho_2 : \rho_1\)</small><b id="p4w4"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> Auf der Höhe der Grenzfläche ist der Druck links und rechts gleich: \(\rho_1\cdot g\cdot h_1 = \rho_2\cdot g\cdot h_2\), also \(h_1 = h_2\cdot\dfrac{\rho_2}{\rho_1}\).<br>
+  <b>Angenommen:</b> Wasser mit \(\rho_1 = 1000\,\mathrm{kg/m^3}\), beide Schenkel offen und gleich weit.</p>
+</div>
+<div class="buehne">
+<div class="bild"><svg viewBox="0 0 860 520" id="p4svg" role="img" aria-label="U-Rohr mit Wasser, links darüber eine zweite Flüssigkeit, die Höhen über der Grenzfläche sind bemasst"></svg></div>
+</div>
+</div>
+  <p class="merke">Unterhalb der Grenzfläche ist auf beiden Seiten Wasser, dort heben sich die Säulen auf. Darüber gilt: Die leichtere Flüssigkeit braucht die höhere Säule für denselben Druck. So lässt sich eine unbekannte Dichte mit dem Massstab messen.</p>
+</section>
+
+<section class="folie" data-abschnitt="Druck in Flüssigkeiten" data-stichwort="Aufgabe: Tauchgang im See" data-szene="">
+<h2>Typische Aufgabe 2: Tauchgang im See<span class="tags"><span class="tag auf">Aufgabe</span></span></h2>
+<div class="aufgabenfolie">
+<div class="aufgabe">Eine Taucherin ist im Zürichsee in 22 m Tiefe. Ihre Uhr ist innen mit Luft von 1013 hPa gefüllt, das Uhrglas hat die Fläche 9.0 cm².
+<ol type="a"><li>Wie gross ist der Schweredruck des Wassers?</li><li>Wie gross ist der Gesamtdruck in dieser Tiefe?</li><li>Mit welcher Kraft wird das Uhrglas nach innen gedrückt?</li></ol>
+<p class="gilt"><b>Gilt:</b> \(p_S = \rho\cdot g\cdot h\), \(p = \dfrac{F}{A}\).<br><b>Angenommen:</b> Süsswasser mit \(\rho = 1000\,\mathrm{kg/m^3}\), Luftdruck \(p_0 = 1013\,\mathrm{hPa}\).</p></div>
+<div class="loesung">
+<div class="knoepfe"><button type="button" data-schritt="f2">Nächster Schritt</button><button type="button" class="zweit" data-alle="f2">Alles zeigen</button><button type="button" class="zweit" data-neu="f2">Zurücksetzen</button></div>
+<ol class="schritte zeig" id="f2">
+<li><span class="was">Gegeben, in SI-Einheiten</span><span class="f">\(h = 22\,\mathrm{m};\ p_0 = 101\,300\,\mathrm{Pa};\ A = 9.0\,\mathrm{cm^2} = 9.0\cdot 10^{-4}\,\mathrm{m^2}\)</span></li>
+<li><span class="was">a) Schweredruck</span><span class="f">\(p_S = \rho\cdot g\cdot h = 1000\,\mathrm{kg/m^3}\cdot 9.81\,\mathrm{m/s^2}\cdot 22\,\mathrm{m} = 215\,820\,\mathrm{Pa} \approx \underline{\underline{2.2\,\mathrm{bar}}}\)</span></li>
+<li><span class="was">b) Gesamtdruck</span><span class="f">\(p = p_0 + p_S = 101\,300\,\mathrm{Pa} + 215\,820\,\mathrm{Pa} = 317\,120\,\mathrm{Pa} \approx \underline{\underline{3.2\,\mathrm{bar}}}\)</span></li>
+<li><span class="was">c) Druckunterschied am Glas</span><span class="f">Aussen \(p_0 + p_S\), innen \(p_0\): Es bleibt \(\Delta p = p_S = 215\,820\,\mathrm{Pa}\).</span></li>
+<li><span class="was">c) Kraft</span><span class="f">\(F = \Delta p\cdot A = 215\,820\,\mathrm{Pa}\cdot 9.0\cdot 10^{-4}\,\mathrm{m^2} = 194.2\,\mathrm{N} \approx \underline{\underline{190\,\mathrm{N}}}\)</span></li>
+<li><span class="was">Plausibel?</span><span class="f">Das entspricht der Gewichtskraft von fast 20 kg auf einem Glas von der Grösse einer Münze. Darum ist das Glas einer Taucheruhr so dick.</span></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="folie" data-abschnitt="Druck in Flüssigkeiten" data-stichwort="Aufgabe: Hebebühne" data-szene="">
+<h2>Typische Aufgabe 3: Hebebühne<span class="tags"><span class="tag auf">Aufgabe</span></span></h2>
+<div class="aufgabenfolie">
+<div class="aufgabe">Eine hydraulische Hebebühne hat einen Pumpenkolben mit 4.0 cm² und einen Hubkolben mit 300 cm² Fläche. Sie soll ein Auto mit der Masse 1500 kg heben.
+<ol type="a"><li>Welche Kraft braucht es am Pumpenkolben?</li><li>Wie gross ist der Druck im Öl?</li><li>Das Auto soll 1.80 m gehoben werden. Wie viele Hübe von 15 cm braucht es?</li></ol>
+<p class="gilt"><b>Gilt:</b> \(\dfrac{F_1}{A_1} = \dfrac{F_2}{A_2}\), \(A_1\cdot s_1 = A_2\cdot s_2\).<br><b>Angenommen:</b> keine Reibung, Masse des Hubkolbens und Schweredruck des Öls vernachlässigt.</p></div>
+<div class="loesung">
+<div class="knoepfe"><button type="button" data-schritt="f3">Nächster Schritt</button><button type="button" class="zweit" data-alle="f3">Alles zeigen</button><button type="button" class="zweit" data-neu="f3">Zurücksetzen</button></div>
+<ol class="schritte zeig" id="f3">
+<li><span class="was">Kraft am Hubkolben</span><span class="f">\(F_2 = m\cdot g = 1500\,\mathrm{kg}\cdot 9.81\,\mathrm{N/kg} = 14\,715\,\mathrm{N}\)</span></li>
+<li><span class="was">a) Gleicher Druck an beiden Kolben</span><span class="f">\(F_1 = F_2\cdot\dfrac{A_1}{A_2} = 14\,715\,\mathrm{N}\cdot\dfrac{4.0\,\mathrm{cm^2}}{300\,\mathrm{cm^2}} = 196.2\,\mathrm{N} \approx \underline{\underline{200\,\mathrm{N}}}\)</span></li>
+<li><span class="was">b) Druck im Öl</span><span class="f">\(p = \dfrac{F_2}{A_2} = \dfrac{14\,715\,\mathrm{N}}{0.0300\,\mathrm{m^2}} = 490\,500\,\mathrm{Pa} \approx \underline{\underline{4.9\,\mathrm{bar}}}\)</span></li>
+<li><span class="was">c) Gleiches Ölvolumen</span><span class="f">\(s_1 = s_2\cdot\dfrac{A_2}{A_1} = 1.80\,\mathrm{m}\cdot\dfrac{300\,\mathrm{cm^2}}{4.0\,\mathrm{cm^2}} = 135\,\mathrm{m}\)</span></li>
+<li><span class="was">c) Anzahl Hübe</span><span class="f">\(n = \dfrac{135\,\mathrm{m}}{0.15\,\mathrm{m}} = \underline{\underline{900}}\)</span></li>
+<li><span class="was">Plausibel?</span><span class="f">Die Kraft ist 75-mal kleiner, der Weg 75-mal länger. Darum treibt in der Garage ein Motor die Pumpe an.</span></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="folie" data-abschnitt="Luftdruck" data-stichwort="Barometer von Torricelli" data-szene="l1">
+<h2>Luftdruck messen: das Barometer von Torricelli <small><a href="../themen/p4-5-hydrostatik.html#schweredruck" target="_blank" rel="noopener">physik.begreifbar.ch 4.5 · Luftdruck</a></small><span class="tags"><span class="tag ver">Verständnis</span><span class="tag her">Herleitung</span></span></h2>
+<p class="frage">Ein oben geschlossenes, ganz gefülltes Rohr wird mit der Öffnung nach unten in eine Schale gestellt. Die Flüssigkeit läuft nicht aus, sondern bleibt auf einer bestimmten Höhe stehen. Was hält die Säule oben?</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="regler">
+    <div><label for="l1f">Flüssigkeit</label><select id="l1f"><option value="hg">Quecksilber, 13600 kg/m³</option><option value="wasser">Wasser, 1000 kg/m³</option></select></div>
+    <div><label for="l1p">Luftdruck \(p_0\)</label><input type="range" id="l1p" min="600" max="1050" step="1" value="1013"><output id="l1po"></output></div>
+  </div>
+  <div class="werte">
+    <div><small>Luftdruck \(p_0\)</small><b id="l1w1"></b></div>
+    <div><small>Höhe der Säule \(h\)</small><b id="l1w2" class="ff"></b></div>
+    <div><small>Schweredruck der Säule</small><b id="l1w3"></b></div>
+    <div><small>Druck oben im Rohr</small><b id="l1w4"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> Auf der Höhe des Spiegels in der Schale ist der Druck innen und aussen gleich: \(\rho\cdot g\cdot h = p_0\), also \(h = \dfrac{p_0}{\rho\cdot g}\).<br>
+  <b>Angenommen:</b> oben im Rohr Vakuum (der Dampfdruck wird vernachlässigt).</p>
+</div>
+<div class="buehne">
+<div class="bild"><svg viewBox="0 0 860 520" id="l1svg" role="img" aria-label="Barometer: Rohr mit Flüssigkeitssäule über einer Schale, daneben ein Massstab"></svg></div>
+</div>
+</div>
+  <p class="merke">Nicht das Vakuum zieht die Flüssigkeit hoch, die Luft drückt sie von aussen ins Rohr. Der normale Luftdruck hält rund 760 mm Quecksilber oder gut 10 m Wasser: Höher kann keine Saugpumpe Wasser ansaugen.</p>
+</section>
+
+<section class="folie" data-abschnitt="Luftdruck" data-stichwort="Luftdruck und Höhe" data-szene="l2">
+<h2>Luftdruck und Höhe <small><a href="../themen/p4-5-hydrostatik.html#schweredruck" target="_blank" rel="noopener">physik.begreifbar.ch 4.5 · Luftdruck</a></small><span class="tags"><span class="tag dia">Diagramme</span><span class="tag all">Alltag</span><span class="tag ver">Verständnis</span></span></h2>
+<p class="frage">Der Luftdruck ist der Schweredruck der Luft über uns. Wer steigt, hat weniger Luft über sich. Warum nimmt der Luftdruck trotzdem nicht gleichmässig ab wie der Druck im Wasser?</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="regler">
+    <div><label for="l2o">Ort</label><select id="l2o"><option value="">frei wählen</option><option value="0">Meereshöhe, 0 m</option><option value="540" selected>Bern, 540 m</option><option value="1560">Davos, 1560 m</option><option value="2502">Säntis, 2502 m</option><option value="3454">Jungfraujoch, 3454 m</option><option value="4634">Dufourspitze, 4634 m</option><option value="8849">Mount Everest, 8849 m</option></select></div>
+    <div><label for="l2h">Höhe \(h\)</label><input type="range" id="l2h" min="0" max="9000" step="1" value="540"><output id="l2ho"></output></div>
+  </div>
+  <div class="werte">
+    <div><small>Luftdruck \(p\)</small><b id="l2w1" class="ff"></b></div>
+    <div><small>Anteil des Drucks auf Meereshöhe</small><b id="l2w2"></b></div>
+    <div><small>Näherung 1 hPa je 8 m</small><b id="l2w3"></b></div>
+    <div><small>Quecksilbersäule</small><b id="l2w4"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> Luft lässt sich zusammendrücken, unten ist sie dichter als oben. Der Druck halbiert sich etwa alle 5.5 km: \(p(h) \approx p_0\cdot 0.5^{\,h/5.5\,\mathrm{km}}\).<br>
+  <b>Angenommen:</b> \(p_0 = 1013\,\mathrm{hPa}\) auf Meereshöhe, überall gleiche Temperatur; das Wetter ändert den Druck um einige Prozent.</p>
+</div>
+<div class="buehne">
+<div class="bild"><svg viewBox="0 0 860 520" id="l2svg" role="img" aria-label="Diagramm Luftdruck gegen Höhe über Meer mit Schweizer Orten"></svg></div>
+<div class="legende"><span><i style="border-color:#2a78d6"></i>Luftdruck \(p(h)\)</span><span><i style="border-color:#8b93a3;border-top-style:dashed"></i>Näherung in Bodennähe: 1 hPa je 8 m</span></div>
+</div>
+</div>
+  <p class="merke">In Wasser ist die Dichte überall gleich, darum wächst der Druck dort gleichmässig. In der Luft nimmt die Dichte mit der Höhe ab, darum wird die Kurve nach oben flacher. In Bodennähe gilt die Faustregel 1 hPa je 8 m.</p>
+</section>
+
+<section class="folie" data-abschnitt="Luftdruck" data-stichwort="Saugheber für Glasscheiben" data-szene="l3">
+<h2>Der Luftdruck trägt: Saugheber für Glasscheiben <small><a href="../themen/p4-5-hydrostatik.html#definition" target="_blank" rel="noopener">physik.begreifbar.ch 4.5 · Grundbegriffe</a></small><span class="tags"><span class="tag all">Alltag</span><span class="tag ver">Verständnis</span></span></h2>
+<p class="frage">Auf der Baustelle hebt ein Kran eine Glasscheibe mit einem Saugteller. Eine Pumpe saugt Luft aus dem Teller. Was hält die Scheibe eigentlich fest, und wie schwer darf sie sein?</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="regler">
+    <div><label for="l3d">Durchmesser</label><input type="range" id="l3d" min="5" max="40" step="1" value="30"><output id="l3do"></output></div>
+    <div><label for="l3p">Restdruck \(p_i\)</label><input type="range" id="l3p" min="100" max="1000" step="10" value="400"><output id="l3po"></output></div>
+    <div><label for="l3m">Scheibe \(m\)</label><input type="range" id="l3m" min="10" max="1200" step="10" value="150"><output id="l3mo"></output></div>
+  </div>
+  <div class="knoepfe"><button id="l3s" type="button">Anheben</button><button id="l3r" type="button" class="zweit">Absetzen</button></div>
+  <div class="werte">
+    <div><small>Druckunterschied \(p_0 - p_i\)</small><b id="l3w1"></b></div>
+    <div><small>Fläche des Tellers \(A\)</small><b id="l3w2"></b></div>
+    <div><small>Haltekraft \(F\)</small><b id="l3w3" class="ff"></b></div>
+    <div><small>trägt höchstens</small><b id="l3w4" class="ff"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> \(F = (p_0 - p_i)\cdot A\) mit \(A = \dfrac{\pi\cdot d^2}{4}\).<br>
+  <b>Angenommen:</b> \(p_0 = 1013\,\mathrm{hPa}\), Scheibe waagrecht. In der Praxis wird mit doppelter Sicherheit gerechnet.</p>
+</div>
+<div class="buehne">
+<p class="status" id="l3st"></p>
+<div class="bild"><svg viewBox="0 0 860 520" id="l3svg" role="img" aria-label="Glasscheibe hängt waagrecht unter einem Saugteller am Kranhaken, Pfeile für Luftdruck, Restdruck und Gewichtskraft"></svg></div>
+</div>
+</div>
+  <p class="merke">«Saugen» zieht nicht. Die Pumpe senkt den Druck im Teller, und der Luftdruck von unten drückt die Scheibe gegen den Teller. Mehr als \(p_0\cdot A\) kann ein Saugteller nie halten, auch nicht mit der besten Pumpe.</p>
+</section>
+
+<section class="folie" data-abschnitt="Luftdruck" data-stichwort="Aufgabe: Saugpumpe und Dachfenster" data-szene="">
+<h2>Typische Aufgabe 4: Saugpumpe und Dachfenster<span class="tags"><span class="tag auf">Aufgabe</span></span></h2>
+<div class="aufgabenfolie">
+<div class="aufgabe">Eine Saugpumpe steht oben an einem Brunnenschacht und saugt Wasser durch ein Rohr an.
+<ol type="a"><li>Aus welcher Tiefe kann sie bei 1013 hPa höchstens ansaugen?</li><li>Wie tief ist es auf einer Alp bei einem Luftdruck von 770 hPa?</li><li>Mit welcher Kraft drückt die Luft bei 1013 hPa von aussen auf ein Dachfenster von 0.78 m mal 1.18 m? Warum zerbricht es nicht?</li></ol>
+<p class="gilt"><b>Gilt:</b> \(\rho\cdot g\cdot h = p_0\), \(F = p\cdot A\).<br><b>Angenommen:</b> Wasser mit \(\rho = 1000\,\mathrm{kg/m^3}\), die Pumpe erzeugt ein vollständiges Vakuum.</p></div>
+<div class="loesung">
+<div class="knoepfe"><button type="button" data-schritt="f4">Nächster Schritt</button><button type="button" class="zweit" data-alle="f4">Alles zeigen</button><button type="button" class="zweit" data-neu="f4">Zurücksetzen</button></div>
+<ol class="schritte zeig" id="f4">
+<li><span class="was">Ansatz</span><span class="f">Der Luftdruck drückt das Wasser im Rohr hoch, bis der Schweredruck der Säule gleich gross ist: \(\rho\cdot g\cdot h = p_0\)</span></li>
+<li><span class="was">a) bei 1013 hPa</span><span class="f">\(h = \dfrac{p_0}{\rho\cdot g} = \dfrac{101\,300\,\mathrm{Pa}}{1000\,\mathrm{kg/m^3}\cdot 9.81\,\mathrm{m/s^2}} = 10.33\,\mathrm{m} \approx \underline{\underline{10.3\,\mathrm{m}}}\)</span></li>
+<li><span class="was">b) bei 770 hPa</span><span class="f">\(h = \dfrac{77\,000\,\mathrm{Pa}}{1000\,\mathrm{kg/m^3}\cdot 9.81\,\mathrm{m/s^2}} = 7.849\,\mathrm{m} \approx \underline{\underline{7.8\,\mathrm{m}}}\)</span></li>
+<li><span class="was">c) Fläche</span><span class="f">\(A = 0.78\,\mathrm{m}\cdot 1.18\,\mathrm{m} = 0.9204\,\mathrm{m^2}\)</span></li>
+<li><span class="was">c) Kraft</span><span class="f">\(F = p_0\cdot A = 101\,300\,\mathrm{Pa}\cdot 0.9204\,\mathrm{m^2} = 93\,237\,\mathrm{N} \approx \underline{\underline{93\,\mathrm{kN}}}\)</span></li>
+<li><span class="was">Warum hält das Glas?</span><span class="f">Das ist die Gewichtskraft von 9.5 t. Von innen drückt die Luft aber gleich stark nach aussen, die beiden Kräfte heben sich auf.</span></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="folie" data-abschnitt="Auftrieb" data-stichwort="Auftrieb aus dem Druckunterschied" data-szene="a1">
+<h2>Woher kommt der Auftrieb? <small><a href="../themen/p4-5-hydrostatik.html#auftrieb" target="_blank" rel="noopener">physik.begreifbar.ch 4.5 · Auftrieb</a></small><span class="tags"><span class="tag her">Herleitung</span><span class="tag dia">Diagramme</span><span class="tag ver">Verständnis</span></span></h2>
+<p class="frage">Ein Aluminiumquader hängt an einer Federwaage und wird langsam ins Wasser gesenkt. Die Waage zeigt immer weniger an. Welche Kraft hilft mit, und warum wächst sie in der Tiefe nicht weiter?</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="regler">
+    <div><label for="a1h">Unterkante \(h_u\)</label><input type="range" id="a1h" min="0" max="60" step="1" value="10"><output id="a1ho"></output></div>
+  </div>
+  <div class="werte">
+    <div><small>Kraft von unten \(F_u\)</small><b id="a1w1" class="ff"></b></div>
+    <div><small>Kraft von oben \(F_o\)</small><b id="a1w2" class="fo"></b></div>
+    <div><small>Auftrieb \(F_A = F_u - F_o\)</small><b id="a1w3" class="fr"></b></div>
+    <div><small>Federwaage zeigt</small><b id="a1w4"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> \(F_A = F_u - F_o = \rho\cdot g\cdot A\cdot(h_u - h_o) = \rho_{\mathrm{Fl}}\cdot g\cdot V_e\) mit dem eingetauchten Volumen \(V_e\).<br>
+  <b>Angenommen:</b> Quader mit \(A = 100\,\mathrm{cm^2}\) und Höhe 20 cm aus Aluminium (\(F_G = 53.0\,\mathrm{N}\)), Wasser; der Luftdruck wirkt oben und unten gleich und fällt weg.</p>
+</div>
+<div class="buehne">
+<div class="bild"><svg viewBox="0 0 860 520" id="a1svg" role="img" aria-label="Quader an einer Federwaage taucht in ein Wasserbecken, Kraftpfeile auf die Flächen, rechts das Diagramm Auftrieb gegen Tiefe der Unterkante"></svg></div>
+</div>
+</div>
+  <p class="merke">Unten ist der Druck grösser als oben, darum bleibt eine Kraft nach oben übrig. Die Kräfte auf die Seiten heben sich paarweise auf. Ist der Quader ganz untergetaucht, wachsen \(F_u\) und \(F_o\) gleich schnell: Der Auftrieb hängt dann nicht mehr von der Tiefe ab.</p>
+</section>
+
+<section class="folie" data-abschnitt="Auftrieb" data-stichwort="Prinzip von Archimedes" data-szene="a2">
+<h2>Das Prinzip von Archimedes <small><a href="../themen/p4-5-hydrostatik.html#auftrieb" target="_blank" rel="noopener">physik.begreifbar.ch 4.5 · Auftrieb</a></small><span class="tags"><span class="tag ver">Verständnis</span><span class="tag her">Herleitung</span></span></h2>
+<p class="frage">Ein Eisenstück wird in ein randvolles Überlaufgefäss getaucht. Das verdrängte Wasser läuft in ein Becherglas auf einer Waage. Wie hängt die Auftriebskraft mit dem übergelaufenen Wasser zusammen?</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="regler">
+    <div><label for="a2v">Volumen \(V\)</label><input type="range" id="a2v" min="100" max="500" step="50" value="300"><output id="a2vo"></output></div>
+  </div>
+  <div class="knoepfe"><button id="a2s" type="button">Eintauchen</button><button id="a2r" type="button" class="zweit">Herausziehen</button></div>
+  <div class="werte">
+    <div><small>eingetauchtes Volumen \(V_e\)</small><b id="a2w1"></b></div>
+    <div><small>Masse des verdrängten Wassers</small><b id="a2w2"></b></div>
+    <div><small>seine Gewichtskraft</small><b id="a2w3" class="ff"></b></div>
+    <div><small>Auftrieb (Abnahme an der Federwaage)</small><b id="a2w4" class="fr"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> \(F_A = \rho_{\mathrm{Fl}}\cdot V_e\cdot g\). Darin ist \(\rho_{\mathrm{Fl}}\cdot V_e\) die Masse der verdrängten Flüssigkeit.<br>
+  <b>Angenommen:</b> Eisen mit \(\rho = 7870\,\mathrm{kg/m^3}\), Wasser mit \(1000\,\mathrm{kg/m^3}\); der Auftrieb in Luft wird vernachlässigt.</p>
+</div>
+<div class="buehne">
+<div class="bild"><svg viewBox="0 0 860 520" id="a2svg" role="img" aria-label="Eisenstück an einer Federwaage über einem Überlaufgefäss, daneben ein Becherglas auf einer Waage"></svg></div>
+</div>
+</div>
+  <p class="merke">Die Auftriebskraft ist so gross wie die Gewichtskraft der verdrängten Flüssigkeit. Sie hängt vom eingetauchten Volumen und von der Dichte der <b>Flüssigkeit</b> ab, nicht vom Stoff des Körpers.</p>
+</section>
+
+<section class="folie" data-abschnitt="Auftrieb" data-stichwort="Schwimmen, Schweben, Sinken" data-szene="a3">
+<h2>Schwimmen, Schweben, Sinken <small><a href="../themen/p4-5-hydrostatik.html#schwimmen" target="_blank" rel="noopener">physik.begreifbar.ch 4.5 · Schwimmen, Schweben, Sinken</a></small><span class="tags"><span class="tag ver">Verständnis</span><span class="tag all">Alltag</span></span></h2>
+<p class="frage">Ein Würfel wird unter Wasser losgelassen. Steigt er auf, bleibt er, wo er ist, oder sinkt er? Woran lässt sich das im Voraus erkennen, ohne die Kräfte auszurechnen?</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="regler">
+    <div><label for="a3k">Körper</label><select id="a3k"><option value="">eigene Dichte</option><option value="240">Kork, 240 kg/m³</option><option value="470">Fichtenholz, 470 kg/m³</option><option value="917" selected>Eis, 917 kg/m³</option><option value="1000">so dicht wie Süsswasser</option><option value="2400">Beton, 2400 kg/m³</option><option value="2700">Aluminium, 2700 kg/m³</option></select></div>
+    <div><label for="a3r">Dichte \(\rho_K\)</label><input type="range" id="a3r" min="100" max="3000" step="1" value="917"><output id="a3ro"></output></div>
+    <div><label for="a3f">Flüssigkeit</label><select id="a3f"><option value="wasser">Süsswasser, 1000 kg/m³</option><option value="meer">Meerwasser, 1025 kg/m³</option><option value="totesmeer">Totes Meer, 1240 kg/m³</option><option value="oel">Öl, 850 kg/m³</option></select></div>
+  </div>
+  <div class="knoepfe"><button id="a3s" type="button">Loslassen</button></div>
+  <div class="werte">
+    <div><small>Gewichtskraft \(F_G\)</small><b id="a3w1" class="fr"></b></div>
+    <div><small>Auftrieb \(F_A\) im Moment</small><b id="a3w2" class="ff"></b></div>
+    <div><small>eingetaucht im Gleichgewicht</small><b id="a3w3"></b></div>
+    <div><small>Der Körper</small><b id="a3w4"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> ganz eingetaucht ist \(F_A : F_G = \rho_{\mathrm{Fl}} : \rho_K\). Schwimmend taucht der Körper so weit ein, bis \(F_A = F_G\): \(\dfrac{V_e}{V_K} = \dfrac{\rho_K}{\rho_{\mathrm{Fl}}}\).<br>
+  <b>Angenommen:</b> massiver Würfel mit 20 cm Kantenlänge.</p>
+</div>
+<div class="buehne">
+<div class="bild"><svg viewBox="0 0 860 520" id="a3svg" role="img" aria-label="Würfel in einem Becken mit den Kraftpfeilen Gewichtskraft und Auftrieb"></svg></div>
+<div class="legende"><span><i style="border-color:#d9534f"></i>Gewichtskraft \(F_G\)</span><span><i style="border-color:#2a78d6"></i>Auftrieb \(F_A\)</span></div>
+</div>
+</div>
+  <p class="merke">Es entscheidet allein der Vergleich der Dichten: \(\rho_K \lt \rho_{\mathrm{Fl}}\) schwimmt, \(\rho_K = \rho_{\mathrm{Fl}}\) schwebt, \(\rho_K \gt \rho_{\mathrm{Fl}}\) sinkt. Eis taucht in Süsswasser zu 92 % ein, darum ragt von einem Eisberg nur die Spitze heraus.</p>
+</section>
+
+<section class="folie" data-abschnitt="Auftrieb" data-stichwort="Frachtschiff auf dem Rhein" data-szene="a4">
+<h2>Warum ein Schiff aus Stahl schwimmt <small><a href="../themen/p4-5-hydrostatik.html#schwimmen" target="_blank" rel="noopener">physik.begreifbar.ch 4.5 · Schwimmen, Schweben, Sinken</a></small><span class="tags"><span class="tag all">Alltag</span><span class="tag ver">Verständnis</span></span></h2>
+<p class="frage">Stahl ist fast achtmal so dicht wie Wasser, und doch trägt ein Frachtschiff auf dem Rhein Tausende Tonnen. Wie tief taucht es ein, wenn es beladen wird, und wann ist es zu viel?</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="regler">
+    <div><label for="a4w">Gewässer</label><select id="a4w"><option value="wasser">Rhein, Süsswasser 1000 kg/m³</option><option value="meer">Nordsee, Meerwasser 1025 kg/m³</option></select></div>
+    <div><label for="a4m">Ladung</label><input type="range" id="a4m" min="0" max="3000" step="10" value="800"><output id="a4mo"></output></div>
+  </div>
+  <div class="werte">
+    <div><small>Gesamtmasse</small><b id="a4w1"></b></div>
+    <div><small>Tiefgang \(t\)</small><b id="a4w2" class="ff"></b></div>
+    <div><small>Freibord \(f\)</small><b id="a4w3"></b></div>
+    <div><small>verdrängtes Wasser</small><b id="a4w4"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> Schwimmen heisst \(F_A = F_G\), also \(\rho_{\mathrm{Fl}}\cdot V_e = m\). Für einen Rumpf mit senkrechten Wänden ist \(V_e = L\cdot B\cdot t\).<br>
+  <b>Angenommen:</b> kastenförmiger Rumpf, Länge 100 m, Breite 10 m, Seitenhöhe 3.2 m, Leermasse 400 t.</p>
+</div>
+<div class="buehne">
+<p class="status" id="a4st"></p>
+<div class="bild"><svg viewBox="0 0 860 520" id="a4svg" role="img" aria-label="Querschnitt durch ein Frachtschiff im Wasser mit Tiefgang und Freibord"></svg></div>
+</div>
+</div>
+  <p class="merke">Ein Schiff ist innen hohl. Seine <b>mittlere</b> Dichte, Stahl und Luft zusammen, ist kleiner als die von Wasser. Es sinkt so tief ein, bis das verdrängte Wasser gleich viel Masse hat wie das ganze Schiff mit Ladung. Im dichteren Meerwasser liegt es höher.</p>
+</section>
+
+<section class="folie" data-abschnitt="Auftrieb" data-stichwort="Aufgabe: Ist der Ring aus Gold?" data-szene="">
+<h2>Typische Aufgabe 5: Ist der Ring aus reinem Gold?<span class="tags"><span class="tag auf">Aufgabe</span></span></h2>
+<div class="aufgabenfolie">
+<div class="aufgabe">Ein Ring hängt an einem dünnen Faden an einer Feinwaage. In Luft zeigt sie 23.2 g an. Taucht der Ring ganz in Wasser, ohne den Boden zu berühren, zeigt sie 21.7 g.
+<ol type="a"><li>Wie gross ist die Auftriebskraft?</li><li>Welches Volumen hat der Ring?</li><li>Welche Dichte hat er? Ist er aus reinem Gold (19 300 kg/m³)?</li></ol>
+<p class="gilt"><b>Gilt:</b> \(F_A = \rho_{\mathrm{Fl}}\cdot V_e\cdot g\), \(\rho = \dfrac{m}{V}\).<br><b>Angenommen:</b> Wasser mit \(1000\,\mathrm{kg/m^3}\); die Waage rechnet die Kraft am Faden mit \(g\) in Gramm um.</p></div>
+<div class="loesung">
+<div class="knoepfe"><button type="button" data-schritt="f5">Nächster Schritt</button><button type="button" class="zweit" data-alle="f5">Alles zeigen</button><button type="button" class="zweit" data-neu="f5">Zurücksetzen</button></div>
+<ol class="schritte zeig" id="f5">
+<li><span class="was">Kräfte am Faden</span><span class="f">in Luft \(F_G = 0.0232\,\mathrm{kg}\cdot 9.81\,\mathrm{N/kg} = 0.2276\,\mathrm{N}\); in Wasser \(F = 0.0217\,\mathrm{kg}\cdot 9.81\,\mathrm{N/kg} = 0.2129\,\mathrm{N}\)</span></li>
+<li><span class="was">a) Auftrieb</span><span class="f">\(F_A = F_G - F = 0.2276\,\mathrm{N} - 0.2129\,\mathrm{N} = 0.0147\,\mathrm{N} \approx \underline{\underline{0.015\,\mathrm{N}}}\)</span></li>
+<li><span class="was">b) Volumen</span><span class="f">\(V = \dfrac{F_A}{\rho_{\mathrm{Fl}}\cdot g} = \dfrac{0.0147\,\mathrm{N}}{1000\,\mathrm{kg/m^3}\cdot 9.81\,\mathrm{N/kg}} = 1.5\cdot 10^{-6}\,\mathrm{m^3} = \underline{\underline{1.5\,\mathrm{cm^3}}}\)</span></li>
+<li><span class="was">c) Dichte</span><span class="f">\(\rho = \dfrac{m}{V} = \dfrac{0.0232\,\mathrm{kg}}{1.5\cdot 10^{-6}\,\mathrm{m^3}} = 15\,467\,\mathrm{kg/m^3} \approx \underline{\underline{15\,000\,\mathrm{kg/m^3}}}\)</span></li>
+<li><span class="was">Urteil</span><span class="f">Deutlich weniger als 19 300 kg/m³: kein reines Gold. Der Wert passt zu 18 Karat (75 % Gold, rund 15 500 kg/m³).</span></li>
+<li><span class="was">Wie genau?</span><span class="f">Der Unterschied 23.2 g − 21.7 g = 1.5 g hat nur zwei signifikante Ziffern. Mehr als zwei darf auch die Dichte nicht haben.</span></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="folie" data-abschnitt="Auftrieb" data-stichwort="Aufgabe: Floss aus Baumstämmen" data-szene="">
+<h2>Typische Aufgabe 6: Floss aus Baumstämmen<span class="tags"><span class="tag auf">Aufgabe</span></span></h2>
+<div class="aufgabenfolie">
+<div class="aufgabe">Ein Floss besteht aus 12 Fichtenstämmen. Jeder Stamm ist 4.0 m lang und hat 25 cm Durchmesser. Die Dichte des Holzes ist 470 kg/m³.
+<ol type="a"><li>Welche Masse hat das Floss?</li><li>Welcher Anteil der Stämme taucht ohne Zuladung ein?</li><li>Wie viele Personen zu 75 kg trägt das Floss, bis die Stämme ganz eintauchen?</li></ol>
+<p class="gilt"><b>Gilt:</b> \(F_A = \rho_{\mathrm{Fl}}\cdot V_e\cdot g\), schwimmend \(F_A = F_G\).<br><b>Angenommen:</b> Süsswasser mit \(1000\,\mathrm{kg/m^3}\), Stämme als Zylinder, Seile und Querhölzer vernachlässigt.</p></div>
+<div class="loesung">
+<div class="knoepfe"><button type="button" data-schritt="f6">Nächster Schritt</button><button type="button" class="zweit" data-alle="f6">Alles zeigen</button><button type="button" class="zweit" data-neu="f6">Zurücksetzen</button></div>
+<ol class="schritte zeig" id="f6">
+<li><span class="was">Volumen der Stämme</span><span class="f">\(V = 12\cdot\pi\cdot r^2\cdot l = 12\cdot\pi\cdot(0.125\,\mathrm{m})^2\cdot 4.0\,\mathrm{m} = 2.356\,\mathrm{m^3}\)</span></li>
+<li><span class="was">a) Masse</span><span class="f">\(m = \rho_K\cdot V = 470\,\mathrm{kg/m^3}\cdot 2.356\,\mathrm{m^3} = 1107\,\mathrm{kg} \approx \underline{\underline{1100\,\mathrm{kg}}}\)</span></li>
+<li><span class="was">b) Anteil eingetaucht</span><span class="f">\(\dfrac{V_e}{V} = \dfrac{\rho_K}{\rho_{\mathrm{Fl}}} = \dfrac{470\,\mathrm{kg/m^3}}{1000\,\mathrm{kg/m^3}} = 0.47 = \underline{\underline{47\,\%}}\)</span></li>
+<li><span class="was">c) Grösster Auftrieb, als Masse</span><span class="f">Ganz eingetaucht verdrängt das Floss \(\rho_{\mathrm{Fl}}\cdot V = 1000\,\mathrm{kg/m^3}\cdot 2.356\,\mathrm{m^3} = 2356\,\mathrm{kg}\) Wasser.</span></li>
+<li><span class="was">c) Zuladung</span><span class="f">\(m_{\mathrm{zu}} = \rho_{\mathrm{Fl}}\cdot V - m = 2356\,\mathrm{kg} - 1107\,\mathrm{kg} = 1249\,\mathrm{kg}\)</span></li>
+<li><span class="was">c) Personen</span><span class="f">\(\dfrac{1249\,\mathrm{kg}}{75\,\mathrm{kg}} = 16.7\): Das Floss trägt \(\underline{\underline{16\ \text{Personen}}}\), abgerundet, sonst geht es unter.</span></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="folie" data-abschnitt="Zahlen und Einheiten" data-stichwort="Signifikante Ziffern" data-szene="z1">
+<h2>Runden nach signifikanten Ziffern <small><a href="../themen/p0-1-vorwissen-mathematik.html#runden" target="_blank" rel="noopener">physik.begreifbar.ch 0.1 · Runden</a></small><span class="tags"><span class="tag ver">Verständnis</span><span class="tag all">Alltag</span></span></h2>
+<p class="frage">Der Taschenrechner zeigt zehn Stellen, gemessen wurde aber nur auf drei Ziffern genau. Welche Ziffern einer Zahl tragen Information, und wie rundet man richtig?</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="regler">
+    <div><label for="z1z">Zahl</label><select id="z1z"><option value="0.004075|m">0.004075 m</option><option value="12.50|kg">12.50 kg</option><option value="101325|Pa">101325 Pa</option><option value="3.14159|">3.14159</option><option value="299792458|m/s">299792458 m/s</option><option value="0.05060|l">0.05060 l</option><option value="9.9962|N">9.9962 N</option></select></div>
+    <div><label for="z1n">Ziffern \(n\)</label><input type="range" id="z1n" min="1" max="6" step="1" value="3"><output id="z1no"></output></div>
+  </div>
+  <div class="werte">
+    <div><small>signifikante Ziffern der Angabe</small><b id="z1w1"></b></div>
+    <div><small>entscheidende Ziffer</small><b id="z1w2" class="fo"></b></div>
+    <div><small>gerundet</small><b id="z1w3" class="ff"></b></div>
+    <div><small>wissenschaftliche Schreibweise</small><b id="z1w4" class="ff"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> Signifikant sind alle Ziffern ab der ersten, die nicht null ist. Nullen am Anfang zählen nicht, Nullen am Schluss nach dem Dezimalpunkt zählen.<br>
+  <b>Regel:</b> Ein Ergebnis aus Mal und Geteilt bekommt so viele signifikante Ziffern wie die ungenaueste Angabe.</p>
+</div>
+<div class="buehne">
+<div class="bild"><svg viewBox="0 0 860 520" id="z1svg" role="img" aria-label="Eine Zahl, deren signifikante Ziffern farbig markiert sind, darunter die gerundete Zahl"></svg></div>
+<div class="legende"><span><i style="border-color:#8b93a3"></i>führende Nullen: nicht signifikant</span><span><i style="border-color:#1f5fae"></i>bleibt stehen</span><span><i style="border-color:#d9742b"></i>entscheidet über Auf- oder Abrunden</span></div>
+</div>
+</div>
+  <p class="merke">Gerechnet wird mit allen Stellen, gerundet erst am Schluss. Bei grossen Zahlen zeigt nur die wissenschaftliche Schreibweise, wie genau sie sind: \(1.01\cdot 10^5\,\mathrm{Pa}\) hat drei signifikante Ziffern, bei «101 000 Pa» weiss man es nicht.</p>
+</section>
+
+<section class="folie" data-abschnitt="Zahlen und Einheiten" data-stichwort="Flächen und Volumen umrechnen" data-szene="z2">
+<h2>Einheiten umrechnen: Länge, Fläche, Volumen <small><a href="../themen/p0-2-vorwissen-physik.html#umrechnen" target="_blank" rel="noopener">physik.begreifbar.ch 0.2 · Umrechnen</a></small><span class="tags"><span class="tag ver">Verständnis</span><span class="tag her">Herleitung</span></span></h2>
+<p class="frage">Ein Meter hat 100 Zentimeter. Warum hat ein Quadratmeter dann nicht 100, sondern 10 000 Quadratzentimeter, und ein Kubikmeter sogar eine Million Kubikzentimeter?</p>
+<div class="flaeche">
+<div class="seite">
+  <div class="regler">
+    <div><label for="z2d">Grösse</label><select id="z2d"><option value="1">Länge</option><option value="2" selected>Fläche</option><option value="3">Volumen</option></select></div>
+    <div><label for="z2u">Einheit</label><select id="z2u"><option value="dm">Dezimeter (dm)</option><option value="cm" selected>Zentimeter (cm)</option><option value="mm">Millimeter (mm)</option></select></div>
+    <div><label for="z2x">Zahlenwert</label><input type="range" id="z2x" min="1" max="1000" step="1" value="250"><output id="z2xo"></output></div>
+  </div>
+  <div class="werte">
+    <div><small>Umrechnungsfaktor</small><b id="z2w1" class="fo"></b></div>
+    <div><small>Angabe</small><b id="z2w2"></b></div>
+    <div><small>in der SI-Einheit</small><b id="z2w3" class="ff"></b></div>
+    <div><small>wissenschaftliche Schreibweise</small><b id="z2w4" class="ff"></b></div>
+  </div>
+  <p class="gilt"><b>Gilt:</b> Wird jede Kante in \(N\) Teile geteilt, entstehen \(N\) Strecken, \(N^2\) Flächen oder \(N^3\) Würfel. Der Vorsatz wird mitpotenziert: \(1\,\mathrm{cm^2} = (10^{-2}\,\mathrm{m})^2 = 10^{-4}\,\mathrm{m^2}\).<br>
+  <b>Dazu:</b> \(1\,\mathrm{l} = 1\,\mathrm{dm^3} = 10^{-3}\,\mathrm{m^3}\) und \(1\,\mathrm{ml} = 1\,\mathrm{cm^3}\).</p>
+</div>
+<div class="buehne">
+<div class="bild"><svg viewBox="0 0 860 520" id="z2svg" role="img" aria-label="Ein Meter, ein Quadratmeter oder ein Kubikmeter, in zehn Teile je Kante geteilt"></svg></div>
+</div>
+</div>
+  <p class="merke">Vor dem Einsetzen in eine Formel werden alle Angaben in SI-Einheiten umgerechnet. Bei Flächen und Volumen wird der Faktor der Längeneinheit quadriert oder hoch drei gerechnet. Das ist die häufigste Fehlerquelle bei Druck- und Dichteaufgaben.</p>
+</section>
+
+<section class="folie" data-abschnitt="Übersicht" data-stichwort="Übersicht" data-szene="">
+<h2>Übersicht: Fluidstatik auf einer Folie <small><a href="../themen/p4-5-hydrostatik.html#zusammenfassung" target="_blank" rel="noopener">physik.begreifbar.ch 4.5 · Zusammenfassung</a></small><span class="tags"><span class="tag ver">Verständnis</span><span class="tag her">Herleitung</span></span></h2>
+<div class="flaeche uebersicht">
+<div class="buehne">
+<div class="bild"><svg viewBox="0 0 560 520" id="usvg" role="img" aria-label="Becken mit Tiefe h, einem schwimmenden und einem untergetauchten Körper mit Kraftpfeilen"></svg></div>
+</div>
+<div class="seite">
+<table class="tabelle gross">
+<tr><th>Begriff</th><th>Gesetz</th><th>Merkpunkt</th></tr>
+<tr><td>Dichte</td><td>\(\rho = \dfrac{m}{V}\)</td><td>Eigenschaft des Stoffs; \(1\,\mathrm{g/cm^3} = 1000\,\mathrm{kg/m^3}\)</td></tr>
+<tr><td>Gewichtskraft</td><td>\(F_G = m\cdot g\)</td><td>Masse überall gleich, Gewichtskraft vom Ort abhängig</td></tr>
+<tr><td>Druck</td><td>\(p = \dfrac{F}{A}\)</td><td>\(1\,\mathrm{Pa} = 1\,\mathrm{N/m^2}\); \(1\,\mathrm{bar} = 10^5\,\mathrm{Pa}\)</td></tr>
+<tr><td>Prinzip von Pascal</td><td>\(\dfrac{F_1}{A_1} = \dfrac{F_2}{A_2}\)</td><td>Druck überall gleich; Kraft gewonnen, Weg verloren</td></tr>
+<tr><td>Schweredruck</td><td>\(p_S = \rho\cdot g\cdot h\)</td><td>nur die Tiefe zählt, nicht die Gefässform; Gesamtdruck \(p_0 + p_S\)</td></tr>
+<tr><td>Luftdruck</td><td>\(p_0 \approx 1013\,\mathrm{hPa}\)</td><td>hält rund 760 mm Quecksilber oder 10.3 m Wasser; halbiert sich alle 5.5 km</td></tr>
+<tr><td>Auftrieb</td><td>\(F_A = \rho_{\mathrm{Fl}}\cdot V_e\cdot g\)</td><td>Gewichtskraft der verdrängten Flüssigkeit</td></tr>
+<tr><td>Schwimmen</td><td>\(\dfrac{V_e}{V_K} = \dfrac{\rho_K}{\rho_{\mathrm{Fl}}}\)</td><td>\(\rho_K \lt \rho_{\mathrm{Fl}}\) schwimmt, gleich schwebt, grösser sinkt</td></tr>
+</table>
+<p class="merke">Vor jeder Rechnung: Skizze mit den Kräften oder Drücken, alle Angaben in SI-Einheiten (cm² in m², bar in Pa), dann den Ansatz hinschreiben und erst danach einsetzen. Das Ergebnis auf so viele Ziffern runden, wie die Angaben hergeben.</p>
+</div>
+</div>
+</section>
+  </div>
+  <div class="blattfuss"><a href="https://physik.begreifbar.ch/">physik.begreifbar.ch</a><span id="nr"></span></div>
+  </div></div><nav id="index" aria-label="Folienindex"></nav></div>
+  <nav id="bar" aria-label="Navigation"><button id="zurueck" type="button" title="Zurück (Pfeil links, Bild auf)">‹ Zurück</button><span id="zaehler"></span><button id="vor" type="button" title="Weiter (Pfeil rechts, Bild ab)">Weiter ›</button><button id="idx" type="button" aria-pressed="true" title="Folienindex ein- und ausblenden">Index</button><button id="voll" type="button" title="Vollbild (Taste F)">Vollbild</button><a id="praes" href="../praesentationen.html">Präsentationen</a><select id="wahl" aria-label="Folie wählen" title="Folie wählen"></select></nav>
+<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<footer class="site-footer">
+  <p><strong>Physik begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
+  <p>Präsentationen · Fluidstatik in bewegten Bildern</p>
+  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+  <p><a href="../feedback.html">Kontakt &amp; Feedback</a> · <a href="../rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p>Keine Cookies · Kein Tracking · Version 2.0 · Stand 10. Oktober 2026</p>
+</footer>
+<!-- FUSS:ENDE -->
+</div>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var NS = 'http://www.w3.org/2000/svg';
+  var G = 9.81;
+  var FARBE = {tinte: '#1f2a44', grau: '#5d6679', hell: '#8b93a3', linie: '#d5d2c8', gitter: '#ebe8de',
+    blau: '#2a78d6', gruen: '#1b9e6f', orange: '#d9742b', rot: '#d9534f', dblau: '#1f5fae', dgruen: '#147a55', dorange: '#a8551a'};
+  window.KIN = {};
+
+  /* ------------------------------------------------------------ Hilfen */
+  function zahl(x, n) {                       // n signifikante Stellen, Dezimalpunkt, typografisches Minus
+    x = Number(x); if (!isFinite(x)) return '–';
+    if (Math.abs(x) < 1e-9) x = 0;
+    var s = Math.abs(x) >= Math.pow(10, n) ? x.toFixed(0) : x.toPrecision(n || 3);
+    if (s.indexOf('e') >= 0) s = x.toFixed(0);
+    return s.replace('-', '−');
+  }
+  function fix(x, d) { x = Number(x); if (Math.abs(x) < Math.pow(10, -d) / 2) x = 0; return x.toFixed(d).replace('-', '−'); }
+  function el(name, attrs, parent) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function txt(parent, x, y, html, attrs) {
+    var a = {x: x, y: y, 'font-size': 15, fill: FARBE.grau}; for (var k in attrs) a[k] = attrs[k];
+    var t = el('text', a, parent); lab(t, html); return t;
+  }
+  function it(v, idx) {                        // Formelzeichen mit Index als TeX, wird in SVG-Beschriftungen gesetzt
+    if (idx) idx = (idx === 'max' || /[A-Z]/.test(idx) || idx.length > 3) ? '\\mathrm{' + idx + '}' : idx;
+    v = {'φ': '\\varphi', 'ω': '\\omega', 'α': '\\alpha', 'v̄': '\\bar v'}[v] || v;
+    return '$' + v + (idx ? '_{' + idx + '}' : '') + '$';
+  }
+
+  /* ------------------------------------------------------------ LaTeX in SVG-Beschriftungen
+     Beschriftungen mit Formelteilen ($…$ oder ½ · ² Δ =) werden mit MathJax gesetzt.
+     Das <text>-Element bleibt als Anker (Lage, Farbe, Grösse), daneben liegt die gesetzte Formel. */
+  var TEX_ZEICHEN = /[$½·²³Δ=↑↓≈]/, TEX_CACHE = {}, TEX_WARTE = [];
+  function texAus(s) {
+    var M = {'½': '\\tfrac12', '·': '\\cdot ', '²': '^{2}', '³': '^{3}', 'Δ': '\\Delta ', '−': '-', '=': '=', '+': '+',
+      '↑': '\\uparrow ', '↓': '\\downarrow ', '°': '^{\\circ}', '→': '\\rightarrow ', '≈': '\\approx '}, OP = /^[=+−·≈→]$/, out = '';
+    s.split(/(\$[^$]*\$)/).forEach(function (p) {
+      if (!p) return;
+      if (p.charAt(0) === '$') { out += '{' + p.slice(1, -1) + '}'; return; }
+      var toks = p.match(/[½·²³Δ−=+↑↓°→≈]|[^½·²³Δ−=+↑↓°→≈]+/g) || [];
+      toks.forEach(function (t, i) {
+        if (M[t] !== undefined) { out += M[t]; return; }
+        if (i > 0 && OP.test(toks[i - 1])) t = t.replace(/^\s+/, '');
+        if (i < toks.length - 1 && OP.test(toks[i + 1])) t = t.replace(/\s+$/, '');
+        if (!t) return;
+        t = t.replace(/[\\{}]/g, '').replace(/%/g, '\\%');
+        t.split(/([äöüÄÖÜ])/).forEach(function (u) {     // Umlaute als Akzent, sonst setzt MathJax sie mit Ersatzschrift
+          var U = {'ä': 'a', 'ö': 'o', 'ü': 'u', 'Ä': 'A', 'Ö': 'O', 'Ü': 'U'}[u];
+          if (U) out += '\\ddot{\\text{' + U + '}}'; else if (u) out += '\\text{' + u + '}';
+        });
+      });
+    });
+    return out;
+  }
+  function texBereit() { return !!(window.MathJax && MathJax.tex2svg && MathJax.startup && MathJax.startup.document); }
+  function texSetzen(t) {
+    var d = t.__tex; if (!d) return;
+    if (d.g) { d.g.parentNode && d.g.parentNode.removeChild(d.g); d.g = null; }
+    if (!d.src || !t.parentNode) return;
+    if (!texBereit()) { if (TEX_WARTE.indexOf(t) < 0) TEX_WARTE.push(t); return; }
+    var c = TEX_CACHE[d.src];
+    if (!c) { try { c = TEX_CACHE[d.src] = MathJax.tex2svg(d.src, {display: false}).querySelector('svg'); } catch (e) { return; } }
+    var s = c.cloneNode(true), fs = parseFloat(t.getAttribute('font-size')) || 15, ex = fs * 0.442;
+    var w = parseFloat(s.getAttribute('width')) * ex, h = parseFloat(s.getAttribute('height')) * ex;
+    var va = parseFloat(((s.getAttribute('style') || '').match(/vertical-align:\s*(-?[\d.]+)ex/) || [0, 0])[1]);
+    var x = parseFloat(t.getAttribute('x')) || 0, y = parseFloat(t.getAttribute('y')) || 0, an = t.getAttribute('text-anchor');
+    x -= an === 'middle' ? w / 2 : an === 'end' ? w : 0;
+    setze(s, {x: x, y: y - h - va * ex, width: w, height: h, overflow: 'visible'});
+    s.removeAttribute('style'); s.style.color = t.getAttribute('fill') || FARBE.grau;
+    t.parentNode.insertBefore(s, t.nextSibling); d.g = s;
+  }
+  function lab(t, html) {                      // Inhalt einer Beschriftung setzen, Formeln mit MathJax
+    html = html === undefined || html === null ? '' : String(html);
+    var d = t.__tex || (t.__tex = {});
+    if (TEX_ZEICHEN.test(html)) {
+      t.textContent = '';
+      var src = texAus(html);
+      if (src !== d.src || !d.g || !d.g.parentNode) { d.src = src; texSetzen(t); }
+    } else {
+      d.src = ''; if (d.g) texSetzen(t);
+      t.textContent = html;
+    }
+    return t;
+  }
+  (function warte() {                          // Beschriftungen nachholen, sobald MathJax bereit ist
+    if (!texBereit()) { setTimeout(warte, 100); return; }
+    MathJax.startup.promise.then(function () { var q = TEX_WARTE; TEX_WARTE = []; q.forEach(texSetzen); });
+  })();
+  document.querySelectorAll('svg text[data-tex]').forEach(function (t) { lab(t, t.getAttribute('data-tex')); });
+  function setze(e, attrs) {
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (e.__tex && e.__tex.g && ('x' in attrs || 'y' in attrs)) texSetzen(e);
+    return e;
+  }
+  function nett(x) { if (x <= 0) return 1; var p = Math.pow(10, Math.floor(Math.log10(x))), f = x / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p; }
+  function schrittweite(spanne, n) { return nett(spanne / (n || 5)); }
+  function leeren(g) { while (g.firstChild) g.removeChild(g.firstChild); }
+
+  var kette = Promise.resolve();
+  function setzeTeX(id, html) {               // Inhalt mit Formeln ersetzen und neu setzen
+    var e = $(id); if (!e) return;
+    kette = kette.then(function () {
+      if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([e]);
+      e.innerHTML = html;
+      if (window.MathJax && MathJax.typesetPromise) return MathJax.typesetPromise([e]);
+    }).catch(function () {});
+  }
+  function werte(obj) { for (var k in obj) { var e = $(k); if (e) e.textContent = obj[k]; } }
+
+  /* Pfeil: Gruppe mit Linie und Spitze */
+  function pfeil(parent, farbe, breite) {
+    var g = el('g', {}, parent);
+    el('line', {stroke: farbe, 'stroke-width': breite || 3.5, 'stroke-linecap': 'round'}, g);
+    el('polygon', {fill: farbe}, g);
+    return g;
+  }
+  function setzePfeil(g, x1, y1, x2, y2, spitze) {
+    var l = g.firstElementChild, k = g.lastElementChild;
+    var dx = x2 - x1, dy = y2 - y1, len = Math.sqrt(dx * dx + dy * dy);
+    if (len < 2) { g.style.display = 'none'; return; }
+    g.style.display = '';
+    var ux = dx / len, uy = dy / len, h = Math.min(spitze || 12, len), bx = x2 - ux * h, by = y2 - uy * h, b = h * 0.5;
+    setze(l, {x1: x1, y1: y1, x2: x2 - ux * h * 0.8, y2: y2 - uy * h * 0.8});
+    k.setAttribute('points', (bx - uy * b) + ',' + (by + ux * b) + ' ' + (bx + uy * b) + ',' + (by - ux * b) + ' ' + x2 + ',' + y2);
+  }
+
+  /* Diagramm mit Gitter, Achsen, Beschriftung */
+  function Plot(parent, o) {
+    var g = el('g', {}, parent), P = {o: o, g: g};
+    P.X = function (x) { return o.x + (x - o.xmin) / (o.xmax - o.xmin) * o.w; };
+    P.Y = function (y) { return o.y + o.h - (y - o.ymin) / (o.ymax - o.ymin) * o.h; };
+    P.zeichne = function () {
+      leeren(g);
+      var xs = o.xs || schrittweite(o.xmax - o.xmin, 6), ys = o.ys || schrittweite(o.ymax - o.ymin, 4);
+      var gg = el('g', {stroke: FARBE.gitter, 'stroke-width': 1}, g), i, v;
+      for (v = Math.ceil(o.xmin / xs - 1e-9) * xs; v <= o.xmax + 1e-9; v += xs) el('line', {x1: P.X(v), x2: P.X(v), y1: o.y, y2: o.y + o.h}, gg);
+      for (v = Math.ceil(o.ymin / ys - 1e-9) * ys; v <= o.ymax + 1e-9; v += ys) el('line', {x1: o.x, x2: o.x + o.w, y1: P.Y(v), y2: P.Y(v)}, gg);
+      var y0 = (o.ymin <= 0 && o.ymax >= 0) ? P.Y(0) : o.y + o.h;
+      var ax = el('g', {stroke: FARBE.tinte, 'stroke-width': 1.6}, g);
+      el('line', {x1: o.x, x2: o.x + o.w + 14, y1: y0, y2: y0}, ax);
+      el('line', {x1: o.x, x2: o.x, y1: o.y + o.h, y2: o.y - 12}, ax);
+      el('polygon', {points: (o.x + o.w + 18) + ',' + y0 + ' ' + (o.x + o.w + 8) + ',' + (y0 - 4.5) + ' ' + (o.x + o.w + 8) + ',' + (y0 + 4.5), fill: FARBE.tinte}, g);
+      el('polygon', {points: o.x + ',' + (o.y - 16) + ' ' + (o.x - 4.5) + ',' + (o.y - 6) + ' ' + (o.x + 4.5) + ',' + (o.y - 6), fill: FARBE.tinte}, g);
+      var fs = o.fs || 13;
+      for (v = Math.ceil(o.xmin / xs - 1e-9) * xs; v <= o.xmax + 1e-9; v += xs) {
+        if (Math.abs(v) < 1e-9 && !o.null) continue;
+        txt(g, P.X(v), y0 + fs + 4, rund(v), {'font-size': fs, 'text-anchor': 'middle'});
+      }
+      for (v = Math.ceil(o.ymin / ys - 1e-9) * ys; v <= o.ymax + 1e-9; v += ys) {
+        if (Math.abs(v) < 1e-9 && y0 !== o.y + o.h) { txt(g, o.x - 6, P.Y(v) + 4, '0', {'font-size': fs, 'text-anchor': 'end'}); continue; }
+        txt(g, o.x - 6, P.Y(v) + 4, rund(v), {'font-size': fs, 'text-anchor': 'end'});
+      }
+      if (o.xl) txt(g, o.x + o.w + 18, y0 - 8, o.xl, {'font-size': fs + 1, 'text-anchor': 'end', fill: FARBE.tinte});
+      if (o.yl) txt(g, o.x + 10, o.y - 4, o.yl, {'font-size': fs + 1, fill: FARBE.tinte});
+      var id = 'cl' + (++Plot.n), cp = el('clipPath', {id: id}, g);
+      el('rect', {x: o.x - 2, y: o.y - 2, width: o.w + 4, height: o.h + 4}, cp);
+      P.c = el('g', {'clip-path': 'url(#' + id + ')'}, g);
+      P.k = el('g', {}, g);
+      return P;
+    };
+    P.zeichne();
+    return P;
+  }
+  Plot.n = 0;
+  function rund(v) { var s = (Math.round(v * 1000) / 1000).toString(); return s.replace('-', '−'); }
+  function bahn(P, f, a, b, n) {               // SVG-Pfad einer Funktion zwischen a und b
+    n = n || 120; var d = '';
+    for (var i = 0; i <= n; i++) { var x = a + (b - a) * i / n; d += (i ? 'L' : 'M') + P.X(x).toFixed(1) + ',' + P.Y(f(x)).toFixed(1); }
+    return d;
+  }
+  function klemme(x, a, b) { return Math.max(a, Math.min(b, x)); }
+
+  function status(id, html) { var e = $(id); if (!e || e.__s === html) return; e.__s = html; if (html.indexOf('\\(') < 0) e.textContent = html; else setzeTeX(id, '<span>' + html + '</span>'); }
+  window.KH = {status: status, lab: lab, $: $, el: el, txt: txt, it: it, setze: setze, zahl: zahl, fix: fix, nett: nett, leeren: leeren, setzeTeX: setzeTeX,
+    werte: werte, pfeil: pfeil, setzePfeil: setzePfeil, Plot: Plot, bahn: bahn, klemme: klemme, F: FARBE, G: G};
+
+  /* ------------------------------------------------------------ Schritt-für-Schritt-Listen */
+  document.querySelectorAll('ol.zeig').forEach(function (ol) { [].forEach.call(ol.children, function (li) { li.classList.add('zu'); }); });
+  document.querySelectorAll('[data-schritt]').forEach(function (b) {
+    b.addEventListener('click', function () { var n = $(b.getAttribute('data-schritt')).querySelector('li.zu'); if (n) n.classList.remove('zu'); });
+  });
+  document.querySelectorAll('[data-alle]').forEach(function (b) {
+    b.addEventListener('click', function () { [].forEach.call($(b.getAttribute('data-alle')).children, function (li) { li.classList.remove('zu'); }); });
+  });
+  document.querySelectorAll('[data-neu]').forEach(function (b) {
+    b.addEventListener('click', function () { [].forEach.call($(b.getAttribute('data-neu')).children, function (li) { li.classList.add('zu'); }); });
+  });
+
+  // ── KERN:ANFANG  (Rechnung der Fluidstatik, ohne DOM; geprüft von scripts/verify_fluidstatik.js)
+  var FLK = (function () {
+    var P0 = 101300;
+    var STOFF = {kork: 240, fichte: 470, oel: 850, benzin: 750, eis: 917, wasser: 1000, meer: 1025, totesmeer: 1240, glycerin: 1260,
+      beton: 2400, alu: 2700, eisen: 7870, hg: 13600, gold: 19300};
+    function presse(F1, A1, A2, s1) { var p = F1 / A1; return {p: p, F2: p * A2, s2: s1 * A1 / A2, W: F1 * s1}; }
+    function schwere(rho, h) { return rho * G * h; }
+    function stumpf(r0, r1, h) { return Math.PI * h / 3 * (r0 * r0 + r0 * r1 + r1 * r1); }
+    function gefaesse(h, rho) {                 // drei runde Gefässe, Bodenradius 0.10 m: zylindrisch, weit, eng
+      var r0 = 0.10, A = Math.PI * r0 * r0, p = schwere(rho, h);
+      return {A: A, p: p, F: p * A, FG: [rho * G * A * h, rho * G * stumpf(r0, r0 + 0.5 * h, h), rho * G * stumpf(r0, r0 - 0.25 * h, h)]};
+    }
+    function urohr(rho1, rho2, h2) { var h1 = rho2 * h2 / rho1; return {h1: h1, d: h2 - h1, p: schwere(rho2, h2)}; }
+    function saeule(p, rho) { return p / (rho * G); }
+    function luft(h) { return P0 * Math.pow(0.5, h / 5500); }
+    function luftLin(h) { return P0 - 100 * h / 8; }
+    function saug(d, pi) { var A = Math.PI * d * d / 4, F = (P0 - pi) * A; return {A: A, dp: P0 - pi, F: F, m: F / G}; }
+    function quader(rho, A, hk, hu) { var ho = Math.max(0, hu - hk), Fu = rho * G * hu * A, Fo = rho * G * ho * A; return {Fu: Fu, Fo: Fo, FA: Fu - Fo}; }
+    function anteil(rhoK, rhoFl) { return Math.min(1, rhoK / rhoFl); }
+    function zustand(rhoK, rhoFl) { var q = rhoK / rhoFl; return Math.abs(q - 1) < 0.005 ? 'schwebt' : q < 1 ? 'schwimmt' : 'sinkt'; }
+    function schiff(mLeer, mLast, rho, L, B) { var V = (mLeer + mLast) / rho; return {V: V, t: V / (L * B)}; }
+    function ziffern(str) {                     // Ziffernfolge ab der ersten Ziffer ungleich null und Stellenwert der ersten Ziffer
+      var s = String(str).replace(/^[-+]/, ''), p = s.indexOf('.'), ganz = p < 0 ? s : s.slice(0, p), frac = p < 0 ? '' : s.slice(p + 1);
+      var alle = ganz + frac, i = 0; while (i < alle.length - 1 && alle.charAt(i) === '0') i++;
+      return {d: alle.slice(i).split('').map(Number), e: ganz.length - 1 - i, null: i};
+    }
+    function rundeSig(str, n) {                 // kaufmännisch auf n signifikante Ziffern, über die Ziffern (kein Gleitkommafehler)
+      var z = ziffern(str), d = z.d.slice(0, n), e = z.e, i;
+      while (d.length < n) d.push(0);
+      var naechste = z.d.length > n ? z.d[n] : 0;
+      if (naechste >= 5) { i = n - 1; while (i >= 0 && d[i] === 9) { d[i] = 0; i--; } if (i >= 0) d[i]++; else { d.unshift(1); d.pop(); e++; } }
+      var dez;
+      if (e >= n - 1) dez = d.join('') + new Array(e - n + 2).join('0');
+      else if (e >= 0) dez = d.slice(0, e + 1).join('') + '.' + d.slice(e + 1).join('');
+      else dez = '0.' + new Array(-e).join('0') + d.join('');
+      return {dez: dez, mant: d[0] + (n > 1 ? '.' + d.slice(1).join('') : ''), exp: e, anzahl: z.d.length, naechste: z.d.length > n ? naechste : null};
+    }
+    function schiebe(x, k) {                    // ganze Zahl x mal 10^-k als Dezimalzahl, alle Ziffern von x bleiben stehen
+      var s = String(x); while (s.length < k + 1) s = '0' + s;
+      return k ? s.slice(0, s.length - k) + '.' + s.slice(s.length - k) : s;
+    }
+    return {P0: P0, STOFF: STOFF, presse: presse, schwere: schwere, stumpf: stumpf, gefaesse: gefaesse, urohr: urohr, saeule: saeule, luft: luft,
+      luftLin: luftLin, saug: saug, quader: quader, anteil: anteil, zustand: zustand, schiff: schiff, ziffern: ziffern, rundeSig: rundeSig, schiebe: schiebe};
+  })();
+  // ── KERN:ENDE
+  window.FLK = FLK;
+
+  var K = FLK, F = FARBE, WASSER = '#cfe3f7', WASSERR = '#7fb2e5';
+  function ein(ids, fn) {
+    ids.forEach(function (id) { var e = $(id); if (!e) return;
+      if (e.tagName === 'BUTTON') e.addEventListener('click', fn); else { e.addEventListener('input', fn); if (e.tagName === 'SELECT') e.addEventListener('change', fn); } });
+  }
+  function tex(id, s) { var e = $(id); if (!e || e.__t === s) return; e.__t = s; setzeTeX(id, '\\(' + s + '\\)'); }
+  function pts(a) { var s = ''; for (var i = 0; i < a.length; i += 2) s += (i ? ' ' : '') + a[i].toFixed(1) + ',' + a[i + 1].toFixed(1); return s; }
+  function druckText(p) { return p < 1000 ? zahl(p, 3) + ' Pa' : p < 1e6 ? zahl(p / 1000, 3) + ' kPa' : zahl(p / 1e6, 3) + ' MPa'; }
+
+  /* ============================================================ D1 Dichte */
+  KIN.d1 = (function () {
+    var svg = $('d1svg'), modus = 'm', k = 360;
+    var ST = [['Fichtenholz', 'fichte', '#d9b77c'], ['Wasser', 'wasser', '#9cc7ef'], ['Beton', 'beton', '#b9b9b4'], ['Eisen', 'eisen', '#8a94a6'], ['Gold', 'gold', '#e6c14a']];
+    var g = el('g', {}, svg);
+    function zeichnen() {
+      var x = +$('d1x').value, r = {}; leeren(g);
+      $('d1xo').textContent = x + (modus === 'm' ? ' kg' : ' l');
+      el('line', {x1: 20, x2: 840, y1: 330, y2: 330, stroke: F.tinte, 'stroke-width': 2}, g);
+      ST.forEach(function (s, i) {
+        var rho = K.STOFF[s[1]], m = modus === 'm' ? x : rho * x / 1000, V = m / rho, a = Math.cbrt(V), p = a * k, o = p * 0.3;
+        var cx = 40 + 82 + 164 * i, x0 = cx - (p + o) / 2, y0 = 330;
+        el('polygon', {points: pts([x0, y0 - p, x0 + o, y0 - p - o, x0 + p + o, y0 - p - o, x0 + p, y0 - p]), fill: s[2], 'fill-opacity': 0.75, stroke: F.tinte, 'stroke-width': 1.5, 'stroke-linejoin': 'round'}, g);
+        el('polygon', {points: pts([x0 + p, y0 - p, x0 + p + o, y0 - p - o, x0 + p + o, y0 - o, x0 + p, y0]), fill: s[2], 'fill-opacity': 0.5, stroke: F.tinte, 'stroke-width': 1.5, 'stroke-linejoin': 'round'}, g);
+        el('rect', {x: x0, y: y0 - p, width: p, height: p, fill: s[2], stroke: F.tinte, 'stroke-width': 1.5}, g);
+        txt(g, cx, 358, s[0], {'font-size': 16, 'text-anchor': 'middle', fill: F.tinte, 'font-weight': 600});
+        txt(g, cx, 382, rho + ' kg/m³', {'font-size': 14, 'text-anchor': 'middle'});
+        txt(g, cx, 406, it('m') + ' = ' + zahl(m, 3) + ' kg', {'font-size': 14, 'text-anchor': 'middle', fill: modus === 'm' ? F.grau : F.rot});
+        txt(g, cx, 430, it('V') + ' = ' + zahl(V * 1000, 3) + ' l', {'font-size': 14, 'text-anchor': 'middle', fill: modus === 'm' ? F.rot : F.grau});
+        txt(g, cx, 454, it('a') + ' = ' + zahl(a * 100, 3) + ' cm', {'font-size': 14, 'text-anchor': 'middle'});
+        r[s[1]] = {m: m, V: V};
+      });
+      el('line', {x1: 40, x2: 40 + 0.1 * k, y1: 492, y2: 492, stroke: F.tinte, 'stroke-width': 3}, g);
+      txt(g, 40 + 0.1 * k + 10, 497, 'Massstab: 10 cm', {'font-size': 13});
+      werte({d1w1: zahl(r.fichte.V * 1000, 3) + ' l', d1w2: zahl(r.gold.V * 1000, 3) + ' l', d1w3: zahl(r.fichte.m, 3) + ' kg', d1w4: zahl(r.gold.m, 3) + ' kg'});
+    }
+    function setzeModus(m) {
+      modus = m; $('d1a').className = m === 'm' ? '' : 'zweit'; $('d1b').className = m === 'V' ? '' : 'zweit';
+      setzeTeX('d1xl', m === 'm' ? 'Masse \\(m\\)' : 'Volumen \\(V\\)'); zeichnen();
+    }
+    $('d1a').addEventListener('click', function () { setzeModus('m'); });
+    $('d1b').addEventListener('click', function () { setzeModus('V'); });
+    ein(['d1x'], zeichnen); zeichnen();
+    return {neu: zeichnen};
+  })();
+
+  /* ============================================================ D2 Masse und Gewichtskraft */
+  KIN.d2 = (function () {
+    var svg = $('d2svg'), ORT = [['Erde', 9.81, '#cfe0c3'], ['Mond', 1.62, '#d9d9d6'], ['Mars', 3.71, '#e8c4a8'], ['Jupiter', 24.8, '#ead9b5']], PX = 1.6;
+    var boden = el('rect', {x: 0, y: 470, width: 860, height: 50, fill: ORT[0][2]}, svg);
+    var ortT = txt(svg, 430, 500, '', {'font-size': 16, 'text-anchor': 'middle', fill: F.tinte});
+    // Federwaage
+    el('line', {x1: 120, x2: 320, y1: 40, y2: 40, stroke: F.tinte, 'stroke-width': 4}, svg);
+    var feder = el('polyline', {fill: 'none', stroke: F.grau, 'stroke-width': 2.5, 'stroke-linejoin': 'round'}, svg);
+    var skala = el('g', {}, svg), i;
+    el('line', {x1: 300, x2: 300, y1: 130, y2: 130 + 125 * PX, stroke: F.tinte, 'stroke-width': 1.5}, skala);
+    for (i = 0; i <= 120; i += 20) { el('line', {x1: 300, x2: 310, y1: 130 + i * PX, y2: 130 + i * PX, stroke: F.tinte, 'stroke-width': 1.5}, skala); txt(skala, 316, 134 + i * PX, i + ' N', {'font-size': 12}); }
+    var zeiger = el('polygon', {fill: F.rot}, svg);
+    var koerper = el('rect', {width: 56, height: 56, rx: 4, fill: '#c9a66b', stroke: F.tinte, 'stroke-width': 1.5}, svg);
+    var kT = txt(svg, 0, 0, '', {'font-size': 14, 'text-anchor': 'middle', fill: F.tinte});
+    var pf = pfeil(svg, F.rot, 4), pfT = txt(svg, 0, 0, '', {'font-size': 15, fill: F.rot, 'text-anchor': 'end'});
+    txt(svg, 220, 24, 'Federwaage: misst die Gewichtskraft', {'font-size': 14, 'text-anchor': 'middle'});
+    // Balkenwaage
+    txt(svg, 620, 24, 'Balkenwaage: vergleicht Massen', {'font-size': 14, 'text-anchor': 'middle'});
+    el('polygon', {points: '620,150 590,470 650,470', fill: '#e3e0d6', stroke: F.tinte, 'stroke-width': 1.5}, svg);
+    el('line', {x1: 500, x2: 740, y1: 150, y2: 150, stroke: F.tinte, 'stroke-width': 5, 'stroke-linecap': 'round'}, svg);
+    el('circle', {cx: 620, cy: 150, r: 6, fill: F.tinte}, svg);
+    [510, 730].forEach(function (x) {
+      el('path', {d: 'M' + x + ',150L' + (x - 40) + ',300M' + x + ',150L' + (x + 40) + ',300', stroke: F.grau, 'stroke-width': 1.5, fill: 'none'}, svg);
+      el('line', {x1: x - 50, x2: x + 50, y1: 300, y2: 300, stroke: F.tinte, 'stroke-width': 4, 'stroke-linecap': 'round'}, svg);
+    });
+    el('rect', {x: 482, y: 244, width: 56, height: 56, rx: 4, fill: '#c9a66b', stroke: F.tinte, 'stroke-width': 1.5}, svg);
+    var gewicht = el('rect', {y: 0, x: 0, rx: 3, fill: '#8a94a6', stroke: F.tinte, 'stroke-width': 1.5}, svg);
+    var gT = txt(svg, 730, 0, '', {'font-size': 14, 'text-anchor': 'middle', fill: F.tinte});
+    txt(svg, 620, 110, 'im Gleichgewicht, an jedem Ort', {'font-size': 15, 'text-anchor': 'middle', fill: F.dgruen});
+    var ext = 0, ziel = 0, FG = 0;
+    function lage() {
+      var y = 130 + ext, d = '220,40 220,60', n = 12, j;
+      for (j = 0; j < n; j++) d += ' ' + (220 + (j % 2 ? 14 : -14)) + ',' + (60 + (y - 80) * (j + 0.5) / n).toFixed(1);
+      d += ' 220,' + (y - 20).toFixed(1) + ' 220,' + y.toFixed(1);
+      feder.setAttribute('points', d);
+      zeiger.setAttribute('points', pts([298, y, 284, y - 6, 284, y + 6]));
+      setze(koerper, {x: 192, y: y}); setze(kT, {x: 220, y: y + 33});
+      var lp = Math.min(80, 14 + FG * 0.55);
+      setzePfeil(pf, 220, y + 56, 220, y + 56 + lp);
+      setze(pfT, {x: 208, y: y + 56 + lp * 0.6 + 5});
+    }
+    function zeichnen() {
+      var o = ORT[+$('d2o').value], m = +$('d2m').value; FG = m * o[1]; ziel = FG * PX;
+      $('d2mo').textContent = fix(m, 1) + ' kg';
+      boden.setAttribute('fill', o[2]); lab(ortT, 'Ort: ' + o[0]);
+      lab(kT, fix(m, 1) + ' kg'); lab(gT, fix(m, 1) + ' kg'); lab(pfT, it('F', 'G') + ' = ' + zahl(FG, 3) + ' N');
+      var h = 16 + m * 10; setze(gewicht, {x: 730 - 22, y: 300 - h, width: 44, height: h}); setze(gT, {y: 300 - h - 8});
+      werte({d2w1: fix(m, 1) + ' kg', d2w2: fix(o[1], 2) + ' N/kg', d2w3: zahl(FG, 3) + ' N', d2w4: fix(m, 1) + ' kg'});
+      lage();
+    }
+    ein(['d2o', 'd2m'], zeichnen); zeichnen(); ext = ziel; lage();
+    return {neu: function () { zeichnen(); }, schritt: function (dt) { if (Math.abs(ziel - ext) < 0.3) { if (ext !== ziel) { ext = ziel; lage(); } return; } ext += (ziel - ext) * Math.min(1, dt * 6); lage(); }};
+  })();
+
+  /* ============================================================ D3 Druck */
+  KIN.d3 = (function () {
+    var svg = $('d3svg');
+    var FALL = [[20, 1.0], [20, 0.001], [736, 250], [736, 1.0], [736, 3400], [30, 0.03]];
+    el('rect', {x: 40, y: 300, width: 440, height: 170, fill: '#eadfc8', stroke: F.linie}, svg);
+    txt(svg, 260, 495, 'Unterlage', {'font-size': 13, 'text-anchor': 'middle'});
+    var kerbe = el('rect', {fill: '#cdbf9f'}, svg), stempel = el('rect', {fill: '#8a94a6', stroke: F.tinte, 'stroke-width': 1.5}, svg);
+    var pf = pfeil(svg, F.blau, 4), pfT = txt(svg, 0, 0, '', {'font-size': 15, fill: F.dblau});
+    var aT = txt(svg, 260, 0, '', {'font-size': 14, 'text-anchor': 'middle'});
+    // Druckskala, logarithmisch von 10^2 bis 10^9 Pa
+    var Y = function (p) { return 470 - (Math.log10(p) - 2) * 58; };
+    el('line', {x1: 600, x2: 600, y1: Y(1e2), y2: Y(1e9), stroke: F.tinte, 'stroke-width': 2}, svg);
+    ['1 mbar', '10 mbar', '0.1 bar', '1 bar', '10 bar', '100 bar', '1000 bar', '10000 bar'].forEach(function (s, i) {
+      var y = Y(Math.pow(10, i + 2)); el('line', {x1: 592, x2: 608, y1: y, y2: y, stroke: F.tinte, 'stroke-width': 1.5}, svg); txt(svg, 586, y + 4, s, {'font-size': 12, 'text-anchor': 'end'});
+    });
+    [[1.013e5, 'Luftdruck'], [5e5, 'Veloreifen'], [1.5e7, 'Hochdruckreiniger'], [4e8, 'Wasserstrahlschneiden']].forEach(function (m) {
+      el('line', {x1: 600, x2: 624, y1: Y(m[0]), y2: Y(m[0]), stroke: F.hell, 'stroke-width': 1.5}, svg); txt(svg, 630, Y(m[0]) + 4, m[1], {'font-size': 13, fill: F.hell});
+    });
+    txt(svg, 600, 36, 'Druckskala', {'font-size': 14, 'text-anchor': 'middle', fill: F.tinte});
+    var marke = el('polygon', {fill: F.rot}, svg), markeL = el('line', {stroke: F.rot, 'stroke-width': 2}, svg), markeT = txt(svg, 0, 0, '', {'font-size': 15, fill: F.rot, 'text-anchor': 'end'});
+    function zeichnen() {
+      var Fk = +$('d3F').value, la = +$('d3A').value, A = Math.pow(10, la), p = Fk / (A * 1e-4);
+      var w = 8 + (la + 3) * 40, tiefe = klemme((Math.log10(p) - 3) * 14, 0, 95);
+      setze(kerbe, {x: 260 - w / 2, y: 300, width: w, height: tiefe});
+      setze(stempel, {x: 260 - w / 2, y: 300 + tiefe - 110, width: w, height: 110});
+      var len = 30 + Fk / 2000 * 110, yt = 300 + tiefe - 110;
+      setzePfeil(pf, 260, yt - len - 4, 260, yt - 4); setze(pfT, {x: 274, y: yt - len / 2 - 4}); lab(pfT, it('F') + ' = ' + Fk + ' N');
+      var aTex = A >= 1 ? zahl(A, 3) + '\\,\\mathrm{cm^2}' : zahl(A * 100, 3) + '\\,\\mathrm{mm^2}';
+      setze(aT, {y: 300 + tiefe + 22}); lab(aT, it('A') + ' = ' + (A >= 1 ? zahl(A, 3) + ' cm²' : zahl(A * 100, 3) + ' mm²'));
+      $('d3Fo').textContent = Fk + ' N'; $('d3Ao').textContent = A >= 1 ? zahl(A, 3) + ' cm²' : zahl(A * 100, 3) + ' mm²';
+      var y = Y(klemme(p, 1e2, 1e9));
+      marke.setAttribute('points', pts([596, y, 582, y - 7, 582, y + 7])); setze(markeL, {x1: 510, x2: 582, y1: y, y2: y});
+      setze(markeT, {x: 578, y: y - 10}); lab(markeT, it('p') + ' = ' + zahl(p / 1e5, 3) + ' bar');
+      werte({d3w1: Fk + ' N', d3w3: druckText(p), d3w4: zahl(p / 1e5, 3) + ' bar'}); tex('d3w2', aTex);
+    }
+    $('d3f').addEventListener('change', function () { var f = FALL[+$('d3f').value]; $('d3F').value = f[0]; $('d3A').value = Math.log10(f[1]); zeichnen(); });
+    ein(['d3F', 'd3A'], zeichnen); zeichnen();
+    return {neu: zeichnen};
+  })();
+
+  /* ============================================================ P1 Hebebühne */
+  KIN.p1 = (function () {
+    var svg = $('p1svg'), OEL = '#f0d48a', S1 = 0.20, PXCM = 5;
+    var oel = el('path', {fill: OEL, stroke: 'none'}, svg), wand = el('path', {fill: 'none', stroke: F.tinte, 'stroke-width': 3, 'stroke-linejoin': 'round'}, svg);
+    var k1 = el('rect', {fill: '#8a94a6', stroke: F.tinte, 'stroke-width': 1.5, height: 14}, svg), st1 = el('rect', {fill: '#8a94a6', stroke: F.tinte, 'stroke-width': 1.5, width: 8}, svg);
+    var k2 = el('rect', {fill: '#8a94a6', stroke: F.tinte, 'stroke-width': 1.5, height: 14}, svg);
+    var last = el('rect', {fill: '#c9d6e6', stroke: F.tinte, 'stroke-width': 1.5, rx: 6, height: 50}, svg), lastT = txt(svg, 560, 0, '', {'font-size': 14, 'text-anchor': 'middle', fill: F.tinte});
+    var pf1 = pfeil(svg, F.blau, 4), pf2 = pfeil(svg, F.rot, 5);
+    var t1 = txt(svg, 0, 0, '', {'font-size': 15, fill: F.dblau}), t2 = txt(svg, 0, 0, '', {'font-size': 15, fill: F.rot, 'text-anchor': 'end'});
+    var pT = txt(svg, 365, 432, '', {'font-size': 15, 'text-anchor': 'middle', fill: F.tinte});
+    txt(svg, 170, 505, 'Pumpenkolben', {'font-size': 13, 'text-anchor': 'middle'}); txt(svg, 560, 505, 'Hubkolben mit Last', {'font-size': 13, 'text-anchor': 'middle'});
+    var u = 0, phase = 0, hub = 0, n = 0, R = null;
+    function rechne() { var F1 = +$('p1F').value, A1 = +$('p1a').value, A2 = +$('p1b').value; R = K.presse(F1, A1 * 1e-4, A2 * 1e-4, S1); R.F1 = F1; R.A1 = A1; R.A2 = A2; }
+    function lage() {
+      var w1 = 14 * Math.sqrt(R.A1), w2 = 14 * Math.sqrt(R.A2), y1 = 200 + u * S1 * 100 * PXCM, h = hub + (phase === 1 ? u * R.s2 * 100 : 0), y2 = 300 - Math.min(40, h) * PXCM;
+      var l1 = 170 - w1 / 2, r1 = 170 + w1 / 2, l2 = 560 - w2 / 2, r2 = 560 + w2 / 2;
+      oel.setAttribute('d', 'M' + l1 + ',' + y1 + 'L' + l1 + ',470L' + r2 + ',470L' + r2 + ',' + y2 + 'L' + l2 + ',' + y2 + 'L' + l2 + ',410L' + r1 + ',410L' + r1 + ',' + y1 + 'Z');
+      wand.setAttribute('d', 'M' + l1 + ',90L' + l1 + ',470L' + r2 + ',470L' + r2 + ',60M' + l2 + ',60L' + l2 + ',410L' + r1 + ',410L' + r1 + ',90');
+      setze(k1, {x: l1 + 2, y: y1 - 14, width: w1 - 4}); setze(st1, {x: 166, y: y1 - 74, height: 60});
+      setze(k2, {x: l2 + 2, y: y2 - 14, width: w2 - 4}); setze(last, {x: 560 - w2 * 0.4, y: y2 - 64, width: w2 * 0.8}); setze(lastT, {y: y2 - 34});
+      setzePfeil(pf1, 170, y1 - 150, 170, y1 - 78); setze(t1, {x: 184, y: y1 - 112});
+      setzePfeil(pf2, 560, y2 + 90, 560, y2 + 6, 16); setze(t2, {x: 544, y: y2 + 60});
+    }
+    function zeichnen() {
+      rechne();
+      $('p1Fo').textContent = R.F1 + ' N'; $('p1ao').textContent = R.A1 + ' cm²'; $('p1bo').textContent = R.A2 + ' cm²';
+      lab(t1, it('F', '1') + ' = ' + R.F1 + ' N'); lab(t2, it('F', '2') + ' = ' + zahl(R.F2, 3) + ' N');
+      lab(lastT, zahl(R.F2 / G, 3) + ' kg'); lab(pT, 'überall derselbe Druck: ' + it('p') + ' = ' + zahl(R.p / 1e5, 3) + ' bar');
+      werte({p1w1: zahl(R.p / 1e5, 3) + ' bar', p1w2: zahl(R.F2, 3) + ' N', p1w3: zahl(R.s2 * 1000, 3) + ' mm', p1w4: zahl(R.W, 3) + ' J'});
+      meldung(); lage();
+    }
+    function meldung() { status('p1st', n ? 'Nach ' + n + (n === 1 ? ' Hub' : ' Hüben') + ' ist die Last um ' + zahl(Math.min(40, hub), 3) + ' cm gehoben' + (hub >= 40 ? ': oben angekommen.' : '.') : 'Jeder Hub drückt den Pumpenkolben um 20 cm nach unten.'); }
+    function neu() { u = 0; phase = 0; hub = 0; n = 0; zeichnen(); }
+    $('p1p').addEventListener('click', function () { if (phase === 0 && hub < 40) { phase = 1; u = 0; } });
+    $('p1r').addEventListener('click', neu); ein(['p1F', 'p1a', 'p1b'], neu); neu();
+    return {neu: neu, schritt: function (dt) {
+      if (phase === 1) { u += dt / 0.8; if (u >= 1) { u = 1; hub = Math.min(40, hub + R.s2 * 100); n++; phase = 2; meldung(); } lage(); }
+      else if (phase === 2) { u -= dt / 0.4; if (u <= 0) { u = 0; phase = 0; } lage(); }
+    }};
+  })();
+
+  /* ============================================================ P2 Schweredruck */
+  KIN.p2 = (function () {
+    var svg = $('p2svg'), mitLuft = false, YS = 70, PXM = 10.5;
+    var saeule = el('rect', {x: 60, y: YS, width: 240, height: 40 * PXM, fill: WASSER, stroke: WASSERR}, svg);
+    el('path', {d: 'M60,40L60,' + (YS + 40 * PXM) + 'L300,' + (YS + 40 * PXM) + 'L300,40', fill: 'none', stroke: F.tinte, 'stroke-width': 3}, svg);
+    for (var i = 0; i <= 40; i += 10) { el('line', {x1: 300, x2: 312, y1: YS + i * PXM, y2: YS + i * PXM, stroke: F.tinte, 'stroke-width': 1.5}, svg); txt(svg, 318, YS + i * PXM + 4, i + ' m', {'font-size': 13}); }
+    txt(svg, 180, 32, 'Luftdruck', {'font-size': 13, 'text-anchor': 'middle'});
+    var luftPf = [130, 180, 230].map(function (x) { var p = pfeil(svg, F.orange, 3); setzePfeil(p, x, 38, x, YS - 2, 9); return p; });
+    var gS = el('g', {}, svg), sensor = el('circle', {r: 9, fill: F.rot, stroke: '#fff', 'stroke-width': 1.5}, gS), pfe = [], j;
+    for (j = 0; j < 8; j++) pfe.push(pfeil(gS, F.dblau, 2.5));
+    var mass = el('line', {x1: 80, x2: 80, y1: YS, stroke: F.tinte, 'stroke-width': 1.5, 'stroke-dasharray': '5 4'}, svg), massT = txt(svg, 88, 0, '', {'font-size': 14, fill: F.tinte});
+    var P = Plot(svg, {x: 430, y: 50, w: 380, h: 400, xmin: 0, xmax: 40, ymin: 0, ymax: 6, xs: 10, ys: 1, xl: it('h') + ' in m', yl: it('p') + ' in bar'});
+    var ymaxAlt = 0;
+    function zeichnen() {
+      var st = $('p2f').value, rho = K.STOFF[st], h = +$('p2h').value, pS = K.schwere(rho, h), pG = pS + K.P0, pmax = (K.schwere(rho, 40) + K.P0) / 1e5;
+      var ymax = pmax > 10 ? 60 : 6;
+      if (ymax !== ymaxAlt) { ymaxAlt = ymax; P.o.ymax = ymax; P.o.ys = ymax / 6; P.zeichne(); }
+      leeren(P.k);
+      el('line', {x1: P.X(0), y1: P.Y(0), x2: P.X(40), y2: P.Y(K.schwere(rho, 40) / 1e5), stroke: F.blau, 'stroke-width': 3}, P.k);
+      if (mitLuft) el('line', {x1: P.X(0), y1: P.Y(K.P0 / 1e5), x2: P.X(40), y2: P.Y(pmax), stroke: F.orange, 'stroke-width': 3, 'stroke-dasharray': '9 5'}, P.k);
+      var pz = (mitLuft ? pG : pS) / 1e5;
+      el('line', {x1: P.X(h), x2: P.X(h), y1: P.Y(0), y2: P.Y(pz), stroke: F.rot, 'stroke-width': 1.2, 'stroke-dasharray': '4 4'}, P.k);
+      el('line', {x1: P.X(0), x2: P.X(h), y1: P.Y(pz), y2: P.Y(pz), stroke: F.rot, 'stroke-width': 1.2, 'stroke-dasharray': '4 4'}, P.k);
+      el('circle', {cx: P.X(h), cy: P.Y(pz), r: 6, fill: F.rot}, P.k);
+      var links = h > 26; el('rect', {x: P.X(h) + (links ? -150 : 10), y: P.Y(pz) - 30, width: 140, height: 22, fill: '#fff', 'fill-opacity': 0.85}, P.k);
+      txt(P.k, P.X(h) + (links ? -12 : 14), P.Y(pz) - 13, '(' + fix(h, 1) + ' m; ' + zahl(pz, 3) + ' bar)', {'font-size': 14, fill: F.rot, 'text-anchor': links ? 'end' : 'start'});
+      saeule.setAttribute('fill', st === 'hg' ? '#c3c8d0' : st === 'benzin' ? '#f3e7b0' : WASSER);
+      luftPf.forEach(function (p) { p.style.opacity = mitLuft ? 1 : 0.25; });
+      var y = YS + h * PXM, L = 10 + 34 * (mitLuft ? pG : pS) / (K.schwere(rho, 40) + (mitLuft ? K.P0 : 0));
+      setze(sensor, {cx: 180, cy: y});
+      pfe.forEach(function (p, q) { var w = q * Math.PI / 4, c = Math.cos(w), s = Math.sin(w); setzePfeil(p, 180 + c * (14 + L), y + s * (14 + L), 180 + c * 12, y + s * 12, 8); });
+      setze(mass, {y2: y}); setze(massT, {y: Math.max(YS + 18, (YS + y) / 2 + 5)}); lab(massT, it('h') + ' = ' + fix(h, 1) + ' m');
+      $('p2ho').textContent = fix(h, 1) + ' m';
+      werte({p2w1: zahl(pS / 1e5, 3) + ' bar', p2w2: zahl(pG / 1e5, 3) + ' bar', p2w3: zahl(pS * 1e-4, 3) + ' N', p2w4: zahl(pG / K.P0, 3) + '-fach'});
+    }
+    $('p2l').addEventListener('click', function () { mitLuft = !mitLuft; this.className = mitLuft ? '' : 'zweit'; zeichnen(); });
+    ein(['p2f', 'p2h'], zeichnen); zeichnen();
+    return {neu: zeichnen};
+  })();
+
+  /* ============================================================ P3 Hydrostatisches Paradoxon */
+  KIN.p3 = (function () {
+    var svg = $('p3svg'), zeig = false, CX = [170, 450, 730], KW = [0, 0.5, -0.25], NAME = ['zylindrisch', 'nach oben weiter', 'nach oben enger'], Y0 = 370, PX = 6;
+    var g = el('g', {}, svg);
+    function halb(i, cm) { return (10 + KW[i] * cm) * PX; }
+    function zeichnen() {
+      var h = +$('p3h').value, R = K.gefaesse(h / 100, 1000); leeren(g);
+      $('p3ho').textContent = h + ' cm';
+      el('line', {x1: 20, x2: 840, y1: Y0 - h * PX, y2: Y0 - h * PX, stroke: F.blau, 'stroke-width': 1, 'stroke-dasharray': '6 5'}, g);
+      CX.forEach(function (cx, i) {
+        var b = halb(i, 0), t = halb(i, 30), w = halb(i, h), yt = Y0 - 30 * PX, yw = Y0 - h * PX;
+        el('polygon', {points: pts([cx - b, Y0, cx + b, Y0, cx + w, yw, cx - w, yw]), fill: WASSER}, g);
+        el('path', {d: 'M' + (cx - t) + ',' + yt + 'L' + (cx - b) + ',' + Y0 + 'L' + (cx + b) + ',' + Y0 + 'L' + (cx + t) + ',' + yt, fill: 'none', stroke: F.tinte, 'stroke-width': 3, 'stroke-linejoin': 'round'}, g);
+        el('rect', {x: cx - b, y: Y0 + 2, width: 2 * b, height: 8, fill: F.blau}, g);
+        txt(g, cx, Y0 + 34, NAME[i], {'font-size': 15, 'text-anchor': 'middle', fill: F.tinte, 'font-weight': 600});
+        txt(g, cx, Y0 + 60, it('p', 'S') + ' = ' + zahl(R.p / 1000, 3) + ' kPa', {'font-size': 15, 'text-anchor': 'middle', fill: F.dblau});
+        txt(g, cx, Y0 + 86, 'Bodenkraft ' + it('F') + ' = ' + zahl(R.F, 3) + ' N', {'font-size': 15, 'text-anchor': 'middle', fill: F.dblau});
+        txt(g, cx, Y0 + 112, 'Wasser: ' + it('F', 'G') + ' = ' + zahl(R.FG[i], 3) + ' N', {'font-size': 15, 'text-anchor': 'middle', fill: i ? F.rot : F.dblau});
+        if (zeig && i) {
+          var ym = Y0 - h * PX * 0.5, xm = halb(i, h * 0.5), nl = Math.sqrt(1 + KW[i] * KW[i]), nx = -1 / nl, ny = -KW[i] / nl, L = 46;
+          [1, -1].forEach(function (s) { var p = pfeil(g, F.rot, 3.5); setzePfeil(p, cx + s * xm, ym, cx + s * (xm + nx * L), ym + ny * L, 11); });
+          txt(g, cx, Y0 - 30 * PX - 12, i === 1 ? 'Wände tragen mit' : 'Wände drücken nach unten', {'font-size': 14, 'text-anchor': 'middle', fill: F.rot});
+        }
+      });
+      txt(g, 14, Y0 - h * PX - 8, it('h') + ' = ' + h + ' cm', {'font-size': 14, fill: F.dblau});
+      werte({p3w1: zahl(R.p / 1000, 3) + ' kPa', p3w2: zahl(R.F, 3) + ' N', p3w3: zahl(R.FG[1], 3) + ' N', p3w4: zahl(R.FG[2], 3) + ' N'});
+    }
+    $('p3w').addEventListener('click', function () { zeig = !zeig; this.className = zeig ? '' : 'zweit'; zeichnen(); });
+    ein(['p3h'], zeichnen); zeichnen();
+    return {neu: zeichnen};
+  })();
+
+  /* ============================================================ P4 U-Rohr */
+  KIN.p4 = (function () {
+    var svg = $('p4svg'), g = el('g', {}, svg), FARB = {oel: '#f0d48a', benzin: '#f3e7b0', glycerin: '#d6c7e8'}, NAME = {oel: 'Öl', benzin: 'Benzin', glycerin: 'Glycerin'}, PX = 10, Y = 300;
+    function mass(x, y1, y2, s, farbe, anker) {
+      el('line', {x1: x, x2: x, y1: y1, y2: y2, stroke: farbe, 'stroke-width': 2}, g);
+      [y1, y2].forEach(function (y) { el('line', {x1: x - 6, x2: x + 6, y1: y, y2: y, stroke: farbe, 'stroke-width': 2}, g); });
+      txt(g, x + (anker === 'end' ? -12 : 12), (y1 + y2) / 2 + 5, s, {'font-size': 15, fill: farbe, 'text-anchor': anker || 'start'});
+    }
+    function zeichnen() {
+      var st = $('p4f').value, rho2 = K.STOFF[st], h2 = +$('p4h').value, R = K.urohr(1000, rho2, h2 / 100), h1 = R.h1 * 100;
+      var yI = Y + h1 / 2 * PX, yR = Y - h1 / 2 * PX, yO = yI - h2 * PX; leeren(g);
+      $('p4ho').textContent = fix(h2, 1) + ' cm';
+      el('path', {d: 'M300,' + yI + 'L300,490L560,490L560,' + yR + 'L510,' + yR + 'L510,440L350,440L350,' + yI + 'Z', fill: WASSER}, g);
+      el('rect', {x: 300, y: yO, width: 50, height: h2 * PX, fill: FARB[st]}, g);
+      el('path', {d: 'M300,40L300,490L560,490L560,40M510,40L510,440L350,440L350,40', fill: 'none', stroke: F.tinte, 'stroke-width': 3, 'stroke-linejoin': 'round'}, g);
+      el('line', {x1: 60, x2: 240, y1: Y, y2: Y, stroke: F.hell, 'stroke-width': 1, 'stroke-dasharray': '2 5'}, g);
+      el('line', {x1: 350, x2: 510, y1: Y, y2: Y, stroke: F.hell, 'stroke-width': 1, 'stroke-dasharray': '2 5'}, g);
+      txt(g, 60, Y - 8, 'Wasserspiegel vorher', {'font-size': 13, fill: F.hell});
+      el('line', {x1: 240, x2: 620, y1: yI, y2: yI, stroke: F.rot, 'stroke-width': 1.5, 'stroke-dasharray': '7 5'}, g);
+      txt(g, 626, yI + 20, 'gleicher Druck auf dieser Höhe', {'font-size': 14, fill: F.rot});
+      mass(280, yO, yI, it('h', '2') + ' = ' + fix(h2, 1) + ' cm', F.dorange, 'end');
+      mass(580, yR, yI, it('h', '1') + ' = ' + zahl(h1, 3) + ' cm', F.dblau);
+      txt(g, 325, 30, NAME[st], {'font-size': 14, 'text-anchor': 'middle', fill: F.dorange}); txt(g, 535, 30, 'Wasser', {'font-size': 14, 'text-anchor': 'middle', fill: F.dblau});
+      werte({p4w1: zahl(h1, 3) + ' cm', p4w2: zahl(R.d * 100, 3) + ' cm', p4w3: zahl(R.p, 3) + ' Pa', p4w4: fix(rho2 / 1000, 2)});
+    }
+    ein(['p4f', 'p4h'], zeichnen); zeichnen();
+    return {neu: zeichnen};
+  })();
+
+  /* ============================================================ L1 Barometer */
+  KIN.l1 = (function () {
+    var svg = $('l1svg'), g = el('g', {}, svg), YS = 470;
+    function zeichnen() {
+      var st = $('l1f').value, hg = st === 'hg', rho = K.STOFF[st], hPa = +$('l1p').value, p = hPa * 100, h = K.saeule(p, rho), sc = hg ? 440 : 36, Lr = hg ? 0.9 : 12.4;
+      var farbe = hg ? '#b4bac4' : WASSER, yT = YS - Lr * sc, yh = YS - h * sc, i; leeren(g);
+      $('l1po').textContent = hPa + ' hPa';
+      el('rect', {x: 150, y: YS, width: 180, height: 30, fill: farbe}, g);
+      el('rect', {x: 227, y: yh, width: 26, height: YS + 18 - yh, fill: farbe}, g);
+      el('path', {d: 'M150,448L150,500L330,500L330,448', fill: 'none', stroke: F.tinte, 'stroke-width': 3, 'stroke-linejoin': 'round'}, g);
+      el('path', {d: 'M225,' + (YS + 18) + 'L225,' + yT + 'L255,' + yT + 'L255,' + (YS + 18), fill: 'none', stroke: F.tinte, 'stroke-width': 2.5, 'stroke-linejoin': 'round'}, g);
+      if (yh - yT > 26) txt(g, 217, yT + 16, 'Vakuum', {'font-size': 13, 'text-anchor': 'end'});
+      for (i = 0; i <= (hg ? 9 : 6); i++) { var v = hg ? i * 0.1 : i * 2, y = YS - v * sc;
+        el('line', {x1: 350, x2: 360, y1: y, y2: y, stroke: F.grau, 'stroke-width': 1.2}, g); if (i) txt(g, 365, y + 4, hg ? (i * 100) + ' mm' : (i * 2) + ' m', {'font-size': 12}); }
+      el('line', {x1: 350, x2: 350, y1: YS, y2: yT, stroke: F.grau, 'stroke-width': 1.2}, g);
+      el('line', {x1: 205, x2: 205, y1: YS, y2: yh, stroke: F.dblau, 'stroke-width': 2}, g);
+      [YS, yh].forEach(function (y) { el('line', {x1: 199, x2: 211, y1: y, y2: y, stroke: F.dblau, 'stroke-width': 2}, g); });
+      txt(g, 193, (YS + yh) / 2 + 5, it('h') + ' = ' + (hg ? zahl(h * 1000, 3) + ' mm' : zahl(h, 3) + ' m'), {'font-size': 16, fill: F.dblau, 'text-anchor': 'end'});
+      var len = 30 + (hPa - 600) / 450 * 30;
+      [165, 185, 280, 310].forEach(function (x) { var pf = pfeil(g, F.orange, 3); setzePfeil(pf, x, YS - len - 2, x, YS - 2, 9); });
+      txt(g, 60, YS - 20, 'Luftdruck', {'font-size': 14, fill: F.dorange});
+      if (hg) {
+        el('rect', {x: 470, y: YS - 440, width: 16, height: 440, fill: '#f1e3a6', stroke: F.tinte, 'stroke-width': 1.2}, g);
+        for (i = 1; i < 10; i++) el('line', {x1: 470, x2: 480, y1: YS - i * 44, y2: YS - i * 44, stroke: F.tinte, 'stroke-width': 1}, g);
+        txt(g, 496, YS - 420, 'zum Vergleich: Meterstab', {'font-size': 14});
+      } else {
+        el('rect', {x: 470, y: YS - 360, width: 180, height: 360, fill: '#ece6d8', stroke: F.tinte, 'stroke-width': 1.5}, g);
+        el('polygon', {points: '460,' + (YS - 360) + ' 560,' + (YS - 420) + ' 660,' + (YS - 360), fill: '#c98b6b', stroke: F.tinte, 'stroke-width': 1.5}, g);
+        for (i = 0; i < 3; i++) [495, 545, 595].forEach(function (x) { el('rect', {x: x, y: YS - 330 + i * 118, width: 30, height: 46, fill: '#c9d6e6', stroke: F.tinte, 'stroke-width': 1}, g); });
+        txt(g, 670, YS - 180, 'zum Vergleich:', {'font-size': 14}); txt(g, 670, YS - 160, 'Haus, 10 m bis zur Traufe', {'font-size': 14});
+      }
+      txt(g, 670, 60, it('\\rho') + ' · ' + it('g') + ' · ' + it('h') + ' = ' + it('p', '0'), {'font-size': 20, fill: F.tinte});
+      el('line', {x1: 20, x2: 840, y1: 500, y2: 500, stroke: F.tinte, 'stroke-width': 2}, g);
+      werte({l1w1: hPa + ' hPa', l1w2: hg ? zahl(h * 1000, 3) + ' mm' : zahl(h, 3) + ' m', l1w3: hPa + ' hPa', l1w4: 'rund 0 hPa'});
+    }
+    ein(['l1f', 'l1p'], zeichnen); zeichnen();
+    return {neu: zeichnen};
+  })();
+
+  /* ============================================================ L2 Luftdruck und Höhe */
+  KIN.l2 = (function () {
+    var svg = $('l2svg'), ORTE = [[0, 'Meereshöhe'], [540, 'Bern'], [1560, 'Davos'], [2502, 'Säntis'], [3454, 'Jungfraujoch'], [4634, 'Dufourspitze'], [8849, 'Mount Everest']];
+    var P = Plot(svg, {x: 90, y: 50, w: 700, h: 390, xmin: 0, xmax: 9000, ymin: 0, ymax: 1100, xs: 1000, ys: 200, xl: it('h') + ' in m', yl: it('p') + ' in hPa'});
+    el('line', {x1: P.X(0), y1: P.Y(1013), x2: P.X(8104), y2: P.Y(0), stroke: F.hell, 'stroke-width': 2, 'stroke-dasharray': '8 5'}, P.c);
+    el('path', {d: bahn(P, function (h) { return K.luft(h) / 100; }, 0, 9000, 180), fill: 'none', stroke: F.blau, 'stroke-width': 3}, P.c);
+    ORTE.forEach(function (o) {
+      var x = P.X(o[0]), y = P.Y(K.luft(o[0]) / 100);
+      el('circle', {cx: x, cy: y, r: 4, fill: F.tinte}, P.k);
+      txt(P.k, x + (o[0] > 8000 ? -8 : 8), y + (o[0] > 8000 ? 20 : -9), o[1], {'font-size': 13, fill: F.tinte, 'text-anchor': o[0] > 8000 ? 'end' : 'start'});
+    });
+    var gM = el('g', {}, P.k);
+    function zeichnen() {
+      var h = +$('l2h').value, p = K.luft(h) / 100, x = P.X(h), y = P.Y(p); leeren(gM);
+      $('l2ho').textContent = h + ' m';
+      el('line', {x1: x, x2: x, y1: P.Y(0), y2: y, stroke: F.rot, 'stroke-width': 1.2, 'stroke-dasharray': '4 4'}, gM);
+      el('line', {x1: P.X(0), x2: x, y1: y, y2: y, stroke: F.rot, 'stroke-width': 1.2, 'stroke-dasharray': '4 4'}, gM);
+      el('circle', {cx: x, cy: y, r: 6.5, fill: F.rot}, gM);
+      var links = h >= 2400, dy = links ? 0 : 96; el('rect', {x: x + (links ? -180 : 10), y: y + 10 + dy, width: 170, height: 24, fill: '#fff', 'fill-opacity': 0.9}, gM);
+      txt(gM, x + (links ? -14 : 14), y + 28 + dy, '(' + h + ' m; ' + zahl(p, 3) + ' hPa)', {'font-size': 15, fill: F.rot, 'text-anchor': links ? 'end' : 'start'});
+      werte({l2w1: zahl(p, 3) + ' hPa', l2w2: zahl(p / 10.13, 3) + ' %', l2w3: zahl(Math.max(0, K.luftLin(h) / 100), 3) + ' hPa', l2w4: zahl(K.saeule(p * 100, 13600) * 1000, 3) + ' mm'});
+    }
+    $('l2o').addEventListener('change', function () { if (this.value !== '') { $('l2h').value = this.value; zeichnen(); } });
+    $('l2h').addEventListener('input', function () { var w = $('l2o'), v = this.value, da = false; [].forEach.call(w.options, function (o) { if (o.value === v) da = true; }); w.value = da ? v : ''; zeichnen(); });
+    zeichnen();
+    return {neu: zeichnen};
+  })();
+
+  /* ============================================================ L3 Saugheber */
+  KIN.l3 = (function () {
+    var svg = $('l3svg'), gT = el('g', {}, svg), gS = el('g', {}, svg);
+    el('line', {x1: 20, x2: 840, y1: 490, y2: 490, stroke: F.tinte, 'stroke-width': 2}, svg);
+    el('line', {x1: 430, x2: 430, y1: -200, y2: 150, stroke: F.tinte, 'stroke-width': 4}, gT);
+    var teller = el('polygon', {fill: '#5d6679', stroke: F.tinte, 'stroke-width': 1.5, 'stroke-linejoin': 'round'}, gT);
+    var innen = [0, 1, 2].map(function () { return pfeil(gT, F.orange, 2.5); });
+    var fT = txt(gT, 0, 172, '', {'font-size': 16, fill: F.dblau});
+    el('rect', {x: 180, y: 185, width: 500, height: 14, fill: '#bfe3e6', stroke: F.tinte, 'stroke-width': 1.5}, gS);
+    var aussen = [0, 1, 2].map(function () { return pfeil(gS, F.blau, 4); });
+    txt(gS, 430, 296, 'Luftdruck von unten', {'font-size': 14, 'text-anchor': 'middle', fill: F.dblau});
+    var gG = el('g', {}, svg), lgA = 0, pfG = pfeil(gG, F.rot, 4), gTx = txt(gG, 654, 0, '', {'font-size': 16, fill: F.rot});
+    var lift = 0, ziel = 0, off = 0, vy = 0, faellt = false, R = null, m = 0;
+    function lage() { gT.setAttribute('transform', 'translate(0,' + (-60 * lift).toFixed(1) + ')'); gS.setAttribute('transform', 'translate(0,' + (-60 * lift + off).toFixed(1) + ')');
+      var dy = -60 * lift + off; gG.setAttribute('transform', 'translate(0,' + (dy - Math.max(0, 199 + lgA + dy - 484)).toFixed(1) + ')'); }
+    function melde() {
+      var ok = R.F >= m * G;
+      status('l3st', faellt ? 'Die Scheibe fällt: Die Haltekraft ist kleiner als die Gewichtskraft.' : ok ? 'Die Haltekraft ' + zahl(R.F, 3) + ' N ist grösser als die Gewichtskraft ' + zahl(m * G, 3) + ' N: Die Scheibe hält.' : 'Die Haltekraft ' + zahl(R.F, 3) + ' N ist kleiner als die Gewichtskraft ' + zahl(m * G, 3) + ' N.');
+    }
+    function zeichnen() {
+      var d = +$('l3d').value, pi = +$('l3p').value; m = +$('l3m').value; R = K.saug(d / 100, pi * 100);
+      var w = d * 8, li = 6 + pi / 1013 * 24, lg = 24 + m / 1200 * 150; lgA = lg;
+      $('l3do').textContent = d + ' cm'; $('l3po').textContent = pi + ' hPa'; $('l3mo').textContent = m + ' kg';
+      teller.setAttribute('points', pts([430 - w / 2, 185, 430 + w / 2, 185, 430 + w / 4 + 10, 150, 430 - w / 4 - 10, 150]));
+      [-1, 0, 1].forEach(function (s, i) { var x = 430 + s * w / 3.4; setzePfeil(innen[i], x, 183 - li, x, 183, 7); setzePfeil(aussen[i], x, 275, x, 201, 13); });
+      setze(fT, {x: 430 + w / 2 + 14}); lab(fT, 'Haltekraft ' + it('F') + ' = ' + zahl(R.F, 3) + ' N');
+      setzePfeil(pfG, 640, 199, 640, 199 + lg, 13); setze(gTx, {y: 199 + lg * 0.6}); lab(gTx, it('F', 'G') + ' = ' + zahl(m * G, 3) + ' N');
+      werte({l3w1: zahl(R.dp / 100, 3) + ' hPa', l3w3: zahl(R.F, 3) + ' N', l3w4: zahl(R.m, 3) + ' kg'}); tex('l3w2', zahl(R.A * 1e4, 3) + '\\,\\mathrm{cm^2}');
+      melde(); lage();
+    }
+    function neu() { lift = 0; ziel = 0; off = 0; vy = 0; faellt = false; zeichnen(); }
+    $('l3s').addEventListener('click', function () { ziel = 1; if (R.F < m * G && !faellt) { faellt = true; melde(); } });
+    $('l3r').addEventListener('click', neu); ein(['l3d', 'l3p', 'l3m'], neu); neu();
+    return {neu: neu, schritt: function (dt) {
+      var bewegt = false;
+      if (Math.abs(ziel - lift) > 0.002) { lift += (ziel - lift) * Math.min(1, dt * 4); bewegt = true; }
+      if (faellt && off < 262) { vy += 900 * dt; off = Math.min(262 + 60 * lift, off + vy * dt); bewegt = true; }
+      if (bewegt) lage();
+    }};
+  })();
+
+  /* ============================================================ A1 Auftrieb aus dem Druckunterschied */
+  KIN.a1 = (function () {
+    var svg = $('a1svg'), YS = 150, PX = 5, AQ = 0.01, HK = 0.20, FG = 2700 * AQ * HK * G;
+    el('rect', {x: 80, y: YS, width: 340, height: 355, fill: WASSER}, svg);
+    el('path', {d: 'M80,110L80,505L420,505L420,110', fill: 'none', stroke: F.tinte, 'stroke-width': 3, 'stroke-linejoin': 'round'}, svg);
+    el('rect', {x: 200, y: 6, width: 90, height: 32, rx: 5, fill: '#fff', stroke: F.tinte, 'stroke-width': 1.5}, svg);
+    var anz = txt(svg, 245, 28, '', {'font-size': 16, 'text-anchor': 'middle', fill: F.tinte});
+    var faden = el('line', {x1: 245, x2: 245, y1: 38, stroke: F.tinte, 'stroke-width': 1.5}, svg);
+    var block = el('rect', {x: 220, width: 50, height: 100, fill: '#b9c0cc', stroke: F.tinte, 'stroke-width': 1.5}, svg);
+    var pu = pfeil(svg, F.blau, 5), po = pfeil(svg, F.orange, 5), seiten = [], i;
+    for (i = 0; i < 6; i++) seiten.push(pfeil(svg, F.hell, 2.5));
+    var tu = txt(svg, 0, 0, '', {'font-size': 15, fill: F.dblau}), to = txt(svg, 0, 0, '', {'font-size': 15, fill: F.dorange});
+    var mass = el('line', {x1: 110, x2: 110, y1: YS, stroke: F.tinte, 'stroke-width': 1.5, 'stroke-dasharray': '5 4'}, svg), massT = txt(svg, 118, 0, '', {'font-size': 14, fill: F.tinte});
+    var P = Plot(svg, {x: 540, y: 90, w: 270, h: 300, xmin: 0, xmax: 60, ymin: 0, ymax: 25, xs: 10, ys: 5, xl: it('h', 'u') + ' in cm', yl: it('F', 'A') + ' in N'});
+    el('path', {d: 'M' + P.X(0) + ',' + P.Y(0) + 'L' + P.X(20) + ',' + P.Y(K.quader(1000, AQ, HK, 0.2).FA) + 'L' + P.X(60) + ',' + P.Y(K.quader(1000, AQ, HK, 0.6).FA), fill: 'none', stroke: F.rot, 'stroke-width': 3}, P.c);
+    el('line', {x1: P.X(20), x2: P.X(20), y1: P.Y(0), y2: P.Y(25), stroke: F.hell, 'stroke-width': 1, 'stroke-dasharray': '4 4'}, P.c);
+    txt(P.k, P.X(21), P.Y(23), 'ganz untergetaucht', {'font-size': 13});
+    var gM = el('g', {}, P.k);
+    function zeichnen() {
+      var hu = +$('a1h').value, R = K.quader(1000, AQ, HK, hu / 100), yb = YS + hu * PX, yt = yb - 100, ho = Math.max(0, hu - 20);
+      $('a1ho').textContent = hu + ' cm';
+      setze(block, {y: yt}); setze(faden, {y2: yt}); lab(anz, fix(FG - R.FA, 1) + ' N');
+      setzePfeil(pu, 245, yb + R.Fu * 0.8, 245, yb, 14); setze(tu, {x: 258, y: yb + Math.max(18, R.Fu * 0.5)}); lab(tu, hu ? it('F', 'u') + ' = ' + fix(R.Fu, 1) + ' N' : '');
+      setzePfeil(po, 245, yt - R.Fo * 0.8, 245, yt, 14); setze(to, {x: 258, y: yt - Math.max(8, R.Fo * 0.4)}); lab(to, ho ? it('F', 'o') + ' = ' + fix(R.Fo, 1) + ' N' : '');
+      seiten.forEach(function (p, q) {
+        var s = q < 3 ? -1 : 1, tief = hu - (q % 3) * 7 - 3, y = YS + tief * PX, x = s < 0 ? 220 : 270;
+        if (tief <= 0 || tief < ho) { p.style.display = 'none'; return; }
+        setzePfeil(p, x + s * (6 + tief * 0.8), y, x + s * 2, y, 8);
+      });
+      setze(mass, {y2: yb}); setze(massT, {y: Math.max(YS + 18, (YS + yb) / 2 + 5)}); lab(massT, hu ? it('h', 'u') + ' = ' + hu + ' cm' : '');
+      leeren(gM); el('circle', {cx: P.X(hu), cy: P.Y(R.FA), r: 6, fill: F.tinte}, gM);
+      txt(gM, P.X(hu) + (hu > 30 ? -10 : 10), P.Y(R.FA) + (hu > 30 ? -12 : 22), '(' + hu + ' cm; ' + fix(R.FA, 1) + ' N)', {'font-size': 14, fill: F.tinte, 'text-anchor': hu > 30 ? 'end' : 'start'});
+      werte({a1w1: fix(R.Fu, 1) + ' N', a1w2: fix(R.Fo, 1) + ' N', a1w3: fix(R.FA, 1) + ' N', a1w4: fix(FG - R.FA, 1) + ' N'});
+    }
+    ein(['a1h'], zeichnen); zeichnen();
+    return {neu: zeichnen};
+  })();
+
+  /* ============================================================ A2 Überlaufgefäss */
+  KIN.a2 = (function () {
+    var svg = $('a2svg'), s = 0, ziel = 0, YW = 220;
+    el('path', {d: 'M122,' + YW + 'L122,468L338,468L338,' + (YW + 12) + 'L420,' + (YW + 40) + 'L420,' + (YW + 28) + 'L338,' + YW + 'Z', fill: WASSER}, svg);
+    el('path', {d: 'M120,170L120,470L340,470L340,' + (YW + 12) + 'L422,' + (YW + 40) + 'M340,170L340,' + YW + 'L422,' + (YW + 28), fill: 'none', stroke: F.tinte, 'stroke-width': 3, 'stroke-linejoin': 'round'}, svg);
+    el('rect', {x: 185, y: 6, width: 100, height: 32, rx: 5, fill: '#fff', stroke: F.tinte, 'stroke-width': 1.5}, svg);
+    var anz = txt(svg, 235, 28, '', {'font-size': 16, 'text-anchor': 'middle', fill: F.tinte});
+    var faden = el('line', {x1: 235, x2: 235, y1: 38, stroke: F.tinte, 'stroke-width': 1.5}, svg);
+    var block = el('rect', {x: 200, width: 70, fill: '#8a94a6', stroke: F.tinte, 'stroke-width': 1.5}, svg);
+    var strahl = el('line', {x1: 422, x2: 470, y1: YW + 34, stroke: WASSERR, 'stroke-width': 4, 'stroke-linecap': 'round'}, svg);
+    var glasW = el('rect', {x: 432, width: 96, fill: WASSER}, svg);
+    el('path', {d: 'M430,330L430,440L530,440L530,330', fill: 'none', stroke: F.tinte, 'stroke-width': 2.5, 'stroke-linejoin': 'round'}, svg);
+    el('rect', {x: 400, y: 442, width: 160, height: 30, rx: 4, fill: '#e3e0d6', stroke: F.tinte, 'stroke-width': 1.5}, svg);
+    var waage = txt(svg, 480, 463, '', {'font-size': 15, 'text-anchor': 'middle', fill: F.tinte});
+    txt(svg, 580, 462, 'Waage (auf null gestellt)', {'font-size': 13});
+    txt(svg, 296, 28, 'Federwaage', {'font-size': 13});
+    el('line', {x1: 20, x2: 840, y1: 474, y2: 474, stroke: F.tinte, 'stroke-width': 2}, svg);
+    var V = 0, H = 0;
+    function zeichnen() {
+      V = +$('a2v').value; H = V / 5; $('a2vo').textContent = V + ' cm³';
+      var yb = YW - 12 + s * (H + 60), f = klemme((yb - YW) / H, 0, 1), Ve = V * f, FG = 7870 * V * 1e-6 * G, FA = 1000 * Ve * 1e-6 * G;
+      setze(block, {y: yb - H, height: H}); setze(faden, {y2: yb - H});
+      var hw = Ve / 500 * 100; setze(glasW, {y: 439 - hw, height: hw});
+      strahl.style.display = (f > 0 && f < 1 && Math.abs(ziel - s) > 0.001) ? '' : 'none'; setze(strahl, {x2: 478, y2: 439 - hw});
+      lab(anz, fix(FG - FA, 2) + ' N'); lab(waage, zahl(Ve, 3) + ' g');
+      werte({a2w2: zahl(Ve, 3) + ' g', a2w3: fix(Ve * 1e-3 * G, 2) + ' N', a2w4: fix(FA, 2) + ' N'}); tex('a2w1', zahl(Ve, 3) + '\\,\\mathrm{cm^3}');
+    }
+    $('a2s').addEventListener('click', function () { ziel = 1; }); $('a2r').addEventListener('click', function () { ziel = 0; });
+    ein(['a2v'], function () { s = 0; ziel = 0; zeichnen(); }); zeichnen();
+    return {neu: function () { s = 0; ziel = 0; zeichnen(); }, schritt: function (dt) {
+      if (Math.abs(ziel - s) < 0.0005) return;
+      var d = dt / 3; s = ziel > s ? Math.min(ziel, s + d) : Math.max(ziel, s - d); zeichnen();
+    }};
+  })();
+
+  /* ============================================================ A3 Schwimmen, Schweben, Sinken */
+  KIN.a3 = (function () {
+    var svg = $('a3svg'), YS = 130, PXM = 400, A = 0.04, KANTE = 0.2, TIEF = 0.9;
+    var wasser = el('rect', {x: 250, y: YS, width: 360, height: TIEF * PXM, fill: WASSER}, svg);
+    el('path', {d: 'M250,80L250,' + (YS + TIEF * PXM) + 'L610,' + (YS + TIEF * PXM) + 'L610,80', fill: 'none', stroke: F.tinte, 'stroke-width': 3, 'stroke-linejoin': 'round'}, svg);
+    var wuerfel = el('rect', {x: 390, width: 80, height: 80, fill: '#c9a66b', stroke: F.tinte, 'stroke-width': 1.5}, svg);
+    var pG = pfeil(svg, F.rot, 4.5), pA = pfeil(svg, F.blau, 4.5);
+    var tG = txt(svg, 0, 0, it('F', 'G'), {'font-size': 16, fill: F.rot, 'text-anchor': 'end'}), tA = txt(svg, 0, 0, it('F', 'A'), {'font-size': 16, fill: F.dblau});
+    var flT = txt(svg, 620, YS + 24, '', {'font-size': 14, fill: F.dblau});
+    var z = 0.5, v = 0, rhoK = 917, rhoFl = 1000, ruht = false;
+    function FAjetzt() { return rhoFl * G * A * klemme(z, 0, KANTE); }
+    function lage() {
+      var yb = YS + z * PXM, yc = yb - 40, FGk = rhoK * A * KANTE * G, FAk = FAjetzt(), k = 60 / (1000 * A * KANTE * G);
+      setze(wuerfel, {y: yb - 80});
+      var lg = Math.min(175, FGk * k), la = Math.min(175, FAk * k);
+      var yg = Math.min(yc, YS + TIEF * PXM - 5 - lg); setzePfeil(pG, 418, yg, 418, yg + lg, 13); setze(tG, {x: 408, y: yg + lg});
+      setzePfeil(pA, 442, yc, 442, yc - la, 13); setze(tA, {x: 452, y: yc - la + 12});
+      if (tA.__tex && tA.__tex.g) tA.__tex.g.style.display = la < 2 ? 'none' : '';
+      $('a3w2').textContent = zahl(FAk, 3) + ' N';
+    }
+    function zeichnen() {
+      rhoK = +$('a3r').value; var st = $('a3f').value; rhoFl = K.STOFF[st];
+      $('a3ro').textContent = rhoK + ' kg/m³';
+      wasser.setAttribute('fill', st === 'oel' ? '#f0d48a' : st === 'totesmeer' ? '#bcd9ee' : WASSER);
+      lab(flT, 'Flüssigkeit: ' + rhoFl + ' kg/m³');
+      var zu = K.zustand(rhoK, rhoFl);
+      werte({a3w1: zahl(rhoK * A * KANTE * G, 3) + ' N', a3w3: zahl(K.anteil(rhoK, rhoFl) * 100, 3) + ' %', a3w4: zu});
+      lage();
+    }
+    function los() { z = 0.5; v = 0; ruht = false; zeichnen(); }
+    $('a3k').addEventListener('change', function () { if (this.value !== '') { $('a3r').value = this.value; los(); } });
+    $('a3r').addEventListener('input', function () { var w = $('a3k'), x = this.value, da = false; [].forEach.call(w.options, function (o) { if (o.value === x) da = true; }); w.value = da ? x : ''; los(); });
+    ein(['a3f'], los); $('a3s').addEventListener('click', los); los();
+    return {neu: los, schritt: function (dt) {
+      if (ruht) return;
+      var m = rhoK * A * KANTE, n = 20, h = dt / n, i, a;
+      if (K.zustand(rhoK, rhoFl) === 'schwebt') { ruht = true; lage(); return; }
+      for (i = 0; i < n; i++) {
+        a = G - FAjetzt() / m - (4 + 6 * Math.abs(v)) * v;
+        v += a * h; z += v * h;
+        if (z >= TIEF) { z = TIEF; if (v > 0) v = 0; }
+        if (z < 0) { z = 0; if (v < 0) v = 0; }
+      }
+      var ziel = rhoK < rhoFl ? KANTE * rhoK / rhoFl : TIEF;
+      if (Math.abs(z - ziel) < 0.0005 && Math.abs(v) < 0.002) { z = ziel; v = 0; ruht = true; }
+      lage();
+    }};
+  })();
+
+  /* ============================================================ A4 Frachtschiff */
+  KIN.a4 = (function () {
+    var svg = $('a4svg'), YW = 300, PXM = 40, L = 100, B = 10, HOCH = 3.2, LEER = 400e3;
+    el('rect', {x: 0, y: YW, width: 860, height: 220, fill: WASSER}, svg);
+    var gR = el('g', {}, svg);
+    var innen = el('rect', {x: 230, y: -128, width: 400, height: 128, fill: '#f7f7f2'}, gR);
+    var flut = el('rect', {x: 233, width: 394, fill: WASSER}, gR);
+    var ladung = el('rect', {x: 250, width: 360, fill: '#d9742b', 'fill-opacity': 0.75, stroke: F.dorange, 'stroke-width': 1.5}, gR);
+    el('path', {d: 'M230,-128L230,0L630,0L630,-128', fill: 'none', stroke: F.tinte, 'stroke-width': 6, 'stroke-linejoin': 'round'}, gR);
+    var pG = pfeil(gR, F.rot, 5), pA = pfeil(gR, F.blau, 5);
+    txt(gR, 404, -60, it('F', 'G'), {'font-size': 16, fill: F.rot, 'text-anchor': 'end'}); txt(gR, 458, -60, it('F', 'A'), {'font-size': 16, fill: F.dblau});
+    var gM = el('g', {}, svg);
+    el('line', {x1: 0, x2: 860, y1: YW, y2: YW, stroke: WASSERR, 'stroke-width': 2}, svg);
+    var t = 0.4, ziel = 0.4, R = null, zuviel = false;
+    function lage() {
+      gR.setAttribute('transform', 'translate(0,' + (YW + t * PXM).toFixed(1) + ')');
+      leeren(gM);
+      var yb = YW + t * PXM, yo = yb - HOCH * PXM;
+      if (!zuviel) {
+        [[205, YW, yb, F.dblau, it('t') + ' = ' + fix(R.t, 2) + ' m', 'end'], [655, yo, YW, F.tinte, it('f') + ' = ' + fix(HOCH - R.t, 2) + ' m', 'start']].forEach(function (d) {
+          el('line', {x1: d[0], x2: d[0], y1: d[1], y2: d[2], stroke: d[3], 'stroke-width': 2}, gM);
+          [d[1], d[2]].forEach(function (y) { el('line', {x1: d[0] - 6, x2: d[0] + 6, y1: y, y2: y, stroke: d[3], 'stroke-width': 2}, gM); });
+          txt(gM, d[0] + (d[5] === 'end' ? -12 : 12), (d[1] + d[2]) / 2 + 5, d[4], {'font-size': 16, fill: d[3], 'text-anchor': d[5]});
+        });
+      }
+    }
+    function zeichnen() {
+      var mL = +$('a4m').value * 1000, rho = K.STOFF[$('a4w').value]; R = K.schiff(LEER, mL, rho, L, B); zuviel = R.t > HOCH;
+      $('a4mo').textContent = (mL / 1000) + ' t';
+      ziel = zuviel ? 4.6 : R.t;
+      var hl = mL / 3e6 * 100; setze(ladung, {y: -6 - hl, height: hl}); ladung.style.display = hl ? '' : 'none';
+      setze(flut, {y: zuviel ? -128 : 0, height: zuviel ? 125 : 0});
+      var k = (LEER + mL) / 3.4e6 * 110 + 20; var yg = Math.min(-40, -9 - k); setzePfeil(pG, 415, yg, 415, yg + k, 14); setzePfeil(pA, 445, 0, 445, zuviel ? -k * 0.8 : -k, 14);
+      status('a4st', zuviel ? 'Überladen: Der Rumpf kann nicht genug Wasser verdrängen, das Schiff sinkt.' : 'Das Schiff schwimmt: Es verdrängt ' + zahl(R.V, 3) + ' m³ Wasser mit der Masse ' + zahl((LEER + mL) / 1000, 3) + ' t.');
+      werte({a4w1: zahl((LEER + mL) / 1000, 3) + ' t', a4w2: zuviel ? 'sinkt' : fix(R.t, 2) + ' m', a4w3: zuviel ? '–' : fix(HOCH - R.t, 2) + ' m'}); tex('a4w4', zahl(R.V, 3) + '\\,\\mathrm{m^3}');
+      lage();
+    }
+    ein(['a4m', 'a4w'], zeichnen); zeichnen(); t = ziel; lage();
+    return {neu: zeichnen, schritt: function (dt) { if (Math.abs(ziel - t) < 0.003) { if (t !== ziel) { t = ziel; lage(); } return; } t += (ziel - t) * Math.min(1, dt * 3); lage(); }};
+  })();
+
+  /* ============================================================ Z1 Signifikante Ziffern */
+  KIN.z1 = (function () {
+    var svg = $('z1svg'), g = el('g', {}, svg), MONO = '"JetBrains Mono", Consolas, monospace';
+    function zeichnen() {
+      var teil = $('z1z').value.split('|'), str = teil[0], einh = teil[1], n = +$('z1n').value, Z = K.ziffern(str), ne = Math.min(n, Z.d.length), R = K.rundeSig(str, ne); leeren(g);
+      $('z1no').textContent = String(n);
+      txt(g, 430, 70, 'Angabe', {'font-size': 16, 'text-anchor': 'middle'});
+      var t = el('text', {x: 430, y: 150, 'text-anchor': 'middle', 'font-size': 62, 'font-family': MONO, 'font-weight': 600}, g), nr = -1, start = false;
+      str.split('').forEach(function (c) {
+        var farbe = F.hell;
+        if (c !== '.') { if (!start && c !== '0') start = true; if (start) { nr++; farbe = nr < ne ? F.dblau : nr === ne ? F.orange : '#b9bfca'; } }
+        else if (start) farbe = nr < ne - 1 ? F.dblau : '#b9bfca';
+        var s = el('tspan', {fill: farbe}, t); s.textContent = c;
+      });
+      if (einh) { var u = el('tspan', {fill: F.grau, 'font-size': 40, dx: 16}, t); u.textContent = einh; }
+      txt(g, 430, 196, n > Z.d.length ? 'Die Angabe hat nur ' + Z.d.length + ' signifikante Ziffern.' : 'auf ' + ne + (ne === 1 ? ' signifikante Ziffer' : ' signifikante Ziffern') + ' gerundet', {'font-size': 16, 'text-anchor': 'middle'});
+      var pf = pfeil(g, F.tinte, 3); setzePfeil(pf, 430, 214, 430, 256, 12);
+      var r = el('text', {x: 430, y: 330, 'text-anchor': 'middle', 'font-size': 62, 'font-family': MONO, 'font-weight': 600, fill: F.dblau}, g); r.textContent = R.dez;
+      if (einh) { var u2 = el('tspan', {fill: F.grau, 'font-size': 40, dx: 16}, r); u2.textContent = einh; }
+      var einhT = einh ? '\\,\\mathrm{' + einh + '}' : '', sci = R.mant + '\\cdot 10^{' + R.exp + '}';
+      txt(g, 430, 420, 'in wissenschaftlicher Schreibweise: $' + sci + einhT + '$', {'font-size': 22, 'text-anchor': 'middle', fill: F.tinte});
+      werte({z1w1: String(Z.d.length), z1w2: R.naechste === null ? '–' : R.naechste + (R.naechste >= 5 ? ' → aufrunden' : ' → abrunden'), z1w3: R.dez + (einh ? ' ' + einh : '')});
+      tex('z1w4', sci + einhT);
+    }
+    ein(['z1z', 'z1n'], zeichnen); zeichnen();
+    return {neu: zeichnen};
+  })();
+
+  /* ============================================================ Z2 Länge, Fläche, Volumen */
+  KIN.z2 = (function () {
+    var svg = $('z2svg'), g = el('g', {}, svg), TEILE = {dm: 10, cm: 100, mm: 1000}, HOCH = ['', '²', '³'];
+    function zeichnen() {
+      var dim = +$('z2d').value, u = $('z2u').value, N = TEILE[u], kd = Math.round(Math.log10(N)) * dim, x = +$('z2x').value, E = HOCH[dim - 1], i; leeren(g);
+      var st = {stroke: F.linie, 'stroke-width': 1}, rand = {fill: 'none', stroke: F.tinte, 'stroke-width': 2.5, 'stroke-linejoin': 'round'};
+      if (dim === 1) {
+        el('rect', {x: 180, y: 232, width: 50, height: 36, fill: F.orange, 'fill-opacity': 0.5}, g);
+        el('rect', {x: 180, y: 232, width: 500, height: 36, fill: 'none', stroke: F.tinte, 'stroke-width': 2.5}, g);
+        for (i = 1; i < 10; i++) el('line', {x1: 180 + i * 50, x2: 180 + i * 50, y1: 232, y2: 268, stroke: F.tinte, 'stroke-width': 1}, g);
+        txt(g, 430, 214, '1 m', {'font-size': 18, 'text-anchor': 'middle', fill: F.tinte}); txt(g, 205, 292, '1 dm', {'font-size': 14, 'text-anchor': 'middle', fill: F.dorange});
+      } else if (dim === 2) {
+        el('rect', {x: 260, y: 366, width: 34, height: 34, fill: F.orange, 'fill-opacity': 0.5}, g);
+        for (i = 1; i < 10; i++) { el('line', {x1: 260 + i * 34, x2: 260 + i * 34, y1: 60, y2: 400, stroke: F.grau, 'stroke-width': 1}, g); el('line', {x1: 260, x2: 600, y1: 60 + i * 34, y2: 60 + i * 34, stroke: F.grau, 'stroke-width': 1}, g); }
+        el('rect', {x: 260, y: 60, width: 340, height: 340, fill: 'none', stroke: F.tinte, 'stroke-width': 2.5}, g);
+        txt(g, 430, 46, '1 m', {'font-size': 18, 'text-anchor': 'middle', fill: F.tinte}); txt(g, 250, 236, '1 m', {'font-size': 18, 'text-anchor': 'end', fill: F.tinte});
+        txt(g, 250, 390, '1 dm²', {'font-size': 14, 'text-anchor': 'end', fill: F.dorange});
+      } else {
+        var x0 = 250, y0 = 420, a = 260, o = 104, c = a / 10, oc = o / 10;
+        el('polygon', {points: pts([x0, y0 - a, x0 + o, y0 - a - o, x0 + a + o, y0 - a - o, x0 + a, y0 - a]), fill: '#f1f0ea'}, g);
+        el('polygon', {points: pts([x0 + a, y0 - a, x0 + a + o, y0 - a - o, x0 + a + o, y0 - o, x0 + a, y0]), fill: '#e6e4dc'}, g);
+        el('rect', {x: x0, y: y0 - a, width: a, height: a, fill: '#fff'}, g);
+        el('rect', {x: x0, y: y0 - c, width: c, height: c, fill: F.orange, 'fill-opacity': 0.5}, g);
+        for (i = 1; i < 10; i++) {
+          el('line', {x1: x0 + i * c, x2: x0 + i * c, y1: y0 - a, y2: y0, stroke: F.grau, 'stroke-width': 1}, g); el('line', {x1: x0, x2: x0 + a, y1: y0 - i * c, y2: y0 - i * c, stroke: F.grau, 'stroke-width': 1}, g);
+          el('line', {x1: x0 + i * c, y1: y0 - a, x2: x0 + i * c + o, y2: y0 - a - o, stroke: F.grau, 'stroke-width': 1}, g); el('line', {x1: x0 + i * oc, y1: y0 - a - i * oc, x2: x0 + a + i * oc, y2: y0 - a - i * oc, stroke: F.grau, 'stroke-width': 1}, g);
+          el('line', {x1: x0 + a, y1: y0 - i * c, x2: x0 + a + o, y2: y0 - i * c - o, stroke: F.grau, 'stroke-width': 1}, g); el('line', {x1: x0 + a + i * oc, y1: y0 - a - i * oc, x2: x0 + a + i * oc, y2: y0 - i * oc, stroke: F.grau, 'stroke-width': 1}, g);
+        }
+        el('rect', {x: x0, y: y0 - a, width: a, height: a, fill: 'none', stroke: F.tinte, 'stroke-width': 2.5}, g);
+        el('path', {d: 'M' + x0 + ',' + (y0 - a) + 'L' + (x0 + o) + ',' + (y0 - a - o) + 'L' + (x0 + a + o) + ',' + (y0 - a - o) + 'L' + (x0 + a + o) + ',' + (y0 - o) + 'L' + (x0 + a) + ',' + y0 + 'M' + (x0 + a) + ',' + (y0 - a) + 'L' + (x0 + a + o) + ',' + (y0 - a - o), fill: 'none', stroke: F.tinte, 'stroke-width': 2.5, 'stroke-linejoin': 'round'}, g);
+        txt(g, x0 + a / 2, y0 + 24, '1 m', {'font-size': 18, 'text-anchor': 'middle', fill: F.tinte});
+        txt(g, x0 - 10, y0 - 6, '1 dm³ = 1 l', {'font-size': 14, 'text-anchor': 'end', fill: F.dorange});
+      }
+      var mal = []; for (i = 0; i < dim; i++) mal.push(N);
+      txt(g, 430, 478, '1 m' + E + ' = ' + mal.join(' · ') + ' ' + u + E + (kd > 1 ? ' = $10^{' + kd + '}$ ' + u + E : ''), {'font-size': 22, 'text-anchor': 'middle', fill: F.tinte});
+      if (N !== 10) txt(g, 430, 506, 'Gezeichnet sind 10 Teile je Kante (dm). In ' + u + ' sind es ' + N + ' Teile je Kante.', {'font-size': 13, 'text-anchor': 'middle'});
+      var hoch = dim > 1 ? '^' + dim : '', s = String(x), mant = s.charAt(0) + (s.length > 1 ? '.' + s.slice(1) : '');
+      $('z2xo').textContent = String(x);
+      tex('z2w1', '10^{' + kd + '}'); tex('z2w2', x + '\\,\\mathrm{' + u + hoch + '}'); tex('z2w3', K.schiebe(x, kd) + '\\,\\mathrm{m' + hoch + '}');
+      tex('z2w4', mant + '\\cdot 10^{' + (s.length - 1 - kd) + '}\\,\\mathrm{m' + hoch + '}');
+    }
+    ein(['z2d', 'z2u', 'z2x'], zeichnen); zeichnen();
+    return {neu: zeichnen};
+  })();
+
+  /* ============================================================ Übersichtsbild */
+  (function () {
+    var svg = $('usvg'); if (!svg) return;
+    el('rect', {x: 60, y: 130, width: 440, height: 350, fill: WASSER}, svg);
+    el('path', {d: 'M60,80L60,480L500,480L500,80', fill: 'none', stroke: F.tinte, 'stroke-width': 3, 'stroke-linejoin': 'round'}, svg);
+    [110, 150, 190].forEach(function (x) { var p = pfeil(svg, F.orange, 3); setzePfeil(p, x, 84, x, 126, 9); });
+    txt(svg, 150, 70, 'Luftdruck ' + it('p', '0'), {'font-size': 16, 'text-anchor': 'middle', fill: F.dorange});
+    el('line', {x1: 100, x2: 100, y1: 130, y2: 420, stroke: F.tinte, 'stroke-width': 1.5, 'stroke-dasharray': '5 4'}, svg);
+    txt(svg, 108, 280, it('h'), {'font-size': 17, fill: F.tinte});
+    el('circle', {cx: 100, cy: 420, r: 7, fill: F.rot}, svg);
+    txt(svg, 114, 426, it('p', 'S') + ' = ' + it('\\rho') + ' · ' + it('g') + ' · ' + it('h'), {'font-size': 17, fill: F.rot});
+    el('rect', {x: 250, y: 94, width: 90, height: 76, fill: '#d9b77c', stroke: F.tinte, 'stroke-width': 1.5}, svg);
+    var a = pfeil(svg, F.rot, 4), b = pfeil(svg, F.blau, 4); setzePfeil(a, 285, 132, 285, 212, 12); setzePfeil(b, 305, 150, 305, 70, 12);
+    txt(svg, 350, 110, 'schwimmt:', {'font-size': 15, fill: F.tinte}); txt(svg, 350, 132, it('F', 'A') + ' = ' + it('F', 'G'), {'font-size': 16, fill: F.tinte});
+    el('rect', {x: 360, y: 330, width: 70, height: 70, fill: '#8a94a6', stroke: F.tinte, 'stroke-width': 1.5}, svg);
+    var c = pfeil(svg, F.rot, 4), d = pfeil(svg, F.blau, 4); setzePfeil(c, 385, 365, 385, 465, 12); setzePfeil(d, 405, 365, 405, 320, 12);
+    txt(svg, 350, 290, 'sinkt:', {'font-size': 15, fill: F.tinte, 'text-anchor': 'end'}); txt(svg, 350, 312, it('F', 'A') + ' kleiner als ' + it('F', 'G'), {'font-size': 16, fill: F.tinte, 'text-anchor': 'end'});
+    txt(svg, 280, 508, it('F', 'A') + ' = ' + it('\\rho', 'Fl') + ' · ' + it('V', 'e') + ' · ' + it('g'), {'font-size': 18, 'text-anchor': 'middle', fill: F.dblau});
+  })();
+
+  /* ============================================================ Ablauf */
+  var zuletzt = null;
+  function lauf(ts) {
+    if (zuletzt === null) zuletzt = ts;
+    var dt = Math.min(0.05, (ts - zuletzt) / 1000); zuletzt = ts;
+    var s = KIN[KIN.aktiv]; if (s && s.schritt) s.schritt(dt);
+    requestAnimationFrame(lauf);
+  }
+  requestAnimationFrame(lauf);
+  document.addEventListener('folie', function (e) { KIN.aktiv = e.detail; var s = KIN[e.detail]; if (s && s.neu) s.neu(); });
+})();
+
+</script>
+<script>
+(function () {
+  // Navigation wie die Mathe-Präsentationen: Leiste unten, Folienindex rechts (Abschnitt und Stichwort jeder Folie)
+  var folien = [].slice.call(document.querySelectorAll('.folie')), idx = document.getElementById('index'), wahl = document.getElementById('wahl'), gruppe = null, eintraege = [], i = -1, sek = '';
+  folien.forEach(function (f, k) {
+    var s = f.getAttribute('data-abschnitt') || '';
+    if (s !== sek) { sek = s; var h = document.createElement('div'); h.className = 'sek'; h.textContent = s; idx.appendChild(h);
+      gruppe = document.createElement('optgroup'); gruppe.label = s; wahl.appendChild(gruppe); }
+    var o = document.createElement('option'); o.value = k; o.textContent = (k + 1) + ' · ' + (f.getAttribute('data-stichwort') || 'Folie ' + (k + 1)); gruppe.appendChild(o);
+    var b = document.createElement('button'); b.type = 'button';
+    var nr = document.createElement('span'); nr.className = 'nr'; nr.textContent = k + 1;
+    var tx = document.createElement('span'); tx.textContent = f.getAttribute('data-stichwort') || 'Folie ' + (k + 1);
+    b.appendChild(nr); b.appendChild(tx);
+    b.addEventListener('click', function () { zeige(k); });
+    idx.appendChild(b); eintraege.push(b);
+  });
+  function zeige(k) {
+    k = Math.max(0, Math.min(folien.length - 1, k)); if (k === i) return; i = k;
+    folien.forEach(function (f, j) { f.classList.toggle('aktiv', j === k); });
+    eintraege.forEach(function (b, j) {
+      if (j === k) { b.setAttribute('aria-current', 'true'); if (b.scrollIntoView) b.scrollIntoView({block: 'nearest'}); }
+      else b.removeAttribute('aria-current');
+    });
+    document.getElementById('zaehler').textContent = 'Folie ' + (k + 1) + ' / ' + folien.length;
+    // wie in Mathe: «Zurück» auf der ersten, «Weiter» auf der letzten Folie grau (09.12.2026)
+    document.getElementById('zurueck').disabled = k === 0; document.getElementById('vor').disabled = k === folien.length - 1;
+    wahl.value = String(k);
+    document.getElementById('nr').textContent = (k + 1) + ' / ' + folien.length;
+    document.getElementById('abschnitt').textContent = folien[k].getAttribute('data-abschnitt') || '';
+    try { history.replaceState(null, '', '#' + (k + 1)); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('folie', {detail: folien[k].getAttribute('data-szene') || ''}));
+  }
+  window.zeigeFolie = zeige;
+  // Blatt 16:9 in die freie Fläche einpassen; rem aus der Blatthöhe, damit der Inhalt mitskaliert
+  function passe() {
+    var fl = document.getElementById('flaeche'), bl = document.getElementById('blatt');
+    var W = fl.clientWidth, H = fl.clientHeight; if (!W || !H) return;
+    var w = Math.min(W, H * 16 / 9), h = w * 9 / 16;
+    bl.style.width = w + 'px'; bl.style.height = h + 'px';
+    document.documentElement.style.fontSize = (h * 0.02) + 'px';
+  }
+  window.addEventListener('resize', passe);
+  var indexVorher = null;      // im Vollbild Index aus: grösseres Blatt, Auswahlliste sichtbar; danach wie vorher
+  document.addEventListener('fullscreenchange', function () {
+    var b = document.body, knopf = document.getElementById('idx');
+    if (document.fullscreenElement) { indexVorher = !b.classList.contains('ohne-index'); b.classList.add('ohne-index'); }
+    else if (indexVorher !== null) { b.classList.toggle('ohne-index', !indexVorher); indexVorher = null; }
+    knopf.setAttribute('aria-pressed', String(!b.classList.contains('ohne-index')));
+    passe();
+  });
+  document.getElementById('vor').addEventListener('click', function () { zeige(i + 1); });
+  wahl.addEventListener('change', function () { zeige(+wahl.value); wahl.blur(); });
+  document.getElementById('zurueck').addEventListener('click', function () { zeige(i - 1); });
+  document.getElementById('idx').addEventListener('click', function () {
+    var aus = document.body.classList.toggle('ohne-index'); this.setAttribute('aria-pressed', String(!aus)); passe();
+  });
+  document.getElementById('voll').addEventListener('click', function () {
+    if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+  });
+  document.addEventListener('keydown', function (e) {
+    var feld = /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName);
+    if (e.key === 'PageDown' || (!feld && (e.key === 'ArrowRight' || e.key === ' '))) { e.preventDefault(); zeige(i + 1); }
+    else if (e.key === 'PageUp' || (!feld && e.key === 'ArrowLeft')) { e.preventDefault(); zeige(i - 1); }
+    else if (!feld && e.key === 'Home') zeige(0); else if (!feld && e.key === 'End') zeige(folien.length - 1);
+    else if (!feld && (e.key === 'f' || e.key === 'F')) document.getElementById('voll').click();
+  });
+  document.querySelectorAll('[data-zu]').forEach(function (a) { a.addEventListener('click', function () { zeige(+a.getAttribute('data-zu')); }); });
+  var h = parseInt(location.hash.slice(1), 10);
+  window.addEventListener('hashchange', function () { var n = parseInt(location.hash.slice(1), 10); if (n > 0) zeige(n - 1); });   // Sprung über die Adresse auch bei offener Präsentation
+  passe();
+  window.addEventListener('load', function () { passe(); zeige(h > 0 ? h - 1 : 0); });
+})();
+</script>
+<script src="../vendor/mathjax/tex-svg.js"></script>
+</body>
+</html>

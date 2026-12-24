@@ -391,6 +391,12 @@ SEITEN = {
    titel='Kreisbewegungen in bewegten Bildern — Präsentation: Drehzahl, Winkelgeschwindigkeit, Zentripetalbeschleunigung',
    beschreibung='Foliensatz zur Kreisbewegung: Drehzahl, Bogenmass, Winkelgeschwindigkeit, Zentripetalbeschleunigung und die Bahn der ISS in bewegten Bildern, mit typischen Aufgaben.',
    themen=['Kreisbewegung', 'Drehzahl', 'Bogenmass', 'Winkelgeschwindigkeit', 'Zentripetalbeschleunigung', 'Satellit', 'Präsentation']),
+ 'praesentationen/fluidstatik.html': dict(
+   ort='Präsentationen · Fluidstatik in bewegten Bildern',
+   typ='article', lrt='Präsentation',
+   titel='Fluidstatik in bewegten Bildern — Präsentation: Dichte, Druck und Auftrieb',
+   beschreibung='Foliensatz zur Hydrostatik: Dichte, Druck, Hebebühne, Schweredruck, Paradoxon, Barometer, Auftrieb und Schwimmen in bewegten Bildern, mit typischen Aufgaben.',
+   themen=['Hydrostatik', 'Dichte', 'Druck', 'Schweredruck', 'Luftdruck', 'Pascal', 'Auftrieb', 'Archimedes', 'Präsentation']),
  'werkzeuge.html': dict(
    ort='Nachschlagen · Werkzeuge',
    typ='article', lrt='Werkzeug',
