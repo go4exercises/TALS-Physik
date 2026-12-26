@@ -143,4 +143,7 @@ Fenster. Zusammen 46 Modelle auf acht Rahmen-Seiten, dazu drei Einzelseiten, ver
   in jsdom, jede Seite ein Prozess, rund 15 s). `__t` darum nicht entfernen.
 - **Bekannt:** `waermepumpe-3d` rechnet den Höchstwert der Leistungszahl mit den Kältemitteltemperaturen (6.3 bei
   0/35 °C), `waerme-3d` und 5.2 mit Luft und Heizwasser (8.8). Der reale Wert ist auf beiden Seiten 4.4, die Seite
-  erklärt den Unterschied. Helium: 1007 m/s bei 20 °C, 6.1 nennt 980 m/s (steht in den Annahmen).
+  erklärt den Unterschied. Helium: 1007 m/s bei 20 °C, 6.1 nennt 980 m/s (steht in den Annahmen). Strompreis 30 Rappen/kWh in
+  `wirkungen-des-stroms-3d`, 6.2 rechnet mit 21 und 25 Rappen (steht ebenfalls in den Annahmen).
+- **Kennzahlen `stromnetz-3d`:** am 26.12.2026 einzeln an Quellen geprüft (Liste «Quellen» auf der Seite). Sekundär- und
+  Tertiärregelung sind Richtwerte, Swissgrid kennt keine fixen Mengen; die 400 MW stehen auch im Regler der Simulation.

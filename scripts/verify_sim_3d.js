@@ -43,6 +43,7 @@ function lade(datei) {
       w.matchMedia = () => ({ matches: false, addEventListener() {}, addListener() {} });
       w.requestAnimationFrame = f => { w.__raf = f; return 1; };
       Object.defineProperty(w.HTMLElement.prototype, 'clientWidth', { get: () => 800 });
+      w.HTMLElement.prototype.scrollIntoView = () => {};
       Object.defineProperty(w.HTMLElement.prototype, 'clientHeight', { get: () => 500 });
     } });
   return { w: dom.window, fehler };
@@ -223,6 +224,13 @@ function pruefeEinzeln(name, w, melde) {
     for (let i = 0; i < d.querySelectorAll('#gruppen button, #liste button').length; i++) { d.querySelectorAll('#gruppen button, #liste button')[i]?.click(); lauf(2); sauber('Anlage ' + i); }
     $('tab_vers').click(); const v = d.querySelectorAll('[data-v]').length; n++; if (v < 5) melde(`${name}: nur ${v} Versuche gefunden`);
     for (let i = 0; i < v; i++) { $('reset').click(); $('tab_vers').click(); d.querySelectorAll('[data-v]')[i]?.click(); lauf(40); sauber('Versuch ' + i); }
+    { // Versuch «Drei Stufen der Regelung»: Sekundär bis 400 MW, danach Tertiär, am Schluss 50 Hz und Erklärung
+      const knopf = r => [...d.querySelectorAll('button')].find(k => r.test(k.textContent.trim())), mw = id => zahl(text($(id))) / 1e6;
+      $('reset').click(); $('tab_vers').click(); knopf(/Drei Stufen der Regelung/).click(); d.querySelectorAll('[data-o]')[1].click();
+      knopf(/Leibstadt abschalten/).click(); knopf(/^60/).click(); let sek = 0, ter = 0, k = 0;
+      for (; k < 400 && !$('erkl'); k++) { lauf(10); if ($('r2')) { sek = Math.max(sek, mw('r2')); ter = Math.max(ter, mw('r3')); } }
+      gleich('Sekundärregelung Höchstwert', sek, 400, 0.01); n++; if (!(ter > 200 && ter <= 500)) melde(`Tertiärregelung ${ter} MW`);
+      n++; if (!$('erkl')) melde('Versuch «Drei Stufen» wird nicht fertig'); sauber('Drei Stufen'); if (process.env.ZEIG) console.log({ sek, ter, k }); }
     for (const s of ['s_kkw', 's_leit', 's_insel', 's_dunkel']) { $('reset').click(); $(s).click(); lauf(60); sauber(s); }
   }
   return n;
