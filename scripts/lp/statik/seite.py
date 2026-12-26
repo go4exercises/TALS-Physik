@@ -714,7 +714,7 @@ k0 = '''
     ('0c', 3, r'Stelle \(a = b \cdot c\) nach \(c\) um, \(p \cdot L = q \cdot x\) nach \(x\) und \(\tan\alpha = k\) nach \(\alpha\).',
      r'<p>\(c = \dfrac{a}{b}\), \(x = \dfrac{p \cdot L}{q}\), \(\alpha = \arctan k\).</p><p class="komm">Falsch? <a href="' + P01 + r'#umformen">Vorwissen 0.1, Gleichungen umstellen</a></p>', ''),
     ('0d', 2, r'Rechne um: \(18\;\text{cm}\) in Meter und \(2.5\;\text{kN}\) in Newton.',
-     r'<p>\(18\;\text{cm} = 0.18\;\text{m}\), \(2.5\;\text{kN} = 2500\;\text{N}\).</p><p class="komm">Falsch? <a href="' + P02 + r'#praefixe">Vorwissen 0.2, Vorsilben</a> · <a href="../werkzeuge/einheitentrainer.html">Einheitentrainer</a></p>', ''),
+     r'<p>\(18\;\text{cm} = 0.18\;\text{m}\), \(2.5\;\text{kN} = 2500\;\text{N}\).</p><p class="komm">Falsch? <a href="' + P02 + r'#praefixe">Vorwissen 0.2, Vorsilben</a> · <a href="../werkzeuge/einheitentrainer.html#aufgabe-laenge:mm.cm.m-kraft">Einheitentrainer</a></p>', ''),
 ]) + '''
       <p class="komm">Weniger als 7 von 10 Punkten: zuerst die verlinkten Stellen zu den falschen Aufgaben, dann Kapitel 1.</p>
     </section>'''
@@ -987,6 +987,7 @@ gt = f'''
             <tr><td>0 – 10 P</td><td>Zurück zu Kapitel 1 und von dort der Reihe nach weiter.</td></tr>
           </table>
           <p>Aufgabe → Kapitel → Kompetenz: G1 → <a href="#k1">1</a> → K1 · G2 → <a href="#k2">2</a>, <a href="#k3">3</a> → K4, K3 · G3 → <a href="#k4">4</a> → K2 · G4 → <a href="#k3">3</a> → K3, K5 · G5 → <a href="#k6">6</a> → K5 · G6 → <a href="#k6">6</a>, <a href="#k5">5</a> → K5, K2</p>
+          <p>🎯 <a href="../kompetenzen.html#tg-4-4">Meinen Stand einschätzen</a>: Halte in der Kompetenzmatrix fest, was du sicher kannst und was noch fehlt.</p>
         </div>
       </div>
     </section>'''

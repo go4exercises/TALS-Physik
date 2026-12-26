@@ -132,8 +132,8 @@ werden nur Kopfleiste, Fuss und die Clip-Bühne. Vorgehen und Fallstricke:
 
 `kompetenzen.html` zeigt je Kompetenz des Rahmenlehrplans das passende Material, gegliedert in Lernen, Üben,
 Automatisieren und Verknüpfen, dazu Prüfaufgaben in drei Stufen und eine Selbsteinschätzung, die im eigenen Browser
-bleibt. Zurzeit als Pilot für 4.3 Energie. Gepflegt wird `scripts/kompetenzen_daten.py`, gebaut mit
-`python3 scripts/build-kompetenzen.py`.
+bleibt. Sie umfasst alle 44 Kompetenzen der Lerngebiete 4 bis 6. Gepflegt werden `scripts/kompetenzen_lg4.py`,
+`_lg5.py` und `_lg6.py`, gebaut wird mit `python3 scripts/build-kompetenzen.py`.
 
 ## Lokal testen
 

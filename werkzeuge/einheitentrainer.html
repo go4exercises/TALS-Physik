@@ -109,6 +109,8 @@ MathJax = {
    style.css kein Muster, weil alle anderen Seiten mit Schiebereglern
    (.sl-row) und Canvas arbeiten. */
 .et-gruppen { display:grid; grid-template-columns:repeat(auto-fill, minmax(215px, 1fr)); gap:10px; margin:10px 0 4px; }
+.et-gruppen[hidden], .et-vorwahl[hidden] { display: none; }
+.et-vorwahl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 4px 0 12px; padding: 10px 14px; background: var(--bernstein-hell); border: 1px solid var(--bernstein-rand); border-radius: 8px; }
 .et-gruppe { border:1.5px solid var(--linie); border-radius:9px; background:var(--weiss); padding:9px 11px; }
 .et-gruppe.aktiv { border-color:var(--bernstein-rand); background:var(--bernstein-hell); }
 .et-kopf { display:flex; align-items:center; gap:8px; cursor:pointer; }
@@ -302,6 +304,10 @@ MathJax = {
           </select></label>
       </div>
 
+      <div class="et-vorwahl" id="et-vorwahl" hidden>
+        <span>Ausgewählt: <strong id="et-vorwahl-text"></strong></span>
+        <button class="typ-btn" id="et-vorwahl-mehr">Auswahl ändern</button>
+      </div>
       <div class="et-gruppen" id="et-gruppen"></div>
 
       <div class="btn-row">
@@ -2056,6 +2062,9 @@ function etSelbsttest(proPaar) {
   const runden = Math.max(1, proPaar || 1);      // Zufallsaufgaben je Paar
   let paare = 0, faelle = 0, aufgaben = 0;
   ET_GRUPPEN.forEach(g => {
+    const kurz = g.eh.map(u => etKurz(u.e));               // Kurzzeichen für die Vorauswahl
+    if (new Set(kurz).size !== kurz.length || !kurz.every(k => /^[A-Za-z0-9]+$/.test(k)))
+      fehler.push(g.name + ': Kurzzeichen nicht eindeutig: ' + kurz.join(' '));
     etPaare(g, null, false, true).forEach(p => {
       paare++;
       const proben = g.offset ? [-20, 0, 25, 100] : werte;
@@ -2418,6 +2427,54 @@ function etSelbsttest(proPaar) {
 }
 
 /* ═══════════════════════════════════════════════════════════════════
+   12b. VORAUSWAHL ÜBER DIE ADRESSE
+   #aufgabe-druck                  Gruppe Druck mit den üblichen Einheiten
+   #aufgabe-zeit-tempo             mehrere Gruppen
+   #aufgabe-laenge:nm.um.mm        nur diese Einheiten
+   Einheiten ohne Sonderzeichen: µ → u, ² → 2, ³ → 3, ° und / fallen weg
+   (m³ → m3, km/h → kmh, °C → C); Gross und klein zählt (mW, MW).
+   ═══════════════════════════════════════════════════════════════════ */
+function etKurz(e) { return e.replace('µ', 'u').replace('²', '2').replace('³', '3').replace(/[°/]/g, ''); }
+// Liest die Adresse: [{ g, eh:[…]|null }], oder null, wenn etwas darin unbekannt ist.
+function etLiesAdresse(hash) {
+  const m = /^#aufgabe-([A-Za-z0-9.:-]+)$/.exec(hash || '');
+  if (!m) return null;
+  const wahl = m[1].split('-').map(teil => {
+    const p = teil.split(':'), g = ET_GID[p[0]];
+    if (!g || p.length > 2) return null;
+    if (p.length === 1) return { g:g, eh:null };
+    const eh = p[1].split('.').map(k => g.eh.find(u => etKurz(u.e) === k));
+    return eh.length >= 2 && eh.every(Boolean) ? { g:g, eh:eh } : null;
+  });
+  return wahl.every(Boolean) ? wahl : null;
+}
+function etAusAdresse() {
+  const wahl = etLiesAdresse(window.location.hash);
+  if (!wahl) return false;
+  ET_GRUPPEN.forEach(g => { g.gewaehlt = false; });
+  wahl.forEach(w => {
+    w.g.gewaehlt = true;
+    w.g.eh.forEach(u => { u.an = w.eh ? w.eh.indexOf(u) !== -1 : u.kern; });
+  });
+  const ids = wahl.map(w => w.g.id);
+  ET_LERN.themen = ids.slice();
+  ET_PR.themen = ids.slice();
+  etGruppenZeichnen();
+  etThemenZeichnen('et-lern-themen', ET_LERN.themen);
+  etThemenZeichnen('et-pr-themen', ET_PR.themen);
+  etModusWechsel('frei');
+  document.getElementById('et-vorwahl-text').textContent = wahl.map(w =>
+    w.g.name + ' (' + w.g.eh.filter(u => u.an).map(u => u.e).join(', ') + ')').join(' und ');
+  document.getElementById('et-vorwahl').hidden = false;
+  document.getElementById('et-gruppen').hidden = true;
+  return true;
+}
+function etVorwahlOeffnen() {
+  document.getElementById('et-vorwahl').hidden = true;
+  document.getElementById('et-gruppen').hidden = false;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
    13. START
    ═══════════════════════════════════════════════════════════════════ */
 document.addEventListener('DOMContentLoaded', () => {
@@ -2579,6 +2636,22 @@ document.addEventListener('DOMContentLoaded', () => {
     etPruefungWeiter();
   });
 
+  document.getElementById('et-vorwahl-mehr').addEventListener('click', etVorwahlOeffnen);
+  ['et-alle-an', 'et-keine'].forEach(id => document.getElementById(id).addEventListener('click', etVorwahlOeffnen));
+
+  // Bei einer Vorauswahl über die Adresse gleich zum Trainer; eine laufende Prüfung bleibt unberührt
+  const zumTrainer = () => {
+    etLernFortschritt();
+    etPruefungHinweis();
+    etNeueAufgaben();
+    document.getElementById('trainer').scrollIntoView({ block:'start' });
+  };
+  window.addEventListener('hashchange', () => { if (!ET_PR.laeuft && etAusAdresse()) zumTrainer(); });
+  if (etAusAdresse()) {
+    zumTrainer();
+    window.addEventListener('load', () => document.getElementById('trainer').scrollIntoView({ block:'start' }));
+    return;
+  }
   etLernFortschritt();
   etPruefungHinweis();
   etNeueAufgaben();

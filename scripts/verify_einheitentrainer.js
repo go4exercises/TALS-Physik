@@ -75,5 +75,31 @@ if (ergebnis.fehler.length) {
   if (ergebnis.fehler.length > 25) console.error('   … und ' + (ergebnis.fehler.length - 25) + ' weitere');
   process.exit(1);
 }
+
+// Vorauswahl ueber die Adresse: jeder Verweis im Repo muss sich auswerten lassen und wirken
+// (je Gruppe mindestens zwei Einheiten, aus denen tatsaechlich Aufgaben entstehen).
+const wurzel = path.join(__dirname, '..');
+const verweise = new Map();
+for (const ordner of ['.', 'themen', 'leitprogramme', 'werkzeuge', 'simulationen', 'praesentationen'])
+  for (const f of fs.readdirSync(path.join(wurzel, ordner)).filter(f => f.endsWith('.html')))
+    for (const m of fs.readFileSync(path.join(wurzel, ordner, f), 'utf8').matchAll(/href="[^"]*einheitentrainer\.html(#[^"]*)"/g))
+      if (m[1] !== '#trainer') verweise.set(m[1], ordner + '/' + f);
+const schlecht = [];
+for (const [hash, wo] of verweise) {
+  const w = dom.window.eval('etLiesAdresse(' + JSON.stringify(hash) + ')');
+  if (!w) { if (!html.includes('id="' + hash.slice(1) + '"')) schlecht.push(wo + ': ' + hash + ' ist keine gueltige Vorauswahl'); continue; }
+  for (const x of w) {
+    const eh = x.eh || x.g.eh.filter(u => u.kern);
+    if (!eh.some(a => eh.some(b => a !== b && dom.window.eval('etPaarMoeglich')(a, b)))) schlecht.push(wo + ': ' + hash + ' ergibt keine Aufgabe');
+  }
+}
+for (const h of ['#aufgabe-', '#aufgabe-wolke', '#aufgabe-druck:Pa', '#aufgabe-druck:Pa.xy', '#aufgabe-druck-'])
+  if (dom.window.eval('etLiesAdresse(' + JSON.stringify(h) + ')')) schlecht.push('Gegenprobe: ' + h + ' wird angenommen');
+if (schlecht.length) {
+  console.error('[FEHLER] Vorauswahl ueber die Adresse:');
+  schlecht.forEach(s => console.error('   - ' + s));
+  process.exit(1);
+}
+console.log('Vorauswahl ueber die Adresse: ' + verweise.size + ' verschiedene Verweise geprueft');
 console.log('SUMME: 0 Fehler');
 process.exit(0);

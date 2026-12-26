@@ -12,6 +12,10 @@ Ordner gearbeitet wird. Die Regeln der Wurzel-`CLAUDE.md` gelten weiter; bei Wid
   Umrechnungstabellen zugleich entstehen; Faktoren nie an zweiter Stelle notieren.
   Verweise (eine Aufgabenart, also je Seite einmal): Themenseiten 0.2, 0.5 und 4.3, Leitprogramme
   Vorwissen (Schluss), Rechnen, Energie und Statik (je in einer Lösung).
+  **Vorauswahl über die Adresse** (seit 26.12.2026): `#aufgabe-druck` wählt eine Gruppe, `#aufgabe-kraft-masse` mehrere,
+  `#aufgabe-laenge:nm.um.mm.m` nur diese Einheiten (µ → u, ² → 2, ³ → 3, ° und / weglassen, Gross/klein zählt). Gruppen: die
+  `id` in `ET_GRUPPEN`. Gilt für alle drei Modi; der Leser sieht «Ausgewählt: …» mit «Auswahl ändern». Verweise immer
+  mit der Auswahl setzen, die an der Stelle gebraucht wird. `verify_einheitentrainer.js` prüft jeden Verweis im Repo.
 - `werkzeuge/freischneiden.html` — Trainer Freischneiden (4.2/4.4, seit 10.10.2026): Kräfte
   selbst einzeichnen (Palette mit echten Kräften **und Fallen**: Bewegungs-, Hangabtriebs-,
   Zentrifugalkraft, Kraft auf die Unterlage), Richtung im 15°-Raster, Diagnose je Fehlerbild,

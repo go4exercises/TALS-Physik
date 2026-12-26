@@ -154,14 +154,18 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
   Bibliothek, Clips zu Animationen): `clips/CLAUDE.md`.
 - `leitprogramme.html` + `leitprogramme/` — Selbstlerneinheiten, gebaut mit `scripts/lp/<name>/`. Details (Bestand,
   veraltete Programme, Freischaltung mit `/lp-pruefung`): `scripts/lp/CLAUDE.md`.
-- `kompetenzen.html` — **Kompetenzmatrix** (seit 26.12.2026, Pilot nur 4.3; Menü «Nachschlagen» unter dem Glossar,
+- `kompetenzen.html` — **Kompetenzmatrix** (seit 26.12.2026, alle 44 Kompetenzen von 4.1 bis 6.2; Menü «Nachschlagen» unter dem Glossar,
   Startseite unter «Lernen»). Je RLP-Kompetenz eine Zeile mit den vier Spalten **Lernen** (Präsentation, Leitprogramm,
   Clips, Themenseite), **Üben** (Lernpfad, folgt mit der neuen Aufgabensammlung), **Automatisieren** (Werkzeuge),
   **Verknüpfen** (Simulationen), dazu drei Stufen mit Prüfaufgaben und die Selbsteinschätzung (nur `localStorage`,
   Key `tals-physik-kompetenzen-v1`). Dieselben vier Gruppen gliedern die Wege auf `index.html`. **Generiert** zwischen den
-  MATRIX-Marken: gepflegt wird `scripts/kompetenzen_daten.py`, gebaut mit `python3 scripts/build-kompetenzen.py`; der
+  MATRIX- und den AUSWAHL-Marken: gepflegt werden `scripts/kompetenzen_lg4.py`, `_lg5.py`, `_lg6.py` (Regeln in
+  `kompetenzen_daten.py`), gebaut mit `python3 scripts/build-kompetenzen.py`; der
   Wortlaut kommt aus dem `.rlp-kompetenzen`-Block der Themenseite. `--check` läuft im Pre-Flight und meldet tote Links,
-  fehlendes Material und einen veralteten Stand als `[FEHLER]`. Neues Material zu einem Teilgebiet der Matrix dort eintragen.
+  fehlendes Material und einen veralteten Stand als `[FEHLER]`. Neues Material dort eintragen.
+  `#tg-4-3` zeigt nur dieses Teilgebiet (Verweis «Meinen Stand einschätzen» auf Themenseite und im Leitprogramm). Die
+  Formeln der Prüfaufgaben setzt MathJax erst beim Öffnen der Zeile. Verweise auf den Einheitentrainer tragen eine
+  Vorauswahl (`werkzeuge/CLAUDE.md`).
 - `rechtliches.html` — Haftung + Datenschutz, verlinkt aus Footer und Feedbackformular
   (bewusst **kein** eigener Headerpunkt). Kontakt läuft ausschliesslich über
   `feedback.html` („Kontakt & Feedback") — es gibt keine veröffentlichte E-Mail-Adresse.

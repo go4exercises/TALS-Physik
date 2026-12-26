@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Baut die Kompetenzmatrix in kompetenzen.html (zwischen <!-- MATRIX:ANFANG … --> und <!-- MATRIX:ENDE -->).
 
-Gepflegt wird die Zuordnung in scripts/kompetenzen_daten.py. Der Wortlaut der
+Gepflegt wird die Zuordnung in scripts/kompetenzen_lg4.py, _lg5.py und _lg6.py
+(Regeln: scripts/kompetenzen_daten.py). Der Wortlaut der
 Kompetenzen kommt aus dem Block .rlp-kompetenzen der Themenseite und steht darum
 nirgends ein zweites Mal.
 
@@ -17,11 +18,12 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
-from kompetenzen_daten import TEILGEBIETE  # noqa: E402
+from kompetenzen_daten import LERNGEBIETE, TEILGEBIETE  # noqa: E402
 
 SEITE = os.path.join(ROOT, 'kompetenzen.html')
 ANFANG = '<!-- MATRIX:ANFANG — generiert von scripts/build-kompetenzen.py, nicht von Hand ändern -->'
 ENDE = '<!-- MATRIX:ENDE -->'
+AUSWAHL_A, AUSWAHL_E = '<!-- AUSWAHL:ANFANG — generiert -->', '<!-- AUSWAHL:ENDE -->'
 LERNEN = [('praesentation', 'Präsentation'), ('leitprogramm', 'Leitprogramm'),
           ('clips', 'Clips'), ('themenseite', 'Themenseite')]
 STAND = ['noch nicht', 'mit Hilfe', 'meistens', 'sicher']
@@ -37,6 +39,35 @@ def lesen(rel):
     return _text[rel]
 
 
+def et_kurz(e):
+    """Einheit wie in der Adresse des Einheitentrainers (dort etKurz): µm -> um, mm² -> mm2, m/s -> ms."""
+    for a, b in (('µ', 'u'), ('²', '2'), ('³', '3'), ('°', ''), ('/', '')):
+        e = e.replace(a, b)
+    return e
+
+
+def et_gruppen():
+    m = re.search(r'const ET_GRUPPEN = \[(.*?)\n\];', lesen('werkzeuge/einheitentrainer.html') or '', re.S)
+    teile = re.split(r"\{ id:'", m.group(1))[1:] if m else []
+    return {x.split("'")[0]: {et_kurz(e) for e in re.findall(r"\{e:'([^']+)'", x)} for x in teile}
+
+
+def pruefen_vorauswahl(anker, wo):
+    """#aufgabe-druck, #aufgabe-laenge:nm.um.m-kraft: jede Gruppe und jede Einheit muss es geben."""
+    gruppen = et_gruppen()
+    for teil in anker[len('aufgabe-'):].split('-'):
+        name, _, eh = teil.partition(':')
+        if name not in gruppen:
+            fehler.append(f'{wo}: Einheitentrainer kennt keine Gruppe «{name}»')
+            continue
+        liste_eh = eh.split('.') if eh else []
+        for e in liste_eh:
+            if e not in gruppen[name]:
+                fehler.append(f'{wo}: Einheitentrainer, Gruppe «{name}» kennt keine Einheit «{e}»')
+        if len(liste_eh) == 1:
+            fehler.append(f'{wo}: Einheitentrainer, Gruppe «{name}» braucht mindestens zwei Einheiten')
+
+
 def pruefen(ziel, wo):
     rel, _, anker = ziel.partition('#')
     t = lesen(rel)
@@ -46,6 +77,8 @@ def pruefen(ziel, wo):
         n = len(re.findall(r'data-stichwort="', t))
         if not (anker.isdigit() and 1 <= int(anker) <= n):
             fehler.append(f'{wo}: {rel} hat keine Folie {anker} (1 bis {n})')
+    elif rel == 'werkzeuge/einheitentrainer.html' and anker.startswith('aufgabe-'):
+        pruefen_vorauswahl(anker, wo)
     elif anker and rel.endswith('-3d.html'):          # Modellwahl ueber die Adresse, kein id im HTML
         if not re.search(rf'["\']{re.escape(anker)}["\']', t):
             fehler.append(f'{wo}: {rel} kennt kein Modell «{anker}»')
@@ -112,7 +145,8 @@ def zeile(tg, i, text, k):
     if len(k['stufen']) != 3:
         fehler.append(f'{nr}: {len(k["stufen"])} Stufen statt 3')
     stufen = ''
-    for s, (kann, aufgabe, loesung) in enumerate(k['stufen']):
+    for s, stufe in enumerate(k['stufen']):
+        kann, aufgabe, loesung = map(binden, stufe)
         marke = ' <span class="km-marke">Ziel des Lehrplans</span>' if s == 1 else \
                 ' <span class="km-marke km-weiter">Weiterführend</span>' if s == 2 else ''
         stufen += (f'\n        <div class="km-stufe"><div class="km-stufe-kopf">{s + 1} · {STUFEN[s]}{marke}</div>'
@@ -142,7 +176,7 @@ def zeile(tg, i, text, k):
 def teilgebiet(tg):
     texte = wortlaut(tg)
     if len(texte) != len(tg['kompetenzen']):
-        fehler.append(f"{tg['nr']}: Themenseite hat {len(texte)} Kompetenzen, kompetenzen_daten.py {len(tg['kompetenzen'])}")
+        fehler.append(f"{tg['nr']}: Themenseite hat {len(texte)} Kompetenzen, die Datendatei {len(tg['kompetenzen'])}")
     zeilen = ''.join(zeile(tg, i, t, k) for i, (t, k) in enumerate(zip(texte, tg['kompetenzen']), 1))
     return f'''
 <section class="km-tg" id="tg-{tg['nr'].replace('.', '-')}">
@@ -160,6 +194,25 @@ def teilgebiet(tg):
 </section>'''
 
 
+def binden(t):
+    """Klammer oder Satzzeichen bleibt bei seiner Formel (MathJax-SVG laesst sonst davor und danach umbrechen)."""
+    return re.sub(r'(?<!\\)(\(?)(\\\(.*?\\\))([).,;:?!]*)',
+                  lambda m: f'<span class="km-nb">{m.group(0)}</span>' if m.group(1) or m.group(3) else m.group(0), t)
+
+
+def auswahl():
+    """Leiste der Teilgebiete: echte Links, das Seitenskript zeigt damit nur das gewaehlte."""
+    h = '\n<nav class="km-auswahl" id="matrix" aria-label="Teilgebiet wählen">'
+    h += '\n  <a class="km-tg-wahl" href="#matrix" data-tg="">Alle Teilgebiete <small></small></a>'
+    for _, kurz, teil in LERNGEBIETE:
+        h += f'\n  <div class="km-gruppe"><span class="km-gruppe-titel">{kurz}</span>'
+        for tg in teil:
+            tid = 'tg-' + tg['nr'].replace('.', '-')
+            h += f'<a class="km-tg-wahl" href="#{tid}" data-tg="{tid}"><b>{tg["nr"]}</b> {tg["titel"]} <small></small></a>'
+        h += '</div>'
+    return h + '\n</nav>\n'
+
+
 def main(argv):
     matrix = ''.join(teilgebiet(tg) for tg in TEILGEBIETE)
     alt = open(SEITE, encoding='utf-8').read()
@@ -170,6 +223,10 @@ def main(argv):
         return 2
     a, rest = alt.split(ANFANG)
     neu = a + ANFANG + matrix + '\n' + ENDE + rest.split(ENDE)[1]
+    if neu.count(AUSWAHL_A) != 1 or neu.count(AUSWAHL_E) != 1:
+        print('FEHLER: kompetenzen.html: AUSWAHL-Marken fehlen oder stehen doppelt')
+        return 2
+    neu = neu.split(AUSWAHL_A)[0] + AUSWAHL_A + auswahl() + AUSWAHL_E + neu.split(AUSWAHL_E)[1]
     n = sum(len(tg['kompetenzen']) for tg in TEILGEBIETE)
     if neu == alt:
         print(f'Kompetenzmatrix aktuell ({n} Kompetenzen, {len(TEILGEBIETE)} Teilgebiet(e)).')
