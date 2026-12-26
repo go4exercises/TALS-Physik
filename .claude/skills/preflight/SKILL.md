@@ -48,6 +48,7 @@ und Slot-Limit (≤4 Links je Sektion).
     dazu je Präsentation `verify_<name>.js` (Szenen gegen Sollwerte aus python3).
 - **build-animationen.py --check** — Animationsnummern und Textverweise; Abweichung
   ist ein **[FEHLER]**.
+- **build-kompetenzen.py --check** — Kompetenzmatrix: tote Links, fehlendes Material, veralteter Stand (`[FEHLER]`).
 - **build-suchindex.py --check** und **build-seo.py --check** — veralteter Index
   beziehungsweise veraltete Metadaten sind ein `[WARN]`; neu bauen mit demselben
   Skript ohne `--check`.

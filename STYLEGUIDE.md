@@ -522,6 +522,13 @@ mit zusammen **44 Kompetenzen**.
 | 6.1 | «(Beschaffenheit, … und ihre Absorption beschreiben.» | Klammer geschlossen | offensichtlicher Satzfehler der Quelle |
 | 6.1 | «Absorption Sonnen- und Wärmestrahlung» | «Absorption **von** Sonnen- und Wärmestrahlung» | fehlende Präposition |
 
+**Kompetenzmatrix.** Hat ein Teilgebiet eine Matrix (`kompetenzen.html`, Pilot 4.3), steht direkt unter dem Block —
+ausserhalb des Zitats — eine Zeile «🎯 Meinen Stand einschätzen» mit dem Link auf `../kompetenzen.html#tg-4-3`, ebenso im
+Leitprogramm nach der Bewertung des Gesamttests. In der Matrix ist der Wortlaut vom Eigenen getrennt: Die Stufen
+1 Verstehen, 2 Anwenden (Ziel des Lehrplans), 3 Übertragen («Weiterführend») und ihre Prüfaufgaben stammen aus diesem
+Lehrmittel, und die Seite sagt das. Prüfaufgaben folgen dem Ansatz-Prinzip; Formel und Zahlen stehen auf eigenen Zeilen,
+damit sie bei 360 px nicht abgeschnitten sind.
+
 ### 4.2 Sub-Splits
 
 Bei umfangreichen Themen kann das `.widget`-Schema mit `id`-Suffix `a`/`b`/`c` strukturiert werden. Beispiel für ein langes Mechanik-Thema: 5 Animationen zur Translation + 2 zur Rotation. Trotzdem bleibt es **eine** Themenseite — kein zweites HTML-File.

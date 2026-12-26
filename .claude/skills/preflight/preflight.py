@@ -375,6 +375,12 @@ def run_deep(file_args, rep):
         if r.returncode != 0:
             rep.warn("suchindex", "Suchindex veraltet — `python3 scripts/build-suchindex.py`")
 
+    km = scripts / "build-kompetenzen.py"        # Kompetenzmatrix: tote Links, fehlendes Material, veraltet
+    if km.is_file():
+        r = subprocess.run(["python3", str(km), "--check"], capture_output=True, text=True)
+        if r.returncode != 0:
+            rep.err("kompetenzen", ((r.stdout or "") + (r.stderr or "")).strip())
+
     seo = scripts / "build-seo.py"
     if seo.is_file():
         r = subprocess.run(["python3", str(seo), "--check"], capture_output=True, text=True)

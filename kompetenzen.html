@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kompetenzmatrix — Physik begreifbar</title>
+<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<meta name="description" content="Kompetenzmatrix Physik nach RLP-BM 2030: je Kompetenz das Material zum Lernen, Üben, Automatisieren und Verknüpfen, Prüfaufgaben und der eigene Stand.">
+<meta name="author" content="Raphael Arnold Kohler">
+<link rel="canonical" href="https://physik.begreifbar.ch/kompetenzen.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Physik begreifbar">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Kompetenzmatrix — was der Lehrplan verlangt und wo du stehst">
+<meta property="og:description" content="Kompetenzmatrix Physik nach RLP-BM 2030: je Kompetenz das Material zum Lernen, Üben, Automatisieren und Verknüpfen, Prüfaufgaben und der eigene Stand.">
+<meta property="og:url" content="https://physik.begreifbar.ch/kompetenzen.html">
+<meta property="og:image" content="https://physik.begreifbar.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://physik.begreifbar.ch/kompetenzen.html#inhalt",
+   "url": "https://physik.begreifbar.ch/kompetenzen.html",
+   "name": "Kompetenzmatrix — was der Lehrplan verlangt und wo du stehst",
+   "description": "Kompetenzmatrix Physik nach RLP-BM 2030: je Kompetenz das Material zum Lernen, Üben, Automatisieren und Verknüpfen, Prüfaufgaben und der eigene Stand.",
+   "inLanguage": "de-CH",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+   "creator": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "dateModified": "2026-08-01",
+   "isPartOf": {
+    "@id": "https://physik.begreifbar.ch/#website"
+   },
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "name": "Physik"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Kompetenzmatrix"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "RLP-BM 2030"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Selbsteinschätzung"
+    }
+   ],
+   "keywords": "Physik, Kompetenzmatrix, RLP-BM 2030, Selbsteinschätzung",
+   "learningResourceType": "Kompetenzmatrix",
+   "educationalLevel": "Sekundarstufe II — Berufsmaturität (Schweiz)",
+   "typicalAgeRange": "16-20",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "interactivityType": "active"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://physik.begreifbar.ch/#website",
+   "url": "https://physik.begreifbar.ch/",
+   "name": "Physik begreifbar"
+  }
+ ]
+}
+</script>
+<!-- SEO:ENDE -->
+<link rel="stylesheet" href="schriften.css">
+<link rel="stylesheet" href="style.css">
+<style>
+/* Kompetenzmatrix — nur auf dieser Seite. Breite Tabelle, darum ohne Inhaltsspalte rechts.
+   Unter 900 px wird jede Kompetenz zur Karte (Spaltenname aus data-spalte). */
+.page-wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "content"; max-width: 1240px; }
+.km-leiste { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0 6px; }
+.km-leiste .typ-btn { min-height: 34px; }
+.km-zahl { font-size: 0.88rem; color: var(--tinte-2); margin-right: auto; }
+.content .km-tabelle { display: table; width: 100%; table-layout: fixed; border-collapse: collapse; background: var(--weiss); font-size: 0.88rem; line-height: 1.45; }
+.km-tabelle th, .km-tabelle td { text-align: left; vertical-align: top; padding: 11px 11px; border: 1px solid var(--linie); }
+.km-tabelle thead th { background: var(--bernstein); color: var(--weiss); font-family: var(--serif); font-size: 0.98rem; padding: 8px 11px; }
+.km-tabelle thead small { display: block; font-family: var(--sans); font-size: 0.74rem; font-weight: 400; line-height: 1.3; }
+.km-tabelle thead th:nth-child(1) { width: 23%; }
+.km-tabelle thead th:nth-child(2) { width: 27%; }
+.km-tabelle thead th:nth-child(3) { width: 9%; }
+.km-tabelle thead th:nth-child(4) { width: 15%; }
+.km-tabelle thead th:nth-child(5) { width: 14%; }
+.km-tabelle thead th:nth-child(6) { width: 12%; }
+.km-tabelle tbody th { font-weight: 400; font-size: 0.92rem; }
+.km-komp { border-top: 3px solid var(--bernstein-rand); }
+.km-nr { display: block; font-family: var(--mono); font-size: 0.72rem; font-weight: 700; color: var(--bernstein); }
+.km-art { margin-bottom: 7px; }
+.km-art:last-child { margin-bottom: 0; }
+.km-was { display: block; font-size: 0.72rem; color: var(--tinte-2); line-height: 1.3; }
+.km-leer { color: var(--tinte-2); font-style: italic; }
+.km-matrix td.km-dran { background: var(--bernstein-hell); box-shadow: inset 0 0 0 2px var(--bernstein-rand); }
+.km-stand { border: 0; display: grid; gap: 2px; }
+.km-wahl { display: flex; align-items: center; gap: 7px; min-height: 28px; cursor: pointer; border-radius: 6px; padding: 0 4px; }
+.km-wahl:hover { background: var(--papier-2); }
+.km-wahl input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.km-wahl:focus-within { outline: 2px solid var(--bernstein); outline-offset: 1px; }
+.km-wahl:has(input:checked) { font-weight: 700; color: var(--bernstein); background: var(--bernstein-hell); }
+.km-kreis { flex: none; width: 17px; height: 17px; border-radius: 50%; border: 2px solid var(--bernstein); background: var(--weiss); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.km-kreis-1 { background: conic-gradient(var(--bernstein) 33%, var(--weiss) 0); }
+.km-kreis-2 { background: conic-gradient(var(--bernstein) 67%, var(--weiss) 0); }
+.km-kreis-3 { background: var(--bernstein); }
+.km-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.km-mehr > td { background: var(--papier); padding: 8px 11px; }
+.content .km-schritt { margin: 0 0 6px; }
+.content .km-loesung ol { margin: 0 0 9px 1.2em; }
+.km-stufen > summary { cursor: pointer; font-weight: 700; color: var(--bernstein); padding: 4px 0; }
+.km-stufen-raster { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 8px 0 4px; }
+.km-stufe { background: var(--weiss); border: 1px solid var(--linie); border-radius: 8px; padding: 11px 13px; min-width: 0; }
+.km-stufe-kopf { font-family: var(--serif); font-size: 0.98rem; font-weight: 700; margin-bottom: 5px; }
+.km-marke { font-family: var(--sans); font-size: 0.72rem; font-weight: 700; color: var(--gruen); background: var(--gruen-hell); border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+.km-weiter { color: var(--lila); background: var(--lila-hell); }
+.content .km-stufe p { margin-bottom: 9px; }
+.content .km-kann { font-weight: 700; }
+.km-loesung summary { cursor: pointer; color: var(--gruen); font-weight: 700; }
+.km-loesung > div { border-top: 1px solid var(--gruen-rand); margin-top: 6px; padding-top: 8px; overflow-x: auto; }
+.km-nur-luecken .km-komp.km-sicher { display: none; }
+@media (max-width: 1100px) { .km-stufen-raster { grid-template-columns: minmax(0, 1fr); } }
+@media screen and (max-width: 900px) {
+  .content .km-tabelle, .km-tabelle tbody, .km-tabelle tr, .km-tabelle th, .km-tabelle td { display: block; width: auto; }
+  .content .km-tabelle { background: none; overflow: visible; }
+  .km-tabelle thead { display: none; }
+  .km-komp { background: var(--weiss); border: 1px solid var(--linie); border-top: 3px solid var(--bernstein); border-radius: 8px; margin-bottom: 16px; overflow: hidden; }
+  .km-tabelle tbody th, .km-tabelle tbody td { border: 0; border-bottom: 1px solid var(--linie); padding: 10px 13px; }
+  .km-tabelle tbody td[data-spalte]::before { content: attr(data-spalte); display: block; font-family: var(--serif); font-weight: 700; color: var(--bernstein); margin-bottom: 3px; }
+  .km-stand { grid-template-columns: 1fr 1fr; }
+  .km-wahl { min-height: 40px; }
+  .km-art a { display: inline-block; padding: 3px 0; }
+}
+/* Drucken: nur Titel und Matrix, A4 quer */
+@page { size: A4 landscape; margin: 11mm; }
+@media print {
+  #nav-root, .site-footer, .km-leiste, .km-einleitung, .km-mehr, .pt-untertitel { display: none !important; }
+  body { background: none; }
+  .page-wrap { display: block; padding: 0; max-width: none; }
+  .page-titel { margin-bottom: 6px; padding-bottom: 4px; }
+  .content .km-tabelle { font-size: 8.4pt; line-height: 1.3; }
+  .km-tabelle th, .km-tabelle td { padding: 5px 6px; }
+  .km-tabelle tbody th { font-size: 8.8pt; }
+  .km-tabelle thead th { background: var(--papier-2); color: var(--tinte); }
+  .km-tabelle a { color: inherit; text-decoration: none; }
+  .km-matrix { break-inside: avoid; }
+  /* Auf Papier ein Kästchen zum Ankreuzen statt der gefüllten Kreise */
+  .km-wahl { min-height: 0; padding: 0; gap: 5px; background: none !important; outline: none !important; }
+  .km-kreis { display: none; }
+  .km-wahl::before { content: ''; flex: none; width: 9pt; height: 9pt; border: 1px solid var(--tinte); text-align: center; font: 700 8pt/8pt var(--sans); }
+  .km-wahl:has(input:checked)::before { content: '✕'; }
+  .km-art { margin-bottom: 3px; }
+  .km-matrix td.km-dran { background: none; box-shadow: none; }
+}
+</style>
+
+<script>
+MathJax = {
+  tex: { inlineMath:[['\\(','\\)']], displayMath:[['\\[','\\]']], packages:{'[+]':['boldsymbol']} },
+  svg: { fontCache:'global', scale:1.0 },
+  loader: { load:['[tex]/boldsymbol'] },
+  options: { skipHtmlTags:['script','noscript','style','textarea'] }
+};
+</script>
+<script src="vendor/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<div id="nav-root"></div>
+<div class="page-wrap">
+  <main class="content">
+
+    <div class="page-titel">
+      <div class="pt-bereich">Lehrplan · Nachschlagen</div>
+      <h1 class="pt-h1">Kompetenzmatrix</h1>
+      <p class="pt-untertitel">Was der Lehrplan verlangt, womit du es lernst und wo du stehst.</p>
+    </div>
+
+    <div class="km-einleitung">
+    <p>Jede Zeile ist eine Kompetenz im Wortlaut des Rahmenlehrplans (RLP-BM 2030). Schätze bei «Mein Stand» ein, wie gut du sie beherrschst: Die passende Spalte wird hervorgehoben, darunter steht dein nächster Schritt. Bist du unsicher, löse zuerst die Prüfaufgabe der Stufe 2.</p>
+    <p>Die drei Stufen und ihre Aufgaben stehen nicht im Lehrplan, sie sind eine Hilfe dieses Lehrmittels. Zurzeit gibt es die Matrix für 4.3 Energie, die übrigen Teilgebiete folgen.</p>
+    </div>
+
+    <div class="km-leiste">
+      <span class="km-zahl" id="km-zahl" aria-live="polite"></span>
+      <button type="button" class="typ-btn" id="km-luecken" aria-pressed="false">Was mir noch fehlt</button>
+      <button type="button" class="typ-btn" id="km-druck">Drucken mit meinem Stand</button>
+      <button type="button" class="typ-btn" id="km-druck-leer">Leer drucken</button>
+      <button type="button" class="typ-btn" id="km-reset">Zurücksetzen</button>
+    </div>
+
+<!-- MATRIX:ANFANG — generiert von scripts/build-kompetenzen.py, nicht von Hand ändern -->
+<section class="km-tg" id="tg-4-3">
+<h2 id="h-4-3">4.3 Energie</h2>
+<table class="km-tabelle">
+  <thead><tr>
+    <th scope="col">Kompetenz <small>Wortlaut des Lehrplans</small></th>
+    <th scope="col">Lernen <small>Stoff erarbeiten</small></th>
+    <th scope="col">Üben <small>Aufgaben lösen</small></th>
+    <th scope="col">Automatisieren <small>sicher und schnell werden</small></th>
+    <th scope="col">Verknüpfen <small>Zusammenhänge erkunden</small></th>
+    <th scope="col">Mein Stand <small>so gut kann ich es</small></th>
+  </tr></thead>
+  <tbody class="km-komp" id="k-4-3-1" data-nr="4.3-1">
+    <tr class="km-matrix">
+      <th scope="row" data-spalte="Kompetenz"><span class="km-nr">4.3-1</span> den Begriff «Energie» definieren und die wesentlichen Energieformen aufzählen</th>
+      <td data-spalte="Lernen"><div class="km-art"><span class="km-was">Präsentation</span> <a href="praesentationen/energie.html#5" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Energie und ihre Formen&nbsp;<span aria-hidden="true">↗</span></a></div><div class="km-art"><span class="km-was">Leitprogramm</span> <a href="leitprogramme/leitprogramm-energie.html#k1">Kapitel 1</a></div><div class="km-art"><span class="km-was">Clips</span> <a href="clips.html#clip-p4-3-lp-arbeit">Arbeit ist Kraft mal Weg</a> · <a href="clips.html#clip-p4-3-energieformen">Lage- und Bewegungsenergie</a></div><div class="km-art"><span class="km-was">Themenseite</span> <a href="themen/p4-3-energie.html#definition">Grundbegriffe</a></div></td>
+      <td data-spalte="Üben"><div class="km-art km-leer">Lernpfad folgt</div></td>
+      <td data-spalte="Automatisieren"><div class="km-art"><a href="werkzeuge/energiebilanzen.html#aufgabe-balken">Energiebilanzen: Balken setzen</a></div><div class="km-art"><a href="werkzeuge/einheitentrainer.html#trainer">Einheitentrainer</a></div></td>
+      <td data-spalte="Verknüpfen"><div class="km-art"><a href="simulationen/bungee-sprung.html">Bungee-Sprung</a></div></td>
+      <td data-spalte="Mein Stand"><fieldset class="km-stand"><legend class="km-sr">Mein Stand bei 4.3-1</legend><label class="km-wahl"><input type="radio" name="k-4-3-1" value="0"><span class="km-kreis km-kreis-0" aria-hidden="true"></span><span>noch nicht</span></label><label class="km-wahl"><input type="radio" name="k-4-3-1" value="1"><span class="km-kreis km-kreis-1" aria-hidden="true"></span><span>mit Hilfe</span></label><label class="km-wahl"><input type="radio" name="k-4-3-1" value="2"><span class="km-kreis km-kreis-2" aria-hidden="true"></span><span>meistens</span></label><label class="km-wahl"><input type="radio" name="k-4-3-1" value="3"><span class="km-kreis km-kreis-3" aria-hidden="true"></span><span>sicher</span></label></fieldset></td>
+    </tr>
+    <tr class="km-mehr">
+      <td colspan="6">
+        <p class="km-schritt" aria-live="polite" hidden><strong>Nächster Schritt</strong> <span data-schritt="0" hidden>Lernen: <a href="leitprogramme/leitprogramm-energie.html#k1">Leitprogramm, Kapitel 1</a> oder <a href="clips.html#clip-p4-3-lp-arbeit">Clip «Arbeit ist Kraft mal Weg»</a></span><span data-schritt="1" hidden>Üben: <a href="leitprogramme/leitprogramm-energie.html#k1">Aufgabe 1a im Leitprogramm</a>, danach die Prüfaufgabe der Stufe 2</span><span data-schritt="2" hidden>Automatisieren: <a href="werkzeuge/energiebilanzen.html#aufgabe-balken">Energiebilanzen: Balken setzen</a> · <a href="werkzeuge/einheitentrainer.html#trainer">Einheitentrainer</a></span><span data-schritt="3" hidden>Verknüpfen: <a href="simulationen/bungee-sprung.html">Bungee-Sprung</a>, dazu die Prüfaufgabe der Stufe 3</span></p>
+        <details class="km-stufen"><summary>Drei Stufen mit Prüfaufgaben</summary>
+        <div class="km-stufen-raster">
+        <div class="km-stufe"><div class="km-stufe-kopf">1 · Verstehen</div><p class="km-kann">Ich kann sagen, was Energie ist, und die wesentlichen Energieformen nennen.</p><p>Was ist Energie? Und welche Energieform steckt vor allem im Wasser eines Stausees, in einem fahrenden Velo, in einem gespannten Bogen, in Benzin und in heissem Tee?</p><details class="km-loesung"><summary>Lösung</summary><div><p>Energie ist die Fähigkeit, Arbeit zu verrichten. Stausee: Lageenergie. Velo: Bewegungsenergie. Bogen: Spannenergie. Benzin: chemische Energie. Tee: Wärme (innere Energie).</p></div></details></div>
+        <div class="km-stufe"><div class="km-stufe-kopf">2 · Anwenden <span class="km-marke">Ziel des Lehrplans</span></div><p class="km-kann">Ich kann einen Vorgang als Kette von Energieumwandlungen beschreiben.</p><p>Ein Pumpspeicherwerk pumpt mit Strom Wasser in den oberen See und lässt es später durch eine Turbine hinunterfliessen. Beschreibe die Energieumwandlungen und begründe, warum das Wasser oben Energie besitzt.</p><details class="km-loesung"><summary>Lösung</summary><div><p>Elektrische Energie → Lageenergie des Wassers (Pumpe) → Bewegungsenergie (im Fallrohr) → elektrische Energie (Turbine und Generator). Bei jedem Schritt wird ein Teil zu Wärme.</p><p>Das Wasser oben besitzt Energie, weil es beim Hinunterfliessen Arbeit verrichten kann: Es dreht die Turbine.</p></div></details></div>
+        <div class="km-stufe"><div class="km-stufe-kopf">3 · Übertragen <span class="km-marke km-weiter">Weiterführend</span></div><p class="km-kann">Ich kann Alltagssprache über Energie physikalisch richtigstellen.</p><p>«Der Föhn verbraucht Energie.» Was stimmt daran physikalisch nicht, und was geht tatsächlich verloren?</p><details class="km-loesung"><summary>Lösung</summary><div><p>Energie wird nicht verbraucht, sondern umgewandelt: Aus elektrischer Energie werden Wärme und Bewegungsenergie der Luft. Die Summe bleibt gleich.</p><p>Verloren geht die Nutzbarkeit. Die Wärme verteilt sich im Raum, und mit leicht erwärmter Zimmerluft lässt sich kaum noch Arbeit verrichten.</p></div></details></div>
+        </div></details>
+      </td>
+    </tr>
+  </tbody>
+  <tbody class="km-komp" id="k-4-3-2" data-nr="4.3-2">
+    <tr class="km-matrix">
+      <th scope="row" data-spalte="Kompetenz"><span class="km-nr">4.3-2</span> den Begriff «Arbeit» definieren und bei einfachen Objekt-Bewegungen anwenden</th>
+      <td data-spalte="Lernen"><div class="km-art"><span class="km-was">Präsentation</span> <a href="praesentationen/energie.html#2" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Goldene Regel&nbsp;<span aria-hidden="true">↗</span></a> · <a href="praesentationen/energie.html#3" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Arbeit als Fläche&nbsp;<span aria-hidden="true">↗</span></a></div><div class="km-art"><span class="km-was">Leitprogramm</span> <a href="leitprogramme/leitprogramm-energie.html#k1">Kapitel 1</a></div><div class="km-art"><span class="km-was">Clips</span> <a href="clips.html#clip-p4-3-arbeit">Warum Tragen keine Arbeit ist</a> · <a href="clips.html#clip-p4-3-anim-arbeit-flaeche">Arbeit als Fläche</a></div><div class="km-art"><span class="km-was">Themenseite</span> <a href="themen/p4-3-energie.html#arbeit">Arbeit</a></div></td>
+      <td data-spalte="Üben"><div class="km-art km-leer">Lernpfad folgt</div></td>
+      <td data-spalte="Automatisieren"><div class="km-art"><a href="werkzeuge/formeln-umstellen.html#aufgabe-einsetzen">Formeln umstellen</a></div></td>
+      <td data-spalte="Verknüpfen"><div class="km-art"><a href="simulationen/mechanik-3d.html#flaschenzug" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Flaschenzug (3D)&nbsp;<span aria-hidden="true">↗</span></a></div></td>
+      <td data-spalte="Mein Stand"><fieldset class="km-stand"><legend class="km-sr">Mein Stand bei 4.3-2</legend><label class="km-wahl"><input type="radio" name="k-4-3-2" value="0"><span class="km-kreis km-kreis-0" aria-hidden="true"></span><span>noch nicht</span></label><label class="km-wahl"><input type="radio" name="k-4-3-2" value="1"><span class="km-kreis km-kreis-1" aria-hidden="true"></span><span>mit Hilfe</span></label><label class="km-wahl"><input type="radio" name="k-4-3-2" value="2"><span class="km-kreis km-kreis-2" aria-hidden="true"></span><span>meistens</span></label><label class="km-wahl"><input type="radio" name="k-4-3-2" value="3"><span class="km-kreis km-kreis-3" aria-hidden="true"></span><span>sicher</span></label></fieldset></td>
+    </tr>
+    <tr class="km-mehr">
+      <td colspan="6">
+        <p class="km-schritt" aria-live="polite" hidden><strong>Nächster Schritt</strong> <span data-schritt="0" hidden>Lernen: <a href="leitprogramme/leitprogramm-energie.html#k1">Leitprogramm, Kapitel 1</a> oder <a href="clips.html#clip-p4-3-arbeit">Clip «Warum Tragen keine Arbeit ist»</a></span><span data-schritt="1" hidden>Üben: <a href="leitprogramme/leitprogramm-energie.html#k1">Aufgaben 1b bis 1d im Leitprogramm</a>, danach die Prüfaufgabe der Stufe 2</span><span data-schritt="2" hidden>Automatisieren: <a href="werkzeuge/formeln-umstellen.html#aufgabe-einsetzen">Formeln umstellen</a></span><span data-schritt="3" hidden>Verknüpfen: <a href="simulationen/mechanik-3d.html#flaschenzug" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Flaschenzug (3D)&nbsp;<span aria-hidden="true">↗</span></a>, dazu die Prüfaufgabe der Stufe 3</span></p>
+        <details class="km-stufen"><summary>Drei Stufen mit Prüfaufgaben</summary>
+        <div class="km-stufen-raster">
+        <div class="km-stufe"><div class="km-stufe-kopf">1 · Verstehen</div><p class="km-kann">Ich kann erklären, wann eine Kraft Arbeit verrichtet und wann nicht.</p><p>Du hebst eine Tasche hoch, hältst sie still und trägst sie dann waagrecht mit konstantem Tempo. Wann verrichtet deine Haltekraft Arbeit an der Tasche?</p><details class="km-loesung"><summary>Lösung</summary><div><p>Es gilt \(W = F \cdot s \cdot \cos\alpha\). Hochheben: Kraft und Weg zeigen beide nach oben, \(\alpha = 0°\), also Arbeit. Stillhalten: kein Weg, \(s = 0\), also keine Arbeit. Waagrecht tragen: Die Kraft steht senkrecht zum Weg, \(\cos 90° = 0\), also keine Arbeit.</p></div></details></div>
+        <div class="km-stufe"><div class="km-stufe-kopf">2 · Anwenden <span class="km-marke">Ziel des Lehrplans</span></div><p class="km-kann">Ich kann die Arbeit berechnen, auch wenn die Kraft schräg zum Weg steht.</p><p>Du ziehst einen Rollkoffer \(50\;\text{m}\) weit. Die Zugkraft beträgt \(60\;\text{N}\) und zeigt \(35°\) schräg nach oben. Welche Arbeit verrichtet sie?</p><details class="km-loesung"><summary>Lösung</summary><div><p><strong>Ansatz:</strong> Nur der Anteil der Kraft längs des Weges zählt.</p>\[ W = F \cdot s \cdot \cos\alpha \]\[ W = 60\;\text{N} \cdot 50\;\text{m} \cdot \cos 35° \]\[ W = 2457\;\text{J} \approx 2.5\;\text{kJ} \]</div></details></div>
+        <div class="km-stufe"><div class="km-stufe-kopf">3 · Übertragen <span class="km-marke km-weiter">Weiterführend</span></div><p class="km-kann">Ich kann begründen, warum eine Rampe Kraft spart, aber keine Arbeit.</p><p>Eine Kiste (\(40\;\text{kg}\)) kommt auf eine \(1.2\;\text{m}\) hohe Ladefläche: einmal senkrecht gehoben, einmal über eine \(3.0\;\text{m}\) lange Rampe geschoben. Vergleiche Kraft und Arbeit, zuerst ohne Reibung, dann mit \(45\;\text{N}\) Reibungskraft auf der Rampe.</p><details class="km-loesung"><summary>Lösung</summary><div><p><strong>Ansatz:</strong> Ohne Reibung ist die Arbeit auf beiden Wegen gleich der Hubarbeit.</p>\[ W = m \cdot g \cdot h \]\[ W = 40\;\text{kg} \cdot 9.81\;\text{m/s}^2 \cdot 1.2\;\text{m} \]\[ W = 471\;\text{J} \]<p>Senkrecht braucht es \(F = m \cdot g = 392\;\text{N}\), auf der Rampe nur:</p>\[ F = \frac{W}{s} = \frac{471\;\text{J}}{3.0\;\text{m}} = 157\;\text{N} \]<p>Mit Reibung sind es \(157\;\text{N} + 45\;\text{N} = 202\;\text{N}\) und \(202\;\text{N} \cdot 3.0\;\text{m} = 606\;\text{J}\). Die Rampe spart also immer noch Kraft, kostet aber mehr Arbeit als das direkte Heben.</p></div></details></div>
+        </div></details>
+      </td>
+    </tr>
+  </tbody>
+  <tbody class="km-komp" id="k-4-3-3" data-nr="4.3-3">
+    <tr class="km-matrix">
+      <th scope="row" data-spalte="Kompetenz"><span class="km-nr">4.3-3</span> die mechanische Energie (kinetische Energie und potentielle Energie) definieren und das Prinzip ihrer Erhaltung in einfachen Berechnungen nutzen</th>
+      <td data-spalte="Lernen"><div class="km-art"><span class="km-was">Präsentation</span> <a href="praesentationen/energie.html#6" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Potentielle Energie&nbsp;<span aria-hidden="true">↗</span></a> · <a href="praesentationen/energie.html#7" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Kinetische Energie&nbsp;<span aria-hidden="true">↗</span></a> · <a href="praesentationen/energie.html#10" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Achterbahn&nbsp;<span aria-hidden="true">↗</span></a></div><div class="km-art"><span class="km-was">Leitprogramm</span> <a href="leitprogramme/leitprogramm-energie.html#k2">Kapitel 2</a> · <a href="leitprogramme/leitprogramm-energie.html#k3">Kapitel 3</a></div><div class="km-art"><span class="km-was">Clips</span> <a href="clips.html#clip-p4-3-energieerhaltung">Die Summe bleibt</a> · <a href="clips.html#clip-p4-3-anim-pendel">Pendel mit Energiebalken</a></div><div class="km-art"><span class="km-was">Themenseite</span> <a href="themen/p4-3-energie.html#kinetisch">Kinetische Energie</a> · <a href="themen/p4-3-energie.html#erhaltung">Energieerhaltung</a></div></td>
+      <td data-spalte="Üben"><div class="km-art km-leer">Lernpfad folgt</div></td>
+      <td data-spalte="Automatisieren"><div class="km-art"><a href="werkzeuge/energiebilanzen.html#aufgabe-rechnen">Energiebilanzen: Mit der Bilanz rechnen</a></div><div class="km-art"><a href="werkzeuge/was-passiert-wenn.html#aufgabe-faktor">Was passiert, wenn …?</a></div></td>
+      <td data-spalte="Verknüpfen"><div class="km-art"><a href="simulationen/mechanik-3d.html#achterbahn" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Achterbahn (3D)&nbsp;<span aria-hidden="true">↗</span></a></div><div class="km-art"><a href="simulationen/bungee-sprung.html">Bungee-Sprung</a></div></td>
+      <td data-spalte="Mein Stand"><fieldset class="km-stand"><legend class="km-sr">Mein Stand bei 4.3-3</legend><label class="km-wahl"><input type="radio" name="k-4-3-3" value="0"><span class="km-kreis km-kreis-0" aria-hidden="true"></span><span>noch nicht</span></label><label class="km-wahl"><input type="radio" name="k-4-3-3" value="1"><span class="km-kreis km-kreis-1" aria-hidden="true"></span><span>mit Hilfe</span></label><label class="km-wahl"><input type="radio" name="k-4-3-3" value="2"><span class="km-kreis km-kreis-2" aria-hidden="true"></span><span>meistens</span></label><label class="km-wahl"><input type="radio" name="k-4-3-3" value="3"><span class="km-kreis km-kreis-3" aria-hidden="true"></span><span>sicher</span></label></fieldset></td>
+    </tr>
+    <tr class="km-mehr">
+      <td colspan="6">
+        <p class="km-schritt" aria-live="polite" hidden><strong>Nächster Schritt</strong> <span data-schritt="0" hidden>Lernen: <a href="leitprogramme/leitprogramm-energie.html#k2">Leitprogramm, Kapitel 2</a> oder <a href="clips.html#clip-p4-3-energieerhaltung">Clip «Die Summe bleibt»</a></span><span data-schritt="1" hidden>Üben: <a href="leitprogramme/leitprogramm-energie.html#k2">Aufgaben 2a bis 3d im Leitprogramm</a>, danach die Prüfaufgabe der Stufe 2</span><span data-schritt="2" hidden>Automatisieren: <a href="werkzeuge/energiebilanzen.html#aufgabe-rechnen">Energiebilanzen: Mit der Bilanz rechnen</a> · <a href="werkzeuge/was-passiert-wenn.html#aufgabe-faktor">Was passiert, wenn …?</a></span><span data-schritt="3" hidden>Verknüpfen: <a href="simulationen/mechanik-3d.html#achterbahn" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Achterbahn (3D)&nbsp;<span aria-hidden="true">↗</span></a> · <a href="simulationen/bungee-sprung.html">Bungee-Sprung</a>, dazu die Prüfaufgabe der Stufe 3</span></p>
+        <details class="km-stufen"><summary>Drei Stufen mit Prüfaufgaben</summary>
+        <div class="km-stufen-raster">
+        <div class="km-stufe"><div class="km-stufe-kopf">1 · Verstehen</div><p class="km-kann">Ich kann beschreiben, wie sich Lage- und Bewegungsenergie ineinander umwandeln.</p><p>Ein Ball wird senkrecht hochgeworfen und wieder gefangen (ohne Luftwiderstand). Wo ist die Bewegungsenergie am grössten, wo die Lageenergie, und was gilt für die Summe?</p><details class="km-loesung"><summary>Lösung</summary><div><p>Die Bewegungsenergie ist beim Abwurf und beim Fangen am grössten, die Lageenergie am höchsten Punkt. Dort steht der Ball einen Moment still. Die Summe \(E_{\text{pot}} + E_{\text{kin}}\) ist in jedem Moment gleich gross.</p></div></details></div>
+        <div class="km-stufe"><div class="km-stufe-kopf">2 · Anwenden <span class="km-marke">Ziel des Lehrplans</span></div><p class="km-kann">Ich kann mit der Energieerhaltung ein Tempo oder eine Höhe berechnen.</p><p>Eine Schaukel ist am höchsten Punkt \(1.2\;\text{m}\) höher als am tiefsten. Wie schnell ist sie am tiefsten Punkt? Reibung und Luftwiderstand sind vernachlässigt.</p><details class="km-loesung"><summary>Lösung</summary><div><p><strong>Ansatz:</strong> Die Lageenergie oben ist gleich der Bewegungsenergie unten.</p>\[ m \cdot g \cdot h = \tfrac{1}{2} \cdot m \cdot v^2 \]<p>Die Masse kürzt sich weg:</p>\[ v = \sqrt{2 \cdot g \cdot h} \]\[ v = \sqrt{2 \cdot 9.81\;\text{m/s}^2 \cdot 1.2\;\text{m}} \]\[ v = 4.9\;\text{m/s} \]</div></details></div>
+        <div class="km-stufe"><div class="km-stufe-kopf">3 · Übertragen <span class="km-marke km-weiter">Weiterführend</span></div><p class="km-kann">Ich kann mit der Energieerhaltung verschiedene Bewegungen vergleichen, ohne ihre Bahn zu berechnen.</p><p>Von einem \(12\;\text{m}\) hohen Turm wird ein Ball dreimal mit \(8.0\;\text{m/s}\) geworfen: waagrecht, schräg nach oben, senkrecht nach unten. Bei welchem Wurf trifft er am schnellsten auf (ohne Luftwiderstand)?</p><details class="km-loesung"><summary>Lösung</summary><div><p><strong>Ansatz:</strong> Die Energie beim Abwurf ist gleich der Energie beim Aufprall. Die Richtung kommt darin nicht vor.</p>\[ \tfrac{1}{2} \cdot m \cdot v_0^2 + m \cdot g \cdot h = \tfrac{1}{2} \cdot m \cdot v^2 \]\[ v = \sqrt{v_0^2 + 2 \cdot g \cdot h} \]\[ v = \sqrt{(8.0\;\text{m/s})^2 + 2 \cdot 9.81\;\text{m/s}^2 \cdot 12\;\text{m}} \]\[ v = 17.3\;\text{m/s} \]<p>Alle drei treffen gleich schnell auf. Verschieden sind nur Flugzeit, Ort und Richtung des Aufpralls.</p></div></details></div>
+        </div></details>
+      </td>
+    </tr>
+  </tbody>
+  <tbody class="km-komp" id="k-4-3-4" data-nr="4.3-4">
+    <tr class="km-matrix">
+      <th scope="row" data-spalte="Kompetenz"><span class="km-nr">4.3-4</span> das Prinzip der Energieerhaltung formulieren (inkl. Motor und Reibung) und in einfachen Berechnungen anwenden</th>
+      <td data-spalte="Lernen"><div class="km-art"><span class="km-was">Präsentation</span> <a href="praesentationen/energie.html#13" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Reibungsarbeit und Wärme&nbsp;<span aria-hidden="true">↗</span></a> · <a href="praesentationen/energie.html#15" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Lieferwagen am Berg&nbsp;<span aria-hidden="true">↗</span></a></div><div class="km-art"><span class="km-was">Leitprogramm</span> <a href="leitprogramme/leitprogramm-energie.html#k4">Kapitel 4</a></div><div class="km-art"><span class="km-was">Clips</span> <a href="clips.html#clip-p4-3-lp-reibung">Wohin die Energie geht</a></div><div class="km-art"><span class="km-was">Themenseite</span> <a href="themen/p4-3-energie.html#erhaltung">Energieerhaltung</a></div></td>
+      <td data-spalte="Üben"><div class="km-art km-leer">Lernpfad folgt</div></td>
+      <td data-spalte="Automatisieren"><div class="km-art"><a href="werkzeuge/energiebilanzen.html#aufgabe-deuten">Energiebilanzen: Bilanz deuten</a></div></td>
+      <td data-spalte="Verknüpfen"><div class="km-art"><a href="simulationen/schiefe-ebene.html">Schiefe Ebene mit Reibung</a></div></td>
+      <td data-spalte="Mein Stand"><fieldset class="km-stand"><legend class="km-sr">Mein Stand bei 4.3-4</legend><label class="km-wahl"><input type="radio" name="k-4-3-4" value="0"><span class="km-kreis km-kreis-0" aria-hidden="true"></span><span>noch nicht</span></label><label class="km-wahl"><input type="radio" name="k-4-3-4" value="1"><span class="km-kreis km-kreis-1" aria-hidden="true"></span><span>mit Hilfe</span></label><label class="km-wahl"><input type="radio" name="k-4-3-4" value="2"><span class="km-kreis km-kreis-2" aria-hidden="true"></span><span>meistens</span></label><label class="km-wahl"><input type="radio" name="k-4-3-4" value="3"><span class="km-kreis km-kreis-3" aria-hidden="true"></span><span>sicher</span></label></fieldset></td>
+    </tr>
+    <tr class="km-mehr">
+      <td colspan="6">
+        <p class="km-schritt" aria-live="polite" hidden><strong>Nächster Schritt</strong> <span data-schritt="0" hidden>Lernen: <a href="leitprogramme/leitprogramm-energie.html#k4">Leitprogramm, Kapitel 4</a> oder <a href="clips.html#clip-p4-3-lp-reibung">Clip «Wohin die Energie geht»</a></span><span data-schritt="1" hidden>Üben: <a href="leitprogramme/leitprogramm-energie.html#k4">Aufgaben 4a bis 4d im Leitprogramm</a>, danach die Prüfaufgabe der Stufe 2</span><span data-schritt="2" hidden>Automatisieren: <a href="werkzeuge/energiebilanzen.html#aufgabe-deuten">Energiebilanzen: Bilanz deuten</a></span><span data-schritt="3" hidden>Verknüpfen: <a href="simulationen/schiefe-ebene.html">Schiefe Ebene mit Reibung</a>, dazu die Prüfaufgabe der Stufe 3</span></p>
+        <details class="km-stufen"><summary>Drei Stufen mit Prüfaufgaben</summary>
+        <div class="km-stufen-raster">
+        <div class="km-stufe"><div class="km-stufe-kopf">1 · Verstehen</div><p class="km-kann">Ich kann das Prinzip der Energieerhaltung formulieren, auch wenn Reibung oder ein Motor mitspielt.</p><p>Ein Auto fährt auf ebener Strasse mit konstantem Tempo. Der Motor arbeitet ständig, trotzdem nimmt die Bewegungsenergie nicht zu. Ist das ein Widerspruch zur Energieerhaltung?</p><details class="km-loesung"><summary>Lösung</summary><div><p>Nein. Energie entsteht nicht und verschwindet nicht, sie wird umgewandelt. Die Arbeit des Motors wird durch Rollreibung und Luftwiderstand gleich schnell zu Wärme, wie er sie liefert. Zählt man die Wärme mit, stimmt die Bilanz.</p></div></details></div>
+        <div class="km-stufe"><div class="km-stufe-kopf">2 · Anwenden <span class="km-marke">Ziel des Lehrplans</span></div><p class="km-kann">Ich kann eine Energiebilanz mit Reibung aufstellen und berechnen.</p><p>Eine Skifahrerin (\(65\;\text{kg}\)) startet aus dem Stand und fährt eine \(90\;\text{m}\) lange Piste mit \(20\;\text{m}\) Höhenunterschied hinunter. Unten ist sie \(14\;\text{m/s}\) schnell. Wie viel Energie wurde zu Wärme, und wie gross war die Reibungskraft im Mittel (Luftwiderstand eingerechnet)?</p><details class="km-loesung"><summary>Lösung</summary><div><p><strong>Ansatz:</strong> Lageenergie oben = Bewegungsenergie unten + Wärme.</p>\[ m \cdot g \cdot h = \tfrac{1}{2} \cdot m \cdot v^2 + E_{\text{Wärme}} \]<p>Zuerst die beiden mechanischen Energien:</p>\[ m \cdot g \cdot h = 65\;\text{kg} \cdot 9.81\;\text{m/s}^2 \cdot 20\;\text{m} \]\[ m \cdot g \cdot h = 12\,753\;\text{J} \]\[ \tfrac{1}{2} \cdot m \cdot v^2 = \tfrac{1}{2} \cdot 65\;\text{kg} \cdot (14\;\text{m/s})^2 \]\[ \tfrac{1}{2} \cdot m \cdot v^2 = 6370\;\text{J} \]<p>Die Differenz ist die Wärme:</p>\[ E_{\text{Wärme}} = 6383\;\text{J} \approx 6.4\;\text{kJ} \]<p>Diese Wärme ist die Arbeit der Reibungskraft, \(E_{\text{Wärme}} = F_{\text{R}} \cdot s\):</p>\[ F_{\text{R}} = \frac{E_{\text{Wärme}}}{s} = \frac{6383\;\text{J}}{90\;\text{m}} = 71\;\text{N} \]</div></details></div>
+        <div class="km-stufe"><div class="km-stufe-kopf">3 · Übertragen <span class="km-marke km-weiter">Weiterführend</span></div><p class="km-kann">Ich kann eine Bilanz mit Steigung, Beschleunigung und Reibung zugleich aufstellen und deuten.</p><p>Ein E-Bike mit Fahrerin (\(95\;\text{kg}\)) fährt mit \(5.0\;\text{m/s}\) in eine \(500\;\text{m}\) lange Steigung und ist \(30\;\text{m}\) höher \(7.0\;\text{m/s}\) schnell. Die Reibungskraft beträgt \(20\;\text{N}\). Wie viel Arbeit verrichten Fahrerin und Motor zusammen? Welcher Teil davon lässt sich bei der Abfahrt nicht mehr nutzen?</p><details class="km-loesung"><summary>Lösung</summary><div><p><strong>Ansatz:</strong> Zugeführte Arbeit = Zunahme der Lageenergie + Zunahme der Bewegungsenergie + Wärme.</p>\[ W = \Delta E_{\text{pot}} + \Delta E_{\text{kin}} + F_{\text{R}} \cdot s \]<p>Die drei Teile einzeln:</p>\[ \Delta E_{\text{pot}} = m \cdot g \cdot h \]\[ 95\;\text{kg} \cdot 9.81\;\text{m/s}^2 \cdot 30\;\text{m} = 27\,959\;\text{J} \]\[ \Delta E_{\text{kin}} = \tfrac{1}{2} \cdot m \cdot (v_2^2 - v_1^2) \]\[ \tfrac{1}{2} \cdot 95\;\text{kg} \cdot (49 - 25)\;\tfrac{\text{m}^2}{\text{s}^2} = 1140\;\text{J} \]\[ F_{\text{R}} \cdot s = 20\;\text{N} \cdot 500\;\text{m} = 10\,000\;\text{J} \]<p>Zusammen:</p>\[ W = 39\,099\;\text{J} \approx 39\;\text{kJ} \]<p>Nicht mehr nutzbar sind die \(10\;\text{kJ}\) Wärme, rund ein Viertel.</p></div></details></div>
+        </div></details>
+      </td>
+    </tr>
+  </tbody>
+  <tbody class="km-komp" id="k-4-3-5" data-nr="4.3-5">
+    <tr class="km-matrix">
+      <th scope="row" data-spalte="Kompetenz"><span class="km-nr">4.3-5</span> die Energie-Bilanz der Erde mit Sonneneinstrahlung und Abstrahlung ins Universum und die Gründe der Erderwärmung beschreiben</th>
+      <td data-spalte="Lernen"><div class="km-art"><span class="km-was">Präsentation</span> <a href="praesentationen/energie.html#22" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Einstrahlung und Abstrahlung&nbsp;<span aria-hidden="true">↗</span></a></div><div class="km-art"><span class="km-was">Leitprogramm</span> <a href="leitprogramme/leitprogramm-energie.html#k6">Kapitel 6</a></div><div class="km-art"><span class="km-was">Clips</span> <a href="clips.html#clip-p4-3-lp-erde">Die Bilanz der Erde</a></div><div class="km-art"><span class="km-was">Themenseite</span> <a href="themen/p4-3-energie.html#strahlungsbilanz">Energiebilanz der Erde</a></div></td>
+      <td data-spalte="Üben"><div class="km-art km-leer">Lernpfad folgt</div></td>
+      <td data-spalte="Automatisieren"><div class="km-art km-leer">Kein Trainer: Hier geht es ums Beschreiben und Begründen.</div></td>
+      <td data-spalte="Verknüpfen"><div class="km-art"><a href="leitprogramme/leitprogramm-energie.html#k6">Simulation zur Erdbilanz im Leitprogramm</a></div></td>
+      <td data-spalte="Mein Stand"><fieldset class="km-stand"><legend class="km-sr">Mein Stand bei 4.3-5</legend><label class="km-wahl"><input type="radio" name="k-4-3-5" value="0"><span class="km-kreis km-kreis-0" aria-hidden="true"></span><span>noch nicht</span></label><label class="km-wahl"><input type="radio" name="k-4-3-5" value="1"><span class="km-kreis km-kreis-1" aria-hidden="true"></span><span>mit Hilfe</span></label><label class="km-wahl"><input type="radio" name="k-4-3-5" value="2"><span class="km-kreis km-kreis-2" aria-hidden="true"></span><span>meistens</span></label><label class="km-wahl"><input type="radio" name="k-4-3-5" value="3"><span class="km-kreis km-kreis-3" aria-hidden="true"></span><span>sicher</span></label></fieldset></td>
+    </tr>
+    <tr class="km-mehr">
+      <td colspan="6">
+        <p class="km-schritt" aria-live="polite" hidden><strong>Nächster Schritt</strong> <span data-schritt="0" hidden>Lernen: <a href="leitprogramme/leitprogramm-energie.html#k6">Leitprogramm, Kapitel 6</a> oder <a href="clips.html#clip-p4-3-lp-erde">Clip «Die Bilanz der Erde»</a></span><span data-schritt="1" hidden>Üben: <a href="leitprogramme/leitprogramm-energie.html#k6">Aufgaben 6a bis 6d im Leitprogramm</a>, danach die Prüfaufgabe der Stufe 2</span><span data-schritt="2" hidden>Prüfaufgabe der Stufe 2 ohne Hilfe lösen</span><span data-schritt="3" hidden>Verknüpfen: <a href="leitprogramme/leitprogramm-energie.html#k6">Simulation zur Erdbilanz im Leitprogramm</a>, dazu die Prüfaufgabe der Stufe 3</span></p>
+        <details class="km-stufen"><summary>Drei Stufen mit Prüfaufgaben</summary>
+        <div class="km-stufen-raster">
+        <div class="km-stufe"><div class="km-stufe-kopf">1 · Verstehen</div><p class="km-kann">Ich kann die Energieströme zur Erde und von der Erde weg nennen und vergleichen.</p><p>Auf welchem Weg bekommt die Erde Energie, auf welchem gibt sie Energie ab? Was gilt, solange die mittlere Temperatur gleich bleibt?</p><details class="km-loesung"><summary>Lösung</summary><div><p>Sie bekommt Energie als Strahlung der Sonne und gibt sie als Wärmestrahlung ins Universum ab. Einen Teil der Sonnenstrahlung (rund \(30\;\%\)) werfen Wolken, Eis und Luft direkt zurück. Solange die Temperatur gleich bleibt, sind aufgenommene und abgestrahlte Leistung gleich gross.</p></div></details></div>
+        <div class="km-stufe"><div class="km-stufe-kopf">2 · Anwenden <span class="km-marke">Ziel des Lehrplans</span></div><p class="km-kann">Ich kann die Gründe der Erderwärmung mit der Energiebilanz beschreiben.</p><p>Beschreibe Schritt für Schritt, warum mehr Kohlendioxid in der Luft die Erde erwärmt und warum die Temperatur nicht endlos steigt.</p><details class="km-loesung"><summary>Lösung</summary><div><ol><li>Beim Verbrennen von Kohle, Öl und Gas steigt der Anteil des Kohlendioxids in der Luft.</li><li>Es nimmt Wärmestrahlung der Erdoberfläche auf und strahlt einen Teil davon zurück nach unten: Es gelangt weniger ins Universum.</li><li>Die Erde nimmt nun mehr Energie auf, als sie abgibt, und wird wärmer.</li><li>Eine wärmere Erde strahlt stärker ab. Die Temperatur steigt, bis die Bilanz wieder ausgeglichen ist, nun bei höherer Temperatur.</li></ol></div></details></div>
+        <div class="km-stufe"><div class="km-stufe-kopf">3 · Übertragen <span class="km-marke km-weiter">Weiterführend</span></div><p class="km-kann">Ich kann abschätzen, was eine Änderung in der Bilanz bewirkt.</p><p>Schmilzt helles Eis, sinkt die Albedo der Erde. Um wie viel steigt die aufgenommene Leistung je Quadratmeter, wenn die Albedo von \(0.30\) auf \(0.29\) sinkt (Solarkonstante \(S = 1361\;\text{W/m}^2\))? Was folgt daraus für die Erwärmung?</p><details class="km-loesung"><summary>Lösung</summary><div><p><strong>Ansatz:</strong> Aufgenommen wird im Mittel \((1 - a) \cdot \dfrac{S}{4}\).</p>\[ (1 - 0.30) \cdot \frac{1361\;\text{W/m}^2}{4} = 238.2\;\text{W/m}^2 \]\[ (1 - 0.29) \cdot \frac{1361\;\text{W/m}^2}{4} = 241.6\;\text{W/m}^2 \]<p>Das sind \(3.4\;\text{W/m}^2\) mehr. Die Erde wird wärmer, dadurch schmilzt weiteres Eis, und die Albedo sinkt nochmals: Die Erwärmung verstärkt sich selbst.</p></div></details></div>
+        </div></details>
+      </td>
+    </tr>
+  </tbody>
+  <tbody class="km-komp" id="k-4-3-6" data-nr="4.3-6">
+    <tr class="km-matrix">
+      <th scope="row" data-spalte="Kompetenz"><span class="km-nr">4.3-6</span> die Begriffe «Leistung» und «Energieeffizienz» definieren und sie auf technische Anwendungen übertragen</th>
+      <td data-spalte="Lernen"><div class="km-art"><span class="km-was">Präsentation</span> <a href="praesentationen/energie.html#16" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Leistung&nbsp;<span aria-hidden="true">↗</span></a> · <a href="praesentationen/energie.html#19" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Wirkungsgradkette&nbsp;<span aria-hidden="true">↗</span></a></div><div class="km-art"><span class="km-was">Leitprogramm</span> <a href="leitprogramme/leitprogramm-energie.html#k5">Kapitel 5</a></div><div class="km-art"><span class="km-was">Clips</span> <a href="clips.html#clip-p4-3-leistung">Dieselbe Arbeit, kürzere Zeit</a> · <a href="clips.html#clip-p5-2-wirkungsgrad">Wirkungsgrad</a></div><div class="km-art"><span class="km-was">Themenseite</span> <a href="themen/p4-3-energie.html#leistung">Leistung</a> · <a href="themen/p4-3-energie.html#wirkungsgrad">Wirkungsgrad</a></div></td>
+      <td data-spalte="Üben"><div class="km-art km-leer">Lernpfad folgt</div></td>
+      <td data-spalte="Automatisieren"><div class="km-art"><a href="werkzeuge/einheitentrainer.html#trainer">Einheitentrainer</a></div><div class="km-art"><a href="werkzeuge/formeln-umstellen.html#aufgabe-einsetzen">Formeln umstellen</a></div></td>
+      <td data-spalte="Verknüpfen"><div class="km-art"><a href="simulationen/stromnetz-3d.html" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Schweizer Stromnetz (3D)&nbsp;<span aria-hidden="true">↗</span></a></div><div class="km-art"><a href="simulationen/mechanik-3d.html#flaschenzug" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Flaschenzug (3D)&nbsp;<span aria-hidden="true">↗</span></a></div></td>
+      <td data-spalte="Mein Stand"><fieldset class="km-stand"><legend class="km-sr">Mein Stand bei 4.3-6</legend><label class="km-wahl"><input type="radio" name="k-4-3-6" value="0"><span class="km-kreis km-kreis-0" aria-hidden="true"></span><span>noch nicht</span></label><label class="km-wahl"><input type="radio" name="k-4-3-6" value="1"><span class="km-kreis km-kreis-1" aria-hidden="true"></span><span>mit Hilfe</span></label><label class="km-wahl"><input type="radio" name="k-4-3-6" value="2"><span class="km-kreis km-kreis-2" aria-hidden="true"></span><span>meistens</span></label><label class="km-wahl"><input type="radio" name="k-4-3-6" value="3"><span class="km-kreis km-kreis-3" aria-hidden="true"></span><span>sicher</span></label></fieldset></td>
+    </tr>
+    <tr class="km-mehr">
+      <td colspan="6">
+        <p class="km-schritt" aria-live="polite" hidden><strong>Nächster Schritt</strong> <span data-schritt="0" hidden>Lernen: <a href="leitprogramme/leitprogramm-energie.html#k5">Leitprogramm, Kapitel 5</a> oder <a href="clips.html#clip-p4-3-leistung">Clip «Dieselbe Arbeit, kürzere Zeit»</a></span><span data-schritt="1" hidden>Üben: <a href="leitprogramme/leitprogramm-energie.html#k5">Aufgaben 5a bis 5d im Leitprogramm</a>, danach die Prüfaufgabe der Stufe 2</span><span data-schritt="2" hidden>Automatisieren: <a href="werkzeuge/einheitentrainer.html#trainer">Einheitentrainer</a> · <a href="werkzeuge/formeln-umstellen.html#aufgabe-einsetzen">Formeln umstellen</a></span><span data-schritt="3" hidden>Verknüpfen: <a href="simulationen/stromnetz-3d.html" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Schweizer Stromnetz (3D)&nbsp;<span aria-hidden="true">↗</span></a> · <a href="simulationen/mechanik-3d.html#flaschenzug" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Flaschenzug (3D)&nbsp;<span aria-hidden="true">↗</span></a>, dazu die Prüfaufgabe der Stufe 3</span></p>
+        <details class="km-stufen"><summary>Drei Stufen mit Prüfaufgaben</summary>
+        <div class="km-stufen-raster">
+        <div class="km-stufe"><div class="km-stufe-kopf">1 · Verstehen</div><p class="km-kann">Ich kann Leistung und Energieeffizienz erklären und auseinanderhalten.</p><p>Zwei gleich schwere Personen steigen dieselbe Treppe hoch, die eine in der halben Zeit. Vergleiche Hubarbeit und Leistung. Und was bedeutet es, wenn ein Gerät effizienter ist als ein anderes?</p><details class="km-loesung"><summary>Lösung</summary><div><p>Die Hubarbeit \(W = m \cdot g \cdot h\) ist gleich. Wegen \(P = \dfrac{W}{t}\) ist die Leistung der schnelleren Person doppelt so gross.</p><p>Effizienter heisst: Ein grösserer Anteil der zugeführten Energie wird zu Nutzenergie, der Wirkungsgrad \(\eta = \dfrac{E_{\text{nutz}}}{E_{\text{zu}}}\) ist grösser. Über die Leistung sagt das nichts aus.</p></div></details></div>
+        <div class="km-stufe"><div class="km-stufe-kopf">2 · Anwenden <span class="km-marke">Ziel des Lehrplans</span></div><p class="km-kann">Ich kann Leistung und Wirkungsgrad eines Geräts berechnen.</p><p>Ein Bauaufzug hebt \(250\;\text{kg}\) Ziegel in \(20\;\text{s}\) um \(12\;\text{m}\). Der Motor nimmt dabei \(2.0\;\text{kW}\) auf. Wie gross sind Nutzleistung und Wirkungsgrad?</p><details class="km-loesung"><summary>Lösung</summary><div><p><strong>Ansatz:</strong> Die Nutzleistung ist die Hubarbeit pro Zeit.</p>\[ P_{\text{nutz}} = \frac{m \cdot g \cdot h}{t} \]\[ P_{\text{nutz}} = \frac{250\;\text{kg} \cdot 9.81\;\text{m/s}^2 \cdot 12\;\text{m}}{20\;\text{s}} \]\[ P_{\text{nutz}} = 1472\;\text{W} \]<p>Mit \(2.0\;\text{kW} = 2000\;\text{W}\):</p>\[ \eta = \frac{P_{\text{nutz}}}{P_{\text{zu}}} \]\[ \eta = \frac{1472\;\text{W}}{2000\;\text{W}} = 0.74 = 74\;\% \]</div></details></div>
+        <div class="km-stufe"><div class="km-stufe-kopf">3 · Übertragen <span class="km-marke km-weiter">Weiterführend</span></div><p class="km-kann">Ich kann technische Anwendungen über Leistung und Wirkungsgrad vergleichen.</p><p>Ein Auto braucht bei \(90\;\text{km/h}\) eine Antriebskraft von \(500\;\text{N}\). Wie viel Energie muss man auf \(100\;\text{km}\) zuführen: mit einem Elektroantrieb von \(\eta = 0.85\) und mit einem Benzinmotor von \(\eta = 0.25\)? Kraft und Wirkungsgrade sind angenommene Werte.</p><details class="km-loesung"><summary>Lösung</summary><div><p><strong>Ansatz:</strong> Zuerst die Nutzenergie am Rad, dann durch den Wirkungsgrad teilen.</p>\[ E_{\text{nutz}} = F \cdot s \]\[ E_{\text{nutz}} = 500\;\text{N} \cdot 100\,000\;\text{m} \]\[ E_{\text{nutz}} = 5.0 \cdot 10^7\;\text{J} \]<p>Mit \(1\;\text{kWh} = 3.6 \cdot 10^6\;\text{J}\) sind das \(13.9\;\text{kWh}\). Zugeführt wird:</p>\[ E_{\text{zu}} = \frac{E_{\text{nutz}}}{\eta} \]\[ \text{elektrisch: } \frac{13.9\;\text{kWh}}{0.85} = 16.3\;\text{kWh} \]\[ \text{Benzin: } \frac{13.9\;\text{kWh}}{0.25} = 55.6\;\text{kWh} \]<p>Der Benzinmotor braucht \(3.4\)-mal so viel. Für einen fairen Vergleich gehört auch dazu, wie gut Strom und Benzin hergestellt werden. Die Antriebsleistung \(P = F \cdot v = 500\;\text{N} \cdot 25\;\text{m/s} = 12.5\;\text{kW}\) ist bei beiden gleich.</p></div></details></div>
+        </div></details>
+      </td>
+    </tr>
+  </tbody>
+</table>
+</section>
+<!-- MATRIX:ENDE -->
+
+    <p class="km-einleitung" style="margin-top:18px">Deine Einschätzung bleibt im Speicher dieses Browsers und wird nirgendwohin übermittelt (<a href="rechtliches.html#datenschutz-aufruf">Datenschutz</a>). Auf einem anderen Gerät siehst du sie nicht.</p>
+
+  </main>
+</div>
+
+<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<footer class="site-footer">
+  <p><strong>Physik begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
+  <p>Nachschlagen · Kompetenzmatrix</p>
+  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+  <p><a href="feedback.html">Kontakt &amp; Feedback</a> · <a href="rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p>Keine Cookies · Kein Tracking · Version 2.0 · Stand 10. Oktober 2026</p>
+</footer>
+<!-- FUSS:ENDE -->
+
+<script src="nav.js"></script>
+<script src="suche.js"></script>
+<script>
+  buildNav({ id:'kompetenzen', homepage:true });
+
+  /* Selbsteinschätzung: { "4.3-1": 0…3 } — 0 noch nicht, 1 mit Hilfe, 2 meistens, 3 sicher.
+     Bleibt im Browser; Schlüssel nie umbenennen, sonst ist der Stand weg. */
+  (function () {
+    const KEY = 'tals-physik-kompetenzen-v1';
+    const komp = [...document.querySelectorAll('.km-komp')];
+    const zahl = document.getElementById('km-zahl');
+    const luecken = document.getElementById('km-luecken');
+    const SPALTE = ['Lernen', 'Üben', 'Automatisieren', 'Verknüpfen'];
+
+    function lesen() {
+      try {
+        const s = JSON.parse(localStorage.getItem(KEY) || '{}');
+        return s && typeof s === 'object' && !Array.isArray(s) ? s : {};
+      } catch (e) { return {}; }
+    }
+    let stand = lesen();
+    function schreiben() {
+      try { localStorage.setItem(KEY, JSON.stringify(stand)); } catch (e) { /* Speicher gesperrt: gilt nur bis zum Neuladen */ }
+    }
+
+    function zeichnen() {
+      let n = 0, sicher = 0;
+      komp.forEach(k => {
+        const w = stand[k.dataset.nr];
+        const da = [0, 1, 2, 3].includes(w);
+        if (da) n++;
+        if (w === 3) sicher++;
+        k.classList.toggle('km-sicher', w === 3);
+        k.querySelectorAll('.km-stand input').forEach(i => { i.checked = da && Number(i.value) === w; });
+        k.querySelectorAll('.km-matrix td').forEach(td =>
+          td.classList.toggle('km-dran', da && td.dataset.spalte === SPALTE[w]));
+        k.querySelector('.km-schritt').hidden = !da;
+        k.querySelectorAll('[data-schritt]').forEach(s => { s.hidden = Number(s.dataset.schritt) !== w; });
+      });
+      const nurLuecken = document.body.classList.contains('km-nur-luecken');
+      zahl.textContent = nurLuecken && sicher === komp.length
+        ? 'Keine Lücken: Du hast alle ' + komp.length + ' Kompetenzen als sicher eingeschätzt.'
+        : n + ' von ' + komp.length + ' eingeschätzt, ' + sicher + ' sicher';
+    }
+
+    komp.forEach(k => k.addEventListener('change', e => {
+      if (e.target.type !== 'radio') return;
+      stand[k.dataset.nr] = Number(e.target.value);
+      schreiben(); zeichnen();
+    }));
+
+    luecken.addEventListener('click', () => {
+      const an = document.body.classList.toggle('km-nur-luecken');
+      luecken.classList.toggle('aktiv', an);
+      luecken.setAttribute('aria-pressed', an);
+      zeichnen();
+    });
+    document.getElementById('km-reset').addEventListener('click', () => {
+      if (!confirm('Alle Einschätzungen löschen?')) return;
+      stand = {};
+      try { localStorage.removeItem(KEY); } catch (e) { /* nichts gespeichert */ }
+      zeichnen();
+    });
+    document.getElementById('km-druck').addEventListener('click', () => window.print());
+    document.getElementById('km-druck-leer').addEventListener('click', () => {
+      const merk = stand, filter = document.body.classList.contains('km-nur-luecken');
+      document.body.classList.remove('km-nur-luecken');
+      stand = {}; zeichnen();
+      window.print();
+      stand = merk;
+      document.body.classList.toggle('km-nur-luecken', filter);
+      zeichnen();
+    });
+
+    zeichnen();
+    window.addEventListener('storage', e => { if (e.key === KEY || e.key === null) { stand = lesen(); zeichnen(); } });
+  })();
+</script>
+</body>
+</html>

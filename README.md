@@ -128,6 +128,13 @@ werden nur Kopfleiste, Fuss und die Clip-Bühne. Vorgehen und Fallstricke:
 `HOWTO-leitprogramme.md`, für eine Seite aus einem Prüfungs-PDF zusätzlich
 `HOWTO-uebungspruefung.md`.
 
+## Kompetenzmatrix
+
+`kompetenzen.html` zeigt je Kompetenz des Rahmenlehrplans das passende Material, gegliedert in Lernen, Üben,
+Automatisieren und Verknüpfen, dazu Prüfaufgaben in drei Stufen und eine Selbsteinschätzung, die im eigenen Browser
+bleibt. Zurzeit als Pilot für 4.3 Energie. Gepflegt wird `scripts/kompetenzen_daten.py`, gebaut mit
+`python3 scripts/build-kompetenzen.py`.
+
 ## Lokal testen
 
 Da das Projekt vollständig statisch ist (HTML + CSS + JS), reicht ein einfacher Server:

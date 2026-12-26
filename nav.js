@@ -86,6 +86,8 @@ function buildNav(cfg) {
   // Nachschlagewerke (Glossar + Formelsammlung) — neben „Themen"
   const refItems = [
     { href:`${prefix}glossar.html`,         nr:'A–Z', tit:'Glossar',                     cur:(cfg.id==='glossar') },
+    // Kompetenzmatrix: gebaut mit scripts/build-kompetenzen.py, seit 26.12.2026
+    { href:`${prefix}kompetenzen.html`,     nr:'KM',  tit:'Kompetenzmatrix',              cur:(cfg.id==='kompetenzen') },
     { href:`${prefix}formelsammlung.html`,  nr:'∑',   tit:'Formelsammlung',               cur:(cfg.id==='formeln') },
     { href:`${prefix}clips.html`,           nr:'▶',   tit:'Clips',                        cur:(cfg.id==='clips') },
     { href:`${prefix}leitprogramme.html`,   nr:'LP',  tit:'Leitprogramme',                cur:(cfg.id==='leitprogramme') },
@@ -99,7 +101,7 @@ function buildNav(cfg) {
       tit:'Formelsammlung illustriert — zum Herunterladen und Drucken', extern:true },
   ];
   // Auf den Nachschlagen-Seiten startet im Mobilmenü «Nachschlagen» offen statt «Themen».
-  const refAktiv = ['glossar', 'formeln', 'leitprogramme', 'simulationen', 'werkzeuge', 'praesentationen', 'clips'].includes(cfg.id);
+  const refAktiv = ['glossar', 'kompetenzen', 'formeln', 'leitprogramme', 'simulationen', 'werkzeuge', 'praesentationen', 'clips'].includes(cfg.id);
   function renderRefDropdown() {
     const intern = refItems.map(r =>
       `<a href="${r.href}" class="${r.cur?'dd-aktiv':''}"${r.extern?' target="_blank" rel="noopener"':''}>

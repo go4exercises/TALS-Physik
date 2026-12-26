@@ -60,8 +60,8 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
   `ausdehnung-und-gase` 5.3, `wellenbilder` 6.1). Neuer Trainer: HOWTO-werkzeuge.md §3a. Je mit Selbsttest
   `scripts/verify_*.js` im Pre-Flight, die neun gemeinsam über `verify_trainer.js`. **`localStorage`** nutzen unter den Werkzeugen und
   Simulationen nur der Einheitentrainer (Key `tals-physik-p0-4-lernstand-v1`) und das Virtuelle Elektrolabor (Key
-  `velab-messuebung-v1`); beide stehen in `rechtliches.html`. Dazu speichert jedes Leitprogramm seinen Stand
-  (`leitprogramm-<name>-v1`, STYLEGUIDE §6.5). Details je Trainer:
+  `velab-messuebung-v1`). Dazu speichern jedes Leitprogramm seinen Stand (`leitprogramm-<name>-v1`, STYLEGUIDE §6.5)
+  und die Kompetenzmatrix die Selbsteinschätzung. Alle stehen in `rechtliches.html`; wer einen Speicher ergänzt, führt die Liste dort nach. Details je Trainer:
   `werkzeuge/CLAUDE.md`.
 - `themen/` — 10 Themenseiten: `p4-1`…`p4-5` (Mechanik), `p5-1`…`p5-3` (Thermo),
   `p6-1`,`p6-2` (Wellen/Elektrizität). Alle inhaltlich fertig und auditiert.
@@ -154,6 +154,14 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
   Bibliothek, Clips zu Animationen): `clips/CLAUDE.md`.
 - `leitprogramme.html` + `leitprogramme/` — Selbstlerneinheiten, gebaut mit `scripts/lp/<name>/`. Details (Bestand,
   veraltete Programme, Freischaltung mit `/lp-pruefung`): `scripts/lp/CLAUDE.md`.
+- `kompetenzen.html` — **Kompetenzmatrix** (seit 26.12.2026, Pilot nur 4.3; Menü «Nachschlagen» unter dem Glossar,
+  Startseite unter «Lernen»). Je RLP-Kompetenz eine Zeile mit den vier Spalten **Lernen** (Präsentation, Leitprogramm,
+  Clips, Themenseite), **Üben** (Lernpfad, folgt mit der neuen Aufgabensammlung), **Automatisieren** (Werkzeuge),
+  **Verknüpfen** (Simulationen), dazu drei Stufen mit Prüfaufgaben und die Selbsteinschätzung (nur `localStorage`,
+  Key `tals-physik-kompetenzen-v1`). Dieselben vier Gruppen gliedern die Wege auf `index.html`. **Generiert** zwischen den
+  MATRIX-Marken: gepflegt wird `scripts/kompetenzen_daten.py`, gebaut mit `python3 scripts/build-kompetenzen.py`; der
+  Wortlaut kommt aus dem `.rlp-kompetenzen`-Block der Themenseite. `--check` läuft im Pre-Flight und meldet tote Links,
+  fehlendes Material und einen veralteten Stand als `[FEHLER]`. Neues Material zu einem Teilgebiet der Matrix dort eintragen.
 - `rechtliches.html` — Haftung + Datenschutz, verlinkt aus Footer und Feedbackformular
   (bewusst **kein** eigener Headerpunkt). Kontakt läuft ausschliesslich über
   `feedback.html` („Kontakt & Feedback") — es gibt keine veröffentlichte E-Mail-Adresse.

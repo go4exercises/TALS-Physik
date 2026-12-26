@@ -75,6 +75,12 @@ SEITEN = {
    titel='Glossar — physikalische Begriffe von A bis Z',
    beschreibung='Physik-Glossar der Berufsmaturität: die zentralen Begriffe von Absolutem Nullpunkt bis Zentripetalbeschleunigung, kurz erklärt und mit Formel.',
    themen=['Physik', 'Glossar', 'Fachbegriffe']),
+ 'kompetenzen.html': dict(
+   ort='Nachschlagen · Kompetenzmatrix',
+   typ='article', lrt='Kompetenzmatrix',
+   titel='Kompetenzmatrix — was der Lehrplan verlangt und wo du stehst',
+   beschreibung='Kompetenzmatrix Physik nach RLP-BM 2030: je Kompetenz das Material zum Lernen, Üben, Automatisieren und Verknüpfen, Prüfaufgaben und der eigene Stand.',
+   themen=['Physik', 'Kompetenzmatrix', 'RLP-BM 2030', 'Selbsteinschätzung']),
  'formelsammlung.html': dict(
    ort='Nachschlagen · Formelsammlung',
    typ='article', lrt='Formelsammlung',

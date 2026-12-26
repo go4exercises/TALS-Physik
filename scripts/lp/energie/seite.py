@@ -959,6 +959,7 @@ gt = f'''
             <tr><td>0 – 10 P</td><td>Zurück zu Kapitel 1 und von dort der Reihe nach weiter.</td></tr>
           </table>
           <p>Aufgabe → Kapitel → Kompetenz: G1 → <a href="#k1">1</a>, <a href="#k5">5</a> → K1, K6 · G2 → <a href="#k1">1</a> → K2 · G3 → <a href="#k2">2</a>, <a href="#k3">3</a> → K3 · G4 → <a href="#k1">1</a>, <a href="#k4">4</a> → K2, K4 · G5 → <a href="#k5">5</a> → K6 · G6 → <a href="#k6">6</a> → K5</p>
+          <p>🎯 <a href="../kompetenzen.html#tg-4-3">Meinen Stand einschätzen</a>: Halte in der Kompetenzmatrix fest, was du sicher kannst und was noch fehlt.</p>
         </div>
       </div>
     </section>'''

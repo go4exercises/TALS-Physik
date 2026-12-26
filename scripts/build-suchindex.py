@@ -316,6 +316,7 @@ def seiten_aus_navjs(root):
 
     # Nachschlagewerke, sofern vorhanden (beide Projekte haben sie im Root)
     for url, nr, titel, mode in [('glossar.html', 'A–Z', 'Glossar', 'glossar'),
+                                 ('kompetenzen.html', 'KM', 'Kompetenzmatrix', 'thema'),
                                  ('formelsammlung.html', '∑', 'Formelsammlung', 'formeln'),
                                  ('leitprogramme.html', 'LP', 'Leitprogramme', 'thema'),
                                  ('simulationen.html', 'SIM', 'Simulationen', 'thema'),
