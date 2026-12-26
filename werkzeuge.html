@@ -93,7 +93,7 @@
    Link über der ganzen Kachel); darauf ihr Titel, ein Satz, was man dort tut, und je
    Themenseite, die auf sie verweist, eine Pille zur Themenseite. */
 .lp-kacheln { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
-.karte-lp { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 6px; min-width: 0; min-height: 44px;
+.karte-lp { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; min-height: 44px;
   background: var(--weiss); border: 1px solid var(--linie); border-radius: 8px; padding: 10px 9px 10px 15px; overflow: hidden;
   transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
 .karte-lp::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--bernstein); }
@@ -106,6 +106,19 @@
 .ts-link:hover, .ts-link:focus-visible { background: var(--bernstein); color: var(--weiss); }
 /* Ein kurzer Satz (eine Zeile), was man dort tut; darunter die Pillen der Themenseiten. */
 .lp-satz { position: relative; z-index: 1; pointer-events: none; font-size: 0.84rem; color: var(--tinte-2); line-height: 1.4; }
+.lp-bild { display: block; width: calc(100% + 24px); max-width: none; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: -10px -9px 3px -15px; border-bottom: 1px solid var(--linie); }
+/* Lerngebiet 6: Wellen und Elektrizität als zwei eigene Felder */
+.teil { border: 1px solid var(--linie); border-radius: 12px; padding: 4px 16px 18px; margin: 34px 0 0; }
+.teil h2 { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.teil-zeichen { flex: none; width: 48px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.teil-wellen { background: var(--papier-2); }
+.teil-strom { background: var(--bernstein-hell); border-color: var(--bernstein-rand); }
+/* Handy: Bild klein links neben dem Text, sonst wird die Seite sehr lang */
+@media (max-width: 600px) {
+  .teil { padding: 2px 10px 12px; }
+  .karte-lp { display: grid; grid-template-columns: 104px 1fr; column-gap: 11px; row-gap: 4px; align-content: center; }
+  .lp-bild { grid-row: 1 / span 3; align-self: center; width: 104px; margin: 0; border: 1px solid var(--linie); border-radius: 4px; }
+}
 </style>
 </head>
 <body>
@@ -116,33 +129,37 @@
     <div class="page-titel">
       <div class="pt-bereich">WZ · Nachschlagen</div>
       <h1 class="pt-h1">Werkzeuge</h1>
-      <p class="pt-untertitel">Eigene Seiten, in die man eigene Aufgaben oder Messwerte eingibt oder an denen man übt — Trainer und Rechner. Jedes Werkzeug wird im passenden Abschnitt einer Themenseite verlinkt; die Pillen führen dorthin.</p>
+      <p class="pt-untertitel">Eigene Seiten, in die man eigene Aufgaben oder Messwerte eingibt oder an denen man übt — Trainer und Rechner. Jedes Werkzeug wird im passenden Abschnitt einer Themenseite verlinkt; die Pillen führen dorthin. Die Reihenfolge folgt dem Aufbau der Themenseiten.</p>
     </div>
 
 <!-- WERKZEUGE:ANFANG — von Hand gepflegt (HOWTO-werkzeuge.md). Eine Kachel je Seite in werkzeuge/
      (Kopf: Titel, darunter ein kurzer Satz, was man dort tut, und in einer Zeile .lp-pillen
-     je Themenseite, die auf sie verweist, eine Nummernpille auf den ersten Abschnitt), sortiert nach Lerngebiet und
-     Nummer. Seiten ohne Lerngebiet unter h2#ausserhalb. Der Pre-Flight (check_sim_wz)
+     je Themenseite, die auf sie verweist, eine Nummernpille auf den ersten Abschnitt), je Lerngebiet nach dem
+     fachlichen Aufbau der Themenseiten sortiert, Lerngebiet 6 in Wellen und Elektrizität getrennt. Das Bild baut
+     .claude/tools/build-sim-bilder.mjs. Seiten ohne Lerngebiet unter h2#ausserhalb. Der Pre-Flight (check_sim_wz)
      prüft, dass jede Datei in werkzeuge/ hier verlinkt ist. -->
 <h2 id="lg0">Lerngebiet 0 · Vorwissen</h2>
 <div class="lp-kacheln">
   <div class="karte-lp">
-    <a href="werkzeuge/einheitentrainer.html" class="karte" aria-label="Werkzeug Einheitentrainer"></a>
-    <div class="lp-kopf">Einheitentrainer</div>
-    <div class="lp-satz">Einheiten umrechnen üben.</div>
-    <div class="lp-pillen"><a href="themen/p0-2-vorwissen-physik.html#umrechnen" class="ts-link" title="Themenseite 0.2 Grössen, Einheiten und Messen">0.2</a> <a href="themen/p0-5-si-einheiten.html" class="ts-link" title="Themenseite 0.5 Die sieben SI-Basiseinheiten">0.5</a> <a href="themen/p4-3-energie.html" class="ts-link" title="Themenseite 4.3 Energie">4.3</a></div>
+    <a href="werkzeuge/was-passiert-wenn.html" class="karte" aria-label="Werkzeug Was passiert, wenn …?"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/was-passiert-wenn.jpg" width="480" height="270" alt="" loading="lazy">
+    <div class="lp-kopf">Was passiert, wenn …?</div>
+    <div class="lp-satz">Vorhersagen, wie sich ein Ergebnis ändert.</div>
+    <div class="lp-pillen"><a href="themen/p0-1-vorwissen-mathematik.html#proportional" class="ts-link" title="Themenseite 0.1 Rechnen und Schliessen">0.1</a></div>
   </div>
   <div class="karte-lp">
     <a href="werkzeuge/formeln-umstellen.html" class="karte" aria-label="Werkzeug Formeln umstellen"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/formeln-umstellen.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Formeln umstellen</div>
     <div class="lp-satz">Formeln nach jeder Grösse auflösen.</div>
     <div class="lp-pillen"><a href="themen/p0-1-vorwissen-mathematik.html#umformen" class="ts-link" title="Themenseite 0.1 Rechnen und Schliessen">0.1</a></div>
   </div>
   <div class="karte-lp">
-    <a href="werkzeuge/was-passiert-wenn.html" class="karte" aria-label="Werkzeug Was passiert, wenn …?"></a>
-    <div class="lp-kopf">Was passiert, wenn …?</div>
-    <div class="lp-satz">Vorhersagen, wie sich ein Ergebnis ändert.</div>
-    <div class="lp-pillen"><a href="themen/p0-1-vorwissen-mathematik.html#proportional" class="ts-link" title="Themenseite 0.1 Rechnen und Schliessen">0.1</a></div>
+    <a href="werkzeuge/einheitentrainer.html" class="karte" aria-label="Werkzeug Einheitentrainer"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/einheitentrainer.jpg" width="480" height="270" alt="" loading="lazy">
+    <div class="lp-kopf">Einheitentrainer</div>
+    <div class="lp-satz">Einheiten umrechnen üben.</div>
+    <div class="lp-pillen"><a href="themen/p0-2-vorwissen-physik.html#umrechnen" class="ts-link" title="Themenseite 0.2 Grössen, Einheiten und Messen">0.2</a> <a href="themen/p0-5-si-einheiten.html" class="ts-link" title="Themenseite 0.5 Die sieben SI-Basiseinheiten">0.5</a> <a href="themen/p4-3-energie.html" class="ts-link" title="Themenseite 4.3 Energie">4.3</a></div>
   </div>
 </div>
 
@@ -150,42 +167,49 @@
 <div class="lp-kacheln">
   <div class="karte-lp">
     <a href="werkzeuge/bewegungsdiagramme.html" class="karte" aria-label="Werkzeug Bewegungsdiagramme"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/bewegungsdiagramme.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Bewegungsdiagramme</div>
     <div class="lp-satz">s-t-, v-t- und a-t-Diagramme lesen und zuordnen.</div>
     <div class="lp-pillen"><a href="themen/p4-1-kinematik.html#darstellungen" class="ts-link" title="Themenseite 4.1 Kinematik">4.1</a></div>
   </div>
   <div class="karte-lp">
     <a href="werkzeuge/fall-und-wurf.html" class="karte" aria-label="Werkzeug Fall und Wurf"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/fall-und-wurf.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Fall und Wurf</div>
     <div class="lp-satz">Diagramme und Bahnkurven von Fall und Wurf lesen.</div>
     <div class="lp-pillen"><a href="themen/p4-1-kinematik.html#freier-fall" class="ts-link" title="Themenseite 4.1 Kinematik">4.1</a></div>
   </div>
   <div class="karte-lp">
     <a href="werkzeuge/geschwindigkeitsvektoren.html" class="karte" aria-label="Werkzeug Geschwindigkeitsvektoren"></a>
-    <div class="lp-kopf">Geschwindigkeitsvektoren</div>
+    <img class="lp-bild" src="werkzeuge/bilder/geschwindigkeitsvektoren.jpg" width="480" height="270" alt="" loading="lazy">
+    <div class="lp-kopf">Geschwindigkeits&shy;vektoren</div>
     <div class="lp-satz">Addieren, Beobachter wechseln, Kreisbewegung.</div>
     <div class="lp-pillen"><a href="themen/p4-1-kinematik.html#kreisbewegung" class="ts-link" title="Themenseite 4.1 Kinematik">4.1</a></div>
   </div>
   <div class="karte-lp">
     <a href="werkzeuge/freischneiden.html" class="karte" aria-label="Werkzeug Freischneiden"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/freischneiden.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Freischneiden</div>
     <div class="lp-satz">Kräfte einzeichnen und im Kräfteplan bestimmen.</div>
     <div class="lp-pillen"><a href="themen/p4-2-dynamik.html#schiefe-ebene" class="ts-link" title="Themenseite 4.2 Dynamik">4.2</a> <a href="themen/p4-4-statik.html#resultierende" class="ts-link" title="Themenseite 4.4 Statik von Festkörpern">4.4</a></div>
   </div>
   <div class="karte-lp">
     <a href="werkzeuge/energiebilanzen.html" class="karte" aria-label="Werkzeug Energiebilanzen"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/energiebilanzen.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Energiebilanzen</div>
     <div class="lp-satz">Energiebalken setzen, deuten, berechnen.</div>
     <div class="lp-pillen"><a href="themen/p4-3-energie.html#erhaltung" class="ts-link" title="Themenseite 4.3 Energie">4.3</a></div>
   </div>
   <div class="karte-lp">
     <a href="werkzeuge/drehmoment-und-gleichgewicht.html" class="karte" aria-label="Werkzeug Drehmoment und Gleichgewicht"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/drehmoment-und-gleichgewicht.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Drehmoment und Gleichgewicht</div>
     <div class="lp-satz">Hebelarm, Wippe und Auflagerkräfte.</div>
     <div class="lp-pillen"><a href="themen/p4-4-statik.html#drehmoment" class="ts-link" title="Themenseite 4.4 Statik">4.4</a></div>
   </div>
   <div class="karte-lp">
     <a href="werkzeuge/druck-und-auftrieb.html" class="karte" aria-label="Werkzeug Druck und Auftrieb"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/druck-und-auftrieb.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Druck und Auftrieb</div>
     <div class="lp-satz">Druck vorhersagen, schwimmen, Presse und U-Rohr.</div>
     <div class="lp-pillen"><a href="themen/p4-5-hydrostatik.html#paradoxon" class="ts-link" title="Themenseite 4.5 Hydrostatik">4.5</a></div>
@@ -196,39 +220,52 @@
 <div class="lp-kacheln">
   <div class="karte-lp">
     <a href="werkzeuge/teilchenbilder.html" class="karte" aria-label="Werkzeug Teilchenbilder und Temperatur"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/teilchenbilder.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Teilchenbilder und Temperatur</div>
     <div class="lp-satz">Teilchenbilder wählen, Aussagen prüfen, Kelvin.</div>
     <div class="lp-pillen"><a href="themen/p5-1-temperatur.html#teilchen" class="ts-link" title="Themenseite 5.1 Temperatur">5.1</a></div>
   </div>
   <div class="karte-lp">
     <a href="werkzeuge/temperaturverlaeufe.html" class="karte" aria-label="Werkzeug Temperaturverläufe"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/temperaturverlaeufe.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Temperaturverläufe</div>
     <div class="lp-satz">Heizkurven zuordnen, zeichnen, auslesen; mischen.</div>
     <div class="lp-pillen"><a href="themen/p5-2-waerme.html#mischung" class="ts-link" title="Themenseite 5.2 Wärme">5.2</a></div>
   </div>
   <div class="karte-lp">
     <a href="werkzeuge/ausdehnung-und-gase.html" class="karte" aria-label="Werkzeug Ausdehnung und Gase"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/ausdehnung-und-gase.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Ausdehnung und Gase</div>
     <div class="lp-satz">p-V-Diagramme, Gasgesetz, Ausdehnung.</div>
     <div class="lp-pillen"><a href="themen/p5-3-waermeausdehnung.html#laenge" class="ts-link" title="Themenseite 5.3 Wärmeausdehnung">5.3</a></div>
   </div>
 </div>
 
-<h2 id="lg6">Lerngebiet 6 · Einführung in andere Bereiche der Physik</h2>
+<section class="teil teil-wellen" id="lg6">
+<h2 id="lg6-wellen"><svg class="teil-zeichen" viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12c4-12 8-12 11 0s7 12 11 0 7-12 11 0 7 12 11 0"/></svg>Lerngebiet 6 · Wellen</h2>
 <div class="lp-kacheln">
   <div class="karte-lp">
     <a href="werkzeuge/wellenbilder.html" class="karte" aria-label="Werkzeug Wellenbilder"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/wellenbilder.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Wellenbilder</div>
     <div class="lp-satz">Diagramme lesen, Teilchen verfolgen.</div>
     <div class="lp-pillen"><a href="themen/p6-1-wellen.html#wellengleichung" class="ts-link" title="Themenseite 6.1 Wellen">6.1</a> <a href="themen/p6-1a-wellenexperimente.html#gesichter" class="ts-link" title="Themenseite 6.1a Wellenexperimente">6.1a</a></div>
   </div>
+</div>
+</section>
+
+<section class="teil teil-strom">
+<h2 id="lg6-elektrizitaet"><svg class="teil-zeichen" viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h13M33 12h13M27 6l-6 6 6 0-6 6"/><circle cx="24" cy="12" r="9"/></svg>Lerngebiet 6 · Elektrizität</h2>
+<div class="lp-kacheln">
   <div class="karte-lp">
     <a href="werkzeuge/schaltungen-zusammenfassen.html" class="karte" aria-label="Werkzeug Schaltungen zusammenfassen"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/schaltungen-zusammenfassen.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Schaltungen zusammenfassen</div>
     <div class="lp-satz">Schaltungen zusammenfassen, berechnen und messen.</div>
     <div class="lp-pillen"><a href="themen/p6-2-elektrizitaet.html#gemischt" class="ts-link" title="Themenseite 6.2 Elektrizität">6.2</a></div>
   </div>
 </div>
+</section>
 
 <!-- WERKZEUGE:ENDE -->
 

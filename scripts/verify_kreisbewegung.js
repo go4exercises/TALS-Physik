@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ─────────────────────────────────────────────────────────────
-   Selbsttest der Präsentation «Kreisbewegungen in bewegten Bildern»
+   Selbsttest der Präsentation «Kreisbewegungen»
    (praesentationen/kreisbewegung.html, extern gebaut).
 
    Lädt die Seite in jsdom, führt das Seitenskript aus und prüft die

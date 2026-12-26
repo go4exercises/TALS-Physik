@@ -24,7 +24,7 @@ Weitere Vorbilder in Mathe (nur lesen, nie dort schreiben): `../tals-mathe/praes
 |---|---|---|---|
 | **Simulation** | die Lernenden beobachten und verändern einen Vorgang | `simulationen/` | Bungee-Sprung |
 | **Werkzeug** | die Lernenden üben oder rechnen mit eigenen Aufgaben und Messwerten | `werkzeuge/` | Einheitentrainer |
-| **Präsentation** | die Lehrperson führt Folie für Folie durch ein Thema | `praesentationen/` | Kinematik in bewegten Bildern |
+| **Präsentation** | die Lehrperson führt Folie für Folie durch ein Thema | `praesentationen/` | Kinematik |
 
 Kennzeichen einer Präsentation: feste Folien im Format 16:9, Schritte mit Pfeiltaste oder Leertaste,
 Vollbild, gedacht für den Beamer. Interaktive Teile (Punkt ziehen, Regler) dürfen vorkommen. Sie
@@ -169,6 +169,9 @@ Eine Präsentation hängt an vier Stellen:
 1. **Übersicht** `praesentationen.html`, zwischen den Marken: eine Kachel unter dem Lerngebiet, wie in
    `werkzeuge.html`, der Link mit `target="_blank" rel="noopener"` und
    `aria-label="Präsentation … (öffnet in neuem Fenster)"`, darunter je Themenseite eine Pille mit Anker.
+   Vorschaubild `praesentationen/bilder/<name>.jpg` mit `node .claude/tools/build-sim-bilder.mjs <name>` (Folie und
+   Ausschnitt in der Tabelle `BILD`), danach ansehen. Der Titel ist das Thema allein («Kinematik»), ohne Zusatz
+   (Entscheid des Auftraggebers, 26.12.2026).
 2. **`scripts/build-seo.py`**, Tabelle `SEITEN`: `'praesentationen/<name>.html'`, `typ='article'`,
    `lrt='Präsentation'`, Beschreibung 140–165 Zeichen, `ort='Präsentationen · <Titel>'`. Dann
    `python3 scripts/build-seo.py`, nach dem Commit ein zweites Mal.

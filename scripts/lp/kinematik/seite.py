@@ -863,7 +863,7 @@ k5 = kapitel(5, 'kreisbewegung', 'Gleichförmige Kreisbewegung', 'K4 · K1', 50,
     sim5, ('p4-1-lp-kontrolle-kreis', 'Kontrollfragen zur Kreisbewegung', '0:41'),
     fest5, [uebung('umlauf', 'Frequenz und Winkelgeschwindigkeit'), uebung('bahn', 'Bahngeschwindigkeit und Zentripetalbeschleunigung'),
             uebung('zentripetal', 'Kurvenfahrt')],
-    auf5, f'<a href="{TS}#kreisbewegung">Themenseite 4.1, Gleichförmige Kreisbewegung</a> · Präsentation (neues Fenster): <a href="../praesentationen/kreisbewegung.html" target="_blank" rel="noopener">Kreisbewegungen in bewegten Bildern</a> · Werkzeug: <a href="../werkzeuge/geschwindigkeitsvektoren.html#aufgabe-kreis">Kreisbewegung, Vektoren einzeichnen</a>')
+    auf5, f'<a href="{TS}#kreisbewegung">Themenseite 4.1, Gleichförmige Kreisbewegung</a> · Präsentation (neues Fenster): <a href="../praesentationen/kreisbewegung.html" target="_blank" rel="noopener">Kreisbewegungen</a> · Werkzeug: <a href="../werkzeuge/geschwindigkeitsvektoren.html#aufgabe-kreis">Kreisbewegung, Vektoren einzeichnen</a>')
 
 # ------------------------------------------------------------------ Gesamttest
 PDF = '../downloads/leitprogramme/kinematik/'

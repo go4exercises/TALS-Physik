@@ -45,8 +45,8 @@ ausgelagert; die Einträge sind unverändert.
   Playwright neu. Nur bei Bedarf laufen lassen: die PNGs sind versioniert und
   ändern sich nur, wenn Farbe, Wortlaut, Adresse oder Schrift der Vorlage
   angepasst werden. Wortlaut und Adresse gehören in die Vorlage, nicht ins Bild.
-- `.claude/tools/build-sim-bilder.mjs` — nimmt die Vorschaubilder der Übersicht `simulationen.html` auf
-  (`simulationen/bilder/<name>.jpg`, 480 × 270). Ohne Namen alle, sonst nur die genannten; `--nach ORDNER` zum
-  Ausprobieren. Moment, Bühne und Ausschnitt je Seite stehen in der Tabelle `BILD`; jedes Bild ansehen. 3D-Seiten
+- `.claude/tools/build-sim-bilder.mjs` — nimmt die Vorschaubilder der Übersichten `simulationen.html`, `werkzeuge.html` und
+  `praesentationen.html` auf (`<ordner>/bilder/<name>.jpg`, 480 × 270). Ohne Angabe alle, sonst die genannten Seiten
+  oder Ordner; `--nach ORDNER` zum Ausprobieren, `--zufall N` für eine andere Aufgabe im Trainer. Moment, Bühne und Ausschnitt je Seite stehen in der Tabelle `BILD`; jedes Bild ansehen. 3D-Seiten
   brauchen im Software-Renderer 5 bis 15 s, darum höchstens zwei Läufe nebeneinander. Fehlt ein Bild, meldet es
   der Pre-Flight.

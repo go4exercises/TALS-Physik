@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ─────────────────────────────────────────────────────────────
-   Selbsttest der Präsentation «Elektrizität in bewegten Bildern»
+   Selbsttest der Präsentation «Elektrizität»
    (praesentationen/elektrizitaet.html).
 
    Lädt die Seite in jsdom, führt das Seitenskript aus und prüft die

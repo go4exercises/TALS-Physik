@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ─────────────────────────────────────────────────────────────
-   Selbsttest der Präsentation «Energie in bewegten Bildern»
+   Selbsttest der Präsentation «Energie»
    (praesentationen/energie.html).
 
    Lädt die Seite in jsdom, führt das Seitenskript aus und prüft die

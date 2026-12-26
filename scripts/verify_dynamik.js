@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ─────────────────────────────────────────────────────────────
-   Selbsttest der Präsentation «Dynamik in bewegten Bildern»
+   Selbsttest der Präsentation «Dynamik»
    (praesentationen/dynamik.html).
 
    Lädt die Seite in jsdom, führt das Seitenskript aus und prüft die

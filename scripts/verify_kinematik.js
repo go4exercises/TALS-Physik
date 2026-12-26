@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ─────────────────────────────────────────────────────────────
-   Selbsttest der Präsentation «Kinematik in bewegten Bildern»
+   Selbsttest der Präsentation «Kinematik»
    (praesentationen/kinematik.html, extern gebaut).
 
    Lädt die Seite in jsdom, führt das Seitenskript aus und prüft die

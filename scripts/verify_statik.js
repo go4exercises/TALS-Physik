@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ─────────────────────────────────────────────────────────────
-   Selbsttest der Präsentation «Statik in bewegten Bildern»
+   Selbsttest der Präsentation «Statik»
    (praesentationen/statik.html).
 
    Lädt die Seite in jsdom, führt das Seitenskript aus und prüft die

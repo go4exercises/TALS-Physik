@@ -130,11 +130,16 @@ An drei Stellen, sonst fehlt die Seite in Übersicht, Suche oder Sitemap:
    ```html
    <div class="karte-lp">
      <a href="werkzeuge/einheitentrainer.html" class="karte" aria-label="Werkzeug Einheitentrainer"></a>
+     <img class="lp-bild" src="werkzeuge/bilder/einheitentrainer.jpg" width="480" height="270" alt="" loading="lazy">
      <div class="lp-kopf">Einheitentrainer</div>
      <div class="lp-satz">Einheiten umrechnen üben.</div>
      <div class="lp-pillen"><a href="themen/p0-2-vorwissen-physik.html#umrechnen" class="ts-link" title="Themenseite 0.2 Grössen, Einheiten und Messen">0.2</a> <a href="themen/p0-5-si-einheiten.html" class="ts-link" title="Themenseite 0.5 Die sieben SI-Basiseinheiten">0.5</a></div>
    </div>
    ```
+
+   Reihenfolge: je Lerngebiet nach dem fachlichen Aufbau der Themenseiten; Lerngebiet 6 ist in die Felder Wellen und
+   Elektrizität getrennt. Vorschaubild: `node .claude/tools/build-sim-bilder.mjs einheitentrainer` (Aufgabe und
+   Ausschnitt in der Tabelle `BILD`), danach ansehen.
 
    Ein kurzer Satz (eine Zeile). Darunter in einer Zeile `.lp-pillen` je Themenseite, die auf das Werkzeug
    verweist, eine Pille ohne Text, auf den ersten Abschnitt (Entscheid des Auftraggebers, 11.10.2026, wie in Mathe).

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ─────────────────────────────────────────────────────────────
-   Selbsttest der Präsentation «Fluidstatik in bewegten Bildern»
+   Selbsttest der Präsentation «Fluidstatik»
    (praesentationen/fluidstatik.html).
 
    Lädt die Seite in jsdom, führt das Seitenskript aus und prüft die

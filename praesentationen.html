@@ -93,7 +93,7 @@
    Link über der ganzen Kachel); darauf ihr Titel, ein Satz, was man dort tut, und je
    Themenseite, die auf sie verweist, eine Pille zur Themenseite. */
 .lp-kacheln { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
-.karte-lp { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 6px; min-width: 0; min-height: 44px;
+.karte-lp { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; min-height: 44px;
   background: var(--weiss); border: 1px solid var(--linie); border-radius: 8px; padding: 10px 9px 10px 15px; overflow: hidden;
   transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
 .karte-lp::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--bernstein); }
@@ -106,6 +106,19 @@
 .ts-link:hover, .ts-link:focus-visible { background: var(--bernstein); color: var(--weiss); }
 /* Ein kurzer Satz (eine Zeile), was man dort tut; darunter die Pillen der Themenseiten. */
 .lp-satz { position: relative; z-index: 1; pointer-events: none; font-size: 0.84rem; color: var(--tinte-2); line-height: 1.4; }
+.lp-bild { display: block; width: calc(100% + 24px); max-width: none; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: -10px -9px 3px -15px; border-bottom: 1px solid var(--linie); }
+/* Lerngebiet 6: Wellen und Elektrizität als zwei eigene Felder */
+.teil { border: 1px solid var(--linie); border-radius: 12px; padding: 4px 16px 18px; margin: 34px 0 0; }
+.teil h2 { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.teil-zeichen { flex: none; width: 48px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.teil-wellen { background: var(--papier-2); }
+.teil-strom { background: var(--bernstein-hell); border-color: var(--bernstein-rand); }
+/* Handy: Bild klein links neben dem Text, sonst wird die Seite sehr lang */
+@media (max-width: 600px) {
+  .teil { padding: 2px 10px 12px; }
+  .karte-lp { display: grid; grid-template-columns: 104px 1fr; column-gap: 11px; row-gap: 4px; align-content: center; }
+  .lp-bild { grid-row: 1 / span 3; align-self: center; width: 104px; margin: 0; border: 1px solid var(--linie); border-radius: 4px; }
+}
 </style>
 </head>
 <body>
@@ -116,49 +129,56 @@
     <div class="page-titel">
       <div class="pt-bereich">PRÄ · Nachschlagen</div>
       <h1 class="pt-h1">Präsentationen</h1>
-      <p class="pt-untertitel">Foliensätze für den Unterricht am Beamer: Die Lehrperson führt Folie für Folie durch ein Thema, mit bewegten Bildern, Reglern und typischen Aufgaben. Gedacht für einen grossen Bildschirm, am Handy nicht lesbar. Jede Präsentation öffnet sich in einem neuen Fenster und wird im passenden Abschnitt einer Themenseite verlinkt; die Pille führt dorthin.</p>
+      <p class="pt-untertitel">Foliensätze für den Unterricht am Beamer: Die Lehrperson führt Folie für Folie durch ein Thema, mit bewegten Bildern, Reglern und typischen Aufgaben. Gedacht für einen grossen Bildschirm, am Handy nicht lesbar. Jede Präsentation öffnet sich in einem neuen Fenster und wird im passenden Abschnitt einer Themenseite verlinkt; die Pille führt dorthin. Die Reihenfolge folgt dem Aufbau der Themenseiten.</p>
     </div>
 
 <!-- PRAESENTATIONEN:ANFANG — von Hand gepflegt (HOWTO-praesentationen.md). Eine Kachel je Seite in
      praesentationen/ (Kopf: Titel, darunter ein kurzer Satz, was der Foliensatz zeigt, und in einer Zeile
-     .lp-pillen je Themenseite, die auf ihn verweist, eine Nummernpille auf den Abschnitt), sortiert nach
-     Lerngebiet und Nummer. Seiten ohne Lerngebiet unter h2#ausserhalb. Jeder Link öffnet ein neues Fenster
+     .lp-pillen je Themenseite, die auf ihn verweist, eine Nummernpille auf den Abschnitt), je Lerngebiet nach dem
+     fachlichen Aufbau der Themenseiten sortiert, Lerngebiet 6 in Wellen und Elektrizität getrennt. Das Bild baut
+     .claude/tools/build-sim-bilder.mjs. Seiten ohne Lerngebiet unter h2#ausserhalb. Jeder Link öffnet ein neues Fenster
      (eigenes Aussehen, ohne nav.js). Der Pre-Flight (check_sim_wz) prüft, dass jede Datei hier verlinkt ist. -->
 <h2 id="lg4">Lerngebiet 4 · Mechanik</h2>
 <div class="lp-kacheln">
   <div class="karte-lp">
-    <a href="praesentationen/kinematik.html" class="karte" target="_blank" rel="noopener" aria-label="Präsentation Kinematik in bewegten Bildern (öffnet in neuem Fenster)"></a>
-    <div class="lp-kopf">Kinematik in bewegten Bildern</div>
+    <a href="praesentationen/kinematik.html" class="karte" target="_blank" rel="noopener" aria-label="Präsentation Kinematik (öffnet in neuem Fenster)"></a>
+    <img class="lp-bild" src="praesentationen/bilder/kinematik.jpg" width="480" height="270" alt="" loading="lazy">
+    <div class="lp-kopf">Kinematik</div>
     <div class="lp-satz">Bewegung, Fall und Wurf in 25 Folien.</div>
     <div class="lp-pillen"><a href="themen/p4-1-kinematik.html#zusammenfassung" class="ts-link" title="Themenseite 4.1 Kinematik">4.1</a></div>
   </div>
   <div class="karte-lp">
-    <a href="praesentationen/kreisbewegung.html" class="karte" target="_blank" rel="noopener" aria-label="Präsentation Kreisbewegungen in bewegten Bildern (öffnet in neuem Fenster)"></a>
-    <div class="lp-kopf">Kreisbewegungen in bewegten Bildern</div>
+    <a href="praesentationen/kreisbewegung.html" class="karte" target="_blank" rel="noopener" aria-label="Präsentation Kreisbewegungen (öffnet in neuem Fenster)"></a>
+    <img class="lp-bild" src="praesentationen/bilder/kreisbewegung.jpg" width="480" height="270" alt="" loading="lazy">
+    <div class="lp-kopf">Kreisbewegungen</div>
     <div class="lp-satz">Drehzahl, Winkelgeschwindigkeit und Zentripetalbeschleunigung in 15 Folien.</div>
     <div class="lp-pillen"><a href="themen/p4-1-kinematik.html#kreisbewegung" class="ts-link" title="Themenseite 4.1 Kinematik">4.1</a></div>
   </div>
   <div class="karte-lp">
-    <a href="praesentationen/dynamik.html" class="karte" target="_blank" rel="noopener" aria-label="Präsentation Dynamik in bewegten Bildern (öffnet in neuem Fenster)"></a>
-    <div class="lp-kopf">Dynamik in bewegten Bildern</div>
+    <a href="praesentationen/dynamik.html" class="karte" target="_blank" rel="noopener" aria-label="Präsentation Dynamik (öffnet in neuem Fenster)"></a>
+    <img class="lp-bild" src="praesentationen/bilder/dynamik.jpg" width="480" height="270" alt="" loading="lazy">
+    <div class="lp-kopf">Dynamik</div>
     <div class="lp-satz">Kräfte, Newtons Gesetze und Zentripetalkraft in 22 Folien.</div>
     <div class="lp-pillen"><a href="themen/p4-2-dynamik.html#zusammenfassung" class="ts-link" title="Themenseite 4.2 Dynamik">4.2</a></div>
   </div>
   <div class="karte-lp">
-    <a href="praesentationen/energie.html" class="karte" target="_blank" rel="noopener" aria-label="Präsentation Energie in bewegten Bildern (öffnet in neuem Fenster)"></a>
-    <div class="lp-kopf">Energie in bewegten Bildern</div>
+    <a href="praesentationen/energie.html" class="karte" target="_blank" rel="noopener" aria-label="Präsentation Energie (öffnet in neuem Fenster)"></a>
+    <img class="lp-bild" src="praesentationen/bilder/energie.jpg" width="480" height="270" alt="" loading="lazy">
+    <div class="lp-kopf">Energie</div>
     <div class="lp-satz">Arbeit, Energieformen, Energieerhaltung, Leistung und Wirkungsgrad in 23 Folien.</div>
     <div class="lp-pillen"><a href="themen/p4-3-energie.html#zusammenfassung" class="ts-link" title="Themenseite 4.3 Energie">4.3</a></div>
   </div>
   <div class="karte-lp">
-    <a href="praesentationen/statik.html" class="karte" target="_blank" rel="noopener" aria-label="Präsentation Statik in bewegten Bildern (öffnet in neuem Fenster)"></a>
-    <div class="lp-kopf">Statik in bewegten Bildern</div>
+    <a href="praesentationen/statik.html" class="karte" target="_blank" rel="noopener" aria-label="Präsentation Statik (öffnet in neuem Fenster)"></a>
+    <img class="lp-bild" src="praesentationen/bilder/statik.jpg" width="480" height="270" alt="" loading="lazy">
+    <div class="lp-kopf">Statik</div>
     <div class="lp-satz">Kraftvektoren, Gleichgewicht, Drehmoment und Auflagerkräfte in 23 Folien.</div>
     <div class="lp-pillen"><a href="themen/p4-4-statik.html#zusammenfassung" class="ts-link" title="Themenseite 4.4 Statik von Festkörpern">4.4</a></div>
   </div>
   <div class="karte-lp">
-    <a href="praesentationen/fluidstatik.html" class="karte" target="_blank" rel="noopener" aria-label="Präsentation Fluidstatik in bewegten Bildern (öffnet in neuem Fenster)"></a>
-    <div class="lp-kopf">Fluidstatik in bewegten Bildern</div>
+    <a href="praesentationen/fluidstatik.html" class="karte" target="_blank" rel="noopener" aria-label="Präsentation Fluidstatik (öffnet in neuem Fenster)"></a>
+    <img class="lp-bild" src="praesentationen/bilder/fluidstatik.jpg" width="480" height="270" alt="" loading="lazy">
+    <div class="lp-kopf">Fluidstatik</div>
     <div class="lp-satz">Dichte, Druck, Luftdruck und Auftrieb in 24 Folien.</div>
     <div class="lp-pillen"><a href="themen/p4-5-hydrostatik.html#zusammenfassung" class="ts-link" title="Themenseite 4.5 Hydrostatik">4.5</a></div>
   </div>
@@ -167,28 +187,39 @@
 <h2 id="lg5">Lerngebiet 5 · Thermodynamik</h2>
 <div class="lp-kacheln">
   <div class="karte-lp">
-    <a href="praesentationen/thermodynamik.html" class="karte" target="_blank" rel="noopener" aria-label="Präsentation Thermodynamik in bewegten Bildern (öffnet in neuem Fenster)"></a>
-    <div class="lp-kopf">Thermodynamik in bewegten Bildern</div>
+    <a href="praesentationen/thermodynamik.html" class="karte" target="_blank" rel="noopener" aria-label="Präsentation Thermodynamik (öffnet in neuem Fenster)"></a>
+    <img class="lp-bild" src="praesentationen/bilder/thermodynamik.jpg" width="480" height="270" alt="" loading="lazy">
+    <div class="lp-kopf">Thermodynamik</div>
     <div class="lp-satz">Temperatur, Wärmeausdehnung, Gasgesetz, Wärme und Energienutzung in 26 Folien.</div>
     <div class="lp-pillen"><a href="themen/p5-1-temperatur.html#zusammenfassung" class="ts-link" title="Themenseite 5.1 Temperatur">5.1</a><a href="themen/p5-2-waerme.html#zusammenfassung" class="ts-link" title="Themenseite 5.2 Wärme">5.2</a><a href="themen/p5-3-waermeausdehnung.html#zusammenfassung" class="ts-link" title="Themenseite 5.3 Wärmeausdehnung">5.3</a></div>
   </div>
 </div>
 
-<h2 id="lg6">Lerngebiet 6 · Einführung in andere Bereiche der Physik</h2>
+<section class="teil teil-wellen" id="lg6">
+<h2 id="lg6-wellen"><svg class="teil-zeichen" viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12c4-12 8-12 11 0s7 12 11 0 7-12 11 0 7 12 11 0"/></svg>Lerngebiet 6 · Wellen</h2>
 <div class="lp-kacheln">
   <div class="karte-lp">
-    <a href="praesentationen/wellen.html" class="karte" target="_blank" rel="noopener" aria-label="Präsentation Schwingungen und Wellen in bewegten Bildern (öffnet in neuem Fenster)"></a>
-    <div class="lp-kopf">Schwingungen und Wellen in bewegten Bildern</div>
+    <a href="praesentationen/wellen.html" class="karte" target="_blank" rel="noopener" aria-label="Präsentation Schwingungen und Wellen (öffnet in neuem Fenster)"></a>
+    <img class="lp-bild" src="praesentationen/bilder/wellen.jpg" width="480" height="270" alt="" loading="lazy">
+    <div class="lp-kopf">Schwingungen und Wellen</div>
     <div class="lp-satz">Schwingung, laufende und stehende Wellen, Schall und Licht in 25 Folien.</div>
     <div class="lp-pillen"><a href="themen/p6-1-wellen.html#zusammenfassung" class="ts-link" title="Themenseite 6.1 Wellen">6.1</a><a href="themen/p6-1a-wellenexperimente.html#zusammenfassung" class="ts-link" title="Themenseite 6.1a Wellenexperimente">6.1a</a></div>
   </div>
+</div>
+</section>
+
+<section class="teil teil-strom">
+<h2 id="lg6-elektrizitaet"><svg class="teil-zeichen" viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h13M33 12h13M27 6l-6 6 6 0-6 6"/><circle cx="24" cy="12" r="9"/></svg>Lerngebiet 6 · Elektrizität</h2>
+<div class="lp-kacheln">
   <div class="karte-lp">
-    <a href="praesentationen/elektrizitaet.html" class="karte" target="_blank" rel="noopener" aria-label="Präsentation Elektrizität in bewegten Bildern (öffnet in neuem Fenster)"></a>
-    <div class="lp-kopf">Elektrizität in bewegten Bildern</div>
+    <a href="praesentationen/elektrizitaet.html" class="karte" target="_blank" rel="noopener" aria-label="Präsentation Elektrizität (öffnet in neuem Fenster)"></a>
+    <img class="lp-bild" src="praesentationen/bilder/elektrizitaet.jpg" width="480" height="270" alt="" loading="lazy">
+    <div class="lp-kopf">Elektrizität</div>
     <div class="lp-satz">Strom, Spannung, Widerstand, Schaltungen, Leistung und Schutz in 23 Folien.</div>
     <div class="lp-pillen"><a href="themen/p6-2-elektrizitaet.html#zusammenfassung" class="ts-link" title="Themenseite 6.2 Elektrizität">6.2</a></div>
   </div>
 </div>
+</section>
 
 <!-- PRAESENTATIONEN:ENDE -->
 

@@ -18,7 +18,7 @@ nicht); bei «Drei Diagramme» die Rundung \(a \approx -10\) m/s² genannt; Krei
 \(= 60\,\mathrm{s}\cdot f\) wie in Aufgabe 1. Seit 09.12.2026 «‹ Zurück» auf der ersten und «Weiter ›» auf der letzten
 Folie grau wie in Mathe; der Index im Vollbild ist für Mathe in `OFFEN` eingereiht.
 
-- `praesentationen/kinematik.html` — «Kinematik in bewegten Bildern» (4.1, seit 30.11.2026, Vorlage
+- `praesentationen/kinematik.html` — «Kinematik» (4.1, seit 30.11.2026, Vorlage
   `Kinematik_Praesentation_v6.html`, die erste Physik-Präsentation; sie hat die Rubrik freigeschaltet). 25 Folien:
   Titel mit Kacheln (Sprung auf Folie 2, 8, 18, 25 und 6), gleichförmige Bewegung (Arbeitsweg, Momentangeschwindigkeit,
   Kreuzen und Überholen, Fluss), beschleunigte Bewegung (Galilei, Beschleunigung im Alltag, Ort-Zeit-Gesetz aus der
@@ -43,7 +43,7 @@ Folie grau wie in Mathe; der Index im Vollbild ist für Mathe in `OFFEN` eingere
   Uhr, senkrechter Wurf, Aufschlag, schiefer Wurf) und vergleicht die Anzeigen mit Sollwerten aus python3 auf anderem
   Weg (Zeitschritt-Simulation, Halbierung, Abtasten); Gegenprobe mit \(g\) +1 %, Abdrift +1 % und Komma als
   Trennzeichen schlägt an. Werte in `setzeTeX`-Feldern erst nach einer Runde der Ereignisschleife lesen.
-- `praesentationen/kreisbewegung.html` — «Kreisbewegungen in bewegten Bildern» (4.1, seit 30.11.2026, Vorlage
+- `praesentationen/kreisbewegung.html` — «Kreisbewegungen» (4.1, seit 30.11.2026, Vorlage
   `Kreisbewegung_Praesentation_v3.html`, gleiche Vorlage wie die Kinematik: Rahmen, CSS, Navigation und Hilfsfunktionen
   Zeichen für Zeichen gleich). 15 Folien: Titel mit Kacheln, Drehbank, Bogenmass, Winkelgeschwindigkeit, Karussell,
   Tennisball an der Schnur, Herleitung der Zentripetalbeschleunigung, \(a_\mathrm{Z}\) im Diagramm, ISS (Bahn mit
@@ -64,7 +64,7 @@ Folie grau wie in Mathe; der Index im Vollbild ist für Mathe in `OFFEN` eingere
   Bogen als Polygonsumme, Winkel aufsummiert, \(|\Delta\vec v|/\Delta t\) aus Vektoren, Absturzpunkt der ISS-Szene
   analytisch aus der Kepler-Ellipse (1381 km; Seite integriert numerisch, darum 1 % Toleranz). Gegenprobe mit \(g\)
   +1 %, \(|\Delta\vec v|\) +1 % und Komma als Trennzeichen schlägt an.
-- `praesentationen/fluidstatik.html` — «Fluidstatik in bewegten Bildern» (4.5, seit 24.12.2026). **Im Haus gebaut,
+- `praesentationen/fluidstatik.html` — «Fluidstatik» (4.5, seit 24.12.2026). **Im Haus gebaut,
   nicht extern:** Rahmen, CSS, Hilfsfunktionen (`lab`, `texAus`, `setzeTeX`, `Plot`, `pfeil` …) und Navigationsskript
   Zeichen für Zeichen aus der Kinematik-Präsentation, Folien und Szenen neu. Pilot einer Reihe von sieben Foliensätzen
   (Auftrag 24.12.2026; es folgen Thermodynamik, Dynamik, Statik, Energie, Schwingungen und Wellen, Elektrizität).

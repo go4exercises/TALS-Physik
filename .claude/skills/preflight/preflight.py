@@ -462,7 +462,7 @@ def check_sim_wz(wurzel, rep):
             rel = f"{art}/{f.name}"
             if f'href="{rel}"' not in ue:
                 rep.err(rel, f"nicht in {art}.html verlinkt (Kachel fehlt)")
-            bild = f"{art}/bilder/{f.stem}.jpg"      # Vorschaubilder: bisher nur simulationen.html
+            bild = f"{art}/bilder/{f.stem}.jpg"      # Vorschaubilder der drei Übersichten
             if 'class="lp-bild"' in ue and not (f'src="{bild}"' in ue and (wurzel / bild).is_file()):
                 rep.err(rel, f"Vorschaubild {bild} fehlt (.claude/tools/build-sim-bilder.mjs {f.stem})")
             verlinkt = any(re.search(rf'href="\.\./{re.escape(rel)}["#]', t) for t in themen.values())
