@@ -1,0 +1,21 @@
+z=r'E_\mathrm{zu}'; nu=r'E_\mathrm{nutz}'
+P=[
+('N>=180&&N<=540?ht*t.gas:N<180?ht:11e4','N<=540?ht*t.gas:11e4'),
+('let rt=.26,ct','let rt=Math.min(.26,4.6/a()),ct'),
+('x1:120,y0:0,y1:60,xl:"Länge','x1:120,y0:Math.min(0,Math.floor(n(e.th,e.ma,120)/20)*20),y1:Math.max(60,Math.ceil(n(e.th,e.ma,120)/20)*20),xl:"Länge'),
+('Math.max(n(e.th,e.ma,K),0)','n(e.th,e.ma,K)'),
+('for(let P of[-1,1])z(s,Ot(.12,.06,.9,kt.gummi),P*.6,.3,-.5);',''),
+('X===3?0:K.o','X===2||X===3?0:K.o'),
+('t.dk?1.5:(t.dk,40)','t.dk?2:40'),
+('t.tu===20?o(Ut)[K]:NaN','Math.abs(o(Ut)[K])'),
+('mit 0.50 L Hubraum','mit 0.50~l Hubraum'),
+('je nach Mischung 6 bis 14.','je nach Mischung 6 bis 14 · 10⁻⁶~K⁻¹.'),
+('Der <b>Verdichter</b> presst','Der <b>Verdichter</b> (Kompressor) presst'),
+('Im <b>Verflüssiger</b> kondensiert','Im <b>Verflüssiger</b> (Kondensator) kondensiert'),
+('Das <b>Drosselventil</b> senkt','Das <b>Drosselventil</b> (Entspannungsventil) senkt'),
+('⟦ Delta E_ mathrm auf  = m cdot H_ mathrm u ⟧',f'${z} = m \\cdot H_\\mathrm{{u}}$',2),
+('⟦ eta =  dfrac  Delta E_ mathrm nutz    Delta E_ mathrm auf  ⟧',f'$\\eta = \\dfrac{{{nu}}}{{{z}}}$',2),
+('⟦ Delta E_ mathrm auf  = 4.0 cdot 10^ -5  , mathrm kg  cdot 42 cdot 10^6 , mathrm J/kg  = 1680 , mathrm J ⟧',f'${z} = 4.0 \\cdot 10^{{-5}}\\,\\mathrm{{kg}} \\cdot 42 \\cdot 10^6\\,\\mathrm{{J/kg}} = 1680\\,\\mathrm{{J}}$'),
+('⟦P =  dfrac  Delta E_ mathrm nutz   t ⟧',f'$P = \\dfrac{{{nu}}}{{t}}$'),
+('an:["Ein Zylinder mit','an:["Die Simulation <a href=verbrennungsmotor-3d.html target=_blank>Gasgesetz im Motor</a> rechnet denselben Zylinder mit schlagartiger Verbrennung. Der Höchstdruck ist dort mit 80~bar viel grösser, und der Wirkungsgrad ergibt sich dort aus dem Diagramm (rund 31~%).","Ein Zylinder mit'),
+]

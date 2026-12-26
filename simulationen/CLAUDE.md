@@ -120,3 +120,27 @@ nach (die Selbsttests prüfen die belegten Werte mit).
   nennt die Abweichung einer echten Wanne. Wanne 60 × 40 cm und 2 bis 10 Hz sind Modellwahl. Urteil an der Sonde ab
   0.05 λ; Stoppuhr mit Viertelperioden-Fenster; Erregerkurve in \(y(t)\) zuschaltbar. Bild hinter dem Spalt
   aufgehellt (steht unter dem Bild). Der Test gibt jsdom eine eigene `VirtualConsole` (kein Canvas in jsdom).
+
+## Die elf 3D-Simulationen (seit 26.12.2026)
+
+`mechanik-3d`, `waerme-3d`, `wellen-3d`, `strom-3d`, `motoren-generatoren-3d`, `ladungen-trennen-3d`,
+`wirkungen-des-stroms-3d`, `gefahren-und-schutz-3d`, `verbrennungsmotor-3d`, `waermepumpe-3d`, `stromnetz-3d` —
+extern gebaut (Reihe «BM2 Physik 3D» des Auftraggebers), eigenes Aussehen ohne `style.css`/`nav.js`, öffnen in neuem
+Fenster. Zusammen 46 Modelle auf acht Rahmen-Seiten, dazu drei Einzelseiten, verlinkt aus `p4-1` bis `p6-2`.
+
+- **Nie die fertige Seite von Hand ändern.** Der Quelltext ist minifiziert und enthält three.js r160 (MIT,
+  `vendor/three/LICENSE`). Änderungen gehen als Eintrag in `scripts/sim3d/patch_<name>.py`, gebaut wird mit
+  `scripts/sim3d/bauen.py ORDNER [name]` aus den Originalen (die liegen beim Auftraggeber, nicht im Repo). Danach
+  `build-seo.py`, `build-suchindex.py`, `verify_sim_3d.js`.
+- **Beim Einbau geändert:** Schriften lokal, SEO- und FUSS-Marken, Link «Theorie: …» im Kopf (folgt dem Modell),
+  Rücklinks über der Fusszeile, Verweise zwischen den Dateien als Links, Liter klein, «Reihenschaltung»,
+  \(E_\text{zu}\), \(F_\text{z}\); dazu die fachlichen Korrekturen in den `patch_*.py`. In `wellen-3d` standen
+  geschützte Leerzeichen im Shader-Code, die Wellenbilder fehlten im Original ganz.
+- **Ausnahmen (Aussehen der Datei):** Formeln sind fertig gesetzte SVG statt MathJax, Blau statt Bernstein, eigene
+  Vektorfarben, Kopf und Bedienung wie im Original.
+- **Aufbau der Rahmen-Seiten:** Hash wie `#wurf` öffnet ein Modell; mit `?t` steht die Schleife still und `window.__t`
+  (`waehle`, `schritt`, `setze`, `bild`, `m`) steuert die Seite — davon lebt `scripts/verify_sim_3d.js` (WebGL-Attrappe
+  in jsdom, jede Seite ein Prozess, rund 15 s). `__t` darum nicht entfernen.
+- **Bekannt:** `waermepumpe-3d` rechnet den Höchstwert der Leistungszahl mit den Kältemitteltemperaturen (6.3 bei
+  0/35 °C), `waerme-3d` und 5.2 mit Luft und Heizwasser (8.8). Der reale Wert ist auf beiden Seiten 4.4, die Seite
+  erklärt den Unterschied. Helium: 1007 m/s bei 20 °C, 6.1 nennt 980 m/s (steht in den Annahmen).
