@@ -93,7 +93,7 @@
    Link über der ganzen Kachel); darauf ihr Titel, ein Satz, was man dort tut, und je
    Themenseite, die auf sie verweist, eine Pille zur Themenseite. */
 .lp-kacheln { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
-.karte-lp { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 6px; min-width: 0; min-height: 44px;
+.karte-lp { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; min-height: 44px;
   background: var(--weiss); border: 1px solid var(--linie); border-radius: 8px; padding: 10px 9px 10px 15px; overflow: hidden;
   transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
 .karte-lp::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--bernstein); }
@@ -106,6 +106,20 @@
 .ts-link:hover, .ts-link:focus-visible { background: var(--bernstein); color: var(--weiss); }
 /* Ein kurzer Satz (eine Zeile), was man dort tut; darunter die Pillen der Themenseiten. */
 .lp-satz { position: relative; z-index: 1; pointer-events: none; font-size: 0.84rem; color: var(--tinte-2); line-height: 1.4; }
+/* Vorschaubild oben auf der Kachel, randlos; der Link liegt darüber. */
+.lp-bild { display: block; width: calc(100% + 24px); max-width: none; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: -10px -9px 3px -15px; border-bottom: 1px solid var(--linie); }
+/* Lerngebiet 6: Wellen und Elektrizität als zwei eigene Felder */
+.teil { border: 1px solid var(--linie); border-radius: 12px; padding: 4px 16px 18px; margin: 34px 0 0; }
+.teil h2 { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.teil-zeichen { flex: none; width: 48px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.teil-wellen { background: var(--papier-2); }
+.teil-strom { background: var(--bernstein-hell); border-color: var(--bernstein-rand); }
+/* Handy: Bild klein links neben dem Text, sonst wird die Seite sehr lang */
+@media (max-width: 600px) {
+  .teil { padding: 2px 10px 12px; }
+  .karte-lp { display: grid; grid-template-columns: 104px 1fr; column-gap: 11px; row-gap: 4px; align-content: center; }
+  .lp-bild { grid-row: 1 / span 3; align-self: center; width: 104px; margin: 0; border: 1px solid var(--linie); border-radius: 4px; }
+}
 </style>
 </head>
 <body>
@@ -116,48 +130,55 @@
     <div class="page-titel">
       <div class="pt-bereich">SIM · Nachschlagen</div>
       <h1 class="pt-h1">Simulationen</h1>
-      <p class="pt-untertitel">Eigene Seiten, an denen man einen Vorgang beobachtet und die Grössen selbst verändert. Jede Simulation gehört zu einem Abschnitt einer Themenseite und wird dort verlinkt; die Pillen führen zurück.</p>
+      <p class="pt-untertitel">Eigene Seiten, an denen man einen Vorgang beobachtet und die Grössen selbst verändert. Jede Simulation gehört zu einem Abschnitt einer Themenseite und wird dort verlinkt; die Pillen führen zurück. Die Reihenfolge folgt dem Aufbau der Themenseiten.</p>
     </div>
 
 <!-- SIMULATIONEN:ANFANG — von Hand gepflegt (HOWTO-simulationen.md). Eine Kachel je Seite in simulationen/
      (Kopf: Titel, darunter ein kurzer Satz, was man dort tut, und in einer Zeile .lp-pillen
-     je Themenseite, die auf sie verweist, eine Nummernpille auf den ersten Abschnitt), sortiert nach Lerngebiet und
-     Nummer. Seiten ohne Lerngebiet unter h2#ausserhalb. Der Pre-Flight (check_sim_wz)
+     je Themenseite, die auf sie verweist, eine Nummernpille auf den ersten Abschnitt), je Lerngebiet nach dem
+     fachlichen Aufbau der Themenseiten sortiert, Rundgänge über ein ganzes Lerngebiet (4, 5) zuletzt. Lerngebiet 6 ist
+     in Wellen und Elektrizität getrennt. Das Bild baut .claude/tools/build-sim-bilder.mjs. Seiten ohne Lerngebiet unter h2#ausserhalb. Der Pre-Flight (check_sim_wz)
      prüft, dass jede Datei in simulationen/ hier verlinkt ist. -->
 <h2 id="lg4">Lerngebiet 4 · Mechanik</h2>
 <div class="lp-kacheln">
   <div class="karte-lp">
     <a href="simulationen/anhalteweg.html" class="karte" aria-label="Simulation Anhalteweg"></a>
+    <img class="lp-bild" src="simulationen/bilder/anhalteweg.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Anhalteweg</div>
     <div class="lp-satz">Reaktion und Bremsen: Reicht der Abstand?</div>
     <div class="lp-pillen"><a href="themen/p4-1-kinematik.html#theorie" class="ts-link" title="Themenseite 4.1 Kinematik">4.1</a></div>
   </div>
   <div class="karte-lp">
-    <a href="simulationen/bungee-sprung.html" class="karte" aria-label="Simulation Bungee-Sprung"></a>
-    <div class="lp-kopf">Bungee-Sprung</div>
-    <div class="lp-satz">Kräfte und Energien am elastischen Seil verfolgen.</div>
-    <div class="lp-pillen"><a href="themen/p4-2-dynamik.html#grundgesetz" class="ts-link" title="Themenseite 4.2 Dynamik">4.2</a> <a href="themen/p4-3-energie.html#elastisch" class="ts-link" title="Themenseite 4.3 Energie">4.3</a></div>
-  </div>
-  <div class="karte-lp">
     <a href="simulationen/schiefe-ebene.html" class="karte" aria-label="Simulation Schiefe Ebene"></a>
+    <img class="lp-bild" src="simulationen/bilder/schiefe-ebene.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Schiefe Ebene</div>
     <div class="lp-satz">Haften, Rutschen und Bremsen mit Reibung verfolgen.</div>
     <div class="lp-pillen"><a href="themen/p4-2-dynamik.html#schiefe-ebene" class="ts-link" title="Themenseite 4.2 Dynamik">4.2</a> <a href="themen/p4-3-energie.html#erhaltung" class="ts-link" title="Themenseite 4.3 Energie">4.3</a></div>
   </div>
   <div class="karte-lp">
+    <a href="simulationen/bungee-sprung.html" class="karte" aria-label="Simulation Bungee-Sprung"></a>
+    <img class="lp-bild" src="simulationen/bilder/bungee-sprung.jpg" width="480" height="270" alt="" loading="lazy">
+    <div class="lp-kopf">Bungee-Sprung</div>
+    <div class="lp-satz">Kräfte und Energien am elastischen Seil verfolgen.</div>
+    <div class="lp-pillen"><a href="themen/p4-2-dynamik.html#grundgesetz" class="ts-link" title="Themenseite 4.2 Dynamik">4.2</a> <a href="themen/p4-3-energie.html#elastisch" class="ts-link" title="Themenseite 4.3 Energie">4.3</a></div>
+  </div>
+  <div class="karte-lp">
     <a href="simulationen/turmdrehkran.html" class="karte" aria-label="Simulation Turmdrehkran"></a>
+    <img class="lp-bild" src="simulationen/bilder/turmdrehkran.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Turmdrehkran</div>
     <div class="lp-satz">Last fährt aus: Auflagerkräfte bis zur Kippgrenze.</div>
     <div class="lp-pillen"><a href="themen/p4-4-statik.html#auflager" class="ts-link" title="Themenseite 4.4 Statik">4.4</a></div>
   </div>
   <div class="karte-lp">
     <a href="simulationen/tauchfahrt.html" class="karte" aria-label="Simulation Tauchfahrt"></a>
+    <img class="lp-bild" src="simulationen/bilder/tauchfahrt.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Tauchfahrt</div>
     <div class="lp-satz">Ballasttanks fluten, lenzen und das U-Boot austrimmen.</div>
     <div class="lp-pillen"><a href="themen/p4-5-hydrostatik.html#schwimmen" class="ts-link" title="Themenseite 4.5 Hydrostatik">4.5</a></div>
   </div>
   <div class="karte-lp">
     <a href="simulationen/mechanik-3d.html" class="karte" target="_blank" rel="noopener" aria-label="Simulation Mechanik zum Anfassen (3D) (öffnet in neuem Fenster)"></a>
+    <img class="lp-bild" src="simulationen/bilder/mechanik-3d.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Mechanik zum Anfassen (3D)</div>
     <div class="lp-satz">Sechs Modelle vom Freiwurf bis zur Hebebühne.</div>
     <div class="lp-pillen"><a href="themen/p4-1-kinematik.html#wurfparabel" class="ts-link" title="Themenseite 4.1 Kinematik">4.1</a> <a href="themen/p4-2-dynamik.html#grundgesetz" class="ts-link" title="Themenseite 4.2 Dynamik">4.2</a> <a href="themen/p4-3-energie.html#arbeit" class="ts-link" title="Themenseite 4.3 Energie">4.3</a> <a href="themen/p4-4-statik.html#punkt" class="ts-link" title="Themenseite 4.4 Statik">4.4</a> <a href="themen/p4-5-hydrostatik.html#pascal" class="ts-link" title="Themenseite 4.5 Hydrostatik">4.5</a></div>
@@ -168,104 +189,128 @@
 <div class="lp-kacheln">
   <div class="karte-lp">
     <a href="simulationen/temperaturausgleich.html" class="karte" aria-label="Simulation Temperaturausgleich im Teilchenmodell"></a>
+    <img class="lp-bild" src="simulationen/bilder/temperaturausgleich.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Temperaturausgleich im Teilchenmodell</div>
     <div class="lp-satz">Heiss trifft kalt: Stösse gleichen die Temperatur aus.</div>
     <div class="lp-pillen"><a href="themen/p5-1-temperatur.html#teilchen" class="ts-link" title="Themenseite 5.1 Temperatur">5.1</a> <a href="themen/p5-2-waerme.html#definition" class="ts-link" title="Themenseite 5.2 Wärme">5.2</a></div>
   </div>
   <div class="karte-lp">
     <a href="simulationen/eis-im-getraenk.html" class="karte" aria-label="Simulation Eis im Getränk"></a>
+    <img class="lp-bild" src="simulationen/bilder/eis-im-getraenk.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Eis im Getränk</div>
     <div class="lp-satz">Wärmebilanz: Schmilzt alles, oder bleibt Eis übrig?</div>
     <div class="lp-pillen"><a href="themen/p5-2-waerme.html#heizkurve" class="ts-link" title="Themenseite 5.2 Wärme">5.2</a></div>
   </div>
   <div class="karte-lp">
-    <a href="simulationen/wetterballon.html" class="karte" aria-label="Simulation Wetterballon"></a>
-    <div class="lp-kopf">Wetterballon</div>
-    <div class="lp-satz">Ballon steigen lassen: p, V und T ändern sich zugleich.</div>
-    <div class="lp-pillen"><a href="themen/p5-3-waermeausdehnung.html#gasgesetz" class="ts-link" title="Themenseite 5.3 Wärmeausdehnung">5.3</a></div>
-  </div>
-  <div class="karte-lp">
-    <a href="simulationen/waerme-3d.html" class="karte" target="_blank" rel="noopener" aria-label="Simulation Wärme zum Anfassen (3D) (öffnet in neuem Fenster)"></a>
-    <div class="lp-kopf">Wärme zum Anfassen (3D)</div>
-    <div class="lp-satz">Sechs Modelle vom Gaszylinder bis zur Dehnungsfuge.</div>
-    <div class="lp-pillen"><a href="themen/p5-1-temperatur.html#teilchen" class="ts-link" title="Themenseite 5.1 Temperatur">5.1</a> <a href="themen/p5-2-waerme.html#heizkurve" class="ts-link" title="Themenseite 5.2 Wärme">5.2</a> <a href="themen/p5-3-waermeausdehnung.html#laenge" class="ts-link" title="Themenseite 5.3 Wärmeausdehnung">5.3</a></div>
-  </div>
-  <div class="karte-lp">
     <a href="simulationen/waermepumpe-3d.html" class="karte" target="_blank" rel="noopener" aria-label="Simulation Wärmepumpe (3D) (öffnet in neuem Fenster)"></a>
+    <img class="lp-bild" src="simulationen/bilder/waermepumpe-3d.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Wärmepumpe (3D)</div>
     <div class="lp-satz">Dem Kältemittel beim Heizen und Kühlen folgen.</div>
     <div class="lp-pillen"><a href="themen/p5-2-waerme.html#waermepumpe" class="ts-link" title="Themenseite 5.2 Wärme">5.2</a></div>
   </div>
   <div class="karte-lp">
+    <a href="simulationen/wetterballon.html" class="karte" aria-label="Simulation Wetterballon"></a>
+    <img class="lp-bild" src="simulationen/bilder/wetterballon.jpg" width="480" height="270" alt="" loading="lazy">
+    <div class="lp-kopf">Wetterballon</div>
+    <div class="lp-satz">Ballon steigen lassen: p, V und T ändern sich zugleich.</div>
+    <div class="lp-pillen"><a href="themen/p5-3-waermeausdehnung.html#gasgesetz" class="ts-link" title="Themenseite 5.3 Wärmeausdehnung">5.3</a></div>
+  </div>
+  <div class="karte-lp">
     <a href="simulationen/verbrennungsmotor-3d.html" class="karte" target="_blank" rel="noopener" aria-label="Simulation Gasgesetz im Motor (3D) (öffnet in neuem Fenster)"></a>
+    <img class="lp-bild" src="simulationen/bilder/verbrennungsmotor-3d.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Gasgesetz im Motor (3D)</div>
     <div class="lp-satz">Druck, Volumen und Temperatur im Vier- und Zweitaktmotor.</div>
     <div class="lp-pillen"><a href="themen/p5-3-waermeausdehnung.html#gasgesetz" class="ts-link" title="Themenseite 5.3 Wärmeausdehnung">5.3</a></div>
   </div>
+  <div class="karte-lp">
+    <a href="simulationen/waerme-3d.html" class="karte" target="_blank" rel="noopener" aria-label="Simulation Wärme zum Anfassen (3D) (öffnet in neuem Fenster)"></a>
+    <img class="lp-bild" src="simulationen/bilder/waerme-3d.jpg" width="480" height="270" alt="" loading="lazy">
+    <div class="lp-kopf">Wärme zum Anfassen (3D)</div>
+    <div class="lp-satz">Sechs Modelle vom Gaszylinder bis zur Dehnungsfuge.</div>
+    <div class="lp-pillen"><a href="themen/p5-1-temperatur.html#teilchen" class="ts-link" title="Themenseite 5.1 Temperatur">5.1</a> <a href="themen/p5-2-waerme.html#heizkurve" class="ts-link" title="Themenseite 5.2 Wärme">5.2</a> <a href="themen/p5-3-waermeausdehnung.html#laenge" class="ts-link" title="Themenseite 5.3 Wärmeausdehnung">5.3</a></div>
+  </div>
 </div>
 
-<h2 id="lg6">Lerngebiet 6 · Wellen und Elektrizität</h2>
+<section class="teil teil-wellen" id="lg6">
+<h2 id="lg6-wellen"><svg class="teil-zeichen" viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12c4-12 8-12 11 0s7 12 11 0 7-12 11 0 7 12 11 0"/></svg>Lerngebiet 6 · Wellen</h2>
 <div class="lp-kacheln">
   <div class="karte-lp">
-    <a href="simulationen/wellenwanne.html" class="karte" aria-label="Simulation Wellenwanne"></a>
-    <div class="lp-kopf">Wellenwanne</div>
-    <div class="lp-satz">Kreiswellen messen, c = λ · f prüfen, Interferenz sehen.</div>
-    <div class="lp-pillen"><a href="themen/p6-1-wellen.html#wellengleichung" class="ts-link" title="Themenseite 6.1 Wellen">6.1</a> <a href="themen/p6-1a-wellenexperimente.html#superposition" class="ts-link" title="Themenseite 6.1a Wellenexperimente">6.1a</a></div>
-  </div>
-  <div class="karte-lp">
-    <a href="simulationen/virtuelles-elektrolabor.html" class="karte" target="_blank" rel="noopener" aria-label="Simulation Virtuelles Elektrolabor (öffnet in neuem Fenster)"></a>
-    <div class="lp-kopf">Virtuelles Elektrolabor</div>
-    <div class="lp-satz">Widerstand, Spannung und Strom an Laborposten messen.</div>
-    <div class="lp-pillen"><a href="themen/p6-2-elektrizitaet.html#messen" class="ts-link" title="Themenseite 6.2 Elektrizität">6.2</a></div>
-  </div>
-  <div class="karte-lp">
     <a href="simulationen/wellen-3d.html" class="karte" target="_blank" rel="noopener" aria-label="Simulation Wellen zum Anfassen (3D) (öffnet in neuem Fenster)"></a>
+    <img class="lp-bild" src="simulationen/bilder/wellen-3d.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Wellen zum Anfassen (3D)</div>
     <div class="lp-satz">Vier Modelle von der Wellenmaschine bis zum Licht.</div>
     <div class="lp-pillen"><a href="themen/p6-1-wellen.html#typen" class="ts-link" title="Themenseite 6.1 Wellen">6.1</a> <a href="themen/p6-1a-wellenexperimente.html#reflexion" class="ts-link" title="Themenseite 6.1a Wellenexperimente">6.1a</a></div>
   </div>
   <div class="karte-lp">
-    <a href="simulationen/strom-3d.html" class="karte" target="_blank" rel="noopener" aria-label="Simulation Strom zum Anfassen (3D) (öffnet in neuem Fenster)"></a>
-    <div class="lp-kopf">Strom zum Anfassen (3D)</div>
-    <div class="lp-satz">Strom im Draht, Schaltungen, Schutz im Haushalt.</div>
-    <div class="lp-pillen"><a href="themen/p6-2-elektrizitaet.html#leiter" class="ts-link" title="Themenseite 6.2 Elektrizität">6.2</a></div>
+    <a href="simulationen/wellenwanne.html" class="karte" aria-label="Simulation Wellenwanne"></a>
+    <img class="lp-bild" src="simulationen/bilder/wellenwanne.jpg" width="480" height="270" alt="" loading="lazy">
+    <div class="lp-kopf">Wellenwanne</div>
+    <div class="lp-satz">Kreiswellen messen, c = λ · f prüfen, Interferenz sehen.</div>
+    <div class="lp-pillen"><a href="themen/p6-1-wellen.html#wellengleichung" class="ts-link" title="Themenseite 6.1 Wellen">6.1</a> <a href="themen/p6-1a-wellenexperimente.html#superposition" class="ts-link" title="Themenseite 6.1a Wellenexperimente">6.1a</a></div>
   </div>
+</div>
+</section>
+
+<section class="teil teil-strom">
+<h2 id="lg6-elektrizitaet"><svg class="teil-zeichen" viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h13M33 12h13M27 6l-6 6 6 0-6 6"/><circle cx="24" cy="12" r="9"/></svg>Lerngebiet 6 · Elektrizität</h2>
+<div class="lp-kacheln">
   <div class="karte-lp">
     <a href="simulationen/ladungen-trennen-3d.html" class="karte" target="_blank" rel="noopener" aria-label="Simulation Ladungen trennen (3D) (öffnet in neuem Fenster)"></a>
+    <img class="lp-bild" src="simulationen/bilder/ladungen-trennen-3d.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Ladungen trennen (3D)</div>
     <div class="lp-satz">Sechs Wege zur Spannung, von der Reibung bis zum Magnet.</div>
     <div class="lp-pillen"><a href="themen/p6-2-elektrizitaet.html#definition" class="ts-link" title="Themenseite 6.2 Elektrizität">6.2</a></div>
   </div>
   <div class="karte-lp">
+    <a href="simulationen/strom-3d.html" class="karte" target="_blank" rel="noopener" aria-label="Simulation Strom zum Anfassen (3D) (öffnet in neuem Fenster)"></a>
+    <img class="lp-bild" src="simulationen/bilder/strom-3d.jpg" width="480" height="270" alt="" loading="lazy">
+    <div class="lp-kopf">Strom zum Anfassen (3D)</div>
+    <div class="lp-satz">Strom im Draht, Schaltungen, Schutz im Haushalt.</div>
+    <div class="lp-pillen"><a href="themen/p6-2-elektrizitaet.html#leiter" class="ts-link" title="Themenseite 6.2 Elektrizität">6.2</a></div>
+  </div>
+  <div class="karte-lp">
+    <a href="simulationen/virtuelles-elektrolabor.html" class="karte" target="_blank" rel="noopener" aria-label="Simulation Virtuelles Elektrolabor (öffnet in neuem Fenster)"></a>
+    <img class="lp-bild" src="simulationen/bilder/virtuelles-elektrolabor.jpg" width="480" height="270" alt="" loading="lazy">
+    <div class="lp-kopf">Virtuelles Elektrolabor</div>
+    <div class="lp-satz">Widerstand, Spannung und Strom an Laborposten messen.</div>
+    <div class="lp-pillen"><a href="themen/p6-2-elektrizitaet.html#messen" class="ts-link" title="Themenseite 6.2 Elektrizität">6.2</a></div>
+  </div>
+  <div class="karte-lp">
     <a href="simulationen/wirkungen-des-stroms-3d.html" class="karte" target="_blank" rel="noopener" aria-label="Simulation Was Strom bewirkt (3D) (öffnet in neuem Fenster)"></a>
+    <img class="lp-bild" src="simulationen/bilder/wirkungen-des-stroms-3d.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Was Strom bewirkt (3D)</div>
     <div class="lp-satz">Sieben Geräte vom Toaster bis zum Elektroauto.</div>
     <div class="lp-pillen"><a href="themen/p6-2-elektrizitaet.html#leistung" class="ts-link" title="Themenseite 6.2 Elektrizität">6.2</a></div>
   </div>
   <div class="karte-lp">
     <a href="simulationen/motoren-generatoren-3d.html" class="karte" target="_blank" rel="noopener" aria-label="Simulation Elektromotoren und Generatoren (3D) (öffnet in neuem Fenster)"></a>
+    <img class="lp-bild" src="simulationen/bilder/motoren-generatoren-3d.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Elektromotoren und Generatoren (3D)</div>
     <div class="lp-satz">Sechs aufgeschnittene Geräte aus dem Alltag.</div>
     <div class="lp-pillen"><a href="themen/p6-2-elektrizitaet.html#leistung" class="ts-link" title="Themenseite 6.2 Elektrizität">6.2</a></div>
   </div>
   <div class="karte-lp">
-    <a href="simulationen/gefahren-und-schutz-3d.html" class="karte" target="_blank" rel="noopener" aria-label="Simulation Gefahren und Schutz (3D) (öffnet in neuem Fenster)"></a>
-    <div class="lp-kopf">Gefahren und Schutz (3D)</div>
-    <div class="lp-satz">Acht Situationen mit Ursache, Rechnung und Schutz.</div>
-    <div class="lp-pillen"><a href="themen/p6-2-elektrizitaet.html#gefahr-tabelle" class="ts-link" title="Themenseite 6.2 Elektrizität">6.2</a></div>
-  </div>
-  <div class="karte-lp">
     <a href="simulationen/stromnetz-3d.html" class="karte" target="_blank" rel="noopener" aria-label="Simulation Schweizer Stromnetz (3D) (öffnet in neuem Fenster)"></a>
+    <img class="lp-bild" src="simulationen/bilder/stromnetz-3d.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Schweizer Stromnetz (3D)</div>
     <div class="lp-satz">Vom Stausee zur Steckdose, mit Störungen und Leitstelle.</div>
     <div class="lp-pillen"><a href="themen/p6-2-elektrizitaet.html#leitungsverluste" class="ts-link" title="Themenseite 6.2 Elektrizität">6.2</a></div>
   </div>
+  <div class="karte-lp">
+    <a href="simulationen/gefahren-und-schutz-3d.html" class="karte" target="_blank" rel="noopener" aria-label="Simulation Gefahren und Schutz (3D) (öffnet in neuem Fenster)"></a>
+    <img class="lp-bild" src="simulationen/bilder/gefahren-und-schutz-3d.jpg" width="480" height="270" alt="" loading="lazy">
+    <div class="lp-kopf">Gefahren und Schutz (3D)</div>
+    <div class="lp-satz">Acht Situationen mit Ursache, Rechnung und Schutz.</div>
+    <div class="lp-pillen"><a href="themen/p6-2-elektrizitaet.html#gefahr-tabelle" class="ts-link" title="Themenseite 6.2 Elektrizität">6.2</a></div>
+  </div>
 </div>
+</section>
 
 <h2 id="ausserhalb">Ausserhalb der Lerngebiete</h2>
 <div class="lp-kacheln">
   <div class="karte-lp">
     <a href="simulationen/sonnenfinsternis-12-08-2026.html" class="karte" aria-label="Simulation Sonnenfinsternis vom 12. August 2026"></a>
+    <img class="lp-bild" src="simulationen/bilder/sonnenfinsternis-12-08-2026.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Sonnenfinsternis vom 12. August 2026</div>
     <div class="lp-satz">Den Verlauf über Thun selbst bewegen.</div>
   </div>

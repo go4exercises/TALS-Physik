@@ -296,7 +296,9 @@ const TOC_KURZ = {
   konstanten:     'Konstanten',
   lg4:            '4 Mechanik',
   lg5:            '5 Thermodynamik',
-  lg6:            '6 Andere Bereiche'
+  lg6:            '6 Andere Bereiche',
+  'lg6-wellen':   '6 Wellen',
+  'lg6-elektrizitaet': '6 Elektrizität'
 };
 
 /* ── ToC: aktiven Abschnitt markieren ───────────────────────────────────────

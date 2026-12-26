@@ -86,11 +86,16 @@ An drei Stellen, sonst fehlt die Seite in Übersicht, Suche oder Sitemap:
    ```html
    <div class="karte-lp">
      <a href="simulationen/bungee-sprung.html" class="karte" aria-label="Simulation Bungee-Sprung"></a>
+     <img class="lp-bild" src="simulationen/bilder/bungee-sprung.jpg" width="480" height="270" alt="" loading="lazy">
      <div class="lp-kopf">Bungee-Sprung</div>
      <div class="lp-satz">Ein kurzer Satz, was man dort tut.</div>
      <div class="lp-pillen"><a href="themen/p4-3-energie.html#erhaltung" class="ts-link" title="Themenseite 4.3 Energie">4.3</a></div>
    </div>
    ```
+
+   Reihenfolge: je Lerngebiet nach dem fachlichen Aufbau der Themenseiten, Rundgänge über das ganze Lerngebiet (4, 5)
+   zuletzt; Lerngebiet 6 ist in die Felder Wellen und Elektrizität getrennt. Vorschaubild:
+   `node .claude/tools/build-sim-bilder.mjs bungee-sprung` (Moment und Ausschnitt in der Tabelle `BILD`), danach ansehen.
 
    Ein kurzer Satz (eine Zeile). Darunter in einer Zeile `.lp-pillen` je Themenseite, die auf die Simulation
    verweist, eine Pille ohne Text, auf den ersten Abschnitt (Entscheid des Auftraggebers, 11.10.2026, wie in Mathe).

@@ -423,7 +423,7 @@ def check_sim_wz(wurzel, rep):
     sie fehlt: die Kachel in der Uebersicht (simulationen.html / werkzeuge.html),
     der Verweis aus dem Abschnitt einer Themenseite und der Ruecklink der Seite
     auf diesen Abschnitt. Geprueft wird nur der href, nicht der Baustein darum.
-      [FEHLER] Seite fehlt in ihrer Uebersicht
+      [FEHLER] Seite fehlt in ihrer Uebersicht, oder ihr Vorschaubild fehlt
       [FEHLER] Ruecklink-Anker (../<themenordner>/x.html#a) zeigt ins Leere
       [FEHLER] Themenseite verlinkt eine Simulation/ein Werkzeug, das es nicht gibt
       [WARN]   keine Themenseite verlinkt die Seite — ausser die Uebersicht fuehrt
@@ -462,6 +462,9 @@ def check_sim_wz(wurzel, rep):
             rel = f"{art}/{f.name}"
             if f'href="{rel}"' not in ue:
                 rep.err(rel, f"nicht in {art}.html verlinkt (Kachel fehlt)")
+            bild = f"{art}/bilder/{f.stem}.jpg"      # Vorschaubilder: bisher nur simulationen.html
+            if 'class="lp-bild"' in ue and not (f'src="{bild}"' in ue and (wurzel / bild).is_file()):
+                rep.err(rel, f"Vorschaubild {bild} fehlt (.claude/tools/build-sim-bilder.mjs {f.stem})")
             verlinkt = any(re.search(rf'href="\.\./{re.escape(rel)}["#]', t) for t in themen.values())
             if not verlinkt and f'href="{rel}"' not in ausserhalb:
                 rep.warn(rel, "keine Themenseite verlinkt darauf — Baustein im passenden "
