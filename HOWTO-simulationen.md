@@ -40,7 +40,10 @@ Die SEO- und FUSS-Marken **wörtlich** aus der Vorlage kopieren, samt «— gene
 Hand ändern»: Ein nacktes `<!-- SEO:ANFANG -->` erkennt das Skript nicht und setzt einen zweiten Kopf davor, nackte
 FUSS-Marken bleiben leer. Die bestehende Seite
 `simulationen/sonnenfinsternis-12-08-2026.html` hat einen eigenen Aufbau (Ereignisseite) und ist
-**keine** Vorlage für neue Simulationen. Auch `simulationen/bungee-sprung.html` hat einen eigenen Aufbau (Fassung des
+**keine** Vorlage für neue Simulationen.
+Vorbild für neue, im Haus gebaute Simulationen sind die sieben vom 24.12.2026, etwa `simulationen/anhalteweg.html`
+(Phasenkarte, Szene mit gekoppelten Diagrammen, Regler, Szenarien, Vorhersage vor dem Start, Verständnisfragen, Block
+«Quellen der Richtwerte»; Einzelheiten in `simulationen/CLAUDE.md`). Auch `simulationen/bungee-sprung.html` hat einen eigenen Aufbau (Fassung des
 Auftraggebers, kompakte Vollbildansicht); übernehmen lässt sich von dort der Selbsttest von aussen
 (`scripts/verify_bungee.js`: Seitenskript in jsdom, Modellfunktionen herausreichen, gegen die Energiebilanz prüfen).
 **Liefert der Auftraggeber eine fertige Seite**, bleiben ihre Texte wörtlich; angepasst wird nur, was eine Hausregel
@@ -163,7 +166,7 @@ Vorbild: der Umzug vom 10.10.2026 (`sonnenfinsternis-12-08-2026.html` →
 - [ ] Skelett, Einbindungen `../`, `buildNav({ id:'simulationen' })`, `anim-hinweise.js`.
 - [ ] Kopf «SIM · Simulationen», Rücklink mit Anker am Ende von `pt-untertitel`.
 - [ ] Werte und Geometrie in Python nachgerechnet.
-- [ ] Kachel in `simulationen.html`, Pille je verweisende Themenseite.
+- [ ] Kachel mit Vorschaubild in `simulationen.html`, Pille je verweisende Themenseite.
 - [ ] `build-seo.py` eingetragen und gelaufen (zweimal), `build-suchindex.py` gelaufen.
 - [ ] Baustein «🧪 Simulation: …» im Abschnitt der Themenseite.
 - [ ] Pre-Flight `ALLE CHECKS BESTANDEN`, ohne `[WARN]` aus `check_sim_wz`.
@@ -173,7 +176,8 @@ Vorbild: der Umzug vom 10.10.2026 (`sonnenfinsternis-12-08-2026.html` →
 
 Wie bei Werkzeugen: **`HOWTO-werkzeuge.md` §9** gilt unverändert, samt Skill `/einbau`. Die Datei
 behält ihr Aussehen und folgt sonst den Regeln der Site. Ohne `style.css` und `nav.js` öffnet sie
-sich in einem neuen Fenster. Vorbild: `simulationen/virtuelles-elektrolabor.html`. Zwei Unterschiede:
+sich in einem neuen Fenster. Vorbild: `simulationen/virtuelles-elektrolabor.html`. Die elf 3D-Simulationen werden **nie
+von Hand** geändert, sondern über `scripts/sim3d/` neu gebaut (`simulationen/CLAUDE.md`). Zwei Unterschiede:
 
 - Übersicht ist `simulationen.html`, Baustein «🧪 Simulation:», Link «Zur Simulation (neues Fenster) →»,
   Absatz in `simulationen/CLAUDE.md`.

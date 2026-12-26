@@ -226,7 +226,7 @@ Vorbild: der Umzug vom 10.10.2026 (`themen/p0-4-einheitentrainer.html` →
 - [ ] Daten in einer Struktur; Werte in Python nachgerechnet.
 - [ ] `localStorage` nur mit eigenem Key, Rücksetzknopf und Satz in `rechtliches.html`.
 - [ ] Selbsttest-Funktion und `scripts/verify_<name>.js`, im Pre-Flight.
-- [ ] Kachel in `werkzeuge.html`, Pille je verweisende Themenseite.
+- [ ] Kachel mit Vorschaubild in `werkzeuge.html`, Pille je verweisende Themenseite.
 - [ ] `build-seo.py` eingetragen und gelaufen (zweimal), `build-suchindex.py` gelaufen.
 - [ ] Baustein «🛠 Werkzeug: …» im Abschnitt der Themenseite.
 - [ ] Pre-Flight `ALLE CHECKS BESTANDEN`, ohne `[WARN]` aus `check_sim_wz`.
@@ -246,7 +246,7 @@ wird nur, was Hausregeln verlangen.
 
 **Was nicht gilt — das Aussehen:**
 
-- kein `../style.css`, kein Trainer-Rahmen (`trainer.css`/`trainer.js`), keine Klassen aus
+- kein `../style.css`, kein Trainer-Rahmen (`trainer-rahmen.css`/`trainer-rahmen.js`), keine Klassen aus
   `style.css`, keine Regel «Ein Trainer, ein Bildschirm» (§3). Das eigene `<style>` der Datei
   bleibt, wie es ist.
 - kein `nav.js` und kein Kopf `.page-titel`/`.pt-bereich`, denn beides braucht `style.css`.

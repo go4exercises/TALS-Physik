@@ -1,6 +1,6 @@
 # SETUP — Physik begreifbar lokal mit Claude Code
 
-Einmalige Einrichtung und der laufende Arbeits-Workflow. Stand: September 2026.
+Einmalige Einrichtung und der laufende Arbeits-Workflow. Stand: Dezember 2026.
 
 ## 1. Einmalig: Claude Code installieren
 
@@ -50,7 +50,8 @@ Für die Tiefen-Checks (MathJax-Render + JS-Laufzeit) einmalig im Repo-Root:
 `npm install mathjax-full jsdom`. Ohne diese Module laufen nur die schnellen Eigen-Checks;
 die Tiefen-Checks werden mit `[WARN]` übersprungen (kein Blocker).
 Die Browser-Werkzeuge in `.claude/tools/` (`render-check.mjs`, `scan-live.mjs`,
-`pruef-clip.mjs`, `pruef-mathjax.mjs`, `build-bilder.mjs`, `aufnahme-anim.mjs` und für
+`pruef-clip.mjs`, `pruef-mathjax.mjs`, `build-bilder.mjs`,
+`build-sim-bilder.mjs`, `aufnahme-anim.mjs` und für
 die Leitprogramme `pruef-uebungen.mjs`, `pruef-leiste.mjs`, `pruef-fragen.mjs`,
 `pruef-formelsatz.mjs`) laufen unter Node, nicht unter Python; `sprechzeiten.py`
 braucht `numpy` und `soundfile`. `playwright` steht in den `devDependencies`, ein `npm install` im

@@ -6,7 +6,9 @@ Präsentationen. Die Regeln der Wurzel-`CLAUDE.md` gelten weiter; bei Widerspruc
 
 Kinematik und Kreisbewegung sind extern gebaut und mit wenig Eingriff übernommen, die übrigen sieben sind im Haus gebaut. Alle haben ihr eigenes Aussehen, kein `style.css`,
 kein `nav.js`, und öffnen sich in einem neuen Fenster (Kachel in `praesentationen.html`, Baustein
-«📽 Präsentation:» auf der Themenseite, beide mit `target="_blank"`). Selbsttest für alle:
+«📽 Präsentation:» auf der Themenseite, beide mit `target="_blank"`). Der Titel ist das Thema allein: Der Zusatz «in bewegten
+Bildern» ist seit 26.12.2026 überall gestrichen (Entscheid des Auftraggebers). Die Vorschaubilder der Übersicht liegen in
+`praesentationen/bilder/` (`.claude/tools/build-sim-bilder.mjs`). Selbsttest für alle:
 `scripts/verify_praesentationen.js` (sucht den Foliensatz unter `#deck`). Seit 30.11.2026 haben alle den **Rahmen der
 Mathe-Präsentationen** (HOWTO §3): Blatt 16:9 auf dunklem Rand, Leiste unten mit Taste «Präsentationen» und, wenn der Index aus ist, einer Auswahlliste der Folien, Folienindex
 rechts aus `data-abschnitt` und `data-stichwort`; die frühere Kopfzeile mit den Folienpunkten ist weg (ihre CSS-Regeln
@@ -16,7 +18,7 @@ Folien \(s_z\), \(s_{0,z}\)); der Satz «Formeln und Formelzeichen wie in der Fo
 Formelsammlung» gestrichen (die Formelsammlung der Site schreibt \(x\), \(y\), \(h\), \(a_\mathrm{z}\), die Aussage stimmte
 nicht); bei «Drei Diagramme» die Rundung \(a \approx -10\) m/s² genannt; Kreisbewegung, Übersicht: Drehzahl
 \(= 60\,\mathrm{s}\cdot f\) wie in Aufgabe 1. Seit 09.12.2026 «‹ Zurück» auf der ersten und «Weiter ›» auf der letzten
-Folie grau wie in Mathe; der Index im Vollbild ist für Mathe in `OFFEN` eingereiht.
+Folie grau wie in Mathe; den Index im Vollbild hat Mathe am 26.12.2026 übernommen.
 
 - `praesentationen/kinematik.html` — «Kinematik» (4.1, seit 30.11.2026, Vorlage
   `Kinematik_Praesentation_v6.html`, die erste Physik-Präsentation; sie hat die Rubrik freigeschaltet). 25 Folien:
@@ -67,7 +69,7 @@ Folie grau wie in Mathe; der Index im Vollbild ist für Mathe in `OFFEN` eingere
 - `praesentationen/fluidstatik.html` — «Fluidstatik» (4.5, seit 24.12.2026). **Im Haus gebaut,
   nicht extern:** Rahmen, CSS, Hilfsfunktionen (`lab`, `texAus`, `setzeTeX`, `Plot`, `pfeil` …) und Navigationsskript
   Zeichen für Zeichen aus der Kinematik-Präsentation, Folien und Szenen neu. Pilot einer Reihe von sieben Foliensätzen
-  (Auftrag 24.12.2026; es folgen Thermodynamik, Dynamik, Statik, Energie, Schwingungen und Wellen, Elektrizität).
+  (Auftrag 24.12.2026; die sechs weiteren stehen unten).
   Das Lehrbuch des Auftraggebers diente nur als Themenraster: Texte, Beispiele, Zahlen und Bilder sind eigene, keine
   Kapitel- oder Seitenverweise darauf, **die Scans liegen nicht im Repo**. 24 Folien: Titel mit Kacheln (Sprung auf
   Folie 2, 6, 12, 16, 22, 24), Grundbegriffe (Dichte, Masse und Gewichtskraft, Druck), Druck in Flüssigkeiten

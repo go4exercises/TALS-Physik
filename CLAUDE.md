@@ -38,10 +38,14 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
   Anleitung: `HOWTO-simulationen.md`, `HOWTO-werkzeuge.md`; eine **extern gebaute Datei** nach
   `HOWTO-werkzeuge.md` §9 mit dem Skill `/einbau` (in Physik und Mathe dieselbe Datei,
   `scripts/abgleich.py` führt sie als `GLEICH`); der Pre-Flight prüft die
-  Verknüpfung (`check_sim_wz`). Umgezogene Adressen leitet `404.html` weiter
+  Verknüpfung (`check_sim_wz`). Die drei Übersichten (auch `praesentationen.html`)
+  sind seit 26.12.2026 gleich gebaut: je Lerngebiet nach dem fachlichen Aufbau der Themenseiten geordnet, Lerngebiet 6
+  in Wellen und Elektrizität getrennt, je Kachel ein Vorschaubild `<ordner>/bilder/<name>.jpg`
+  (`.claude/tools/build-sim-bilder.mjs`; fehlt es, meldet der Pre-Flight einen `[FEHLER]`).
+  Umgezogene Adressen leitet `404.html` weiter
   (Tabelle `WEITERLEITUNGEN`) — keine Hilfsseiten an der alten Stelle.
-- `praesentationen/` — dritte Rubrik (Foliensätze für den Beamer, extern gebaut, eigenes Aussehen, öffnet in neuem
-  Fenster), seit 30.11.2026, Übersicht `praesentationen.html` (Menü «Nachschlagen», Kachel auf der Startseite).
+- `praesentationen/` — dritte Rubrik (Foliensätze für den Beamer, extern oder im Haus gebaut, eigenes Aussehen,
+  öffnet in neuem Fenster; der Titel ist das Thema allein, ohne Zusatz), seit 30.11.2026, Übersicht `praesentationen.html` (Menü «Nachschlagen», Kachel auf der Startseite).
   Neun: `praesentationen/kinematik.html` (4.1, verlinkt aus `#zusammenfassung`), `praesentationen/kreisbewegung.html`
   (4.1, aus `#kreisbewegung`) und seit 24.12.2026 sieben im Haus gebaute, je vor `#zusammenfassung` verlinkt:
   `fluidstatik` (4.5), `dynamik` (4.2), `energie` (4.3), `statik` (4.4), `thermodynamik` (5.1 bis 5.3), `wellen`
@@ -54,9 +58,10 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
   `trainer-rahmen.js`/`.css` (`was-passiert-wenn` 0.1, `geschwindigkeitsvektoren` 4.1, `energiebilanzen` 4.3,
   `drehmoment-und-gleichgewicht` 4.4, `druck-und-auftrieb` 4.5, `teilchenbilder` 5.1, `temperaturverlaeufe` 5.2,
   `ausdehnung-und-gase` 5.3, `wellenbilder` 6.1). Neuer Trainer: HOWTO-werkzeuge.md §3a. Je mit Selbsttest
-  `scripts/verify_*.js` im Pre-Flight, die neun gemeinsam über `verify_trainer.js`. **`localStorage` nutzen nur der
-  Einheitentrainer** (Key `tals-physik-p0-4-lernstand-v1`) **und das Virtuelle Elektrolabor** (Key `velab-messuebung-v1`);
-  beide stehen in `rechtliches.html`. Details je Trainer:
+  `scripts/verify_*.js` im Pre-Flight, die neun gemeinsam über `verify_trainer.js`. **`localStorage`** nutzen unter den Werkzeugen und
+  Simulationen nur der Einheitentrainer (Key `tals-physik-p0-4-lernstand-v1`) und das Virtuelle Elektrolabor (Key
+  `velab-messuebung-v1`); beide stehen in `rechtliches.html`. Dazu speichert jedes Leitprogramm seinen Stand
+  (`leitprogramm-<name>-v1`, STYLEGUIDE §6.5). Details je Trainer:
   `werkzeuge/CLAUDE.md`.
 - `themen/` — 10 Themenseiten: `p4-1`…`p4-5` (Mechanik), `p5-1`…`p5-3` (Thermo),
   `p6-1`,`p6-2` (Wellen/Elektrizität). Alle inhaltlich fertig und auditiert.
@@ -94,7 +99,7 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
   Name steht im geteilten Generator, und eine einseitige Änderung wäre Drift
   gegen Mathe. Nicht von Hand «korrigieren».
 - `scripts/abgleich.py` — vergleicht das **geteilte Werkzeug** mit dem
-  Schwesterrepo `tals-mathe`. Physik und Mathe teilen rund 5200 Zeilen
+  Schwesterrepo `tals-mathe`. Physik und Mathe teilen rund 7400 Zeilen
   Build-Skripte und Prüfer; gepflegt werden sie zweimal, und sie laufen
   auseinander. Das Skript verhindert das nicht, es macht es sichtbar: drei
   Klassen (`GLEICH` Fremdgut — jeder Unterschied ist ein Befund; `KERN`
@@ -131,7 +136,9 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
   (ausgelieferte Seite: gesetzte Formeln, fehlgeschlagene Anfragen), `pruef-clip.mjs` (dasselbe für einen
   Clip, dazu Geometrie), `render-check.mjs` (Überlauf und Abgeschnittenes bei 1280 und 360 px),
   `scan-live.mjs` (Malpunkt als Trennzeichen, auch in Canvas-Text), `aufnahme-anim.mjs` (Zustände einer
-  Animation als JPEG für Clips), `build-bilder.mjs` (Favicons und `og-bild.png`).
+  Animation als JPEG für Clips), `build-bilder.mjs` (Favicons und `og-bild.png`),
+  `build-sim-bilder.mjs` (Vorschaubilder der drei Übersichten); dazu die Prüfer für Leitprogramme und Clips
+  (`pruef-uebungen`, `pruef-leiste`, `pruef-fragen`, `pruef-formelsatz`, `sprechzeiten.py`).
   **Vor dem Gebrauch `.claude/tools/CLAUDE.md` lesen** — dort stehen Aufruf und Fallen je Werkzeug.
 - `.quellen/formelsammlung/` — LaTeX-Quelle der illustrierten Formelsammlung samt
   Bauanleitung (`README-Build.md`). Punkt-Ordner, damit GitHub Pages ihn nicht
@@ -201,7 +208,7 @@ Jede Themenseite der Lerngebiete 4 bis 6 trägt direkt unter dem
 Kompetenzblock einen `.block-tipp` **«💡 Vorwissen zu dieser Seite»** mit den
 zwei bis drei Abschnitten, die sie voraussetzt — verlinkt als **Anker**
 (`p0-2-vorwissen-physik.html#praefixe`), nicht als blosser Seitenlink.
-Umgekehrt trägt jede der sechs Vorwissenseiten einen Kasten **«💡 Lieber
+Umgekehrt trägt jede der fünf Vorwissenseiten einen Kasten **«💡 Lieber
 geführt durcharbeiten?»**, der auf das passende Leitprogramm zeigt und sagt,
 was nur auf der Seite steht. Wer eine Seite neu anlegt oder einen Abschnitt
 umbenennt, führt beides nach; die Anker sind Teil der Verabredung.
@@ -245,7 +252,8 @@ LaTeX-Ausdrucks**, Skelett, Phantom-Klassen, physiklib-Einbindung, Ressourcen-Ma
 Slot-Limits und **keine Fremdhosts** (`fonts.googleapis.com`, `fonts.gstatic.com`,
 `cdn.jsdelivr.net`); (2) Aufruf der vorhandenen Repo-Skripte `verify_mathjax.js` (echte
 Render-Prüfung), `verify_js_runtime.js` (JS-Laufzeit) und `verify_einheitentrainer.js`
-(Selbsttest des Einheitentrainers; ebenso die Selbsttests der übrigen Trainer, `verify_bungee.js`, `verify_schiefe_ebene.js` und `verify_elektrolabor.js`), dazu `check_clips` — die Clip-Ablage gegen `clips/clips.json`:
+(Selbsttest des Einheitentrainers; ebenso die Selbsttests
+aller übrigen Trainer, Simulationen und Präsentationen — die Liste steht in `run_deep`), dazu `check_clips` — die Clip-Ablage gegen `clips/clips.json`:
 Clip ohne Eintrag, Eintrag ohne Datei, `lektion`-Code, den `nav.js` nicht kennt
 (alle `[FEHLER]`), fehlender Sprechertext (`[WARN]`); Drehbücher mit `probe: true`
 sind ausgenommen. Aus tals-mathe übernommen (26.09.2026). Dazu `check_sim_wz` — Seiten in `simulationen/` und `werkzeuge/` gegen ihre Übersicht, die Verweise aus den Themenseiten und die Rücklink-Anker (seit 10.10.2026). Dazu `check_todo_schwester` — offene Einträge in `../tals-mathe/TODO-schwesterprojekt.md` als `[WARN]`. `verify_js_runtime.js` bekommt nur `themen/`-Seiten zu sehen —

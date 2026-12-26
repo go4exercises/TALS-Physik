@@ -7,8 +7,10 @@ gegliedert. Bei Widerspruch gilt `STYLEGUIDE.md` (§6.6).
 
 Ablauf als Skill: **`/einbau ../<Datei>.html`** (`.claude/skills/einbau/SKILL.md`).
 
-Präsentationen werden **extern gebaut** und hier mit wenig Eingriff übernommen, nach dem Grundsatz von
-`HOWTO-werkzeuge.md` §9: eigenes Aussehen, sonst die Regeln der Site.
+Präsentationen werden **extern gebaut** und hier mit wenig Eingriff übernommen (Kinematik, Kreisbewegung) oder **im Haus
+gebaut** nach dem Muster von `praesentationen/fluidstatik.html` (die sieben seit 24.12.2026; Einzelheiten in
+`praesentationen/CLAUDE.md`). Für beide gilt der Grundsatz von `HOWTO-werkzeuge.md` §9: eigenes Aussehen, sonst die Regeln
+der Site.
 
 **Vorbild:** `praesentationen/kinematik.html` (seit 30.11.2026, die erste Physik-Präsentation; Formeln schon
 im Original in MathJax, auch in den SVG-Beschriftungen; Selbsttest `scripts/verify_kinematik.js` gegen python3).
@@ -235,7 +237,7 @@ umstellen.
 - [ ] CSS-Fallen: `svg`-Regeln eingeschränkt, Formeln in Flex-Leisten in `<span>`; Karoraster entfernt
 - [ ] Rücklink mit Anker auf der Titelfolie, Enter auf Links; Fusszeile mit physik.begreifbar.ch
 - [ ] Lösungen in `python3` nachgerechnet; bei Rechenkern: `KERN`-Marken und eigener Selbsttest im Pre-Flight
-- [ ] Kachel in `praesentationen.html`, `build-seo.py` (zweimal laufen lassen), `build-suchindex.py`
+- [ ] Kachel mit Vorschaubild in `praesentationen.html`, Titel ohne Zusatz, `build-seo.py` (zweimal laufen lassen), `build-suchindex.py`
 - [ ] Baustein «📽 Präsentation:» im Abschnitt jeder Themenseite, mit `target="_blank"`
 - [ ] Absatz in `praesentationen/CLAUDE.md`
 - [ ] Pre-Flight `ALLE CHECKS BESTANDEN`, jede Folie im Browser angesehen

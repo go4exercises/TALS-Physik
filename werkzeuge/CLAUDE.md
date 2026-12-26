@@ -4,7 +4,7 @@ Aus der Wurzel-`CLAUDE.md` ausgelagert (11.10.2026, /doctor): Claude Code lädt 
 Ordner gearbeitet wird. Die Regeln der Wurzel-`CLAUDE.md` gelten weiter; bei Widerspruch gilt STYLEGUIDE.md.
 
 - `werkzeuge/einheitentrainer.html` — Übungsseite mit drei Modi (Freies Üben,
-  Lernmodus, Prüfungsmodus), bis 10.10.2026 Themenseite 0.4. Einziger Ort im Repo, der
+  Lernmodus, Prüfungsmodus), bis 10.10.2026 Themenseite 0.4. Das einzige Werkzeug, das
   `localStorage` nutzt (Key `tals-physik-p0-4-lernstand-v1` — der alte Name bleibt,
   damit der Lernstand beim Umzug nicht verloren geht —, Lernstand mit Rücksetzknopf) — deshalb hält
   `rechtliches.html` das ausdrücklich fest. Einheiten und Faktoren stehen dort in

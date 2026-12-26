@@ -1,7 +1,7 @@
 # CLAUDE.md — `.claude/tools/`
 
 Browser-Werkzeuge (echtes Chromium über Playwright). Aus der Wurzel-`CLAUDE.md` hierher
-ausgelagert; die Einträge sind unverändert.
+ausgelagert. Alle vom Repo-Root aufrufen.
 
 - `.claude/tools/pruef-mathjax.mjs` — lädt eine **ausgelieferte** Seite im Browser,
   zählt die gesetzten Ausdrücke und meldet jede fehlgeschlagene Anfrage. Das sieht
@@ -47,6 +47,19 @@ ausgelagert; die Einträge sind unverändert.
   angepasst werden. Wortlaut und Adresse gehören in die Vorlage, nicht ins Bild.
 - `.claude/tools/build-sim-bilder.mjs` — nimmt die Vorschaubilder der Übersichten `simulationen.html`, `werkzeuge.html` und
   `praesentationen.html` auf (`<ordner>/bilder/<name>.jpg`, 480 × 270). Ohne Angabe alle, sonst die genannten Seiten
-  oder Ordner; `--nach ORDNER` zum Ausprobieren, `--zufall N` für eine andere Aufgabe im Trainer. Moment, Bühne und Ausschnitt je Seite stehen in der Tabelle `BILD`; jedes Bild ansehen. 3D-Seiten
-  brauchen im Software-Renderer 5 bis 15 s, darum höchstens zwei Läufe nebeneinander. Fehlt ein Bild, meldet es
-  der Pre-Flight.
+  oder Ordner; `--nach ORDNER` zum Ausprobieren, `--zufall N` für eine andere Aufgabe im Trainer (der Zufall ist fest,
+  jeder Lauf gibt dasselbe Bild). Moment, Bühne und Ausschnitt je Seite stehen in der Tabelle `BILD`; bei
+  Präsentationen wählt `folie('Stichwort')` die Folie über den Index. Jedes Bild ansehen. 3D-Seiten brauchen im
+  Software-Renderer 5 bis 15 s, darum höchstens zwei Läufe nebeneinander. Fehlt ein Bild, meldet es der Pre-Flight.
+
+Für Leitprogramme und Clips (Gebrauch: `HOWTO-leitprogramme.md` §14/§15, `HOWTO-clips.md`; genauer Aufruf im
+Dateikopf):
+
+- `pruef-uebungen.mjs` — Zufallsübungen eines Leitprogramms mit vielen Fällen: richtige Eingabe gilt, gezielte Fehler
+  bekommen ihre Meldung. Setzt keine Formeln.
+- `pruef-formelsatz.mjs` — dieselben Übungstexte mit echtem MathJax: Satzfehler und stehen gebliebenes LaTeX.
+- `pruef-leiste.mjs` — Aufgabenleisten der Simulationen: keine Aufgabe beim Erscheinen schon gelöst, Überspringen
+  zählt als übersprungen. Ob eine Aufgabe lösbar ist, sieht es nicht.
+- `pruef-fragen.mjs` — Fragen im Clip im echten Abspieler: jede erscheint genau einmal und an ihrer Stelle, auch nach
+  Spulen, Neustart und langsamem Laden.
+- `sprechzeiten.py` — wann in einem vertonten Clip gesprochen wird, je Szene (Python, braucht `numpy`, `soundfile`).

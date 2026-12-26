@@ -132,16 +132,14 @@ BAUSTELLE = {
 # liegt; abgearbeitet wird im jeweils anderen. Wer einen Eintrag erledigt,
 # streicht ihn hier und uebernimmt die Datei ins eigene Repo.
 OFFEN = [
-    dict(quelle='Physik', was='Praesentationen: Beim Wechsel ins Vollbild blendet sich der Folienindex aus (groesseres Blatt, lesbarer am Beamer; '
-         'dann erscheint die Auswahlliste der Folien), beim Verlassen kommt der vorige Zustand zurueck (check-quali Physik, 08.12.2026). '
-         'Physik: Listener auf fullscreenchange mit Merker indexVorher in praesentationen/kinematik.html und kreisbewegung.html. '
-         'Nachgezaehlt am 09.12.2026: alle vier Mathe-Praesentationen (einheitskreis, planimetrie, rechtwinkliges-dreieck, '
-         'sinussatz-cosinussatz) haben zeigeIndex(an) und keinen fullscreenchange-Listener.',
-         wie='In Mathe je Datei: var indexVorher=null; document.addEventListener("fullscreenchange",()=>{if(document.fullscreenElement)'
-         '{indexVorher=!document.body.classList.contains("ohne-index");zeigeIndex(false)}else if(indexVorher!==null){zeigeIndex(indexVorher);'
-         'indexVorher=null}}); (zeigeIndex ruft fit() selbst). HOWTO-praesentationen.md §Navigation nachfuehren. Der Sprung per hashchange '
-         'aus Physik entfaellt: Mathe-Folien haben keinen Anker #n (nur planimetrie #thema=n beim Laden). Danach diesen Eintrag streichen '
-         'und diese Datei uebernehmen.'),
+    dict(quelle='Physik', was='Uebersichten simulationen.html, werkzeuge.html, praesentationen.html: je Kachel ein kleines Vorschaubild, '
+         'Kacheln nach dem fachlichen Aufbau der Themenseiten geordnet (Auftraggeber, 26.12.2026, fuer Physik; ob Mathe es auch will, '
+         'zuerst fragen). Nachgezaehlt am 26.12.2026: Mathe hat 2 Simulationen, 15 Werkzeuge und 18 Praesentationen, also 35 Bilder; '
+         'die Uebersichten tragen 2, 23 und 18 Kacheln (.karte-lp wie in Physik), ein Bild darf auf zwei Kacheln stehen.',
+         wie='Aus Physik: .claude/tools/build-sim-bilder.mjs (Tabelle BILD neu fuellen, Rest unveraendert), im <style> der drei Uebersichten '
+         '.lp-bild samt der Regel @media (max-width: 600px) und ohne justify-content: center bei .karte-lp, in preflight.py check_sim_wz die drei '
+         'Zeilen mit bild = ... (FEHLER, wenn die Uebersicht lp-bild kennt und ein Bild fehlt), Absatz in den drei HOWTOs §4 und in STYLEGUIDE. '
+         'Die Felder .teil (Lerngebiet 6 getrennt) sind physikspezifisch. Danach diesen Eintrag streichen und diese Datei uebernehmen.'),
 ]
 FACH = {
     '.claude/skills/preflight/preflight.py': 'Seit 30.11.2026 FACH (vorher KERN, Grundlinie 0.880): Ordner, Bibliothek, '

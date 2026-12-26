@@ -1060,13 +1060,14 @@ Hier nur, was für beide Arten nicht verhandelbar ist.
   «🛠 Werkzeug: Titel» … «Zum Werkzeug →» mit `../werkzeuge/`.
 - **Rücklink** als Satz am Ende von `pt-untertitel`, per Anker auf den Abschnitt
   (`../themen/x.html#anker`). Kopf: `pt-bereich` «SIM · Simulationen» bzw. «WZ · Werkzeuge».
-- **Übersicht** `simulationen.html` / `werkzeuge.html` nach Lerngebiet, Seiten ohne
-  Lerngebiet unter `<h2 id="ausserhalb">`. `buildNav({ id:'simulationen' })` bzw.
+- **Übersicht** `simulationen.html` / `werkzeuge.html` / `praesentationen.html` nach Lerngebiet, darin nach dem
+  fachlichen Aufbau der Themenseiten, Lerngebiet 6 in zwei Feldern (Wellen, Elektrizität), je Kachel ein Vorschaubild
+  (seit 26.12.2026); Seiten ohne Lerngebiet unter `<h2 id="ausserhalb">`. `buildNav({ id:'simulationen' })` bzw.
   `'werkzeuge'`, ohne `kapitelNr`, `prev`, `next`.
 - **Präsentation** (seit 30.11.2026, aus Mathe): Die Lehrperson führt am Beamer Folie für
   Folie durch ein Thema (`praesentationen/`, Übersicht `praesentationen.html`, Baustein «📽 Präsentation:
-  Titel» … «Zur Präsentation (neues Fenster) →»). Extern gebaut, eigenes Aussehen ohne `style.css` und
-  `nav.js`, darum öffnet jeder Link darauf ein neues Fenster. Am Handy nicht lesbar, so gewollt.
+  Titel» … «Zur Präsentation (neues Fenster) →»). Extern oder im Haus gebaut, Titel = Thema allein ohne Zusatz,
+  eigenes Aussehen ohne `style.css` und `nav.js`, darum öffnet jeder Link darauf ein neues Fenster. Am Handy nicht lesbar, so gewollt.
 - Alles Weitere: `HOWTO-simulationen.md`, `HOWTO-werkzeuge.md`, `HOWTO-praesentationen.md`.
 
 ---

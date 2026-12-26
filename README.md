@@ -14,7 +14,15 @@ Schwesterprojekt zu [Mathe begreifbar](https://mathe.begreifbar.ch) (Repo [`tals
 
 Davor steht die **Vorwissen-Reihe** (Themenkreis 0, kein RLP-Lerngebiet, 5 Seiten): 0.0 Alltagstour, 0.1 Rechnen und Schliessen, 0.2 Grössen, Einheiten und Messen, 0.3 Messen — Waagen, Dichte, Einheiten, 0.5 Die sieben SI-Basiseinheiten. Diese Seiten folgen dem 13-Punkte-Schema nur sinngemäss.
 
-Neben den Themenseiten stehen **Simulationen** (`simulationen/`, Übersicht `simulationen.html`) und **Werkzeuge** (`werkzeuge/`, Übersicht `werkzeuge.html`) als eigene Seiten — zurzeit die Sonnenfinsternis vom 12. August 2026 und der Bungee-Sprung (4.2, 4.3), die Schiefe Ebene (4.2, 4.3) und das Virtuelle Elektrolabor (6.2), elf 3D-Simulationen (4.1 bis 6.2, extern gebaut, Bauweg in `scripts/sim3d/`), der Einheitentrainer mit Freiem Üben, Lernmodus und Prüfungsmodus und Trainer mit Rückmeldung zu typischen Fehlern: Formeln umstellen (alle Lerngebiete), Bewegungsdiagramme (4.1), Fall und Wurf (4.1), Geschwindigkeitsvektoren (4.1), Freischneiden mit Kräfteplan (4.2, 4.4), Energiebilanzen (4.3), Drehmoment und Gleichgewicht (4.4), Druck und Auftrieb (4.5), Teilchenbilder und Temperatur (5.1), Temperaturverläufe (5.2), Ausdehnung und Gase (5.3), Wellenbilder (6.1), Schaltungen zusammenfassen (6.2, mit Kurzformel, Teilströmen und Messen) und «Was passiert, wenn …?» (Proportionalität, alle Lerngebiete). Anleitung: `HOWTO-simulationen.md`, `HOWTO-werkzeuge.md`. Sie sind zum **Nachschlagen** gebaut; wer denselben Stoff als Kurs durcharbeiten will, nimmt die beiden Vorwissen-Leitprogramme «Rechnen und Schliessen» und «Grössen, Messen, Druck». Kästen auf beiden Seiten verweisen aufeinander.
+Neben den Themenseiten stehen drei Rubriken mit eigenen Seiten. Jede hat eine Übersicht mit Vorschaubildern, nach dem fachlichen Aufbau der Themenseiten geordnet:
+
+- **Simulationen** (`simulationen/`, 22 Seiten, Übersicht `simulationen.html`): Anhalteweg (4.1), Bungee-Sprung und Schiefe Ebene (4.2, 4.3), Turmdrehkran (4.4), Tauchfahrt (4.5), Temperaturausgleich (5.1, 5.2), Eis im Getränk (5.2), Wetterballon (5.3), Wellenwanne (6.1, 6.1a), Virtuelles Elektrolabor (6.2), die Sonnenfinsternis vom 12. August 2026 und elf 3D-Simulationen (4.1 bis 6.2, extern gebaut, Bauweg in `scripts/sim3d/`).
+- **Präsentationen** (`praesentationen/`, neun Foliensätze für den Beamer, Übersicht `praesentationen.html`): Kinematik, Kreisbewegungen, Dynamik, Energie, Statik, Fluidstatik, Thermodynamik, Schwingungen und Wellen, Elektrizität.
+- **Werkzeuge** (`werkzeuge/`, 15 Trainer, Übersicht `werkzeuge.html`): der Einheitentrainer mit Freiem Üben, Lernmodus und Prüfungsmodus und Trainer mit Rückmeldung zu typischen Fehlern: Formeln umstellen (alle Lerngebiete), Bewegungsdiagramme (4.1), Fall und Wurf (4.1), Geschwindigkeitsvektoren (4.1), Freischneiden mit Kräfteplan (4.2, 4.4), Energiebilanzen (4.3), Drehmoment und Gleichgewicht (4.4), Druck und Auftrieb (4.5), Teilchenbilder und Temperatur (5.1), Temperaturverläufe (5.2), Ausdehnung und Gase (5.3), Wellenbilder (6.1), Schaltungen zusammenfassen (6.2, mit Kurzformel, Teilströmen und Messen) und «Was passiert, wenn …?» (Proportionalität, alle Lerngebiete). 
+
+Anleitungen: `HOWTO-simulationen.md`, `HOWTO-praesentationen.md`, `HOWTO-werkzeuge.md`.
+
+Die Vorwissenseiten sind zum **Nachschlagen** gebaut; wer denselben Stoff als Kurs durcharbeiten will, nimmt die beiden Vorwissen-Leitprogramme «Rechnen und Schliessen» und «Grössen, Messen, Druck». Kästen auf beiden Seiten verweisen aufeinander.
 
 | Nr | Teilgebiet | Lektionen | Status |
 |----|------------|----------:|--------|
@@ -136,7 +144,7 @@ sogar **ohne Netzverbindung**.
 ## Suche
 
 Das Suchfeld oben rechts im Header durchsucht den Fliesstext aller Themenseiten,
-der Leitprogramme und der Clips sowie Glossar und Formelsammlung —
+der Leitprogramme, Clips, Simulationen, Werkzeuge und Präsentationen sowie Glossar und Formelsammlung —
 ohne Server, rein im Browser (`/` oder Strg/Cmd+K springt
 ins Feld). Grundlage ist `suchindex.js`, erzeugt aus den Seiten:
 
@@ -178,7 +186,7 @@ python3 scripts/build-seo.py --dry-run           # zeigt, was sich ändern würd
 python3 scripts/build-seo.py --dry-run --diff    # dazu die Zeilen selbst
 ```
 
-`--check` ist das Gatter, `--dry-run` ist zum Hinschauen, bevor man 32 Dateien
+`--check` ist das Gatter, `--dry-run` ist zum Hinschauen, bevor man rund hundert Dateien
 anfasst. Unbekannte Schalter brechen ab, statt durchzufallen.
 
 Gepflegt wird die Tabelle `SEITEN` im Skript; der Block in den Seiten selbst ist
@@ -191,7 +199,8 @@ sich die `SearchAction` in den strukturierten Daten.
 - **MathJax 3.2.2** (SVG-Output) für Formeln — **lokal ausgeliefert** aus `vendor/mathjax/`
 - **Schriften lokal** aus `schriften/` (Source Serif 4, Source Sans 3, JetBrains Mono;
   Fontsource, OFL 1.1), eingebunden über `schriften.css`
-- **Canvas 2D** für alle Animationen (keine externen Libraries)
+- **Canvas 2D** für die Animationen der Themenseiten (keine externen Libraries); nur die elf 3D-Simulationen
+  enthalten three.js r160 (MIT, `vendor/three/LICENSE`)
 - **physiklib.js** als geteilte Helper-Library (Canvas-Setup, Vektor-Pfeile, Zahlenformat)
 - **Piper** (Stimme `de_DE-thorsten-high`, Datensatz CC0) für die Clip-Vertonung —
   läuft lokal und offline, nur beim Bauen; ausgeliefert wird eine fertige MP3
@@ -203,7 +212,8 @@ keine Cookies, kein Tracking. Der Pre-Flight meldet einen Fremdhost als Fehler.
 
 **Version 2.0 · Stand 10. Oktober 2026** — gleichzeitig mit Mathe begreifbar, das dieselbe
 Nummer trägt. Die Versionszeile steht im Footer jeder Seite; `scripts/build-seo.py` erzeugt ihn,
-eine Version für das ganze Lehrmittel, auch für Leitprogramme, Simulationen und Werkzeuge.
+eine Version für das ganze Lehrmittel, auch für Leitprogramme, Simulationen, Präsentationen und Werkzeuge.
+Was nach dem 10. Oktober 2026 dazukam, ist unten mitgenannt; die Versionszeile ist seither unverändert.
 
 Was Version 2.0 gegenüber 1.0 (1. August 2026: zehn Themenseiten, Vorwissen, Glossar,
 Formelsammlung, Volltextsuche, Rechtliches & Datenschutz) dazubringt:
@@ -217,9 +227,11 @@ Formelsammlung, Volltextsuche, Rechtliches & Datenschutz) dazubringt:
 - **Vertonte Clips:** 205 in der Bibliothek (jede Themenseite mit eigener Reihe, jede Animation
   mit ihrem Clip), dazu 129 Clips der Leitprogramme und des Übungstests — alle mit Tonspur, die
   Aussprache nach Hörproben abgestimmt.
-- **Simulationen und Werkzeuge** als eigene Rubriken mit Übersicht: die Sonnenfinsternis vom
-  12. August 2026, der Bungee-Sprung und die Schiefe Ebene (beide 4.2, 4.3), das Virtuelle Elektrolabor (6.2, öffnet in neuem Fenster), der Einheitentrainer (bis 10. Oktober 2026 Vorwissenseite 0.4; die alten
-  Adressen leiten weiter) und die Trainer Formeln umstellen, Bewegungsdiagramme, Fall und Wurf, Freischneiden und Schaltungen zusammenfassen sowie seit 26. Dezember 2026 neun weitere (je einer für 0.1, 4.1, 4.3, 4.4, 4.5, 5.1, 5.2, 5.3 und 6.1), alle mit
+- **Simulationen, Präsentationen und Werkzeuge** als eigene Rubriken mit Übersicht: 22 Simulationen (zuerst die
+  Sonnenfinsternis, der Bungee-Sprung, die Schiefe Ebene und das Virtuelle Elektrolabor, seit 24. Dezember 2026
+  sieben weitere, je eine für die Teilgebiete ohne Simulation, seit 26. Dezember 2026 elf 3D-Simulationen), neun
+  Präsentationen (seit 30. November 2026, zu allen Teilgebieten), der Einheitentrainer (bis 10. Oktober 2026 Vorwissenseite 0.4;
+  die alten Adressen leiten weiter) und die Trainer Formeln umstellen, Bewegungsdiagramme, Fall und Wurf, Freischneiden und Schaltungen zusammenfassen sowie seit 26. Dezember 2026 neun weitere (je einer für 0.1, 4.1, 4.3, 4.4, 4.5, 5.1, 5.2, 5.3 und 6.1), alle mit
   eingebautem Selbsttest. Verlinkt aus Themenseite und Leitprogramm, je Aufgabenart einmal pro Seite.
   Dazu die Vorwissenseiten 0.3 und 0.5.
 - **Keine fremden Hosts:** Schriften und MathJax werden seit 30. August 2026 lokal ausgeliefert.

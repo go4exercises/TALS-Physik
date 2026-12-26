@@ -21,7 +21,8 @@ beheben. `[WARN]` ist kein Blocker (typisch: npm-Modul fehlt -> Tiefen-Check üb
 
 ## Stufe 1 — schnelle Eigen-Checks (ohne Abhängigkeiten)
 
-div/details-Bilanz · doppelte HTML-`id` · kein `ß` · Dezimalkomma in Body-Math
+div/details-Bilanz · doppelte HTML-`id` · kein `ß` · HTML in einem LaTeX-Ausdruck ·
+keine Fremdhosts · Dezimalkomma in Body-Math
 (Index-Listen `x_{1,2}` ausgenommen, Scripts ausgeklammert) · Skelett (`page-wrap`,
 `main class="content"`, `nav.js` ohne `defer`) · Phantom-Klassen (`rlp` ist legitim) ·
 `physiklib.js` eingebunden bei Lösungs-Toggles · Ressourcen-Strukturmarker (🎬/🧪/📝)
@@ -35,23 +36,30 @@ und Slot-Limit (≤4 Links je Sektion).
   Fehler; richtig sind `\lt` und `\gt`.
 - **verify_js_runtime.js** — führt den Seiten-JS in jsdom aus, findet Laufzeitfehler.
   Braucht `node_modules/jsdom`. Bekommt nur Seiten eine Ebene tief zu sehen
-  (`themen/`, `simulationen/`, `werkzeuge/`).
-- **verify_einheitentrainer.js**, **verify_freischneiden.js**, **verify_schaltungen.js** u. a. — Selbsttests
-  der Werkzeuge in `werkzeuge/` und der Simulation Bungee-Sprung (`verify_bungee.js`). Braucht `node_modules/jsdom`.
-  **verify_praesentationen.js** prüft alle Präsentationen (Laufzeit, Knöpfe, Regler, Formelsatz der
-  Skript-Texte) und läuft erst, wenn es `praesentationen/` gibt. **verify_kinematik.js** und
-  **verify_kreisbewegung.js** rechnen die Szenen der Präsentationen gegen Sollwerte aus python3 nach.
+  (`themen/`, `simulationen/`, `werkzeuge/`) und kennt `werkzeuge/trainer-rahmen.js`.
+- **Selbsttests** (Liste in `run_deep`, brauchen `node_modules/jsdom`; sie laufen bei jedem Aufruf alle mit, gleich
+  welche Datei genannt ist — darum mehrere Dateien in **einem** Aufruf prüfen und einige Minuten einrechnen):
+  - Werkzeuge: `verify_einheitentrainer.js`, `verify_freischneiden.js`, `verify_schaltungen.js`,
+    `verify_bewegungsdiagramme.js`, `verify_formeln.js`, `verify_fall_und_wurf.js`; die neun Trainer auf dem
+    gemeinsamen Rahmen zusammen über `verify_trainer.js` (Fachprüfungen in `verify_trainer_fach.js`).
+  - Simulationen: `verify_bungee.js`, `verify_schiefe_ebene.js`, `verify_elektrolabor.js`, je ein
+    `verify_sim_<name>.js` für die sieben im Haus gebauten, `verify_sim_3d.js` für die elf 3D-Simulationen.
+  - Präsentationen: `verify_praesentationen.js` für alle (Laufzeit, Knöpfe, Regler, Formelsatz der Skript-Texte),
+    dazu je Präsentation `verify_<name>.js` (Szenen gegen Sollwerte aus python3).
 - **build-animationen.py --check** — Animationsnummern und Textverweise; Abweichung
   ist ein **[FEHLER]**.
 - **build-suchindex.py --check** und **build-seo.py --check** — veralteter Index
   beziehungsweise veraltete Metadaten sind ein `[WARN]`; neu bauen mit demselben
   Skript ohne `--check`.
 - **check_identifier_collisions.py** — Inline-Symbole vs. physiklib/nav. Ohne npm.
+- **check_clips** — Clip-Ablage gegen `clips/clips.json`: Clip ohne Eintrag, Eintrag ohne Datei, unbekannte
+  `lektion` sind **[FEHLER]**; fehlender Sprechertext ist ein `[WARN]`.
+- **abgleich.py --check** — neue Drift des geteilten Werkzeugs gegen Mathe, `[WARN]`.
 - **check_todo_schwester** — liest `TODO-schwesterprojekt.md` im Schwesterrepo
   (Physik liest Mathes; Physik führt keine solche Datei, in Mathe schweigt der
   Check) und meldet offene Einträge unter «## Offen» als `[WARN]`. Schreibt nie.
-- **check_sim_wz** — Seiten in `simulationen/`, `werkzeuge/` und `praesentationen/`: fehlt die Kachel in
-  der Übersicht, zeigt ein Rücklink-Anker ins Leere oder verlinkt eine Themenseite
+- **check_sim_wz** — Seiten in `simulationen/`, `werkzeuge/` und `praesentationen/`: fehlt die Kachel oder ihr
+  Vorschaubild (`<ordner>/bilder/<name>.jpg`) in der Übersicht, zeigt ein Rücklink-Anker ins Leere oder verlinkt eine Themenseite
   eine Datei, die es nicht gibt, ist das ein **[FEHLER]**; verlinkt keine Themenseite
   auf die Seite (und steht sie nicht unter «Ausserhalb der Lerngebiete»), ein `[WARN]`.
 
