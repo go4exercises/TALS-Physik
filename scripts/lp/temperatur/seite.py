@@ -743,7 +743,7 @@ k1 = kapitel(1, 'teilchen', 'Temperatur und Teilchenbewegung', 'K1', 60,
     ('p5-1-lp-teilchen', 'Temperatur sehen: was sich bewegt, wenn es wärmer wird'),
     sim1, ('p5-1-lp-kontrolle-teilchen', 'Kontrollfragen zur Temperatur'),
     fest1, [uebung('aussage', 'Richtig oder falsch?'), uebung('beobachtung', 'Eine Beobachtung erklären')],
-    auf1, f'<a href="{TS}#definition">Themenseite 5.1, Grundbegriffe</a> · <a href="{TS}#teilchen">Temperatur und Teilchengeschwindigkeit</a> · <a href="{TS}#einstieg">Brown\'sche Bewegung</a>')
+    auf1, f'<a href="{TS}#definition">Themenseite 5.1, Grundbegriffe</a> · <a href="{TS}#teilchen">Temperatur und Teilchengeschwindigkeit</a> · <a href="{TS}#einstieg">Brown\'sche Bewegung</a> · Werkzeug: <a href="../werkzeuge/teilchenbilder.html#aufgabe-aussagen">Aussagen prüfen</a>')
 
 # ------------------------------------------------------------------ Kapitel 2
 # Unterschied zur Themenseite (Animation 2): drei Stoffe zugleich bei derselben Temperatur, Vergleichsaufträge.
@@ -792,7 +792,7 @@ k2 = kapitel(2, 'aggregat', 'Aggregatzustände im Teilchenbild', 'K1', 55,
     ('p5-1-lp-aggregat', 'Temperatur sehen: fest, flüssig, gasförmig'),
     sim2, ('p5-1-lp-kontrolle-aggregat', 'Kontrollfragen zu den Aggregatzuständen'),
     fest2, [uebung('zustand', 'Welcher Zustand?'), uebung('uebergang', 'Welcher Übergang?')],
-    auf2, f'<a href="{TS}#aggregat">Themenseite 5.1, Aggregatzustände und ihre Übergänge</a> · <a href="{P02}#aggregat">Vorwissen 0.2, Aggregatzustände und Temperatur</a>')
+    auf2, f'<a href="{TS}#aggregat">Themenseite 5.1, Aggregatzustände und ihre Übergänge</a> · <a href="{P02}#aggregat">Vorwissen 0.2, Aggregatzustände und Temperatur</a> · Werkzeug: <a href="../werkzeuge/teilchenbilder.html#aufgabe-bilder">Teilchenbild wählen</a>')
 
 # ------------------------------------------------------------------ Kapitel 3
 # Unterschied zur Themenseite (Animation 5): Messpunkte selbst aufnehmen, Bäder als Fixpunkte, Druck in hPa, Zielaufgaben.
@@ -880,7 +880,7 @@ k4 = kapitel(4, 'umrechnen', 'Umrechnen und Temperaturdifferenz', 'K3', 55,
     ('p5-1-lp-umrechnen', 'Temperatur sehen: von Celsius zu Kelvin und zurück'),
     sim4, ('p5-1-lp-kontrolle-umrechnen', 'Kontrollfragen zum Umrechnen'),
     fest4, [uebung('umrechnen', 'Celsius und Kelvin umrechnen'), uebung('differenz', 'Temperaturänderung'), uebung('faktor', 'Faktor der Bewegungsenergie')],
-    auf4, f'<a href="{TS}#umrechnen">Themenseite 5.1, Umrechnen und Temperaturdifferenz</a> · <a href="{TS}#skalen">Celsius und Kelvin im Vergleich</a>')
+    auf4, f'<a href="{TS}#umrechnen">Themenseite 5.1, Umrechnen und Temperaturdifferenz</a> · <a href="{TS}#skalen">Celsius und Kelvin im Vergleich</a> · Werkzeug: <a href="../werkzeuge/teilchenbilder.html#aufgabe-skalen">Celsius und Kelvin üben</a>')
 
 # ------------------------------------------------------------------ Gesamttest
 PDF = '../downloads/leitprogramme/temperatur/'

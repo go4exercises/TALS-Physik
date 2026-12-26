@@ -3,7 +3,7 @@ const fs=require('fs'), path=require('path');
 const {JSDOM, VirtualConsole}=require('jsdom');
 const ROOT=process.env.TALS_ROOT||'.';
 const libs={};
-for(const l of ['nav.js','physiklib.js','anim-hinweise.js','minicheck.js'])
+for(const l of ['nav.js','physiklib.js','anim-hinweise.js','minicheck.js','werkzeuge/trainer-rahmen.js'])
   // </script> in JS escapen, damit der HTML-Parser das Inline-Script nicht zu früh schliesst
   libs[l]=fs.readFileSync(path.join(ROOT,l),'utf8').replace(/<\/script>/gi,'<\\/script>');
 
@@ -22,7 +22,7 @@ window.SpeechSynthesisUtterance=function(){};
 window.MathJax={typesetPromise:function(){return Promise.resolve();},typeset:function(){},startup:{promise:Promise.resolve()}};
 `;
 function prep(html){
-  html=html.replace(/<script\s+src="\.\.\/(nav|physiklib|anim-hinweise|minicheck)\.js"\s*><\/script>/g,(m,n)=>'<script>'+libs[n+'.js']+'</script>');
+  html=html.replace(/<script\s+src="(?:\.\.\/)?(nav|physiklib|anim-hinweise|minicheck|trainer-rahmen)\.js"\s*><\/script>/g,(m,n)=>'<script>'+libs[(n==='trainer-rahmen'?'werkzeuge/':'')+n+'.js']+'</script>');
   html=html.replace(/<script[^>]*\ssrc="https?:\/\/[^"]*"[^>]*><\/script>/g,'');
   html=html.replace(/<head[^>]*>/i,m=>m+'<script>'+bootstrap+'</script>');
   return html;

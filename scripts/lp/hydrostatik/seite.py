@@ -784,7 +784,7 @@ k2 = kapitel(2, 'schweredruck', 'Schweredruck', 'K3', 60,
     ('p4-5-lp-schweredruck', 'Hydrostatik sehen: Druck in der Tiefe'),
     sim2, ('p4-5-lp-kontrolle-schweredruck', 'Kontrollfragen zum Schweredruck'),
     fest2, [uebung('schweredruck', 'Schweredruck'), uebung('tiefe', 'Tiefe aus dem Druck'), uebung('gesamtdruck', 'Gesamtdruck beim Tauchen')],
-    auf2, f'<a href="{TS}#schweredruck">Themenseite 4.5, Schweredruck</a> · <a href="{TS}#paradoxon">Hydrostatisches Paradoxon</a>')
+    auf2, f'<a href="{TS}#schweredruck">Themenseite 4.5, Schweredruck</a> · <a href="{TS}#paradoxon">Hydrostatisches Paradoxon</a> · Werkzeug: <a href="../werkzeuge/druck-und-auftrieb.html#aufgabe-vergleichen">Druck vergleichen</a>')
 
 # ------------------------------------------------------------------ Kapitel 3
 sim3 = figur_anim('sim3', 'Ein oben geschlossenes Rohr steht in einem Becken; eine Pumpe saugt die Luft ab, und der Luftdruck drückt die Flüssigkeit hoch', '-4 -4 308 312',
@@ -861,7 +861,7 @@ k4 = kapitel(4, 'pascal', "Das Pascal'sche Gesetz", 'K4', 60,
     ('p4-5-lp-pascal', 'Hydrostatik sehen: Druck pflanzt sich fort'),
     sim4, ('p4-5-lp-kontrolle-pascal', "Kontrollfragen zum Pascal'schen Gesetz"),
     fest4, [uebung('presse', 'Kraft am grossen Kolben'), uebung('kolbenweg', 'Kolbenwege'), uebung('druck-presse', 'Druck in der Hydraulik')],
-    auf4, f'<a href="{TS}#pascal">Themenseite 4.5, Prinzip von Pascal</a>')
+    auf4, f'<a href="{TS}#pascal">Themenseite 4.5, Prinzip von Pascal</a> · Werkzeug: <a href="../werkzeuge/druck-und-auftrieb.html#aufgabe-presse">Presse und U-Rohr</a>')
 
 # ------------------------------------------------------------------ Kapitel 5
 sim5 = figur_anim('sim5', 'Ein Zylinder hängt an einer Federwaage und wird auf Knopfdruck eingetaucht; die Anzeige sinkt um den Auftrieb; darunter Anzeige und Auftrieb über der Eintauchtiefe', '-4 -4 308 442',
@@ -941,7 +941,7 @@ k6 = kapitel(6, 'schwimmen', 'Schwimmen, Schweben, Sinken', 'K5', 60,
     ('p4-5-lp-schwimmen', 'Hydrostatik sehen: schwimmen oder sinken'),
     sim6, ('p4-5-lp-kontrolle-schwimmen', 'Kontrollfragen zum Schwimmen'),
     fest6, [uebung('anteil', 'Wie viel liegt unter Wasser?'), uebung('eintauchtiefe', 'Eintauchtiefe eines Quaders'), uebung('mittlere-dichte', 'Mittlere Dichte')],
-    auf6, f'<a href="{TS}#schwimmen">Themenseite 4.5, Schwimmen, Schweben, Sinken</a>')
+    auf6, f'<a href="{TS}#schwimmen">Themenseite 4.5, Schwimmen, Schweben, Sinken</a> · Werkzeug: <a href="../werkzeuge/druck-und-auftrieb.html#aufgabe-schwimmen">Schwimmen oder sinken</a>')
 
 # ------------------------------------------------------------------ Gesamttest
 PDF = '../downloads/leitprogramme/hydrostatik/'

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geschwindigkeitsvektoren — Physik begreifbar</title>
+<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<meta name="description" content="Geschwindigkeitsvektoren üben: auf dem Gitter addieren, Relativgeschwindigkeit und Vorhaltewinkel finden, Kreisbewegung einzeichnen, mit Rückmeldung.">
+<meta name="author" content="Raphael Arnold Kohler">
+<link rel="canonical" href="https://physik.begreifbar.ch/werkzeuge/geschwindigkeitsvektoren.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Physik begreifbar">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Geschwindigkeitsvektoren — Physik begreifbar">
+<meta property="og:description" content="Geschwindigkeitsvektoren üben: auf dem Gitter addieren, Relativgeschwindigkeit und Vorhaltewinkel finden, Kreisbewegung einzeichnen, mit Rückmeldung.">
+<meta property="og:url" content="https://physik.begreifbar.ch/werkzeuge/geschwindigkeitsvektoren.html">
+<meta property="og:image" content="https://physik.begreifbar.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://physik.begreifbar.ch/werkzeuge/geschwindigkeitsvektoren.html#inhalt",
+   "url": "https://physik.begreifbar.ch/werkzeuge/geschwindigkeitsvektoren.html",
+   "name": "Geschwindigkeitsvektoren — Physik begreifbar",
+   "description": "Geschwindigkeitsvektoren üben: auf dem Gitter addieren, Relativgeschwindigkeit und Vorhaltewinkel finden, Kreisbewegung einzeichnen, mit Rückmeldung.",
+   "inLanguage": "de-CH",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+   "creator": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "dateModified": "2026-08-01",
+   "isPartOf": {
+    "@id": "https://physik.begreifbar.ch/#website"
+   },
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "name": "Vektoraddition"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Relativbewegung"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Geschwindigkeit"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Kreisbewegung"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Zentripetalbeschleunigung"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Kinematik"
+    }
+   ],
+   "keywords": "Vektoraddition, Relativbewegung, Geschwindigkeit, Kreisbewegung, Zentripetalbeschleunigung, Kinematik",
+   "learningResourceType": "Werkzeug",
+   "educationalLevel": "Sekundarstufe II — Berufsmaturität (Schweiz)",
+   "typicalAgeRange": "16-20",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "interactivityType": "active"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://physik.begreifbar.ch/#website",
+   "url": "https://physik.begreifbar.ch/",
+   "name": "Physik begreifbar"
+  }
+ ]
+}
+</script>
+<!-- SEO:ENDE -->
+<link rel="stylesheet" href="../schriften.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="trainer-rahmen.css">
+
+<script>
+MathJax = {
+  tex: { inlineMath:[['\\(','\\)']], displayMath:[['\\[','\\]']] },
+  svg: { fontCache:'global', scale:1.05 },
+  options: { skipHtmlTags:['script','noscript','style','textarea'] }
+};
+</script>
+<script src="../vendor/mathjax/tex-svg.js"></script>
+</head>
+<body>
+
+<div id="nav-root"></div>
+
+<div class="page-wrap">
+<main class="content">
+
+<!-- ══════════════ TITEL ══════════════ -->
+<div class="page-titel">
+  <div class="pt-bereich">WZ · Werkzeuge</div>
+  <h1 class="pt-h1">Geschwindigkeitsvektoren</h1>
+  <p class="pt-untertitel">Eine Geschwindigkeit hat Betrag und Richtung. Hier zeichnest du Geschwindigkeiten zusammen, wechselst den Beobachter und setzt die Pfeile bei der Kreisbewegung. Erklärt wird die Vektoraddition auf der Themenseite unter <a href="../themen/p4-1-kinematik.html#relativbewegung">4.1 Vektoraddition — Relativbewegung</a>.</p>
+</div>
+
+<!-- ══════════════ TRAINER ══════════════ -->
+<h2 id="trainer">Der Trainer</h2>
+
+<div class="widget">
+  <div class="widget-header">
+    <div class="widget-titelzeile">
+      <h3 id="geschwindigkeitsvektoren-trainer">Vektoren zeichnen, Beobachter wechseln, Kreisbewegung deuten</h3>
+      <div class="anim-hinweis links">
+        <span class="ah-trigger" tabindex="0" role="button" aria-haspopup="true" aria-label="Worauf achten? zum Trainer Geschwindigkeitsvektoren">💡 Worauf achten?</span>
+        <div class="ah-pop" role="tooltip">
+          <span class="ah-titel">Worauf achten?</span>
+          <div class="ah-text"><ul><li>Hänge den zweiten Pfeil an die Spitze des ersten: Die Summe reicht vom ersten Anfang bis zur letzten Spitze.</li><li>Frage bei jeder Geschwindigkeit: gegenüber wem oder was?</li><li>Bei der Kreisbewegung steht \(\vec{v}\) tangential, \(\vec{a}_z\) zeigt zum Mittelpunkt.</li></ul></div>
+        </div>
+      </div>
+      <div class="anim-hinweis rechts">
+        <span class="ah-trigger" tabindex="0" role="button" aria-haspopup="true" aria-label="Erkenntnis zum Trainer Geschwindigkeitsvektoren">✓ Erkenntnis</span>
+        <div class="ah-pop" role="tooltip">
+          <span class="ah-titel">Erkenntnis</span>
+          <div class="ah-text"><ul><li>Beträge darf man nur addieren, wenn beide Pfeile gleich gerichtet sind.</li><li>Auch bei konstantem Tempo ist eine Kreisbewegung beschleunigt, weil sich die Richtung ändert.</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="widget-body tr-rahmen">
+   <div class="tr-raster">
+    <div class="tr-steuer">
+      <div class="tr-gruppe" role="group" aria-label="Aufgabe wählen">
+        <span class="tr-gruppe-titel">Aufgabe</span>
+        <button class="tr-art aktiv" id="aufgabe-addieren" data-art="addieren" aria-pressed="true" title="Zwei Geschwindigkeiten zeichnerisch addieren und den Betrag berechnen"><b>1</b><span>Zusammensetzen</span></button>
+        <button class="tr-art" id="aufgabe-beobachter" data-art="beobachter" aria-pressed="false" title="Relativgeschwindigkeiten zeichnen und Vorhaltewinkel finden"><b>2</b><span>Beobachter wechseln</span></button>
+        <button class="tr-art" id="aufgabe-kreis" data-art="kreis" aria-pressed="false" title="Geschwindigkeit und Zentripetalbeschleunigung einzeichnen und deuten"><b>3</b><span>Kreisbewegung</span></button>
+      </div>
+      <div class="tr-gruppe" role="group" aria-label="Stufe wählen">
+        <span class="tr-gruppe-titel">Stufe</span>
+        <button class="typ-btn aktiv" data-stufe="1" aria-pressed="true">1: Rechtwinklig und gerade</button>
+        <button class="typ-btn" data-stufe="2" aria-pressed="false">2: Schräg und mit Fallen</button>
+      </div>
+    </div>
+    <div class="tr-haupt" id="tr-haupt"></div>
+    <div class="tr-aktionen">
+      <button class="play-btn" id="tr-neu">Neue Aufgabe</button>
+      <button class="typ-btn" id="tr-tipp">Tipp</button>
+      <button class="typ-btn" id="tr-zeigen">Lösung zeigen</button>
+      <span class="tr-stand" id="tr-stand"></span>
+      <div class="tr-stolper" id="tr-stolper"></div>
+    </div>
+   </div>
+  </div>
+</div>
+
+<!-- ══════════════ EINORDNUNG ══════════════ -->
+<div class="rlp-kompetenzen">
+  <div class="rlp-titel">📋 Kompetenzen nach RLP-BM 2030, Lerngebiet 4.1, zu denen dieser Trainer übt</div>
+  <ul>
+    <li>Die Geschwindigkeit in Vektor-Form darstellen und damit Relativbewegungen und absolute Bewegungen berechnen</li>
+    <li>die gleichförmige Kreisbewegung mit den dazugehörigen Grössen (Rotationsfrequenz, Winkelgeschwindigkeit, Zentripetalbeschleunigung) bestimmen und damit einfache Berechnungen durchführen</li>
+  </ul>
+</div>
+
+<details class="lernziele">
+  <summary>🎯 Lernziele — das kann ich nach dieser Seite</summary>
+  <div class="lz-body">
+  <ul>
+    <li>Ich kann zwei Geschwindigkeiten zeichnerisch addieren und den Betrag der Summe berechnen.</li>
+    <li>Ich kann eine Geschwindigkeit aus der Sicht eines bewegten Beobachters angeben.</li>
+    <li>Ich kann bei der Kreisbewegung Geschwindigkeit und Zentripetalbeschleunigung richtig einzeichnen.</li>
+    <li>Ich kann vorhersagen, wie sich die Zentripetalbeschleunigung mit Tempo und Radius ändert.</li>
+  </ul>
+  </div>
+</details>
+
+<!-- ══════════════ ÜBERBLICK ══════════════ -->
+<h2 id="vorgehen">Vorgehen</h2>
+
+<div class="block block-merksatz">
+  <div class="block-titel">📘 Zusammensetzen und Beobachter wechseln</div>
+  <ol>
+    <li><strong>Benennen:</strong> Wer bewegt sich gegenüber wem? Boot gegenüber Wasser, Wasser gegenüber Ufer.</li>
+    <li><strong>Addieren:</strong> \(\vec{v}_\text{Boot, Ufer} = \vec{v}_\text{Boot, Wasser} + \vec{v}_\text{Wasser, Ufer}\).</li>
+    <li><strong>Relativ:</strong> A von B aus gesehen: \(\vec{v}_\text{A, B} = \vec{v}_\text{A} - \vec{v}_\text{B}\). Den Pfeil von B umkehren und anhängen.</li>
+    <li><strong>Betrag:</strong> Rechtwinklig gilt Pythagoras, \(v = \sqrt{v_x^2 + v_y^2}\).</li>
+  </ol>
+</div>
+
+<h2 id="fehler">Häufige Fehler</h2>
+
+<div class="block block-fehler">
+  <div class="block-titel">⚠ Beträge addiert</div>
+  <p>\(3\;\text{m/s}\) nach Norden und \(4\;\text{m/s}\) nach Osten ergeben \(5\;\text{m/s}\), nicht \(7\;\text{m/s}\).</p>
+</div>
+
+<div class="block block-fehler">
+  <div class="block-titel">⚠ «Der Fluss bremst die Überfahrt»</div>
+  <p>Steuert das Boot quer zur Strömung, dauert die Überfahrt gleich lang wie in stehendem Wasser. Die Strömung versetzt das Boot nur seitlich.</p>
+</div>
+
+<div class="block block-fehler">
+  <div class="block-titel">⚠ «Eine Kraft nach aussen»</div>
+  <p>Reisst die Schnur, fliegt der Körper tangential weiter, nicht radial nach aussen. Er behält einfach die Geschwindigkeit, die er gerade hat.</p>
+</div>
+
+<h2 id="zusammenfassung">Zusammenfassung</h2>
+
+<ul class="kernpunkte">
+  <li>Geschwindigkeiten addieren sich komponentenweise: \(v_x = v_{1x} + v_{2x}\), \(v_y = v_{1y} + v_{2y}\).</li>
+  <li>Relativgeschwindigkeit: Geschwindigkeit des beobachteten Körpers minus Geschwindigkeit des Beobachters.</li>
+  <li>Kreisbewegung: \(\vec{v}\) tangential, \(a_z = \dfrac{v^2}{r} = \omega^2 \cdot r\) zum Mittelpunkt hin.</li>
+</ul>
+
+<div class="merksatz">
+  Zuerst klären, gegenüber wem gemessen wird, dann Pfeile aneinanderhängen, und erst zuletzt Beträge rechnen.
+</div>
+
+</main>
+<aside class="toc-wrap"><div id="toc"></div></aside>
+</div>
+
+<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<footer class="site-footer">
+  <p><strong>Physik begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
+  <p>Werkzeuge · Geschwindigkeitsvektoren</p>
+  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+  <p><a href="../feedback.html">Kontakt &amp; Feedback</a> · <a href="../rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p>Keine Cookies · Kein Tracking · Version 2.0 · Stand 10. Oktober 2026</p>
+</footer>
+<!-- FUSS:ENDE -->
+
+<script src="../nav.js"></script>
+<script src="../suche.js"></script>
+<script src="../physiklib.js"></script>
+<script src="../anim-hinweise.js"></script>
+<script src="trainer-rahmen.js"></script>
+<script>
+buildNav({ id:'werkzeuge' });
+</script>
+<script>
+/* Trainer Geschwindigkeitsvektoren (4.1). Rahmen: trainer-rahmen.js. Gitter 1 : 1. */
+(function () {
+'use strict';
+const R = String.raw, { F, tex, m, mz, sy } = TR;
+
+const D = {
+  betraege:{ n:'Beträge addiert', t:'Hier wurden die Längen der Pfeile zusammengezählt. Das stimmt nur, wenn beide in dieselbe Richtung zeigen.' },
+  differenz:{ n:'Differenz statt Summe', t:'Das ist die Differenz der beiden Pfeile. Zum Addieren hängst du den zweiten Pfeil an die Spitze des ersten.' },
+  einer:{ n:'Nur eine Geschwindigkeit', t:'Das ist nur eine der beiden Geschwindigkeiten. Beide wirken zugleich.' },
+  spitze:{ n:'Verschätzt beim Zeichnen', t:'Zähle die Häuschen in \\(x\\)- und in \\(y\\)-Richtung einzeln zusammen und achte auf die Vorzeichen.' },
+  abgezogen:{ n:'Beträge abgezogen', t:'Hier wurden die Längen voneinander abgezogen. Das stimmt nur bei genau entgegengesetzten Pfeilen. Sonst hilft Pythagoras.' },
+  nurboden:{ n:'Vom Boden aus gesehen', t:'So sieht es jemand, der ruht. Der Beobachter bewegt sich aber selbst: Seine Geschwindigkeit wird abgezogen.' },
+  spitzerel:{ n:'Verschätzt beim Zeichnen', t:R`Rechne \(x\) und \(y\) einzeln: \(\vec{v}_\text{A}\) minus \(\vec{v}_\text{B}\), mit Vorzeichen.` },
+  gegenrichtung:{ n:'Vorzeichen beim Tauschen', t:R`Tauscht man A und B, kehrt sich die Differenz um: \(\vec{v}_\text{B} - \vec{v}_\text{A} = -(\vec{v}_\text{A} - \vec{v}_\text{B})\).` },
+  ganzestempo:{ n:'Ganzes Tempo eingesetzt', t:'Das ist das ganze Tempo gegenüber dem Wasser. Ein Teil davon hebt die Strömung auf. Quer zum Fluss bleibt nur die andere Kathete.' },
+  aussenflug:{ n:'Flug nach aussen', t:'Nach aussen zieht keine Kraft. Der Körper behält die Geschwindigkeit, die er beim Reissen hat, und die ist tangential.' },
+  ohnequadrat:{ n:'Quadrat beim Radius', t:'Die Richtung stimmt: grösser oder kleiner ist richtig. Der Radius steht in der Formel aber ohne Quadrat.' },
+  verkehrt:{ n:'Vom falschen Beobachter aus', t:R`Das ist genau der Gegenpfeil. A von B aus gesehen heisst \(\vec{v}_\text{A} - \vec{v}_\text{B}\), nicht umgekehrt.` },
+  summe:{ n:'Summe statt Differenz', t:R`Für den Wechsel des Beobachters wird dessen Geschwindigkeit <em>abgezogen</em>: \(\vec{v}_\text{A, B} = \vec{v}_\text{A} - \vec{v}_\text{B}\).` },
+  quadrat:{ n:'Wurzel vergessen', t:R`Pythagoras liefert zuerst \(v^2\). Es fehlt noch die Wurzel.` },
+  pythfalsch:{ n:'Hypotenuse und Kathete vertauscht', t:R`Das Boot steuert schräg: Sein Tempo gegenüber dem Wasser ist die <em>Hypotenuse</em>. Gesucht ist eine Kathete, also \(v = \sqrt{v_\text{B}^2 - v_\text{F}^2}\).` },
+  strombremst:{ n:'Strömung verändert die Dauer?', t:'Quer zum Fluss zählt nur die Geschwindigkeit quer zum Fluss. Die Strömung verschiebt das Boot nur längs des Ufers.' },
+  direkt:{ n:'Genau aufs Ziel gezielt', t:'Zeigt der Bug genau hinüber, trägt die Strömung das Boot ab. Der Versatz muss vorgehalten werden.' },
+  mitstrom:{ n:'Mit der Strömung gezielt', t:'So kämen Strömung und Steuerung zusammen, das Boot landete noch weiter flussabwärts.' },
+  aussen:{ n:'Nach aussen gerichtet', t:'Nach aussen wirkt nichts. Die Zentripetalbeschleunigung zeigt zum Mittelpunkt: Dorthin wird die Bahn dauernd gekrümmt.' },
+  tangential:{ n:'Tangential statt radial', t:R`Tangential zeigt die Geschwindigkeit. Bei konstantem Tempo hat die Beschleunigung keinen Anteil in Bewegungsrichtung, sie steht senkrecht auf \(\vec{v}\).` },
+  drehsinn:{ n:'Falscher Drehsinn', t:'Tangential ist richtig, aber der Pfeil zeigt gegen die Bewegungsrichtung. Beachte den Drehpfeil im Bild.' },
+  radial:{ n:'Radial statt tangential', t:'Die Geschwindigkeit zeigt immer in Bewegungsrichtung, also tangential zum Kreis, nicht nach innen oder aussen.' },
+  laenge:{ n:'Falsche Länge', t:'Die Richtung stimmt. Prüfe die Länge: Der Massstab steht im Text.' },
+  schief:{ n:'Falsche Richtung', t:'Der Pfeil steht weder tangential noch radial. Zeichne in Gedanken den Radius: Er ist deine Hilfslinie.' },
+  spirale:{ n:'Kurve ohne Kraft', t:'Ohne Kraft läuft ein Körper geradeaus weiter. Eine gekrümmte Bahn braucht eine Kraft quer zur Bewegung.' },
+  linear:{ n:'Quadrat vergessen', t:R`In \(a_z = \dfrac{v^2}{r}\) steht das Tempo im <em>Quadrat</em>. Doppeltes \(v\) heisst vierfaches \(a_z\).` },
+  radius:{ n:'Wirkung des Radius verkehrt', t:R`Bei festem \(v\) steht \(r\) im Nenner von \(a_z = \dfrac{v^2}{r}\): grösserer Radius, kleinere Beschleunigung.` },
+  omega:{ n:'Falsche Formel zum Radius', t:R`Fest ist hier die Drehzahl, nicht das Tempo. Dann hilft \(a_z = \omega^2 \cdot r\): Aussen ist die Beschleunigung grösser.` },
+  keine:{ n:'Beschleunigung übersehen', t:'Beschleunigung heisst Änderung der Geschwindigkeit als Vektor. Auch wer nur die Richtung ändert, beschleunigt.' },
+};
+
+/* ── Gitter: 1 Häuschen = 1 m/s, 20 px ── */
+const E = 20;
+function gitter(o) {                                                                   // o: x0, y0 (Ursprung in Häuschen von links/oben), nx, ny
+  const b = o.nx * E + 2, h = o.ny * E + 2, X = x => 1 + (o.x0 + x) * E, Y = y => 1 + (o.y0 - y) * E;
+  let s = TR.rechteck(0, 0, b, h, '#fff'); for (let i = 0; i <= o.nx; i++) s += TR.linie(1 + i * E, 1, 1 + i * E, h - 1, '#dfe3e7', 1); for (let i = 0; i <= o.ny; i++) s += TR.linie(1, 1 + i * E, b - 1, 1 + i * E, '#dfe3e7', 1);
+  return { b, h, X, Y, s };
+}
+const vek = (G, a, v, farbe, name, strich) => { const [x, y] = v, L = Math.hypot(x, y); if (L < 0.01) return TR.kreis(G.X(a[0]), G.Y(a[1]), 4, farbe); const mx = a[0] + x / 2, my = a[1] + y / 2, nx = -y / L, ny = x / L, k = name ? (name.k || 1) : 1; return (strich ? TR.linie(G.X(a[0]), G.Y(a[1]), G.X(a[0] + x), G.Y(a[1] + y), farbe, 1.8, true) : TR.pfeil(G.X(a[0]), G.Y(a[1]), G.X(a[0] + x), G.Y(a[1] + y), farbe, 3)) + (name ? TR.text(G.X(mx + k * nx * 0.75), G.Y(my + k * ny * 0.75) + 5, name.s, { f:farbe, g:15, a:'middle' }) : ''); };
+const gl = (a, b) => a[0] === b[0] && a[1] === b[1], kreuz = (a, b) => a[0] * b[1] - a[1] * b[0], fmt = v => '(' + TR.zahl(v[0]) + ' | ' + TR.zahl(v[1]) + ')';
+/* Zeichenfeld: Ursprung so gelegt, dass a, b, a + b, a − b und die Kette hineinpassen */
+function rahmen(p) { const xs = p.map(q => q[0]).concat(0), ys = p.map(q => q[1]).concat(0), x1 = Math.min(...xs) - 1.5, x2 = Math.max(...xs) + 1.5, y1 = Math.min(...ys) - 1.5, y2 = Math.max(...ys) + 1.5, nx = Math.max(16, Math.ceil(x2 - x1)), ny = Math.max(9, Math.ceil(y2 - y1)); return gitter({ x0:Math.round(-x1 + (nx - (x2 - x1)) / 2), y0:Math.round(y2 + (ny - (y2 - y1)) / 2), nx, ny }); }
+function vektorfeld(o) {                                                               // o: a, b, soll, namen, haengen (b an a), pruefe, falsch …
+  const G = rahmen(o.punkte), grenz = q => [Math.max(-G.X(0) / E + 0.1, Math.min((G.b - G.X(0)) / E - 0.1, q[0])), q[1]]; void grenz;
+  const gx1 = Math.ceil((1 - G.X(0)) / E), gx2 = Math.floor((G.b - 1 - G.X(0)) / E), gy1 = Math.ceil((G.Y(0) - G.h + 1) / E), gy2 = Math.floor((G.Y(0) - 1) / E);
+  const seite = kreuz(o.a, o.b) >= 0 ? 1 : -1, zeichne = (q, fertig) => TR.svg(G.b, G.h, G.s + vek(G, [0, 0], o.a, F.blau, { s:o.namen[0], k:seite === 1 ? -1 : 1 }) + vek(G, [0, 0], o.b, F.gruen, { s:o.namen[1], k:seite }) + (fertig && o.hilfe ? o.hilfe.map(h => vek(G, h[0], h[1], h[2], null, true)).join('') : '') + vek(G, [0, 0], q, F.rot) + TR.kreis(G.X(0), G.Y(0), 3.5, F.tinte) + (fertig ? '' : TR.kreis(G.X(q[0]), G.Y(q[1]), 9, 'rgba(201,106,0,.18)', F.orange, 2)));
+  return { typ:'feld', start:o.start, muster:o.soll, takt:[E, E], zeichne, griffe:q => [[G.X(q[0]), G.Y(q[1])]], setze:(q, i, x, y) => [Math.max(gx1, Math.min(gx2, Math.round((x - G.X(0)) / E))), Math.max(gy1, Math.min(gy2, Math.round((G.Y(0) - y) / E)))], pruefe:o.pruefe, falsch:o.falsch };
+}
+/* Startpfeil, der keinen der gegebenen Pfeile verdeckt und keine Lösung ist */
+const frei = l => [[1, 1], [-1, 1], [1, -1], [-1, -1], [2, 1]].find(q => l.every(p => !gl(p, q) && Math.abs(kreuz(p, q)) > 0.5)) || [1, 2];
+const betrag = v => Math.hypot(v[0], v[1]);
+
+/* ── 1 Zusammensetzen ── */
+const SZENEN = [['Boot im Fluss', 'Ein Boot fährt gegenüber dem Wasser mit', 'das Wasser strömt gegenüber dem Ufer mit', 'gegenüber dem Ufer'], ['Drohne im Wind', 'Eine Drohne fliegt gegenüber der Luft mit', 'der Wind bläst gegenüber dem Boden mit', 'gegenüber dem Boden'], ['Quer durchs Schiff', 'Eine Läuferin rennt gegenüber dem Schiffsdeck mit', 'das Schiff fährt gegenüber dem Wasser mit', 'gegenüber dem Wasser']];
+function addieren(stufe, z) {
+  let a, b; const q = () => z.ganz(1, 5) * (z.ja() ? 1 : -1);
+  if (stufe === 1) { const [u, v] = z.wahl([[3, 4], [4, 3], [2, 4], [5, 2], [4, 4], [3, 5]]); a = [0, u * (z.ja() ? 1 : -1)]; b = [v * (z.ja() ? 1 : -1), 0]; }
+  else do { a = [q(), q()]; b = z.ja(0.4) ? [q(), 0] : [q(), q()]; } while (Math.abs(kreuz(a, b)) < 3 || betrag([a[0] + b[0], a[1] + b[1]]) < 1.5 || Math.abs(a[1] + b[1]) > 7 || Math.abs(a[1] - b[1]) > 7);
+  const s = [a[0] + b[0], a[1] + b[1]], d = [a[0] - b[0], a[1] - b[1]], d2 = [-d[0], -d[1]], [titel, t1, t2, geg] = z.wahl(SZENEN), v = betrag(s);
+  const text = R`${t1} \(\vec{v}_1\), ${t2} \(\vec{v}_2\). Ein Häuschen entspricht \(1\;\text{m/s}\).`;
+  const feld = Object.assign(vektorfeld({ a, b, soll:s, start:frei([a, b, s, d, d2]), namen:[sy('v', '1'), sy('v', '2')], punkte:[a, b, s, d], hilfe:[[a, b, F.gruen], [b, a, F.blau]], pruefe:w => gl(w, s) ? true : gl(w, d) || gl(w, d2) ? 'differenz' : gl(w, a) || gl(w, b) ? 'einer' : 'spitze', falsch:[[d, 'differenz'], [a, 'einer'], [[s[0] - Math.sign(s[0] || 1), s[1]], 'spitze']].filter(f => !gl(f[0], s) && !(f[1] === 'spitze' && [a, b, d, d2].some(p => gl(p, f[0])))) }),
+    { frage:`Ziehe den roten Pfeil: Welche Geschwindigkeit ergibt sich ${geg}?`, hinweis:'Spitze ziehen oder mit den Pfeiltasten verschieben.', tipp:R`Hänge \(\vec{v}_2\) in Gedanken an die Spitze von \(\vec{v}_1\).`, weg:R`\(v_x = v_{1x} + v_{2x} = (${a[0]} ${b[0] < 0 ? '- ' + -b[0] : '+ ' + b[0]})\;\text{m/s} = ${tex(s[0], 'm/s')}\)<br>\(v_y = v_{1y} + v_{2y} = (${a[1]} ${b[1] < 0 ? '- ' + -b[1] : '+ ' + b[1]})\;\text{m/s} = ${tex(s[1], 'm/s')}\)` });
+  const schritte = [feld, { typ:'zahl', frage:`Wie gross ist das Tempo ${geg}?`, zeichen:'v', einheit:'m/s', soll:v, fehler:[[betrag(a) + betrag(b), 'betraege'], [v * v, 'quadrat'], [Math.abs(betrag(a) - betrag(b)), 'abgezogen']].filter(f => f[0] > 0.05 && Math.abs(f[0] / v - 1) > 0.03), tipp:'Pythagoras mit den Komponenten des roten Pfeils.', weg:R`\(v = \sqrt{v_x^2 + v_y^2} = \sqrt{${s[0] < 0 ? '(' + s[0] + ')' : s[0]}^2 + ${s[1] < 0 ? '(' + s[1] + ')' : s[1]}^2}\;\text{m/s} \approx ${tex(v, 'm/s')}\)` }];
+  return { titel, text, daten:{ a, b, s, v }, schritte };
+}
+
+/* ── 2 Beobachter wechseln ── */
+function beobachter(stufe, z) {
+  if (stufe === 2 && z.ja()) return vorhalten(z);
+  let a, b; const q = () => z.ganz(1, 5) * (z.ja() ? 1 : -1);
+  if (stufe === 1) { const gerade = z.ja(); if (gerade) { do { a = [q(), 0]; b = [q(), 0]; } while (a[0] === b[0] || Math.abs(a[0] - b[0]) > 9); } else { a = [q(), 0]; b = [0, q()]; } }
+  else do { a = [q(), q()]; b = [q(), q()]; } while (Math.abs(kreuz(a, b)) < 3 || Math.abs(a[1] - b[1]) > 7 || Math.abs(a[1] + b[1]) > 7);
+  const d = [a[0] - b[0], a[1] - b[1]], g = [-d[0], -d[1]], s = [a[0] + b[0], a[1] + b[1]], gerade = kreuz(a, b) === 0, [A, B] = z.wahl([['Velo A', 'Velo B'], ['Läuferin A', 'Läufer B'], ['Boot A', 'Boot B']]);
+  let G; const punkte = [a, b, d, g, s].filter(p => Math.abs(p[1]) <= 8);
+  const f = vektorfeld({ a, b, soll:d, start:frei([a, b, d, g, s]), namen:[sy('v', 'A'), sy('v', 'B')], punkte, hilfe:gerade ? [] : [[a, [-b[0], -b[1]], F.gruen]], pruefe:w => gl(w, d) ? true : gl(w, g) ? 'verkehrt' : gl(w, s) ? 'summe' : gl(w, a) || gl(w, b) ? 'nurboden' : 'spitzerel', falsch:[[g, 'verkehrt'], [s, 'summe'], [a, 'nurboden']].filter(p => !gl(p[0], d) && !(p[1] === 'summe' && gl(p[0], g)) && !(p[1] === 'nurboden' && (gl(a, g) || gl(a, s)))).concat([[[d[0] - Math.sign(d[0] || 1), d[1]], 'spitzerel']].filter(p => ![a, b, d, g, s].some(q => gl(p[0], q)))) }); void G;
+  if (gerade) { f.start = [[1, 0], [-1, 0], [2, 0], [-2, 0], [3, 0], [-3, 0]].find(q => ![a, b, d, g, s].some(p => gl(p, q))); const R0 = rahmen(punkte); f.zeichne = (w, fertig) => { const h = 0.9; return TR.svg(R0.b, R0.h, R0.s + vek(R0, [0, h], a, F.blau, { s:sy('v', 'A'), k:a[0] > 0 ? 1 : -1 }) + vek(R0, [0, -h], b, F.gruen, { s:sy('v', 'B'), k:b[0] > 0 ? -1 : 1 }) + vek(R0, [0, 0], w, F.rot) + TR.linie(R0.X(0), R0.Y(h + 0.4), R0.X(0), R0.Y(-h - 0.4), F.grau, 1, true) + (fertig ? '' : TR.kreis(R0.X(w[0]), R0.Y(w[1]), 9, 'rgba(201,106,0,.18)', F.orange, 2))); }; }
+  Object.assign(f, { frage:R`Ziehe den roten Pfeil: Welche Geschwindigkeit hat ${A}, <em>von ${B} aus gesehen</em>?`, hinweis:'Spitze ziehen oder mit den Pfeiltasten verschieben.', tipp:R`Für ${B} ruht ${B} selbst. Zieh also von beiden Geschwindigkeiten \(\vec{v}_\text{B}\) ab.`, weg:R`\(\vec{v}_\text{A, B} = \vec{v}_\text{A} - \vec{v}_\text{B}\)<br>\(x\): \(${tex(a[0], 'm/s')} - ${b[0] < 0 ? '(' + tex(b[0], 'm/s') + ')' : tex(b[0], 'm/s')} = ${tex(d[0], 'm/s')}\)<br>\(y\): \(${tex(a[1], 'm/s')} - ${b[1] < 0 ? '(' + tex(b[1], 'm/s') + ')' : tex(b[1], 'm/s')} = ${tex(d[1], 'm/s')}\)` });
+  return { titel:'Von wo aus gesehen?', text:R`${A} und ${B} bewegen sich gegenüber dem ${A[0] === 'B' ? 'Ufer (kein Strom)' : 'Boden'} mit \(\vec{v}_\text{A}\) und \(\vec{v}_\text{B}\). Ein Häuschen entspricht \(1\;\text{m/s}\).`, daten:{ a, b, d }, schritte:[f, { typ:'wahl', frage:`Der rote Pfeil zeigt ${A} von ${B} aus gesehen. Wie sieht umgekehrt ${A} die Bewegung von ${B}, verglichen mit dem roten Pfeil?`, optionen:z.misch([{ h:'gleich schnell, genau in die Gegenrichtung', ok:true }, { h:'gleich schnell, in dieselbe Richtung', d:'gegenrichtung' }, { h:R`mit \(\vec{v}_\text{B}\), wie vom Boden aus`, d:'nurboden' }]), tipp:R`Vergleiche \(\vec{v}_\text{A} - \vec{v}_\text{B}\) mit \(\vec{v}_\text{B} - \vec{v}_\text{A}\).`, weg:R`\(\vec{v}_\text{B, A} = \vec{v}_\text{B} - \vec{v}_\text{A} = -\vec{v}_\text{A, B}\): gleicher Betrag, entgegengesetzte Richtung.` }] };
+}
+function vorhalten(z) {
+  const [vb, vs] = z.wahl([[5, 3], [5, 4], [2.5, 1.5], [2.5, 2], [1.3, 0.5], [2.6, 1]]), br = z.wahl([60, 80, 120, 200]), v = Math.sqrt(vb * vb - vs * vs), re = z.ja() ? 1 : -1;
+  const bild = (x, y) => { const X = 150, Y0 = 142, k = 95 / vb; return TR.svg(300, 172, TR.rechteck(0, 28, 300, 114, F.wasser) + TR.rechteck(0, 0, 300, 28, '#dfe8d0') + TR.rechteck(0, 142, 300, 30, '#dfe8d0') + TR.kreis(X, 28, 5, F.rot) + TR.text(X + 10, 20, 'Ziel', { fett:true, g:13 }) + [58, 100].map(q => TR.pfeil(X + re * 85 - re * 22, q, X + re * 85 + re * 22, q, F.wasserrand, 2)).join('') + (x === null ? '' : TR.pfeil(X, Y0, X + x * k, Y0 - y * k, F.blau, 3.2)) + TR.kreis(X, Y0, 5, F.tinte) + TR.text(X - 10, 161, 'Start', { a:'end', fett:true, g:13 })); };
+  const r = vb, k3 = 88 / v, dreieck = TR.svg(300, 172, TR.pfeil(150, 132, 150 - re * vs * k3, 132 - v * k3, F.blau, 3) + TR.pfeil(150 - re * vs * k3, 132 - v * k3, 150, 132 - v * k3, F.wasserrand, 3) + TR.pfeil(150, 132, 150, 132 - v * k3, F.rot, 3) +
+    TR.text(150 - re * (vs * k3 / 2 + 14), 100, sy('v', 'B'), { f:F.blau, g:16, a:re > 0 ? 'end' : 'start' }) + TR.text(150 - re * vs * k3 / 2, 34, sy('v', 'F'), { f:F.wasserrand, g:16, a:'middle' }) + TR.text(150 + re * 10, 92, sy('v'), { f:F.rot, g:16, a:re > 0 ? 'start' : 'end' }) + TR.text(150, 158, 'Blau und Strömung ergeben zusammen Rot: genau quer.', { a:'middle', g:12, f:F.grau }));
+  return { titel:'Genau gegenüber ankommen', text:R`Ein Fluss ist \(b = ${tex(br, 'm')}\) breit und strömt mit \(v_\text{F} = ${tex(vs, 'm/s')}\). Das Boot fährt gegenüber dem Wasser mit \(v_\text{B} = ${tex(vb, 'm/s')}\) und soll genau gegenüber ankommen.`, bild:bild(null), daten:{ vb, vs, v, br }, schritte:[
+    { typ:'bild', frage:'Wohin muss der Bug zeigen (blauer Pfeil)?', optionen:z.optionen(bild(-re * vs, v), [[bild(0, r), 'direkt'], [bild(re * vs, v), 'mitstrom']]), tipp:'Die Strömung kommt dazu. Was muss der Bootspfeil schon enthalten, damit am Schluss nichts Seitliches übrig bleibt?', weg:R`Der Bug zeigt schräg gegen die Strömung: Der seitliche Anteil von \(\vec{v}_\text{B}\) hebt \(\vec{v}_\text{F}\) genau auf.` },
+    { typ:'zahl', bild:dreieck, frage:'Wie schnell kommt das Boot dabei quer über den Fluss voran?', zeichen:'v', einheit:'m/s', soll:v, fehler:[[Math.hypot(vb, vs), 'pythfalsch'], [vb - vs, 'abgezogen'], [vb, 'ganzestempo']], tipp:R`\(\vec{v}_\text{B}\) ist die Hypotenuse, \(\vec{v}_\text{F}\) eine Kathete.`, weg:R`\(v = \sqrt{v_\text{B}^2 - v_\text{F}^2} = \sqrt{(${tex(vb, 'm/s')})^2 - (${tex(vs, 'm/s')})^2} \approx ${tex(v, 'm/s')}\)` },
+    { typ:'wahl', frage:'Ein zweites, gleiches Boot steuert immer genau quer und lässt sich abtreiben. Welches ist zuerst am anderen Ufer?', optionen:z.misch([{ h:'das zweite, das abgetrieben wird', ok:true }, { h:'das erste, sein Weg ist kürzer', d:'strombremst' }, { h:'beide gleichzeitig', d:'strombremst' }]), tipp:'Vergleiche nur die Geschwindigkeiten quer zum Fluss.', weg:R`Das zweite Boot kommt quer mit den vollen \(${tex(vb, 'm/s')}\) voran, das erste nur mit \(${tex(v, 'm/s')}\).<br>Zweites Boot: \(t = \dfrac{b}{v_\text{B}} = \dfrac{${tex(br, 'm')}}{${tex(vb, 'm/s')}} \approx ${tex(br / vb, 's')}\)<br>Erstes Boot: \(t = \dfrac{b}{v} = \dfrac{${tex(br, 'm')}}{${tex(v, 'm/s')}} \approx ${tex(br / v, 's')}\)` }] };
+}
+
+/* ── 3 Kreisbewegung ── Kreis r = 3 Häuschen */
+function kreis(stufe, z) {
+  const ccw = z.ja() ? 1 : -1, P = z.wahl([[4, 0], [0, 4], [-4, 0], [0, -4]]), frage = stufe === 1 ? 'v' : z.wahl(['v', 'a']), L = z.wahl([2, 3]), G = gitter({ x0:8, y0:6, nx:16, ny:12 }), u = [P[0] / 4, P[1] / 4], tang = [-u[1] * ccw, u[0] * ccw];
+  const soll = frage === 'v' ? tang.map(q => q * L) : u.map(q => -q * L), farbe = frage === 'v' ? F.gruen : F.rot, gegen = soll.map(q => -q), quer = frage === 'v' ? u.map(q => q * L) : tang.map(q => q * L);
+  const w0 = Math.atan2(u[1], u[0]) + Math.PI * 0.75, bog = Array.from({ length:13 }, (_, i) => w0 + ccw * i * 0.06), bp = bog.map(w => [G.X(4.7 * Math.cos(w)), G.Y(4.7 * Math.sin(w))]);
+  const grund = G.s + TR.kreis(G.X(0), G.Y(0), 4 * E, 'none', F.tinte, 2) + TR.linie(G.X(0), G.Y(0), G.X(P[0]), G.Y(P[1]), F.grau, 1.4) + TR.kreis(G.X(0), G.Y(0), 3.5, F.tinte) + TR.text(G.X(0) - 9, G.Y(0) + (P[1] < 0 ? -7 : 17), 'M', { a:'end', fett:true, g:14 }) + TR.zug(bp, F.bernstein, 2.5) + TR.pfeil(bp[10][0], bp[10][1], bp[12][0], bp[12][1], F.bernstein, 2.5);
+  const zeichne = (q, fertig) => TR.svg(G.b, G.h, grund + vek(G, P, q, farbe) + TR.kreis(G.X(P[0]), G.Y(P[1]), 6.5, F.blau, '#fff', 1.5) + (fertig ? '' : TR.kreis(G.X(P[0] + q[0]), G.Y(P[1] + q[1]), 9, 'rgba(201,106,0,.18)', F.orange, 2)));
+  const pruefe = q => { if (gl(q, soll)) return true; const l = betrag(q); if (l < 0.5) return 'laenge'; const c = (q[0] * soll[0] + q[1] * soll[1]) / (l * L); if (c > 0.999) return 'laenge'; if (c < -0.999) return frage === 'v' ? 'drehsinn' : 'aussen'; return Math.abs(c) < 1e-6 ? (frage === 'v' ? 'radial' : 'tangential') : 'schief'; };
+  const start = soll.map((q, i) => q ? 0 : 0) && [tang[0] - u[0], tang[1] - u[1]].map(q => Math.round(q) * 1);
+  const feld = { typ:'feld', frage:frage === 'v' ? R`Ziehe den Pfeil: Wie steht \(\vec{v}\) in diesem Augenblick? (Länge ${L} Häuschen)` : R`Ziehe den Pfeil: Wie steht die Beschleunigung \(\vec{a}_z\)? (Länge ${L} Häuschen)`, hinweis:'Spitze ziehen oder mit den Pfeiltasten verschieben.', start, muster:soll, takt:[E, E], zeichne, griffe:q => [[G.X(P[0] + q[0]), G.Y(P[1] + q[1])]], setze:(q, i, x, y) => [Math.max(-8 - P[0], Math.min(8 - P[0], Math.round((x - G.X(P[0])) / E))), Math.max(-6 - P[1], Math.min(6 - P[1], Math.round((G.Y(P[1]) - y) / E)))], pruefe,
+    falsch:[[gegen, frage === 'v' ? 'drehsinn' : 'aussen'], [quer, frage === 'v' ? 'radial' : 'tangential'], [soll.map(q => q / L), 'laenge'], [[soll[0] + quer[0], soll[1] + quer[1]], 'schief']].filter(f => Math.abs(P[0] + f[0][0]) <= 8 && Math.abs(P[1] + f[0][1]) <= 6), tipp:frage === 'v' ? 'Wohin wäre der Körper einen winzigen Augenblick später? Der Pfeil liegt auf der Tangente.' : 'Wohin muss die Schnur ziehen, damit der Körper nicht geradeaus weiterfliegt?', weg:frage === 'v' ? R`\(\vec{v}\) steht senkrecht auf dem Radius und zeigt in Drehrichtung.` : R`\(\vec{a}_z\) zeigt zum Mittelpunkt M, senkrecht zu \(\vec{v}\). Sie ändert nur die Richtung, nicht das Tempo.` };
+  const schritte = [feld];
+  if (stufe === 1) {
+    const bahn = (f) => { const n = 24, p = []; for (let i = 0; i <= n; i++) { const t = i / n * 4.4, q = f(t); p.push([G.X(q[0]), G.Y(q[1])]); } const e = p.filter(q => q[0] > 4 && q[0] < G.b - 4 && q[1] > 4 && q[1] < G.h - 4), k = e.length - 1; return TR.svg(G.b, G.h, grund + TR.zug(e.slice(0, k), F.gruen, 2.6, true) + TR.pfeil(e[k - 2][0], e[k - 2][1], e[k][0], e[k][1], F.gruen, 2.6) + TR.kreis(G.X(P[0]), G.Y(P[1]), 6.5, F.blau, '#fff', 1.5)); };
+    const w1 = Math.atan2(u[1], u[0]);
+    schritte.push({ typ:'bild', klein:false, frage:'Die Schnur reisst genau jetzt. Welche Bahn nimmt der Körper (von oben gesehen, ohne Reibung)?', optionen:z.optionen(bahn(t => [P[0] + tang[0] * t, P[1] + tang[1] * t]), [[bahn(t => [P[0] + u[0] * t, P[1] + u[1] * t]), 'aussenflug'], [bahn(t => { const r = 4 + 0.45 * t, w = w1 + ccw * t / 4; return [r * Math.cos(w), r * Math.sin(w)]; }), 'spirale']]), tipp:'Ohne Schnur wirkt keine Kraft mehr. Was macht ein Körper ohne Kraft?', weg:'Der Körper behält Tempo und Richtung, die er im Augenblick des Reissens hat, und fliegt tangential geradeaus.' });
+  } else {
+    const f = z.wahl(['v', 'r', 'omega']), k = z.wahl([2, 3]), wort = { 2:'doppelt', 3:'dreimal' }[k];
+    const W = { v:[R`Der Körper läuft danach auf derselben Bahn <strong>${wort} so schnell</strong>. Die Zentripetalbeschleunigung wird …`, R`\(${k * k}\)-mal so gross`, [[R`\(${k}\)-mal so gross`, 'linear'], ['Sie bleibt null, das Tempo ist ja konstant.', 'keine']], R`\(a_z = \dfrac{v^2}{r}\): Aus \(${k} \cdot v\) wird \(${k}^2 = ${k * k}\).`],
+      r:[R`Ein Auto fährt mit gleichem Tempo durch eine Kurve mit <strong>${wort} so grossem Radius</strong>. Die Zentripetalbeschleunigung wird …`, R`\(\dfrac{1}{${k}}\) so gross`, [[R`\(${k}\)-mal so gross`, 'radius'], [R`\(\dfrac{1}{${k * k}}\) so gross`, 'ohnequadrat']], R`\(a_z = \dfrac{v^2}{r}\): Bei gleichem \(v\) heisst \(${k}\)-facher Radius \(\dfrac{1}{${k}}\) der Beschleunigung.`],
+      omega:[R`Auf einer Drehscheibe sitzt Kind B <strong>${wort} so weit aussen</strong> wie Kind A. Die Zentripetalbeschleunigung von B ist …`, R`\(${k}\)-mal so gross`, [[R`\(\dfrac{1}{${k}}\) so gross`, 'omega'], [R`\(${k * k}\)-mal so gross`, 'ohnequadrat']], R`Beide drehen gleich schnell: \(\omega\) ist gleich. Mit \(a_z = \omega^2 \cdot r\) wächst \(a_z\) wie \(r\).`] }[f];
+    schritte.push({ typ:'wahl', frage:W[0], optionen:z.optionen(W[1], W[2]), tipp:R`\(a_z = \dfrac{v^2}{r} = \omega^2 \cdot r\). Welche Form passt: Was bleibt gleich?`, weg:W[3] });
+    const [vv, r] = z.wahl([[5, 10], [5, 25], [10, 25], [10, 40], [10, 50], [15, 40], [15, 80], [20, 80], [20, 100]]), a = vv * vv / r; schritte.push({ typ:'zahl', frage:R`Eine Kurve mit \(r = ${tex(r, 'm')}\) wird mit \(v = ${tex(vv, 'm/s')}\) durchfahren. Wie gross ist \(a_z\)?`, zeichen:'a_z', einheit:'m/s²', soll:a, fehler:[[vv / r, 'linear'], [vv * vv * r, 'radius']], tipp:R`\(a_z = \dfrac{v^2}{r}\)`, weg:R`\(a_z = \dfrac{v^2}{r} = \dfrac{(${tex(vv, 'm/s')})^2}{${tex(r, 'm')}} \approx ${tex(a, 'm/s²')}\)` });
+  }
+  return { titel:'Körper an der Schnur', text:R`Ein Körper bewegt sich mit konstantem Tempo auf einem Kreis um M. Der braune Bogenpfeil zeigt den Drehsinn.`, daten:{ kreis:frage, P, ccw, soll, L }, schritte };
+}
+
+TR.start({ diagnosen:D, erzeuge:{ addieren, beobachter, kreis } });
+})();
+</script>
+</body>
+</html>

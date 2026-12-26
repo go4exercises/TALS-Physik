@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ausdehnung und Gase — Physik begreifbar</title>
+<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<meta name="description" content="Gasgesetz und Wärmeausdehnung üben: p-V-, V-T- und p-T-Diagramm zuordnen, Druck und Volumen in Kelvin berechnen, Ausdehnung vorhersagen, mit Rückmeldung.">
+<meta name="author" content="Raphael Arnold Kohler">
+<link rel="canonical" href="https://physik.begreifbar.ch/werkzeuge/ausdehnung-und-gase.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Physik begreifbar">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Ausdehnung und Gase — Physik begreifbar">
+<meta property="og:description" content="Gasgesetz und Wärmeausdehnung üben: p-V-, V-T- und p-T-Diagramm zuordnen, Druck und Volumen in Kelvin berechnen, Ausdehnung vorhersagen, mit Rückmeldung.">
+<meta property="og:url" content="https://physik.begreifbar.ch/werkzeuge/ausdehnung-und-gase.html">
+<meta property="og:image" content="https://physik.begreifbar.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://physik.begreifbar.ch/werkzeuge/ausdehnung-und-gase.html#inhalt",
+   "url": "https://physik.begreifbar.ch/werkzeuge/ausdehnung-und-gase.html",
+   "name": "Ausdehnung und Gase — Physik begreifbar",
+   "description": "Gasgesetz und Wärmeausdehnung üben: p-V-, V-T- und p-T-Diagramm zuordnen, Druck und Volumen in Kelvin berechnen, Ausdehnung vorhersagen, mit Rückmeldung.",
+   "inLanguage": "de-CH",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+   "creator": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "dateModified": "2026-08-01",
+   "isPartOf": {
+    "@id": "https://physik.begreifbar.ch/#website"
+   },
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "name": "ideales Gas"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Gasgesetz"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "isotherm"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "isobar"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "isochor"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Wärmeausdehnung"
+    }
+   ],
+   "keywords": "ideales Gas, Gasgesetz, isotherm, isobar, isochor, Wärmeausdehnung",
+   "learningResourceType": "Werkzeug",
+   "educationalLevel": "Sekundarstufe II — Berufsmaturität (Schweiz)",
+   "typicalAgeRange": "16-20",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "interactivityType": "active"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://physik.begreifbar.ch/#website",
+   "url": "https://physik.begreifbar.ch/",
+   "name": "Physik begreifbar"
+  }
+ ]
+}
+</script>
+<!-- SEO:ENDE -->
+<link rel="stylesheet" href="../schriften.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="trainer-rahmen.css">
+
+<script>
+MathJax = {
+  tex: { inlineMath:[['\\(','\\)']], displayMath:[['\\[','\\]']] },
+  svg: { fontCache:'global', scale:1.05 },
+  options: { skipHtmlTags:['script','noscript','style','textarea'] }
+};
+</script>
+<script src="../vendor/mathjax/tex-svg.js"></script>
+</head>
+<body>
+
+<div id="nav-root"></div>
+
+<div class="page-wrap">
+<main class="content">
+
+<!-- ══════════════ TITEL ══════════════ -->
+<div class="page-titel">
+  <div class="pt-bereich">WZ · Werkzeuge</div>
+  <h1 class="pt-h1">Ausdehnung und Gase</h1>
+  <p class="pt-untertitel">Was wird grösser, wenn es wärmer wird, und um wie viel? Hier ordnest du Zustandsänderungen den Diagrammen zu, sagst Druck und Volumen voraus und rechnest mit absoluter Temperatur. Erklärt werden die Gase auf der Themenseite unter <a href="../themen/p5-3-waermeausdehnung.html#gasgesetz">5.3 Das ideale Gasgesetz im Kolben</a>.</p>
+</div>
+
+<!-- ══════════════ TRAINER ══════════════ -->
+<h2 id="trainer">Der Trainer</h2>
+
+<div class="widget">
+  <div class="widget-header">
+    <div class="widget-titelzeile">
+      <h3 id="ausdehnung-und-gase-trainer">Zustandsänderungen erkennen, vorhersagen, berechnen</h3>
+      <div class="anim-hinweis links">
+        <span class="ah-trigger" tabindex="0" role="button" aria-haspopup="true" aria-label="Worauf achten? zum Trainer Ausdehnung und Gase">💡 Worauf achten?</span>
+        <div class="ah-pop" role="tooltip">
+          <span class="ah-titel">Worauf achten?</span>
+          <div class="ah-text"><ul><li>Frage zuerst: Welche der drei Grössen \(p\), \(V\), \(T\) bleibt gleich?</li><li>Rechne bei Gasen immer in Kelvin und mit dem absoluten Druck.</li><li>Bei festen Körpern zählt nur die Temperaturdifferenz: Dort sind °C und K gleichwertig.</li></ul></div>
+        </div>
+      </div>
+      <div class="anim-hinweis rechts">
+        <span class="ah-trigger" tabindex="0" role="button" aria-haspopup="true" aria-label="Erkenntnis zum Trainer Ausdehnung und Gase">✓ Erkenntnis</span>
+        <div class="ah-pop" role="tooltip">
+          <span class="ah-titel">Erkenntnis</span>
+          <div class="ah-text"><ul><li>Derselbe Vorgang sieht je nach Diagramm ganz verschieden aus: eine Hyperbel im einen ist eine senkrechte Strecke im anderen.</li><li>Mit \(\dfrac{p \cdot V}{T} = \text{konst.}\) ist jede Zustandsänderung einer festen Gasmenge beschrieben.</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="widget-body tr-rahmen">
+   <div class="tr-raster">
+    <div class="tr-steuer">
+      <div class="tr-gruppe" role="group" aria-label="Aufgabe wählen">
+        <span class="tr-gruppe-titel">Aufgabe</span>
+        <button class="tr-art aktiv" id="aufgabe-zuordnen" data-art="zuordnen" aria-pressed="true" title="Zu einem beschriebenen Vorgang das passende Diagramm wählen"><b>1</b><span>Vorgang zuordnen</span></button>
+        <button class="tr-art" id="aufgabe-uebersetzen" data-art="uebersetzen" aria-pressed="false" title="Denselben Vorgang in einem anderen Diagramm erkennen"><b>2</b><span>Diagramm übersetzen</span></button>
+        <button class="tr-art" id="aufgabe-rechnen" data-art="rechnen" aria-pressed="false" title="Vorhersagen, Ansatz wählen und in Kelvin rechnen"><b>3</b><span>Gase berechnen</span></button>
+        <button class="tr-art" id="aufgabe-ausdehnung" data-art="ausdehnung" aria-pressed="false" title="Vorhersagen und berechnen, wie sich Körper beim Erwärmen verändern"><b>4</b><span>Wärmeausdehnung</span></button>
+      </div>
+      <div class="tr-gruppe" role="group" aria-label="Stufe wählen">
+        <span class="tr-gruppe-titel">Stufe</span>
+        <button class="typ-btn aktiv" data-stufe="1" aria-pressed="true">1: Eine Grösse bleibt</button>
+        <button class="typ-btn" data-stufe="2" aria-pressed="false">2: Mit Fallen</button>
+      </div>
+    </div>
+    <div class="tr-haupt" id="tr-haupt"></div>
+    <div class="tr-aktionen">
+      <button class="play-btn" id="tr-neu">Neue Aufgabe</button>
+      <button class="typ-btn" id="tr-tipp">Tipp</button>
+      <button class="typ-btn" id="tr-zeigen">Lösung zeigen</button>
+      <span class="tr-stand" id="tr-stand"></span>
+      <div class="tr-stolper" id="tr-stolper"></div>
+    </div>
+   </div>
+  </div>
+</div>
+
+<!-- ══════════════ EINORDNUNG ══════════════ -->
+<div class="rlp-kompetenzen">
+  <div class="rlp-titel">📋 Kompetenzen nach RLP-BM 2030, Lerngebiet 5.3, zu denen dieser Trainer übt</div>
+  <ul>
+    <li>den Effekt der Wärmeausdehnung (linear und volumenbezogen) in Abhängigkeit von der Temperatur quantifizieren (z. B. den Meeresspiegelanstieg aufgrund der Wassererwärmung berechnen)</li>
+    <li>das Modell der idealen Gase anwenden, um Druck-, Temperatur- und Volumenänderungen von Gasen zu berechnen, bei gleichbleibender Teilchenmenge</li>
+  </ul>
+</div>
+
+<details class="lernziele">
+  <summary>🎯 Lernziele — das kann ich nach dieser Seite</summary>
+  <div class="lz-body">
+  <ul>
+    <li>Ich kann isotherme, isobare und isochore Vorgänge im Alltag erkennen und in p-V-, V-T- und p-T-Diagrammen wiederfinden.</li>
+    <li>Ich kann vorhersagen, ob Druck oder Volumen zunimmt, bevor ich rechne.</li>
+    <li>Ich kann Zustandsänderungen mit absoluter Temperatur und absolutem Druck berechnen.</li>
+    <li>Ich kann Längen- und Volumenausdehnung abschätzen und berechnen.</li>
+  </ul>
+  </div>
+</details>
+
+<!-- ══════════════ ÜBERBLICK ══════════════ -->
+<h2 id="ueberblick">Drei Spezialfälle, drei Diagramme</h2>
+
+<div class="tabelle-wrap">
+<table>
+  <thead><tr><th>Vorgang</th><th>bleibt gleich</th><th>Gesetz</th><th>p-V</th><th>V-T</th><th>p-T</th></tr></thead>
+  <tbody>
+    <tr><td>isotherm</td><td>\(T\)</td><td>\(p \cdot V = \text{konst.}\)</td><td>Hyperbel</td><td>senkrecht</td><td>senkrecht</td></tr>
+    <tr><td>isobar</td><td>\(p\)</td><td>\(\dfrac{V}{T} = \text{konst.}\)</td><td>waagrecht</td><td>Gerade durch \(0\;\text{K}\)</td><td>waagrecht</td></tr>
+    <tr><td>isochor</td><td>\(V\)</td><td>\(\dfrac{p}{T} = \text{konst.}\)</td><td>senkrecht</td><td>waagrecht</td><td>Gerade durch \(0\;\text{K}\)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="fehler">Häufige Fehler</h2>
+
+<div class="block block-fehler">
+  <div class="block-titel">⚠ Celsius eingesetzt</div>
+  <p>Von \(20\;^\circ\text{C}\) auf \(40\;^\circ\text{C}\) verdoppelt sich der Druck nicht. In Kelvin sind es \(293\;\text{K}\) und \(313\;\text{K}\), also nur rund \(7\;\%\) mehr.</p>
+</div>
+
+<div class="block block-fehler">
+  <div class="block-titel">⚠ Überdruck eingesetzt</div>
+  <p>Ein Reifenmanometer zeigt den Überdruck gegenüber der Luft. Für das Gasgesetz braucht es den absoluten Druck: rund \(1\;\text{bar}\) dazuzählen und am Schluss wieder abziehen.</p>
+</div>
+
+<div class="block block-fehler">
+  <div class="block-titel">⚠ «Das Loch wird kleiner»</div>
+  <p>Erwärmt man eine Platte mit einem Loch, wird auch das Loch grösser: Alle Längen wachsen im selben Verhältnis, wie bei einer vergrösserten Fotografie.</p>
+</div>
+
+<h2 id="zusammenfassung">Zusammenfassung</h2>
+
+<ul class="kernpunkte">
+  <li>Gase: \(\dfrac{p_1 \cdot V_1}{T_1} = \dfrac{p_2 \cdot V_2}{T_2}\), \(T\) in Kelvin, \(p\) absolut.</li>
+  <li>Was gleich bleibt, fällt aus der Gleichung heraus.</li>
+  <li>Feste Körper: \(\Delta l = \alpha \cdot l_0 \cdot \Delta T\); Volumen: \(\Delta V = \gamma \cdot V_0 \cdot \Delta T\) mit \(\gamma \approx 3 \cdot \alpha\).</li>
+</ul>
+
+<div class="merksatz">
+  Zuerst klären, was gleich bleibt, dann vorhersagen, ob es mehr oder weniger wird, und erst zuletzt rechnen, in Kelvin.
+</div>
+
+</main>
+<aside class="toc-wrap"><div id="toc"></div></aside>
+</div>
+
+<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<footer class="site-footer">
+  <p><strong>Physik begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
+  <p>Werkzeuge · Ausdehnung und Gase</p>
+  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+  <p><a href="../feedback.html">Kontakt &amp; Feedback</a> · <a href="../rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p>Keine Cookies · Kein Tracking · Version 2.0 · Stand 10. Oktober 2026</p>
+</footer>
+<!-- FUSS:ENDE -->
+
+<script src="../nav.js"></script>
+<script src="../suche.js"></script>
+<script src="../physiklib.js"></script>
+<script src="../anim-hinweise.js"></script>
+<script src="trainer-rahmen.js"></script>
+<script>
+buildNav({ id:'werkzeuge' });
+</script>
+<script>
+/* Trainer Ausdehnung und Gase (5.3). Rahmen: trainer-rahmen.js. Stoffwerte wie Themenseite 5.3. */
+(function () {
+'use strict';
+const R = String.raw, { F, tex, m, mz, sy } = TR;
+const nK = c => c + 273.15;
+
+const LIES = 'Lies am gegebenen Diagramm ab, welche Grösse wirklich gleich bleibt.';
+const D = {
+  isotherm:{ n:'Als isotherm gelesen', t:d => 'Hier bliebe die <em>Temperatur</em> gleich. ' + (d.bild ? LIES : 'Lies nach, ob sie sich im beschriebenen Vorgang ändert.') },
+  isobar:{ n:'Als isobar gelesen', t:d => 'Hier bliebe der <em>Druck</em> gleich. ' + (d.bild ? LIES : 'Frei nachgeben genügt dafür nicht: Auch der Druck von aussen muss gleich bleiben.') },
+  isochor:{ n:'Als isochor gelesen', t:d => 'Hier bliebe das <em>Volumen</em> gleich. ' + (d.bild ? LIES : 'Das ist so, wenn das Gefäss starr und verschlossen ist.') },
+  richtung:{ n:'Richtung verkehrt', t:'Die Art des Vorgangs stimmt, aber er läuft rückwärts. Achte auf die Pfeilspitze: Wird die Grösse grösser oder kleiner?' },
+  linear:{ n:'Gerade statt Hyperbel', t:R`Bei konstanter Temperatur ist \(p \cdot V\) konstant. Halbes Volumen heisst doppelter Druck: Das ist eine Hyperbel, keine Gerade.` },
+  nullpunkt:{ n:'Nicht auf 0 K gerichtet', t:R`Verlängert man die Strecke, müsste sie bei \(T = 0\;\text{K}\) auf null treffen: \(V\) bzw. \(p\) ist proportional zur absoluten Temperatur.` },
+  celsius:{ n:'Celsius statt Kelvin', t:R`Hier wurden Celsius-Werte ins Verhältnis gesetzt. Das Gasgesetz gilt nur mit der absoluten Temperatur: \(T\,[\text{K}] = \vartheta\,[^\circ\text{C}] + 273.15\).` },
+  verkehrt:{ n:'Verhältnis verkehrt', t:'Der Bruch steht auf dem Kopf. Vergleiche mit deiner Vorhersage: Muss der Wert grösser oder kleiner werden?' },
+  ueberdruck:{ n:'Überdruck statt absoluter Druck', t:R`Das Manometer zeigt den Überdruck. Ins Gasgesetz gehört der absolute Druck: \(p = p_\text{Über} + 1.0\;\text{bar}\).` },
+  absolut:{ n:'Absoluter Druck statt Überdruck', t:'Das ist der absolute Druck. Das Manometer zeigt nur, wie viel mehr es ist als der Luftdruck: \\(1.0\\;\\text{bar}\\) abziehen.' },
+  nurT:{ n:'Eine Änderung vergessen', t:'Hier ändern sich zwei Grössen. Im Ergebnis steckt erst eine davon.' },
+  vorher:{ n:'Vorhersage verkehrt', t:R`Denke an die Teilchen: Wärmer heisst schneller, enger heisst häufigere Stösse. Beides erhöht den Druck auf die Wände.` },
+  bleibt:{ n:'Doch eine Änderung', t:'Eine Grösse ist festgehalten, eine wurde verändert. Dann muss sich die dritte anpassen.' },
+  kolbenv:{ n:'Vorhersage verkehrt', t:'Schnellere Teilchen schieben den Kolben hinaus, langsamere lassen ihn nachsinken.' },
+  ballonv:{ n:'Falscher Einfluss gewinnt', t:'Vergleiche beide Einflüsse: Der kleinere Aussendruck vergrössert den Ballon, die Abkühlung verkleinert ihn. Welcher ändert sich im Verhältnis stärker?' },
+  ballongleich:{ n:'Gleicht sich nicht aus', t:d => R`Druck und Temperatur ändern sich verschieden stark: Der Druck sinkt auf \(${tex(100 * d.p2 / d.p1, '%', 2)}\), die absolute Temperatur nur auf \(${tex(100 * d.T2 / d.T1, '%', 2)}\).` },
+  ansatz:{ n:'Falscher Ansatz', t:R`Streiche in \(\dfrac{p_1 \cdot V_1}{T_1} = \dfrac{p_2 \cdot V_2}{T_2}\) nur die Grösse, die gleich bleibt.` },
+  loch:{ n:'Das Loch schrumpft nicht', t:'Beim Erwärmen wachsen <em>alle</em> Längen im selben Verhältnis, auch der Rand des Lochs. Denke an eine vergrösserte Fotografie.' },
+  gleich:{ n:'Keine Veränderung?', t:'Fast alle Stoffe dehnen sich beim Erwärmen aus. Die Änderung ist klein, aber sie ist da.' },
+  verbunden:{ n:'Fest verbunden', t:'Beide Streifen werden länger, aber verschieden stark. Weil sie fest verbunden sind, muss sich der Streifen biegen.' },
+  gammal:{ n:'γ statt α', t:R`Gefragt ist eine Länge. Der Faktor \(3\) gehört nur zum Volumen.` },
+  gammam:{ n:'γ nochmals verdreifacht', t:R`\(\gamma\) ist schon der Wert für das Volumen. Der Faktor \(3\) gilt nur, wenn man bei festen Körpern von \(\alpha\) auf \(\gamma\) umrechnet.` },
+  biegung:{ n:'Falsche Seite', t:'Der Streifen, der sich stärker ausdehnt, wird länger und liegt darum aussen am Bogen.' },
+  hoehe:{ n:'Anfangslänge vergessen', t:R`Die Ausdehnung ist proportional zur Anfangslänge \(l_0\): Doppelt so lang heisst doppelt so viel Zunahme.` },
+  dicke:{ n:'Dicke zählt nicht', t:R`In \(\Delta l = \alpha \cdot l_0 \cdot \Delta T\) kommt die Dicke nicht vor. Jeder Faden des Stabs dehnt sich gleich.` },
+  alphaV:{ n:'α statt γ', t:R`Für das Volumen eines festen Körpers gilt \(\gamma \approx 3 \cdot \alpha\): Er wächst in alle drei Richtungen.` },
+  kelvinplus:{ n:'Differenz in Kelvin umgerechnet', t:R`Zu einer Temperatur<em>differenz</em> kommt nichts dazu: \(\Delta T = 30\;\text{K}\) ist dasselbe wie \(30\;^\circ\text{C}\) Unterschied.` },
+  endT:{ n:'Endtemperatur statt Differenz', t:R`In die Formel gehört \(\Delta T = \vartheta_2 - \vartheta_1\), nicht die Endtemperatur.` },
+  anomalie:{ n:'Wasser ist besonders', t:R`Wasser hat bei \(4\;^\circ\text{C}\) die grösste Dichte. Zwischen \(0\) und \(4\;^\circ\text{C}\) zieht es sich beim Erwärmen zusammen.` },
+};
+
+/* Diagramm mit Strecke von a nach b. Zustand in relativen Einheiten: p, V in 0…4, T = p·V in 0…8 */
+const ACHSE = { pV:['V', 'p', 'l', 'bar'], VT:['T', 'V', 'K', 'l'], pT:['T', 'p', 'K', 'bar'] }, NAMEN = { pV:'p-V-Diagramm', VT:'V-T-Diagramm', pT:'p-T-Diagramm' };
+const bogen = (a, b, n) => { const l = []; for (let i = 0; i <= n; i++) { const t = i / n, V = a.V + (b.V - a.V) * t; l.push({ V, p:a.art === 'T' ? a.p * a.V / V : a.p + (b.p - a.p) * t }); } return l; };
+function dia(k, a, b, o) {
+  o = o || {}; const [xn, yn, xe, ye] = ACHSE[k], w = (s, n) => n === 'T' ? s.p * s.V : s[n], mx = { p:4.4, V:4.4, T:8.8 };
+  return TR.diagramm({ b:230, h:140, l:22, x:{ min:0, max:mx[xn], takt:mx[xn] / 8, ohne:true, name:sy(xn) + ' [' + xe + ']' }, y:{ min:0, max:mx[yn], takt:mx[yn] / 4, ohne:true, name:sy(yn) + ' [' + ye + ']' }, inhalt:(X, Y) => {
+    let p = o.punkte || (o.gerade ? [a, b] : bogen(a, b, 30)).map(s => [w(s, xn), w(s, yn)]); if (o.um) p = p.slice().reverse(); const q = p.map(s => [X(s[0]), Y(s[1])]), e = q.length - 1;
+    const ziel = q[e];
+    const st = q[0], dxs = Math.abs(ziel[0] - st[0]) < 6, waag = Math.abs(ziel[1] - st[1]) < 6;
+    const h = q.length === 2 ? [[q[0][0] * 0.55 + q[1][0] * 0.45, q[0][1] * 0.55 + q[1][1] * 0.45], [q[0][0] * 0.4 + q[1][0] * 0.6, q[0][1] * 0.4 + q[1][1] * 0.6]] : [q[Math.floor(e * 0.45)], q[Math.ceil(e * 0.6)]];
+    const hx = h[1][0] - h[0][0], hy = h[1][1] - h[0][1], hl = Math.hypot(hx, hy) || 1, ux = hx / hl, uy = hy / hl, mx1 = (h[0][0] + h[1][0]) / 2 + ux * 6, my1 = (h[0][1] + h[1][1]) / 2 + uy * 6;
+    return TR.text(X(0) - 7, Y(0) + 13, '0', { a:'middle', g:12 }) + TR.zug(q, F.rot, 2.8) + TR.zug([[mx1, my1], [mx1 - 12 * ux - 5.5 * uy, my1 - 12 * uy + 5.5 * ux], [mx1 - 12 * ux + 5.5 * uy, my1 - 12 * uy - 5.5 * ux]], F.rot, 1, false, F.rot) + TR.kreis(st[0], st[1], 4, F.tinte) + TR.kreis(ziel[0], ziel[1], 4, F.tinte) +
+      TR.text(st[0] + (dxs ? 10 : waag ? 0 : -9), st[1] + (dxs ? 4 : -9), '1', { fett:true, a:'middle' }) + TR.text(ziel[0] + (dxs ? 10 : waag ? 0 : 10), ziel[1] + (dxs ? 4 : -9), '2', { fett:true, a:'middle' }); } });
+}
+/* Zustandspaar: art = festgehaltene Grösse, auf = beeinflusste Grösse wächst */
+function paar(art, auf) {
+  const g = 3.6, k = 1.6; let a, b;
+  if (art === 'T') { a = { V:3.8, p:1.1 }; b = { V:1.2, p:3.8 * 1.1 / 1.2 }; if (!auf) [a, b] = [b, a]; }        // auf: Druck steigt
+  if (art === 'p') { a = { V:1.5, p:2 }; b = { V:g, p:2 }; if (!auf) [a, b] = [b, a]; }                           // auf: Volumen steigt
+  if (art === 'V') { a = { V:2, p:k }; b = { V:2, p:3.9 }; if (!auf) [a, b] = [b, a]; }                           // auf: Druck steigt
+  a.art = b.art = art; return [a, b];
+}
+const ARTNAME = { T:'isotherm', p:'isobar', V:'isochor' }, FEST = { T:'die Temperatur', p:'der Druck', V:'das Volumen' };
+const GESCH = [
+  ['T', true, 'Velopumpe', 'Du verschliesst das Ventil einer Velopumpe und drückst den Kolben ganz <strong>langsam</strong> hinein. Die Luft bleibt dabei auf Raumtemperatur.', 1],
+  ['T', false, 'Spritze', 'Du verschliesst eine Spritze und ziehst den Kolben <strong>langsam</strong> heraus. Die Luft darin bleibt auf Raumtemperatur.', 1],
+  ['p', true, 'Kolben mit Gewicht', 'In einem Zylinder schliesst ein leicht beweglicher Kolben ein Gas ab. Auf dem Kolben liegt ein Gewicht. Das Gas wird erwärmt.', 1],
+  ['p', false, 'Ballon im Gefrierfach', 'Ein nur schwach aufgeblasener Ballon kommt ins Gefrierfach. Seine Hülle gibt frei nach, der Druck innen bleibt praktisch gleich dem Luftdruck.', 1],
+  ['V', true, 'Spraydose in der Sonne', 'Eine leere, verschlossene Spraydose liegt in der prallen Sonne. Das Blech gibt nicht nach.', 1],
+  ['V', false, 'Glasflasche im Kühlschrank', 'Eine leere Glasflasche wird bei Raumtemperatur luftdicht verschlossen und in den Kühlschrank gestellt.', 1],
+  ['T', false, 'Luftblase im See', 'Eine Luftblase steigt in einem See langsam auf. Das Wasser ist überall gleich warm.', 2],
+  ['p', true, 'Liegender Zylinder', 'Luft in einem liegenden Zylinder mit reibungsfreiem Kolben wird erwärmt; auf der anderen Seite des Kolbens drückt nur die Aussenluft.', 2],
+  ['V', true, 'Autoreifen auf der Fahrt', 'Ein Autoreifen wird auf der Fahrt warm. Sein Volumen ändert sich praktisch nicht.', 2],
+  ['V', false, 'Gasflasche im Winter', 'Eine Druckgasflasche aus Stahl wird vom warmen Lager in die Kälte gestellt.', 2],
+];
+function falschbilder(k, art, auf) {
+  const l = []; for (const q of ['T', 'p', 'V']) { const [a, b] = paar(q, auf); if (q !== art) l.push([dia(k, a, b), ARTNAME[q]]); }
+  const [a, b] = paar(art, !auf); l.push([dia(k, a, b), 'richtung']); const [c, d] = paar(art, auf);
+  if (art === 'T' && k === 'pV') l.push([dia(k, c, d, { gerade:true }), 'linear']);
+  if (art === 'p' && k === 'VT') { const p = [[1.4, 2.2], [7.2, 3.2]]; if (!auf) p.reverse(); l.push([dia(k, c, d, { punkte:p }), 'nullpunkt']); }
+  if (art === 'V' && k === 'pT') { const p = [[1.4, 2.2], [7.2, 3.2]]; if (!auf) p.reverse(); l.push([dia(k, c, d, { punkte:p }), 'nullpunkt']); }
+  return l;
+}
+const sehen = { T:{ pV:'eine Hyperbel', VT:'eine senkrechte Strecke', pT:'eine senkrechte Strecke' }, p:{ pV:'eine waagrechte Strecke', VT:R`eine Strecke auf einer Geraden durch \(0\;\text{K}\)`, pT:'eine waagrechte Strecke' }, V:{ pV:'eine senkrechte Strecke', VT:'eine waagrechte Strecke', pT:R`eine Strecke auf einer Geraden durch \(0\;\text{K}\)` } };
+const spezial = l => l.sort((a, b) => (b[1] === 'linear' || b[1] === 'nullpunkt') - (a[1] === 'linear' || a[1] === 'nullpunkt'));
+
+/* ── 1 Zuordnen ── */
+function zuordnen(stufe, z) {
+  const G = z.wahl(GESCH.filter(g => stufe === 2 || g[4] === 1)), [art, auf, titel, text] = G, k = stufe === 1 ? 'pV' : z.wahl(['pV', 'VT', 'pT']), [a, b] = paar(art, auf);
+  return { titel, text, daten:{ art, auf, a, b, k }, schritte:[
+    { typ:'wahl', frage:'Welche Grösse bleibt gleich?', optionen:['p', 'V', 'T'].map(q => ({ h:{ p:'der Druck (isobar)', V:'das Volumen (isochor)', T:'die Temperatur (isotherm)' }[q], ok:q === art, d:ARTNAME[q] })), tipp:'Ist das Gefäss starr? Kann etwas frei nachgeben, und bleibt dabei der Druck von aussen gleich? Bleibt es gleich warm?', weg:`Der Vorgang ist ${ARTNAME[art]}: Gleich bleibt ${FEST[art]}.` },
+    { typ:'bild', frage:`Welches ${NAMEN[k]} zeigt den Vorgang von 1 nach 2?`, optionen:z.optionen(dia(k, a, b), spezial(z.misch(falschbilder(k, art, auf))).slice(0, 3)), tipp:'Beginne mit der Grösse, die gleich bleibt: Ist sie eine der Achsen? Dann ist der Verlauf waagrecht oder senkrecht.', weg:`Im ${NAMEN[k]} ist ein Vorgang, bei dem ${FEST[art]} gleich bleibt, ${sehen[art][k]}. ${{ T:auf ? 'Das Volumen nimmt ab, der Druck zu.' : 'Das Volumen nimmt zu, der Druck ab.', p:auf ? 'Temperatur und Volumen nehmen zu.' : 'Temperatur und Volumen nehmen ab.', V:auf ? 'Temperatur und Druck nehmen zu.' : 'Temperatur und Druck nehmen ab.' }[art]}` }] };
+}
+/* ── 2 Übersetzen ── */
+function uebersetzen(stufe, z) {
+  const art = z.wahl(['T', 'p', 'V']), auf = z.ja(), von = stufe === 1 ? 'pV' : z.wahl(['pV', 'VT', 'pT']), nach = z.wahl(['pV', 'VT', 'pT'].filter(k => k !== von)), [a, b] = paar(art, auf), gross = (s, t) => Math.abs(s - t) < 1e-9 ? 'bleibt' : t > s ? 'nimmt zu' : 'nimmt ab';
+  const wp = gross(a.p, b.p), wV = gross(a.V, b.V), wT = gross(a.p * a.V, b.p * b.V);
+  return { titel:'Vom ' + NAMEN[von] + ' zum ' + NAMEN[nach], text:`Das ${NAMEN[von]} zeigt einen Vorgang von 1 nach 2. Die Gasmenge bleibt gleich.`, bild:dia(von, a, b), daten:{ art, auf, a, b, k:nach, bild:true },
+    schritte:[{ typ:'bild', frage:`Wie sieht derselbe Vorgang im ${NAMEN[nach]} aus?`, optionen:z.optionen(dia(nach, a, b), spezial(z.misch(falschbilder(nach, art, auf))).slice(0, 3)), tipp:'Beschreibe zuerst in Worten: Was macht der Druck, was das Volumen, was die Temperatur?',
+      weg:R`\(p\) ${wp}${wp === 'bleibt' ? ' gleich' : ''}, \(V\) ${wV}${wV === 'bleibt' ? ' gleich' : ''}, \(T\) ${wT}${wT === 'bleibt' ? ' gleich' : ''}: Der Vorgang ist ${ARTNAME[art]}, im ${NAMEN[nach]} also ${sehen[art][nach]}.` }] };
+}
+/* ── 3 Rechnen ── */
+function rechnen(stufe, z) {
+  const fall = stufe === 1 ? z.wahl(['V', 'p', 'T']) : z.wahl(['reifen', 'ballon', 'V']), vorher = (ok, frage, weg, dv, db) => ({ typ:'wahl', frage, optionen:[{ h:'nimmt zu', ok:ok > 0, d:dv || 'vorher' }, { h:'nimmt ab', ok:ok < 0, d:dv || 'vorher' }, { h:'bleibt gleich', d:db || 'bleibt' }], tipp:'Stelle dir die Teilchen vor: schneller oder langsamer, enger oder weiter?', weg });
+  const ansatz = (r, f) => ({ typ:'wahl', frage:'Welcher Ansatz passt?', optionen:z.misch([{ h:m(r), ok:true }].concat(f.map(x => ({ h:m(x), d:'ansatz' })))), tipp:'Welche Grösse bleibt gleich? Sie fällt aus der allgemeinen Gasgleichung heraus.', weg:R`Aus \(\dfrac{p_1 \cdot V_1}{T_1} = \dfrac{p_2 \cdot V_2}{T_2}\) fällt weg, was gleich bleibt.` });
+  const boyle = R`p_1 \cdot V_1 = p_2 \cdot V_2`, gay = R`\dfrac{V_1}{T_1} = \dfrac{V_2}{T_2}`, amon = R`\dfrac{p_1}{T_1} = \dfrac{p_2}{T_2}`, kelvin = (c1, c2) => R`\(T_1\,[\text{K}] = ${c1 < 0 ? c1 : c1} + 273.15 = ${tex(nK(c1), '', 5)}\), \(T_2\,[\text{K}] = ${c2} + 273.15 = ${tex(nK(c2), '', 5)}\)<br>`;
+  if (fall === 'T') { const V1 = z.wahl([0.6, 0.8, 1.2, 2, 6]), k = z.wahl([2, 3, 4, 1.5, 0.5, 0.4]), p1 = z.wahl([1, 1.2, 2]), V2 = TR.sig(V1 / k, 3), p2 = p1 * V1 / V2;
+    return { titel:'Langsam zusammengedrückt oder entspannt', text:R`Ein Gas mit \(p_1 = ${tex(p1, 'bar')}\) (absolut) wird bei <strong>konstanter Temperatur</strong> von \(V_1 = ${tex(V1, 'l')}\) auf \(V_2 = ${tex(V2, 'l')}\) gebracht.`, daten:{ p1, V1, T1:300, p2, V2, T2:300 }, schritte:[vorher(p2 - p1, 'Was macht der Druck?', V2 < V1 ? 'Die Teilchen haben weniger Platz und stossen häufiger an die Wände.' : 'Die Teilchen haben mehr Platz und stossen seltener an die Wände.'), ansatz(boyle, [amon, gay, R`\dfrac{p_1}{V_1} = \dfrac{p_2}{V_2}`]),
+      { typ:'zahl', frage:'Wie gross ist der neue Druck?', zeichen:'p_2', einheit:'bar', soll:p2, fehler:[[p1 * V2 / V1, 'verkehrt']], tipp:R`\(p_2 = p_1 \cdot \dfrac{V_1}{V_2}\)`, weg:R`\(p_2 = p_1 \cdot \dfrac{V_1}{V_2} = ${tex(p1, 'bar')} \cdot \dfrac{${tex(V1, 'l')}}{${tex(V2, 'l')}} \approx ${tex(p2, 'bar')}\)` }] }; }
+  if (fall === 'p') { const V1 = z.wahl([0.5, 1.5, 2, 3, 5]), [c1, c2] = z.wahl([[20, 80], [20, 150], [22, -18], [20, 5], [15, 60], [80, 20]]), V2 = V1 * nK(c2) / nK(c1);
+    return { titel:'Beweglicher Kolben', text:R`Unter einem frei beweglichen Kolben sind \(V_1 = ${tex(V1, 'l')}\) Luft bei ${mz(c1, '°C')}. Die Temperatur ändert sich auf ${mz(c2, '°C')}, der <strong>Druck bleibt gleich</strong>.`, daten:{ p1:1, V1, T1:nK(c1), p2:1, V2, T2:nK(c2) }, schritte:[vorher(c2 - c1, 'Was macht das Volumen?', c2 > c1 ? 'Schnellere Teilchen drücken den Kolben hinaus, bis der Druck wieder stimmt.' : 'Langsamere Teilchen drücken schwächer, der Kolben sinkt nach.', 'kolbenv'), ansatz(gay, [boyle, amon, R`V_1 \cdot T_1 = V_2 \cdot T_2`]),
+      { typ:'zahl', frage:'Wie gross ist das neue Volumen?', zeichen:'V_2', einheit:'l', soll:V2, tol:0.015, fehler:[[V1 * c2 / c1, 'celsius'], [V1 * nK(c1) / nK(c2), 'verkehrt']], tipp:R`\(V_2 = V_1 \cdot \dfrac{T_2}{T_1}\), Temperaturen in Kelvin`, weg:kelvin(c1, c2) + R`\(V_2 = V_1 \cdot \dfrac{T_2}{T_1} = ${tex(V1, 'l')} \cdot \dfrac{${tex(nK(c2), 'K')}}{${tex(nK(c1), 'K')}} \approx ${tex(V2, 'l')}\)` }] }; }
+  if (fall === 'V') { const p1 = z.wahl([1, 1.5, 3, 5, 8]), [c1, c2] = z.wahl([[20, 60], [20, 100], [25, 4], [20, -10], [15, 50], [20, 200]]), p2 = p1 * nK(c2) / nK(c1);
+    return { titel:'Starres Gefäss', text:R`Eine verschlossene Stahlflasche enthält Gas mit dem absoluten Druck \(p_1 = ${tex(p1, 'bar')}\) bei ${mz(c1, '°C')}. Sie wird auf ${mz(c2, '°C')} gebracht.`, daten:{ p1, V1:1, T1:nK(c1), p2, V2:1, T2:nK(c2) }, schritte:[vorher(c2 - c1, 'Was macht der Druck?', c2 > c1 ? 'Die Teilchen sind schneller und stossen häufiger und stärker an die Wand.' : 'Die Teilchen sind langsamer und stossen seltener und schwächer an die Wand.'), ansatz(amon, [boyle, gay, R`p_1 \cdot T_1 = p_2 \cdot T_2`]),
+      { typ:'zahl', frage:'Wie gross ist der neue absolute Druck?', zeichen:'p_2', einheit:'bar', soll:p2, tol:0.015, fehler:[[p1 * c2 / c1, 'celsius'], [p1 * nK(c1) / nK(c2), 'verkehrt']], tipp:R`\(p_2 = p_1 \cdot \dfrac{T_2}{T_1}\), Temperaturen in Kelvin`, weg:kelvin(c1, c2) + R`\(p_2 = p_1 \cdot \dfrac{T_2}{T_1} = ${tex(p1, 'bar')} \cdot \dfrac{${tex(nK(c2), 'K')}}{${tex(nK(c1), 'K')}} \approx ${tex(p2, 'bar')}\)` }] }; }
+  if (fall === 'reifen') { const u = z.wahl([2.2, 2.4, 2.5, 2.8]), [c1, c2] = z.wahl([[10, 50], [15, 60], [20, 55], [20, -5]]), p1 = u + 1, p2 = p1 * nK(c2) / nK(c1);
+    return { titel:'Reifendruck', text:R`Das Manometer zeigt bei ${mz(c1, '°C')} einen <strong>Überdruck</strong> von \(${tex(u, 'bar')}\) im Autoreifen. Danach hat der Reifen ${mz(c2, '°C')}; das Volumen bleibt gleich. (Luftdruck \(1.0\;\text{bar}\))`, daten:{ p1, V1:1, T1:nK(c1), p2, V2:1, T2:nK(c2), ueber:1 }, schritte:[
+      { typ:'zahl', frage:'Wie gross ist der absolute Druck am Anfang?', zeichen:'p_1', einheit:'bar', soll:p1, tol:0.01, genau:true, fehler:[[u, 'ueberdruck']], tipp:'Das Manometer zeigt null, wenn innen und aussen derselbe Druck herrscht.', weg:R`\(p_1 = ${tex(u, 'bar')} + 1.0\;\text{bar} = ${tex(p1, 'bar')}\)` },
+      { typ:'zahl', frage:'Was zeigt das Manometer nachher (Überdruck)?', zeichen:R`p_{2,\text{Über}}`, einheit:'bar', soll:p2 - 1, tol:0.012, fehler:[[p2, 'absolut'], [p1 * c2 / c1 - 1, 'celsius'], [u * nK(c2) / nK(c1), 'ueberdruck']], tipp:R`\(p_2 = p_1 \cdot \dfrac{T_2}{T_1}\) absolut, dann \(1.0\;\text{bar}\) abziehen.`, weg:kelvin(c1, c2) + R`\(p_2 = p_1 \cdot \dfrac{T_2}{T_1} = ${tex(p1, 'bar')} \cdot \dfrac{${tex(nK(c2), 'K')}}{${tex(nK(c1), 'K')}} \approx ${tex(p2, 'bar')}\)<br>Überdruck: \(${tex(p2, 'bar')} - 1.0\;\text{bar} \approx ${tex(p2 - 1, 'bar')}\)` }] }; }
+  const V1 = z.wahl([2, 3, 5, 8]), [p1, p2, c1, c2] = z.wahl([[1, 0.5, 20, -20], [1, 0.3, 15, -45], [0.95, 0.7, 20, 0], [1, 0.2, 20, -55]]), V2 = V1 * p1 / p2 * nK(c2) / nK(c1);
+  return { titel:'Wetterballon', text:R`Ein Ballon enthält am Boden \(V_1 = ${tex(V1, 'm³')}\) Helium bei \(${tex(p1, 'bar')}\) und ${mz(c1, '°C')}. In der Höhe sind es noch \(${tex(p2, 'bar')}\) und ${mz(c2, '°C')}. Die Hülle gibt frei nach.`, daten:{ p1, V1, T1:nK(c1), p2, V2, T2:nK(c2) }, schritte:[vorher(1, 'Was macht das Volumen insgesamt?', 'Die Abkühlung verkleinert den Ballon, der viel kleinere Druck vergrössert ihn. Hier überwiegt der Druck.', 'ballonv', 'ballongleich'),
+    { typ:'zahl', frage:'Wie gross ist das Volumen in der Höhe?', zeichen:'V_2', einheit:'m³', soll:V2, fehler:[[V1 * p1 / p2, 'nurT'], [V1 * p1 / p2 * c2 / c1, 'celsius'], [V1 * p2 / p1 * nK(c1) / nK(c2), 'verkehrt'], [V1 * nK(c2) / nK(c1), 'nurT']], tipp:R`\(V_2 = V_1 \cdot \dfrac{p_1}{p_2} \cdot \dfrac{T_2}{T_1}\)`, weg:kelvin(c1, c2) + R`\(V_2 = V_1 \cdot \dfrac{p_1}{p_2} \cdot \dfrac{T_2}{T_1} = ${tex(V1, 'm³')} \cdot \dfrac{${tex(p1, 'bar')}}{${tex(p2, 'bar')}} \cdot \dfrac{${tex(nK(c2), 'K')}}{${tex(nK(c1), 'K')}} \approx ${tex(V2, 'm³')}\)` }] };
+}
+/* ── 4 Wärmeausdehnung ── */
+const STAB = [['Stahl', 12], ['Aluminium', 23.8], ['Messing', 18.4]];
+function ausdehnung(stufe, z) {
+  const [stoff, al] = z.wahl(STAB), fall = stufe === 1 ? z.wahl(['stab', 'loch', 'laenge']) : z.wahl(['bimetall', 'block', 'meer', 'anomalie']);
+  if (fall === 'loch' || fall === 'bimetall' || fall === 'anomalie') {
+    const W = {
+      loch:{ titel:'Platte mit Loch', text:'Eine Metallplatte mit einem runden Loch wird gleichmässig erwärmt.', frage:'Was geschieht mit dem Loch?', o:[['Es wird grösser.', null], ['Es wird kleiner, weil sich das Metall hineindehnt.', 'loch'], ['Es bleibt gleich gross.', 'gleich']], tipp:'Stelle dir den Rand des Lochs als dünnen Ring vor, den man erwärmt.', weg:'Alle Längen der Platte wachsen im selben Verhältnis, auch der Umfang des Lochs. So löst man einen festsitzenden Deckel mit heissem Wasser.',
+        bild:TR.svg(300, 170, TR.rechteck(60, 20, 180, 125, '#c9ced6', F.tinte, 4) + TR.kreis(150, 82, 32, '#fff', F.tinte, 2) + TR.pfeil(125, 82, 119, 82, F.grau, 1) + TR.pfeil(150, 82, 182, 82, F.grau, 1.4) + TR.pfeil(150, 82, 118, 82, F.grau, 1.4) + TR.text(150, 76, sy('d'), { a:'middle', g:15 })) },
+      bimetall:{ titel:'Bimetallstreifen', text:R`Oben ist ein Streifen Aluminium (\(\alpha = 23.8 \cdot 10^{-6}\;\text{1/K}\)), unten Stahl (\(\alpha = 12 \cdot 10^{-6}\;\text{1/K}\)), fest miteinander verbunden. Links ist er eingespannt. Er wird erwärmt.`, frage:'Wohin biegt sich das freie Ende?', o:[['nach unten, zum Stahl hin', null], ['nach oben, zum Aluminium hin', 'biegung'], ['gar nicht, er wird nur länger', 'verbunden']], tipp:'Welcher Streifen wird länger? Welche Seite eines Bogens ist länger, die äussere oder die innere?', weg:'Aluminium dehnt sich etwa doppelt so stark aus und liegt aussen am Bogen. Das Ende biegt sich zum Stahl hin. So schaltet ein Bimetall-Thermostat.',
+        bild:TR.svg(300, 170, TR.rechteck(22, 40, 26, 90, '#d9d3c7', F.grau) + TR.rechteck(48, 72, 210, 13, '#dfe3e8', F.tinte) + TR.rechteck(48, 85, 210, 13, '#8f979f', F.tinte) + TR.text(150, 62, 'Aluminium', { a:'middle' }) + TR.text(150, 117, 'Stahl', { a:'middle' })) },
+      anomalie:{ titel:'Wasser im Frühling', text:R`Ein See ist an der Oberfläche \(1\;^\circ\text{C}\) kalt. Die Sonne erwärmt das oberste Wasser auf \(4\;^\circ\text{C}\).`, frage:'Was geschieht mit diesem Wasser?', o:[['Es zieht sich zusammen und sinkt ab.', null], ['Es dehnt sich aus und bleibt oben.', 'anomalie'], ['Sein Volumen bleibt gleich, es bleibt oben.', 'anomalie']], tipp:R`Bei welcher Temperatur ist Wasser am dichtesten?`, weg:R`Wasser ist bei \(4\;^\circ\text{C}\) am dichtesten. Bis dorthin zieht es sich beim Erwärmen zusammen und sinkt. Darum bleibt es am Seegrund im Winter rund \(4\;^\circ\text{C}\) warm.` } }[fall];
+    const s = [{ typ:'wahl', frage:W.frage, optionen:z.misch(W.o.map(o => ({ h:o[0], ok:!o[1], d:o[1] }))), tipp:W.tipp, weg:W.weg }];
+    if (fall === 'loch') { const d = z.wahl([40, 50, 80, 120]), dT = z.wahl([80, 100, 150, 200]), dd = al * 1e-6 * d * dT; s.push({ typ:'zahl', frage:R`Das Loch in der Platte aus ${stoff} (\(\alpha = ${al} \cdot 10^{-6}\;\text{1/K}\)) hat den Durchmesser \(d_0 = ${tex(d, 'mm')}\). Um wie viel wächst er bei \(\Delta T = ${tex(dT, 'K')}\)?`, zeichen:R`\Delta d`, einheit:'mm', soll:dd, fehler:[[al * 1e-6 * d * (dT + 273.15), 'kelvinplus'], [3 * dd, 'gammal']], tipp:R`Das Loch wächst, als wäre es mit dem Material gefüllt: \(\Delta d = \alpha \cdot d_0 \cdot \Delta T\).`, weg:R`\(\Delta d = \alpha \cdot d_0 \cdot \Delta T = ${al} \cdot 10^{-6}\;\text{1/K} \cdot ${tex(d, 'mm')} \cdot ${tex(dT, 'K')} \approx ${tex(dd, 'mm')}\)` }); return { titel:W.titel, text:W.text, bild:W.bild, daten:{ al, l0:d, dT, dl:dd, k:1 }, schritte:s }; }
+    return { titel:W.titel, text:W.text, bild:W.bild, daten:{ qual:fall }, schritte:s };
+  }
+  if (fall === 'stab') { const l = z.wahl(stoff === 'Stahl' ? [10, 25, 60, 120, 300] : stoff === 'Aluminium' ? [6, 10, 25] : [2, 4, 6]), [c1, c2] = z.wahl([[-10, 40], [5, 35], [20, 60], [-15, 30]]), dT = c2 - c1, dl = al * 1e-6 * l * dT;
+    return { titel:'Bauteil im Sommer', text:R`${stoff === 'Messing' ? 'Ein Geländer' : 'Ein Träger'} aus ${stoff} (\(\alpha = ${al} \cdot 10^{-6}\;\text{1/K}\)) ist bei ${mz(c1, '°C')} genau \(l_0 = ${tex(l, 'm')}\) lang. Im Sommer wird ${stoff === 'Messing' ? 'es' : 'er'} ${mz(c2, '°C')} warm.`, daten:{ al, l0:l * 1000, dT, dl:dl * 1000, k:1 }, schritte:[
+      { typ:'zahl', frage:'Wie gross ist die Temperaturdifferenz?', zeichen:R`\Delta T`, einheit:'K', soll:dT, genau:true, tol:0.004, fehler:[[c2, 'endT'], [dT + 273.15, 'kelvinplus']], tipp:R`\(\Delta T = \vartheta_2 - \vartheta_1\)`, weg:R`\(\Delta T = \vartheta_2 - \vartheta_1 = ${tex(c2, '°C')} - ${c1 < 0 ? '(' + tex(c1, '°C') + ')' : tex(c1, '°C')} = ${tex(dT, 'K')}\)` },
+      { typ:'zahl', frage:'Um wie viel wird das Bauteil länger?', zeichen:R`\Delta l`, einheit:'mm', soll:dl * 1000, fehler:[[al * 1e-3 * l * c2, 'endT'], [al * 1e-3 * l * (dT + 273.15), 'kelvinplus'], [3 * dl * 1000, 'gammal']], tipp:R`\(\Delta l = \alpha \cdot l_0 \cdot \Delta T\), dann in Millimeter`, weg:R`\(\Delta l = \alpha \cdot l_0 \cdot \Delta T = ${al} \cdot 10^{-6}\;\text{1/K} \cdot ${tex(l, 'm')} \cdot ${tex(dT, 'K')} \approx ${tex(dl, 'm')} = ${tex(dl * 1000, 'mm')}\)` }] }; }
+  if (fall === 'laenge') { const l = z.wahl([2, 5, 10]), k = z.wahl([2, 3]), dT = z.wahl([30, 50, 80]), dl = al * 1e-3 * l * k * dT;
+    return { titel:'Zwei Stäbe', text:R`Stab 1 und Stab 2 sind aus ${stoff} (\(\alpha = ${al} \cdot 10^{-6}\;\text{1/K}\)). Stab 1 ist \(${tex(l, 'm')}\) lang, Stab 2 ist \(${tex(l * k, 'm')}\) lang und nur halb so dick. Beide werden um \(${tex(dT, 'K')}\) erwärmt.`, daten:{ al, l0:l * k * 1000, dT, dl, k:1 }, schritte:[
+      { typ:'wahl', frage:'Wie verhalten sich die Verlängerungen?', optionen:z.misch([{ h:`Stab 2 wird ${k === 2 ? 'doppelt' : 'dreimal'} so viel länger.`, ok:true }, { h:'Beide werden gleich viel länger.', d:'hoehe' }, { h:`Stab 2 wird ${k === 2 ? 'viermal' : 'sechsmal'} so viel länger, weil er dünner ist.`, d:'dicke' }]), tipp:R`Welche Grössen stehen in \(\Delta l = \alpha \cdot l_0 \cdot \Delta T\)?`, weg:R`\(\Delta l\) ist proportional zu \(l_0\). Die Dicke kommt nicht vor.` },
+      { typ:'zahl', frage:'Um wie viel wird Stab 2 länger?', zeichen:R`\Delta l_2`, einheit:'mm', soll:dl, fehler:[[dl / k, 'hoehe'], [2 * dl, 'dicke'], [al * 1e-3 * l * k * (dT + 273.15), 'kelvinplus']], tipp:R`\(\Delta l = \alpha \cdot l_0 \cdot \Delta T\)`, weg:R`\(\Delta l_2 = \alpha \cdot l_0 \cdot \Delta T = ${al} \cdot 10^{-6}\;\text{1/K} \cdot ${tex(l * k * 1000, 'mm', 5)} \cdot ${tex(dT, 'K')} \approx ${tex(dl, 'mm')}\)` }] }; }
+  if (fall === 'block') { const V = z.wahl([2, 5, 8, 10]), dT = z.wahl([50, 80, 100, 150]), dV = 3 * al * 1e-3 * V * dT;
+    return { titel:'Metallblock', text:R`Ein Block aus ${stoff} (\(\alpha = ${al} \cdot 10^{-6}\;\text{1/K}\)) hat das Volumen \(V_0 = ${tex(V, 'l')}\) und wird um \(\Delta T = ${tex(dT, 'K')}\) erwärmt.`, daten:{ al, l0:V * 1000, dT, dl:dV, k:3 }, schritte:[
+      { typ:'wahl', frage:'Welcher Volumenausdehnungskoeffizient gilt für den Block?', optionen:z.misch([{ h:R`\(\gamma \approx 3 \cdot \alpha\)`, ok:true }, { h:R`\(\gamma = \alpha\)`, d:'alphaV' }, { h:R`\(\gamma \approx \alpha^3\)`, d:'alphaV' }]), tipp:'Der Block wird länger, breiter und höher.', weg:R`Jede der drei Richtungen trägt einmal \(\alpha \cdot \Delta T\) bei.` },
+      { typ:'zahl', frage:'Um wie viel wächst sein Volumen?', zeichen:R`\Delta V`, einheit:'ml', soll:dV, fehler:[[dV / 3, 'alphaV'], [3 * al * 1e-3 * V * (dT + 273.15), 'kelvinplus']], tipp:R`\(\Delta V = 3 \cdot \alpha \cdot V_0 \cdot \Delta T\); \(1\;\text{l} = 1000\;\text{ml}\)`, weg:R`\(\Delta V = 3 \cdot \alpha \cdot V_0 \cdot \Delta T = 3 \cdot ${al} \cdot 10^{-6}\;\text{1/K} \cdot ${tex(V * 1000, 'ml', 5)} \cdot ${tex(dT, 'K')} \approx ${tex(dV, 'ml')}\)` }] }; }
+  const h = z.wahl([200, 300, 500, 700]), dT = z.wahl([1, 1.5, 2]), ga = 2.1e-4, dh = ga * h * dT;
+  return { titel:'Meeresspiegel', text:R`Die obersten \(h = ${tex(h, 'm')}\) eines Meeres erwärmen sich um \(\Delta T = ${tex(dT, 'K')}\). Rechne mit \(\gamma = 2.1 \cdot 10^{-4}\;\text{1/K}\) (Modellwert für Wasser bei \(20\;^\circ\text{C}\)). Seitlich kann sich das Wasser nicht ausdehnen.`, daten:{ al:210, l0:h * 100, dT, dl:dh * 100, k:1 }, schritte:[
+    { typ:'zahl', frage:'Um wie viel steigt der Meeresspiegel?', zeichen:R`\Delta h`, einheit:'cm', soll:dh * 100, fehler:[[dh * 300, 'gammam'], [ga * h * (dT + 273.15) * 100, 'kelvinplus']], tipp:R`Die Fläche bleibt gleich, also gilt \(\Delta h = \gamma \cdot h \cdot \Delta T\).`, weg:R`\(\Delta V = \gamma \cdot V_0 \cdot \Delta T\) mit \(V_0 = A \cdot h\) und \(\Delta V = A \cdot \Delta h\)<br>\(\Delta h = \gamma \cdot h \cdot \Delta T = 2.1 \cdot 10^{-4}\;\text{1/K} \cdot ${tex(h, 'm')} \cdot ${tex(dT, 'K')} \approx ${tex(dh, 'm')} = ${tex(dh * 100, 'cm')}\)` }] };
+}
+TR.start({ diagnosen:D, erzeuge:{ zuordnen, uebersetzen, rechnen, ausdehnung } });
+})();
+</script>
+</body>
+</html>

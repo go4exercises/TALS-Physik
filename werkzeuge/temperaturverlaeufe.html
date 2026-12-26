@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temperaturverläufe — Physik begreifbar</title>
+<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<meta name="description" content="Heizkurven üben: Temperaturverläufe zuordnen, selbst zeichnen und auslesen, Mischtemperatur und latente Wärme berechnen, mit Rückmeldung zu typischen Fehlern.">
+<meta name="author" content="Raphael Arnold Kohler">
+<link rel="canonical" href="https://physik.begreifbar.ch/werkzeuge/temperaturverlaeufe.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Physik begreifbar">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Temperaturverläufe — Physik begreifbar">
+<meta property="og:description" content="Heizkurven üben: Temperaturverläufe zuordnen, selbst zeichnen und auslesen, Mischtemperatur und latente Wärme berechnen, mit Rückmeldung zu typischen Fehlern.">
+<meta property="og:url" content="https://physik.begreifbar.ch/werkzeuge/temperaturverlaeufe.html">
+<meta property="og:image" content="https://physik.begreifbar.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://physik.begreifbar.ch/werkzeuge/temperaturverlaeufe.html#inhalt",
+   "url": "https://physik.begreifbar.ch/werkzeuge/temperaturverlaeufe.html",
+   "name": "Temperaturverläufe — Physik begreifbar",
+   "description": "Heizkurven üben: Temperaturverläufe zuordnen, selbst zeichnen und auslesen, Mischtemperatur und latente Wärme berechnen, mit Rückmeldung zu typischen Fehlern.",
+   "inLanguage": "de-CH",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+   "creator": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "dateModified": "2026-08-01",
+   "isPartOf": {
+    "@id": "https://physik.begreifbar.ch/#website"
+   },
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "name": "Heizkurve"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Temperaturverlauf"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "latente Wärme"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "spezifische Wärmekapazität"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Mischtemperatur"
+    }
+   ],
+   "keywords": "Heizkurve, Temperaturverlauf, latente Wärme, spezifische Wärmekapazität, Mischtemperatur",
+   "learningResourceType": "Werkzeug",
+   "educationalLevel": "Sekundarstufe II — Berufsmaturität (Schweiz)",
+   "typicalAgeRange": "16-20",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "interactivityType": "active"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://physik.begreifbar.ch/#website",
+   "url": "https://physik.begreifbar.ch/",
+   "name": "Physik begreifbar"
+  }
+ ]
+}
+</script>
+<!-- SEO:ENDE -->
+<link rel="stylesheet" href="../schriften.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="trainer-rahmen.css">
+
+<script>
+MathJax = {
+  tex: { inlineMath:[['\\(','\\)']], displayMath:[['\\[','\\]']] },
+  svg: { fontCache:'global', scale:1.05 },
+  options: { skipHtmlTags:['script','noscript','style','textarea'] }
+};
+</script>
+<script src="../vendor/mathjax/tex-svg.js"></script>
+</head>
+<body>
+
+<div id="nav-root"></div>
+
+<div class="page-wrap">
+<main class="content">
+
+<!-- ══════════════ TITEL ══════════════ -->
+<div class="page-titel">
+  <div class="pt-bereich">WZ · Werkzeuge</div>
+  <h1 class="pt-h1">Temperaturverläufe</h1>
+  <p class="pt-untertitel">Wie ändert sich die Temperatur, wenn man Eis erwärmt, Wasser gefrieren lässt oder Heisses und Kaltes mischt? Hier ordnest du den Verlauf zu, zeichnest ihn selbst und liest ihn aus. Erklärt wird die Heizkurve auf der Themenseite unter <a href="../themen/p5-2-waerme.html#heizkurve">5.2 Der Temperaturverlauf: Eis → Wasser → Dampf</a>.</p>
+</div>
+
+<!-- ══════════════ TRAINER ══════════════ -->
+<h2 id="trainer">Der Trainer</h2>
+
+<div class="widget">
+  <div class="widget-header">
+    <div class="widget-titelzeile">
+      <h3 id="temperaturverlaeufe-trainer">Temperaturverläufe zuordnen, zeichnen, ablesen</h3>
+      <div class="anim-hinweis links">
+        <span class="ah-trigger" tabindex="0" role="button" aria-haspopup="true" aria-label="Worauf achten? zum Trainer Temperaturverläufe">💡 Worauf achten?</span>
+        <div class="ah-pop" role="tooltip">
+          <span class="ah-titel">Worauf achten?</span>
+          <div class="ah-text"><ul><li>Zerlege den Vorgang in Abschnitte: erwärmen, schmelzen, erwärmen, verdampfen.</li><li>Während eines Phasenübergangs bleibt die Temperatur gleich, obwohl weiter Wärme fliesst.</li><li>Je grösser \(c\), desto flacher steigt die Kurve bei gleicher Leistung.</li></ul></div>
+        </div>
+      </div>
+      <div class="anim-hinweis rechts">
+        <span class="ah-trigger" tabindex="0" role="button" aria-haspopup="true" aria-label="Erkenntnis zum Trainer Temperaturverläufe">✓ Erkenntnis</span>
+        <div class="ah-pop" role="tooltip">
+          <span class="ah-titel">Erkenntnis</span>
+          <div class="ah-text"><ul><li>Bei konstanter Leistung ist die Zeitachse zugleich eine Wärmeachse: \(Q = P \cdot t\).</li><li>Verdampfen braucht bei Wasser fast siebenmal so viel Wärme wie Schmelzen, darum ist das zweite Plateau so viel länger.</li><li>Eine Mischtemperatur liegt immer zwischen den Ausgangstemperaturen, näher bei der grösseren Wärmekapazität \(m \cdot c\).</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="widget-body tr-rahmen">
+   <div class="tr-raster">
+    <div class="tr-steuer">
+      <div class="tr-gruppe" role="group" aria-label="Aufgabe wählen">
+        <span class="tr-gruppe-titel">Aufgabe</span>
+        <button class="tr-art aktiv" id="aufgabe-zuordnen" data-art="zuordnen" aria-pressed="true" title="Zu einem beschriebenen Vorgang das passende Temperatur-Zeit-Diagramm wählen"><b>1</b><span>Verlauf zuordnen</span></button>
+        <button class="tr-art" id="aufgabe-zeichnen" data-art="zeichnen" aria-pressed="false" title="Die Knickpunkte berechnen und ins Diagramm ziehen"><b>2</b><span>Verlauf zeichnen</span></button>
+        <button class="tr-art" id="aufgabe-ablesen" data-art="ablesen" aria-pressed="false" title="Aus dem Diagramm Dauer, Masse, Leistung oder Wärmekapazität bestimmen"><b>3</b><span>Verlauf auslesen</span></button>
+        <button class="tr-art" id="aufgabe-mischen" data-art="mischen" aria-pressed="false" title="Vorhersagen und berechnen, welche Temperatur sich einstellt"><b>4</b><span>Mischen</span></button>
+      </div>
+      <div class="tr-gruppe" role="group" aria-label="Stufe wählen">
+        <span class="tr-gruppe-titel">Stufe</span>
+        <button class="typ-btn aktiv" data-stufe="1" aria-pressed="true">1: Eis und Wasser</button>
+        <button class="typ-btn" data-stufe="2" aria-pressed="false">2: Alle Übergänge</button>
+      </div>
+    </div>
+    <div class="tr-haupt" id="tr-haupt"></div>
+    <div class="tr-aktionen">
+      <button class="play-btn" id="tr-neu">Neue Aufgabe</button>
+      <button class="typ-btn" id="tr-tipp">Tipp</button>
+      <button class="typ-btn" id="tr-zeigen">Lösung zeigen</button>
+      <span class="tr-stand" id="tr-stand"></span>
+      <div class="tr-stolper" id="tr-stolper"></div>
+    </div>
+   </div>
+  </div>
+</div>
+
+<!-- ══════════════ EINORDNUNG ══════════════ -->
+<div class="rlp-kompetenzen">
+  <div class="rlp-titel">📋 Kompetenz nach RLP-BM 2030, Lerngebiet 5.2, zu der dieser Trainer übt</div>
+  <ul>
+    <li>die Wärmebilanz und das thermische Gleichgewicht berechnen (mit und ohne Zustandsänderung) unter Gebrauch der Begriffe «spezifische Wärmekapazität», «Wirkungsgrad», «latente Wärme»</li>
+    <li>den entsprechenden Temperaturverlauf grafisch darstellen</li>
+  </ul>
+</div>
+
+<details class="lernziele">
+  <summary>🎯 Lernziele — das kann ich nach dieser Seite</summary>
+  <div class="lz-body">
+  <ul>
+    <li>Ich kann zu einem Vorgang das passende Temperatur-Zeit-Diagramm erkennen und falsche Verläufe begründet ausschliessen.</li>
+    <li>Ich kann die Dauer jedes Abschnitts aus \(Q = m \cdot c \cdot \Delta T\) bzw. \(Q = m \cdot L\) und \(Q = P \cdot t\) berechnen und den Verlauf zeichnen.</li>
+    <li>Ich kann aus einem Verlauf Masse, Leistung und spezifische Wärmekapazität bestimmen.</li>
+    <li>Ich kann eine Mischtemperatur zuerst abschätzen und dann mit der Wärmebilanz berechnen, auch wenn Eis schmilzt.</li>
+  </ul>
+  </div>
+</details>
+
+<!-- ══════════════ ÜBERBLICK ══════════════ -->
+<h2 id="abschnitte">Fünf Abschnitte, zwei Formeln</h2>
+
+<p>Bei konstanter Leistung \(P\) dauert jeder Abschnitt \(\Delta t = \dfrac{Q}{P}\). Verluste an die Umgebung sind im Trainer vernachlässigt; die Stoffwerte sind dieselben wie auf der Themenseite.</p>
+
+<div class="tabelle-wrap">
+<table>
+  <thead><tr><th>Abschnitt</th><th>Wärme</th><th>Stoffwert für Wasser</th><th>Im Diagramm</th></tr></thead>
+  <tbody>
+    <tr><td>Eis erwärmen</td><td>\(Q = m \cdot c_\text{Eis} \cdot \Delta T\)</td><td>\(2100\;\text{J/(kg·K)}\)</td><td>steil</td></tr>
+    <tr><td>Eis schmelzen</td><td>\(Q = m \cdot L_\text{f}\)</td><td>\(334\;\text{kJ/kg}\)</td><td>waagrecht bei \(0\;^\circ\text{C}\)</td></tr>
+    <tr><td>Wasser erwärmen</td><td>\(Q = m \cdot c_\text{W} \cdot \Delta T\)</td><td>\(4182\;\text{J/(kg·K)}\)</td><td>halb so steil wie Eis</td></tr>
+    <tr><td>Wasser verdampfen</td><td>\(Q = m \cdot L_\text{v}\)</td><td>\(2256\;\text{kJ/kg}\)</td><td>waagrecht bei \(100\;^\circ\text{C}\), sehr lang</td></tr>
+    <tr><td>Dampf erwärmen</td><td>\(Q = m \cdot c_\text{Dampf} \cdot \Delta T\)</td><td>\(2010\;\text{J/(kg·K)}\)</td><td>steil</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="fehler">Häufige Fehler</h2>
+
+<div class="block block-fehler">
+  <div class="block-titel">⚠ «Es wird geheizt, also steigt die Temperatur»</div>
+  <p>Beim Schmelzen und Sieden löst die zugeführte Energie Bindungen zwischen den Teilchen. Die mittlere Bewegungsenergie und damit die Temperatur bleibt gleich, bis der ganze Stoff umgewandelt ist. Mehr Leistung verkürzt das Plateau, hebt es aber nicht an.</p>
+</div>
+
+<div class="block block-fehler">
+  <div class="block-titel">⚠ Die Mischtemperatur als Mittelwert</div>
+  <p>Der einfache Mittelwert stimmt nur, wenn beide Körper dieselbe Wärmekapazität \(m \cdot c\) haben. Ein Eisenstück von \(200\;\text{g}\) hat nur etwa ein Neuntel der Wärmekapazität von \(200\;\text{g}\) Wasser und ändert dessen Temperatur darum kaum.</p>
+</div>
+
+<h2 id="zusammenfassung">Zusammenfassung</h2>
+
+<ul class="kernpunkte">
+  <li>Knicke im Diagramm trennen Abschnitte: Steigung heisst erwärmen, waagrecht heisst Phasenübergang.</li>
+  <li>Bei gleicher Leistung gilt: kleines \(c\) steil, grosses \(c\) flach.</li>
+  <li>Doppelte Leistung halbiert jede Dauer; doppelte Masse verdoppelt sie. Die Temperaturen der Plateaus bleiben.</li>
+  <li>Beim Mischen gilt: abgegebene Wärme gleich aufgenommene Wärme.</li>
+</ul>
+
+<div class="merksatz">
+  Zuerst fragen, in welchem Zustand der Stoff ist, dann rechnen: Steigt die Temperatur, gilt \(Q = m \cdot c \cdot \Delta T\); wechselt der Zustand, gilt \(Q = m \cdot L\).
+</div>
+
+</main>
+<aside class="toc-wrap"><div id="toc"></div></aside>
+</div>
+
+<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<footer class="site-footer">
+  <p><strong>Physik begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
+  <p>Werkzeuge · Temperaturverläufe</p>
+  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+  <p><a href="../feedback.html">Kontakt &amp; Feedback</a> · <a href="../rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p>Keine Cookies · Kein Tracking · Version 2.0 · Stand 10. Oktober 2026</p>
+</footer>
+<!-- FUSS:ENDE -->
+
+<script src="../nav.js"></script>
+<script src="../suche.js"></script>
+<script src="../physiklib.js"></script>
+<script src="../anim-hinweise.js"></script>
+<script src="trainer-rahmen.js"></script>
+<script>
+buildNav({ id:'werkzeuge' });
+</script>
+<script>
+/* Trainer Temperaturverläufe (5.2). Rahmen: trainer-rahmen.js. Stoffwerte wie Themenseite 5.2, Animation 3. */
+(function () {
+'use strict';
+const R = String.raw, { F, zahl, tex, m, mz } = TR;
+const W = { cE:2100, cW:4182, cD:2010, Lf:334000, Lv:2256000 };          // J/(kg·K) bzw. J/kg
+const METALL = [['Aluminium', 896], ['Eisen', 450], ['Kupfer', 385]];
+
+/* Eckpunkte (Zeit in s, Temperatur in °C) für 1 kg bei 1 W, von T0 bis T1; siede: Anteil, der verdampft */
+function abschnitte(T0, T1, siede) {
+  const a = [];
+  if (T0 < 0) { a.push({ art:'eis', q:W.cE * (Math.min(0, T1) - T0), bis:Math.min(0, T1) }); if (T1 > 0) a.push({ art:'schmelz', q:W.Lf, bis:0 }); }
+  if (T1 > 0) a.push({ art:'wasser', q:W.cW * (Math.min(100, T1) - Math.max(0, T0)), bis:Math.min(100, T1) });
+  if (siede) a.push({ art:'siede', q:W.Lv * siede, bis:100 });
+  if (T1 > 100) a.push({ art:'dampf', q:W.cD * (T1 - 100), bis:T1 });
+  return a;
+}
+const punkte = (T0, a, fak) => { let t = 0; const p = [[0, T0]]; a.forEach(s => { t += s.q * (fak || 1); p.push([t, s.bis]); }); return p; };
+const streck = (p, bis) => { const k = bis / p[p.length - 1][0]; return p.map(q => [q[0] * k, q[1]]); };
+/* Diagramm in relativen Zeiteinheiten (0…10), ohne Zahlen an der Zeitachse */
+const Tx = R`${TR.sy('t')} [min]`, Ty = R`${TR.sy('ϑ')} [°C]`;
+const klein = (p, o) => TR.diagramm(Object.assign({ b:300, h:168, x:{ min:0, max:10, takt:1, ohne:true, name:Tx }, y:{ min:o && o.min !== undefined ? o.min : -40, max:o && o.max || 100, takt:20, alle:o && o.alle || 2, name:Ty },
+  inhalt:(X, Y) => (o && o.dazu ? o.dazu(X, Y) : '') + TR.zug(p.map(q => [X(q[0]), Y(q[1])]), F.rot, 2.6) }, { l:36 }));
+
+const D = {
+  keinplateau:{ n:'Plateau vergessen', t:'Die Temperatur steigt hier durch, als gäbe es keinen Phasenübergang. Beim Schmelzen und Verdampfen fliesst Wärme, ohne dass sich die Temperatur ändert: Der Graph muss dort waagrecht sein.' },
+  schraeg:{ n:'Phasenübergang ansteigend', t:'Während des Phasenübergangs ändert sich die Temperatur nicht nur langsamer, sondern gar nicht. Die ganze Energie löst Bindungen; der Abschnitt ist genau waagrecht.' },
+  falschtemp:{ n:'Plateau bei falscher Temperatur', t:R`Das Plateau liegt nicht bei der Umwandlungstemperatur. Wasser schmilzt und gefriert bei \(0\;^\circ\text{C}\) und siedet bei \(100\;^\circ\text{C}\) (Normaldruck).` },
+  steilgleich:{ n:'Eis gleich steil wie Wasser', t:R`Eis und Wasser steigen hier gleich steil. Eis hat aber nur etwa die halbe Wärmekapazität (\(2100\) statt \(4182\;\text{J/(kg·K)}\)): Bei gleicher Leistung steigt seine Temperatur etwa doppelt so schnell.` },
+  plateaugleich:{ n:'Plateaus gleich lang', t:R`Beide Plateaus sind hier gleich lang. Verdampfen braucht aber viel mehr Wärme als Schmelzen: \(2256\;\text{kJ/kg}\) gegen \(334\;\text{kJ/kg}\).` },
+  plateautausch:{ n:'Plateaus vertauscht', t:R`Hier dauert das Schmelzen länger als das Verdampfen. Es ist umgekehrt: \(L_\text{v}\) ist fast siebenmal so gross wie \(L_\text{f}\).` },
+  richtung:{ n:'Erwärmen statt abkühlen', t:'Das ist ein Erwärmungsverlauf. Hier wird Wärme entzogen: Die Temperatur sinkt oder bleibt gleich.' },
+  hoeher:{ n:'Mehr Leistung, höheres Plateau', t:'Mehr Leistung hebt das Plateau nicht an. Die Umwandlungstemperatur hängt vom Stoff ab, nicht von der Heizung. Es geht nur schneller.' },
+  nurflanken:{ n:'Plateau gleich lang gelassen', t:'Die Flanken stimmen, aber auch das Schmelzen hängt von Leistung und Masse ab: Die Schmelzwärme \\(Q = m \\cdot L_\\text{f}\\) muss ebenfalls zuerst geliefert werden.' },
+  umgekehrt:{ n:'Dauer in die falsche Richtung', t:R`Prüfe \(\Delta t = \dfrac{Q}{P}\) mit \(Q \sim m\): Mehr Leistung verkürzt, mehr Masse verlängert.` },
+  schmelztemp:{ n:'Knick nicht bei der Umwandlungstemperatur', t:R`Der erste Knick liegt bei der Temperatur, bei der der Phasenübergang beginnt. Bei Eis ist das \(0\;^\circ\text{C}\).` },
+  endtemp:{ n:'Falsche Temperatur am Ende eines Abschnitts', t:'Ein Knick liegt auf der falschen Höhe. Gehe die Abschnitte durch: Bei welcher Temperatur endet jeder?' },
+  nichtsumme:{ n:'Dauer statt Zeitpunkt', t:'Du hast die Dauer des Abschnitts ab null eingetragen. Der Abschnitt beginnt aber erst, wenn der vorherige fertig ist: Zähle die Dauern zusammen.' },
+  falschesc:{ n:'Falsche Wärmekapazität', t:R`Für Eis gilt \(c_\text{Eis} = 2100\;\text{J/(kg·K)}\), für Wasser \(c_\text{W} = 4182\;\text{J/(kg·K)}\). Hier passt die Dauer zum jeweils anderen Wert.` },
+  dauer:{ n:'Dauer eines Abschnitts', t:R`Die Temperaturen stimmen, aber mindestens ein Abschnitt ist zu lang oder zu kurz. Rechne je Abschnitt \(\Delta t = \dfrac{Q}{P}\) und zähle die Dauern zusammen.` },
+  erwaermen:{ n:'Erwärmen und Schmelzen verwechselt', t:'In diesem Abschnitt steigt die Temperatur: Hier wird ein Stoff in einem einzigen Zustand erwärmt. Gesucht ist der Abschnitt mit konstanter Temperatur.' },
+  endzeit:{ n:'Zeitpunkt statt Dauer', t:'Das ist der Zeitpunkt am Ende des Abschnitts. Gefragt ist seine Dauer: Endzeit minus Anfangszeit.' },
+  anfangzeit:{ n:'Anfangszeit statt Dauer', t:'Das ist der Zeitpunkt am Anfang des Abschnitts. Gefragt ist seine Dauer: Endzeit minus Anfangszeit.' },
+  kehrwert:{ n:'Bruch verkehrt', t:R`Zähler und Nenner sind vertauscht. Beginne mit \(P \cdot \Delta t = Q\) und löse dann nach der gesuchten Grösse auf.` },
+  ohneDT:{ n:'Temperaturänderung vergessen', t:R`Teile auch durch die Temperaturänderung \(\Delta T\) des Abschnitts: \(c = \dfrac{P \cdot \Delta t}{m \cdot \Delta T}\).` },
+  endzeitein:{ n:'Endzeit eingesetzt', t:R`In deinem Ergebnis steckt der Zeitpunkt am Ende statt der Dauer. Setze für \(\Delta t\) Endzeit minus Anfangszeit ein.` },
+  abschnitt:{ n:'Abschnitte verwechselt', t:R`Gehe die Kurve der Reihe nach durch: Zuerst wird das Eis wärmer, dann schmilzt es bei \(0\;^\circ\text{C}\), danach wird das Wasser wärmer.` },
+  mitteeis:{ n:'Einfach die Mitte genommen', t:R`Die Mitte zwischen \(0\;^\circ\text{C}\) und der Wassertemperatur stimmt hier nicht: Ein Teil der Wärme schmilzt zuerst das Eis, und die Massen sind verschieden.` },
+  mitte:{ n:'Mittelwert ohne Gewicht', t:R`Die Mitte stimmt nur, wenn beide Körper dieselbe Wärmekapazität \(m \cdot c\) haben. Hier sind sie verschieden: Der Körper mit dem grösseren \(m \cdot c\) ändert seine Temperatur weniger.` },
+  falscheseite:{ n:'Zur falschen Seite gezogen', t:R`Vergleiche \(m \cdot c\) der beiden Körper: Der mit dem grösseren Wert gibt die Richtung vor, seine Temperatur ändert sich weniger.` },
+  nurmasse:{ n:'Wärmekapazität vergessen', t:R`Hier wurde nur mit den Massen gewichtet. Die Stoffe sind verschieden: Das Gewicht ist \(m \cdot c\).` },
+  ungleich:{ n:'Kein Gleichgewicht', t:'Die beiden Körper bleiben hier verschieden warm. Solange ein Temperaturunterschied besteht, fliesst Wärme; am Ende haben beide dieselbe Temperatur.' },
+  tausch:{ n:'Temperaturen getauscht', t:'Die Kurven kreuzen sich hier. Sobald beide gleich warm sind, fliesst keine Wärme mehr: Der heisse Körper kann nicht kälter werden als der kalte.' },
+  rest:{ n:'Schmelzwärme zu klein eingeschätzt', t:'Vergleiche die beiden Wärmen: Das Wasser kann bis \\(0\\;^\\circ\\text{C}\\) weniger abgeben, als das ganze Eis zum Schmelzen braucht. Es bleibt Eis übrig.' },
+  schmilztdoch:{ n:'Schmelzwärme zu gross eingeschätzt', t:'Vergleiche die beiden Wärmen: Das Wasser kann bis \\(0\\;^\\circ\\text{C}\\) mehr abgeben, als das Eis zum Schmelzen braucht. Alles schmilzt.' },
+  unternull:{ n:'Unter den Gefrierpunkt', t:R`Eis von \(0\;^\circ\text{C}\) kann das Wasser nicht unter \(0\;^\circ\text{C}\) kühlen: Ohne Temperaturunterschied fliesst keine Wärme.` },
+  ohneschmelz:{ n:'Schmelzwärme vergessen', t:R`So käme es heraus, wenn das Eis schon Wasser von \(0\;^\circ\text{C}\) wäre. Zuerst muss es schmelzen, und das kostet \(m \cdot L_\text{f}\).` },
+};
+
+/* ── 1 Zuordnen ── */
+function zuordnen(stufe, z) {
+  const fall = stufe === 1 ? z.wahl(['auf', 'auf', 'leistung', 'masse']) : z.wahl(['dampf', 'ab', 'ab', 'dampf']);
+  const kg = z.wahl([0.2, 0.3, 0.5]), T0 = -z.wahl([20, 30, 40]), T1 = z.wahl([40, 60, 80]);
+  if (fall === 'auf') {
+    const a = abschnitte(T0, T1), p = streck(punkte(T0, a), 9), q = p[2][0];
+    const f = [[klein([p[0], [9, T1]]), 'keinplateau'], [klein([p[0], p[1], [p[2][0], 20], p[3]]), 'schraeg'],
+      [klein([[0, T0], [p[1][0] * (20 - T0) / -T0, 20], [q, 20], [9, T1]]), 'falschtemp']];
+    const gleich = streck([[0, T0], [-T0, 0], [-T0 + 80, 0], [-T0 + 80 + T1, T1]], 9); if (T0 < -20) f.push([klein(gleich), 'steilgleich']);
+    return { titel:'Eis erwärmen', text:R`${mz(kg, 'kg')} Eis von ${mz(T0, '°C')} wird mit konstanter Leistung erwärmt, bis das Wasser ${mz(T1, '°C')} warm ist.`, daten:{ fall, T0, T1, p },
+      schritte:[{ typ:'bild', frage:'Welcher Temperaturverlauf passt?', optionen:z.optionen(klein(p), f),
+        tipp:'Teile den Vorgang in drei Abschnitte: Eis erwärmen, Eis schmelzen, Wasser erwärmen. In welchem davon ändert sich die Temperatur nicht?',
+        weg:R`Eis steigt steil bis \(0\;^\circ\text{C}\), dann schmilzt es bei konstanter Temperatur. Das Wasser steigt danach nur etwa halb so steil wie das Eis, weil \(c_\text{W} \approx 2 \cdot c_\text{Eis}\).` }] };
+  }
+  if (fall === 'leistung' || fall === 'masse') {
+    const a = abschnitte(T0, T1), lang = fall === 'masse', p = streck(punkte(T0, a), lang ? 4.6 : 9), q = streck(p, lang ? 9.2 : 4.5), d = lang ? 2 : 0.5;
+    const nur = [q[0], q[1], [q[1][0] + (p[2][0] - p[1][0]), 0]]; nur.push([nur[2][0] + q[3][0] - q[2][0], T1]);
+    const u = lang ? 0.5 : 1.1, falschd = p.map(r => [r[0] * u, r[1]]);
+    const hoch = [q[0], [q[1][0] * (T0 - 20) / T0, 20], [q[2][0], 20], q[3]];
+    const f = [[klein(hoch), 'hoeher'], [klein(nur), 'nurflanken'], [klein(falschd), 'umgekehrt'], [klein([q[0], q[3]]), 'keinplateau']];
+    return { titel:lang ? 'Doppelte Masse' : 'Doppelte Leistung', text:R`Das Diagramm zeigt, wie Eis erwärmt wird und schmilzt. Der Versuch wird mit ${lang ? 'der <strong>doppelten Masse</strong>' : '<strong>doppelter Leistung</strong>'} wiederholt, alles andere bleibt gleich.`,
+      bild:klein(p), daten:{ fall, p, q, d },
+      schritte:[{ typ:'bild', frage:'Wie sieht der neue Verlauf aus? (gleiche Achsen)', optionen:z.optionen(klein(q), lang ? f.map(e => e[1] === 'hoeher' ? [e[0], 'falschtemp'] : e) : f),
+        tipp:R`Für jeden Abschnitt gilt \(\Delta t = \dfrac{Q}{P}\). Was ändert sich an \(Q\), was an \(P\)? Und ändert sich die Schmelztemperatur?`,
+        weg:lang ? R`Jede Wärmemenge \(Q = m \cdot c \cdot \Delta T\) und \(Q = m \cdot L_\text{f}\) verdoppelt sich, also dauert <em>jeder</em> Abschnitt doppelt so lang. Die Temperaturen der Knicke bleiben.` : R`Wegen \(\Delta t = \dfrac{Q}{P}\) dauert <em>jeder</em> Abschnitt halb so lang, auch das Plateau. Die Schmelztemperatur bleibt \(0\;^\circ\text{C}\).` }] };
+  }
+  if (fall === 'dampf') {
+    const a = abschnitte(-40, 140, 1), o = { min:-40, max:140, alle:2 }, K = p => klein(streck(p, 9), o);
+    const p = punkte(-40, a), mit = (s, v) => punkte(-40, a.map(x => ({ q:x.art === 'schmelz' ? s : x.art === 'siede' ? v : x.q, bis:x.bis })));
+    const f = [[K(mit(1.1e6, 1.1e6)), 'plateaugleich'], [K(mit(W.Lv, W.Lf)), 'plateautausch'], [K([[0, -40], [10, 140]]), 'keinplateau'], [K(mit(0, W.Lv)), 'keinplateau']];
+    const pq = streck(p, 9); f.push([klein([pq[0], pq[1], [pq[2][0], 20], pq[3], [pq[4][0], 120], pq[5]], o), 'schraeg']);
+    return { titel:'Vom Eis zum Dampf', text:R`${mz(kg, 'kg')} Eis von \(-40\;^\circ\text{C}\) wird mit konstanter Leistung erwärmt, bis alles verdampft und der Dampf \(140\;^\circ\text{C}\) heiss ist (Normaldruck).`, daten:{ fall, T0:-40, T1:140, p:pq },
+      schritte:[{ typ:'bild', frage:'Welcher Temperaturverlauf passt?', optionen:z.optionen(K(p), f), tipp:R`Vergleiche die beiden Umwandlungswärmen: \(L_\text{f} = 334\;\text{kJ/kg}\), \(L_\text{v} = 2256\;\text{kJ/kg}\).`,
+        weg:R`Zwei Plateaus, bei \(0\;^\circ\text{C}\) und bei \(100\;^\circ\text{C}\). Das zweite ist \(\dfrac{L_\text{v}}{L_\text{f}} = \dfrac{2256\;\text{kJ/kg}}{334\;\text{kJ/kg}} \approx 6.8\)-mal so lang.` }] };
+  }
+  /* Abkühlen: Zeit rückwärts */
+  const a = abschnitte(T0, T1), auf = streck(punkte(T0, a), 9), rueck = p => p.map(q => [9 - q[0], q[1]]).reverse(), p = rueck(auf);
+  const unter = [p[0], [p[1][0] * 1.08, -10], [p[2][0], -10], p[3]], sch = [p[0], [p[1][0] - 0.6, 14], [p[2][0], -8], p[3]];
+  return { titel:'Wasser gefriert', text:R`${mz(kg, 'kg')} Wasser von ${mz(T1, '°C')} steht im Gefrierfach. Ihm wird mit konstanter Leistung Wärme entzogen, bis das Eis ${mz(T0, '°C')} kalt ist.`, daten:{ fall, T0, T1, p },
+    schritte:[{ typ:'bild', frage:'Welcher Temperaturverlauf passt?', optionen:z.optionen(klein(p), [[klein([p[0], p[3]]), 'keinplateau'], [klein(auf), 'richtung'], [klein(unter), 'falschtemp'], [klein(sch), 'schraeg']]),
+      tipp:'Lies die Heizkurve rückwärts. Was geschieht mit der Energie, die beim Gefrieren frei wird?',
+      weg:R`Beim Gefrieren gibt das Wasser die Schmelzwärme \(Q = m \cdot L_\text{f}\) wieder ab. Solange noch Wasser da ist, bleibt die Temperatur bei \(0\;^\circ\text{C}\). Danach sinkt das Eis schneller, weil \(c_\text{Eis}\) kleiner ist.` }] };
+}
+
+/* ── 2 Zeichnen: Knickpunkte setzen ── */
+function zeichnen(stufe, z) {
+  const T0 = -z.wahl([20, 30, 40]), siede = stufe === 2 ? z.wahl([0.25, 0.5]) : 0, T1 = siede ? 100 : z.wahl([40, 60, 80]), kg = z.wahl([0.1, 0.2, 0.3, 0.5]);
+  const a = abschnitte(T0, T1, siede), Q = a.map(s => s.q * kg), sum = Q.reduce((x, y) => x + y);
+  const max = 300, wunsch = sum / (max * 0.85), P = Math.ceil(wunsch / 50) * 50;   // W, Verlauf füllt höchstens 85 %
+  const d = Q.map(q => q / P), t = []; d.reduce((s, x, i) => t[i] = s + x, 0);
+  const o = { b:360, h:262, l:40, x:{ min:0, max, takt:10, alle:5, name:R`${TR.sy('t')} [s]` }, y:{ min:-40, max:siede ? 120 : 100, takt:10, alle:2, name:Ty } }, S = TR.skala(o);
+  const muster = t.map((x, i) => [Math.round(x / 5) * 5, a[i].bis]), n = a.length;
+  const start = muster.map((_, i) => [(i + 1) * 40, T0 + 10 * Math.floor((i + 1) / 2)]);
+  const zeichne = (p, fertig) => TR.diagramm(Object.assign({}, o, { inhalt:(X, Y) => {
+    let s = TR.zug([[X(0), Y(T0)]].concat(p.map(q => [X(q[0]), Y(q[1])])), fertig ? F.gruen : F.rot, 2.6) + TR.kreis(X(0), Y(T0), 4, F.tinte);
+    p.forEach((q, i) => { s += TR.kreis(X(q[0]), Y(q[1]), 9, '#fff', fertig ? F.gruen : F.orange, 2.5) + TR.text(X(q[0]), Y(q[1]) + 4, i + 1, { a:'middle', g:11, fett:true, halo:false }); }); return s; } }));
+  const tol = 7.6, wer = { eis:W.cE, wasser:W.cW };
+  const pruefe = p => {
+    if (p[0][1] !== a[0].bis) return 'schmelztemp';
+    if (p[1][1] !== p[0][1]) return 'schraeg';
+    if (siede && p[3][1] !== p[2][1]) return p[2][1] === 100 ? 'schraeg' : 'endtemp';
+    if (p.some((q, i) => q[1] !== a[i].bis)) return 'endtemp';
+    if (p.every((q, i) => Math.abs(q[0] - t[i]) <= tol)) return true;
+    if (p.some((q, i) => i && Math.abs(q[0] - t[i]) > tol && Math.abs(q[0] - d[i]) <= tol)) return 'nichtsumme';
+    for (let i = 0; i < n; i++) if (wer[a[i].art]) { const l = q => q[0] - (i ? p[i - 1][0] : 0), anders = d[i] * (a[i].art === 'eis' ? W.cW / W.cE : W.cE / W.cW); if (Math.abs(l(p[i]) - anders) <= 5 && Math.abs(l(p[i]) - d[i]) > tol) return 'falschesc'; }
+    return 'dauer';
+  };
+  const kette = { eis:'c_\\text{Eis}', wasser:'c_\\text{W}' }, zeile = a.map((s, i) => { const vor = i ? a[i - 1].bis : T0;
+    return R`Punkt ${i + 1}: \(\Delta t = ` + (s.art === 'schmelz' || s.art === 'siede' ? R`\dfrac{m ${siede && s.art === 'siede' ? R`_\text{Dampf}` : ''} \cdot L_\text{${s.art === 'siede' ? 'v' : 'f'}}}{P} = \dfrac{${tex(kg * (s.art === 'siede' ? siede : 1), 'kg')} \cdot ${tex(s.art === 'siede' ? W.Lv : W.Lf, 'J/kg', 4)}}{${tex(P, 'W')}}` : R`\dfrac{m \cdot ${kette[s.art]} \cdot \Delta T}{P} = \dfrac{${tex(kg, 'kg')} \cdot ${tex(wer[s.art], 'J/(kg·K)', 4)} \cdot ${tex(s.bis - vor, 'K')}}{${tex(P, 'W')}}`) + R` \approx ${tex(d[i], 's')}\)` + (i ? R`, also bei \(t \approx ${tex(t[i], 's')}\)` : ''); }).join('<br>');
+  const falsch = [[muster.map((q, i) => i === 1 ? [q[0], 20] : q), 'schraeg'], [muster.map((q, i) => i === 0 ? [q[0], 20] : q), 'schmelztemp'], [muster.map((q, i) => [Math.round(d[i] / 5) * 5, q[1]]), 'nichtsumme'], [muster.map((q, i) => i === n - 1 ? [q[0] + 30, q[1]] : q), 'dauer'],
+    [muster.map((q, i) => i >= 2 ? [q[0] - Math.round(d[2] * (1 - W.cE / W.cW) / 5) * 5, q[1]] : q), 'falschesc'], [muster.map((q, i) => i === 2 ? [q[0], q[1] - 20] : q), 'endtemp']];
+  return { titel:siede ? 'Eis schmelzen und Wasser sieden' : 'Eis erwärmen und schmelzen', daten:{ T0, T1, kg, P, t, siede },
+    text:R`Eine Heizung mit ${m('P = ' + tex(P, 'W', 4))} erwärmt ${m('m = ' + tex(kg, 'kg'))} Eis von ${mz(T0, '°C')}, bis ${siede ? (siede === 0.5 ? 'die Hälfte' : 'ein Viertel') + ' des Wassers verdampft ist' : R`das Wasser ${mz(T1, '°C')} warm ist`}. Keine Verluste.`,
+    schritte:[{ typ:'feld', frage:'Ziehe die ' + n + ' Punkte an das Ende jedes Abschnitts.', hinweis:R`\(c_\text{Eis} = 2100\), \(c_\text{W} = 4182\;\text{J/(kg·K)}\); \(L_\text{f} = 334\;\text{kJ/kg}\)${siede ? R`; \(L_\text{v} = 2256\;\text{kJ/kg}\)` : ''}. Zeit auf etwa \(\pm 7\;\text{s}\) genau.`,
+      start, muster, zeichne, griffe:p => p.map(q => [S.X(q[0]), S.Y(q[1])]), takt:[S.X(5) - S.X(0), S.Y(0) - S.Y(10)], pruefe, falsch,
+      setze:(p, i, x, y) => { const u = p.map(q => q.slice()), lo = i ? p[i - 1][0] : 0, hi = i < n - 1 ? p[i + 1][0] : max; void lo; void hi; u[i] = [Math.min(max, Math.max(0, Math.round(S.xx(x) / 5) * 5)), Math.min(o.y.max, Math.max(-40, Math.round(S.yy(y) / 10) * 10))]; return u; },
+      tipp:R`Rechne je Abschnitt die Wärme \(Q\) und daraus die Dauer \(\Delta t = \dfrac{Q}{P}\). Die Zeitpunkte entstehen durch Zusammenzählen.`, weg:zeile }] };
+}
+
+/* ── 3 Auslesen. T0 = −32 °C und T1 = 48, 64, 80 °C: Dann liegen alle Knicke auf Gitterlinien (Eis 1, Schmelzen 5, Wasser 3 bis 5 Teile). ── */
+function ablesen(stufe, z) {
+  const n = z.wahl([3, 4, 5]), T1 = 16 * n, e = z.wahl([10, 20, 30, 60]), P = z.wahl([200, 300, 400, 500, 600, 800]);
+  const dt = 5 * e, kg = P * dt / W.Lf, p = [[0, -32], [e, 0], [6 * e, 0], [(6 + n) * e, T1]];
+  const bild = TR.diagramm({ b:350, h:225, x:{ min:0, max:12 * e, takt:e, alle:2, name:R`${TR.sy('t')} [s]` }, y:{ min:-40, max:100, takt:20, name:Ty },
+    inhalt:(X, Y) => TR.zug(p.map(q => [X(q[0]), Y(q[1])]), F.rot, 2.8) + p.slice(1).map(q => TR.kreis(X(q[0]), Y(q[1]), 3.5, F.rot)).join('') + ['A', 'B', 'C'].map((c, i) => TR.text(X((p[i][0] + p[i + 1][0]) / 2) + (i === 0 ? 12 : i === 2 ? -14 : 0), Y((p[i][1] + p[i + 1][1]) / 2) - (i === 1 ? 10 : 0) + (i === 0 ? 12 : 0), c, { fett:true, a:'middle', g:15, f:F.blau })).join('') });
+  const [wo, was, warum] = z.wahl([['B', 'schmilzt das Eis', R`In B bleibt die Temperatur bei \(0\;^\circ\text{C}\): Dort wird die ganze Wärme zum Schmelzen gebraucht.`], ['A', 'gibt es nur Eis und noch kein Wasser', R`In A liegt die Temperatur unter \(0\;^\circ\text{C}\): Das Eis wird wärmer, schmilzt aber noch nicht.`], ['C', 'ist alles Eis geschmolzen', R`Am Ende von B ist das Schmelzen fertig. In C wird nur noch Wasser erwärmt.`]]);
+  const s1 = { typ:'wahl', frage:`In welchem Abschnitt ${was}?`, optionen:['A', 'B', 'C'].map(q => ({ h:'Abschnitt ' + q, ok:q === wo, d:wo === 'B' ? 'erwaermen' : 'abschnitt' })), tipp:'Beim Schmelzen fliesst Wärme, ohne dass sich die Temperatur ändert. Was geschieht davor, was danach?', weg:warum };
+  const s2 = { typ:'zahl', frage:'Wie lange dauert das Schmelzen?', zeichen:R`\Delta t`, einheit:'s', soll:dt, genau:true, tol:0.03, fehler:[[6 * e, 'endzeit'], [e, 'anfangzeit']], tipp:'Lies Anfang und Ende des waagrechten Abschnitts an der Zeitachse ab.', weg:R`\(\Delta t = t_2 - t_1 = ${tex(6 * e, 's')} - ${tex(e, 's')} = ${tex(dt, 's')}\)` };
+  const art = stufe === 1 ? z.wahl(['m', 'P']) : z.wahl(['c', 'cE']); let s3, geg;
+  if (art === 'm') { geg = R`Die Heizleistung ist ${m('P = ' + tex(P, 'W'))}.`;
+    s3 = { typ:'zahl', frage:'Welche Masse hat das Eis?', zeichen:'m', einheit:'kg', soll:kg, tol:0.03, fehler:[[W.Lf / (P * dt), 'kehrwert'], [P * 6 * e / W.Lf, 'endzeitein']], tipp:R`Die Heizung liefert \(P \cdot \Delta t\), das Schmelzen braucht \(m \cdot L_\text{f}\) mit \(L_\text{f} = 334\,000\;\text{J/kg}\).`,
+      weg:R`\(P \cdot \Delta t = m \cdot L_\text{f}\)<br>\(m = \dfrac{P \cdot \Delta t}{L_\text{f}} = \dfrac{${tex(P, 'W')} \cdot ${tex(dt, 's')}}{334\,000\;\text{J/kg}} \approx ${tex(kg, 'kg')}\)` }; }
+  else if (art === 'P') { geg = R`Das Eis hat die Masse ${m('m = ' + tex(kg, 'kg'))}.`; const kgr = TR.sig(kg, 3);
+    s3 = { typ:'zahl', frage:'Mit welcher Leistung wird geheizt?', zeichen:'P', einheit:'W', soll:kgr * W.Lf / dt, tol:0.03, fehler:[[kgr * W.Lf / (6 * e), 'endzeitein'], [dt / (kgr * W.Lf), 'kehrwert']], tipp:R`Zum Schmelzen braucht es \(Q = m \cdot L_\text{f}\) mit \(L_\text{f} = 334\,000\;\text{J/kg}\), geliefert in der Zeit \(\Delta t\).`,
+      weg:R`\(P \cdot \Delta t = m \cdot L_\text{f}\)<br>\(P = \dfrac{m \cdot L_\text{f}}{\Delta t} = \dfrac{${tex(kg, 'kg')} \cdot 334\,000\;\text{J/kg}}{${tex(dt, 's')}} \approx ${tex(kgr * W.Lf / dt, 'W')}\)` }; }
+  else { const eis = art === 'cE', dT = eis ? 32 : T1, tt = eis ? e : n * e, kgr = TR.sig(kg, 3), c = P * tt / (kgr * dT); geg = R`Die Heizleistung ist ${m('P = ' + tex(P, 'W'))}, die Masse ${m('m = ' + tex(kg, 'kg'))}.`;
+    s3 = { typ:'zahl', frage:R`Bestimme aus Abschnitt ${eis ? 'A' : 'C'} die spezifische Wärmekapazität von ${eis ? 'Eis' : 'Wasser'}.`, zeichen:eis ? R`c_\text{Eis}` : R`c_\text{W}`, einheit:'J/(kg·K)', soll:c, tol:0.04, stellen:3, fehler:eis ? [[P * tt / kgr, 'ohneDT'], [kgr * dT / (P * tt), 'kehrwert']] : [[P * (6 + n) * e / (kgr * dT), 'endzeitein'], [kgr * dT / (P * tt), 'kehrwert']],
+      tipp:R`Lies Dauer und Temperaturänderung von Abschnitt ${eis ? R`A ab (Start bei \(-32\;^\circ\text{C}\))` : R`C ab (Ende bei \(${T1}\;^\circ\text{C}\))`} und löse \(P \cdot \Delta t = m \cdot c \cdot \Delta T\) nach \(c\) auf.`,
+      weg:R`\(P \cdot \Delta t = m \cdot c \cdot \Delta T\)<br>\(c = \dfrac{P \cdot \Delta t}{m \cdot \Delta T} = \dfrac{${tex(P, 'W')} \cdot ${tex(tt, 's')}}{${tex(kg, 'kg')} \cdot ${tex(dT, 'K')}} \approx ${tex(c, 'J/(kg·K)')}\)<br>Der Tabellenwert ist ${mz(eis ? W.cE : W.cW, 'J/(kg·K)', 4)}.` }; }
+  return { titel:'Eine Heizkurve auslesen', bild, daten:{ art, P, kg, dt, e, n }, text:R`Eis von \(-32\;^\circ\text{C}\) wird erwärmt, bis das Wasser ${mz(T1, '°C')} warm ist. ${geg}`, schritte:[s1, s2, s3] };
+}
+
+/* ── 4 Mischen ── */
+function mischen(stufe, z) {
+  const verlauf = (Ta, Tb, a, b, max) => TR.diagramm({ b:300, h:165, l:36, x:{ min:0, max:5, takt:1, ohne:true, name:Tx }, y:{ min:0, max, takt:max / 10, alle:2, name:Ty },
+    inhalt:(X, Y) => { const k = (T, E) => { const p = []; for (let i = 0; i <= 40; i++) p.push([X(i / 8.4), Y(E + (T - E) * Math.exp(-i / 9))]); return p; }; return TR.zug(k(Ta, a), F.rot, 2.6) + TR.zug(k(Tb, b), F.blau, 2.6); } });
+  if (stufe === 2 && z.ja(0.55)) {      // Eis in Wasser
+    const kw = z.wahl([0.2, 0.3, 0.4, 0.5]), Tw = z.wahl([20, 25, 30, 40]); let ke, Qw = kw * W.cW * Tw, Qe; do { ke = z.wahl([0.03, 0.05, 0.08, 0.1, 0.15, 0.2, 0.25]); Qe = ke * W.Lf; } while (Math.abs(Qw / Qe - 1) < 0.15);
+    const alles = Qw > Qe, TM = alles ? (Qw - Qe) / ((kw + ke) * W.cW) : 0, rest = alles ? 0 : ke - Qw / W.Lf;
+    const s = [{ typ:'zahl', frage:R`Wie viel Wärme gibt das Wasser ab, wenn es auf \(0\;^\circ\text{C}\) abkühlt?`, zeichen:'Q_1', einheit:'kJ', soll:Qw / 1000, fehler:[[kw * W.Lf / 1000, 'ohneschmelz']].slice(1), tipp:R`\(Q_1 = m_\text{W} \cdot c_\text{W} \cdot \Delta T\) mit \(c_\text{W} = 4182\;\text{J/(kg·K)}\)`, weg:R`\(Q_1 = m_\text{W} \cdot c_\text{W} \cdot \Delta T = ${tex(kw, 'kg')} \cdot 4182\;\text{J/(kg·K)} \cdot ${tex(Tw, 'K')} \approx ${tex(Qw / 1000, 'kJ')}\)` },
+      { typ:'zahl', frage:'Wie viel Wärme braucht es, um alles Eis zu schmelzen?', zeichen:'Q_2', einheit:'kJ', soll:Qe / 1000, fehler:[], tipp:R`\(Q_2 = m_\text{Eis} \cdot L_\text{f}\) mit \(L_\text{f} = 334\;\text{kJ/kg}\)`, weg:R`\(Q_2 = m_\text{Eis} \cdot L_\text{f} = ${tex(ke, 'kg')} \cdot 334\;\text{kJ/kg} \approx ${tex(Qe / 1000, 'kJ')}\)` },
+      { typ:'wahl', frage:'Was stellt sich am Ende ein?', optionen:z.misch([{ h:R`Alles Eis schmilzt, die Mischung ist wärmer als \(0\;^\circ\text{C}\).`, ok:alles, d:'rest' }, { h:R`Ein Teil des Eises bleibt, alles ist \(0\;^\circ\text{C}\) kalt.`, ok:!alles, d:'schmilztdoch' }, { h:R`Das Wasser kühlt unter \(0\;^\circ\text{C}\) ab und gefriert.`, d:'unternull' }]), tipp:R`Vergleiche \(Q_1\) (verfügbar) mit \(Q_2\) (nötig).`,
+        weg:alles ? R`\(Q_1 > Q_2\): Die Wärme reicht zum Schmelzen, der Rest erwärmt die ganze Mischung.` : R`\(Q_1 < Q_2\): Es schmelzen nur \(m = \dfrac{Q_1}{L_\text{f}} \approx ${tex(Qw / W.Lf * 1000, 'g')}\), es bleiben etwa ${mz(rest * 1000, 'g')} Eis im Wasser von \(0\;^\circ\text{C}\).` }];
+    if (alles) s.push({ typ:'zahl', frage:'Welche Temperatur hat die Mischung?', zeichen:R`\vartheta_\text{M}`, einheit:'°C', soll:TM, tol:0.04, fehler:[[kw * Tw / (kw + ke), 'ohneschmelz'], [Tw / 2, 'mitteeis']], tipp:R`Der Rest \(Q_1 - Q_2\) erwärmt das ganze Wasser (auch das geschmolzene Eis) von \(0\;^\circ\text{C}\) aus.`,
+      weg:R`\(\vartheta_\text{M} = \dfrac{Q_1 - Q_2}{(m_\text{W} + m_\text{Eis}) \cdot c_\text{W}} = \dfrac{${tex(Qw, 'J')} - ${tex(Qe, 'J')}}{${tex(kw + ke, 'kg')} \cdot 4182\;\text{J/(kg·K)}} \approx ${tex(TM, '°C')}\)` });
+    return { titel:'Eis im Wasser', text:R`${mz(ke, 'kg')} Eis von \(0\;^\circ\text{C}\) kommt in ${mz(kw, 'kg')} Wasser von ${mz(Tw, '°C')}. Keine Wärme geht verloren.`, daten:{ eis:true, kw, Tw, ke, TM, alles, rest }, schritte:s };
+  }
+  let stoff, c1, m1, m2, T1, T2;
+  if (stufe === 1) { stoff = 'Wasser'; c1 = W.cW; do { m1 = z.wahl([0.1, 0.2, 0.3, 0.5, 0.8]); m2 = z.wahl([0.1, 0.2, 0.3, 0.5, 0.8]); } while (m1 === m2); T1 = z.wahl([70, 80, 90]); T2 = z.wahl([10, 15, 20]); }
+  else { [stoff, c1] = z.wahl(METALL); m1 = z.wahl([0.2, 0.3, 0.5]); m2 = z.wahl([0.2, 0.3, 0.5, 1]); T1 = z.wahl([80, 90, 95]); T2 = z.wahl([10, 15, 20]); }
+  const C1 = m1 * c1, C2 = m2 * W.cW, TM = (C1 * T1 + C2 * T2) / (C1 + C2), Mi = (T1 + T2) / 2, spiegel = T1 + T2 - TM, max = 100;
+  const heiss = C1 > C2, name = stufe === 1 ? 'Wasser' : stoff;
+  const f = [[verlauf(T1, T2, Mi, Mi, max), 'mitte'], [verlauf(T1, T2, spiegel, spiegel, max), 'falscheseite'], [verlauf(T1, T2, Mi + 12, Mi - 12, max), 'ungleich'], [verlauf(T1, T2, T2 + 6, T1 - 6, max), 'tausch']];
+  const fz = [[Mi, 'mitte']]; if (stufe === 2) fz.push([(m1 * T1 + m2 * T2) / (m1 + m2), m1 === m2 ? 'mitte' : 'nurmasse']); fz.push([spiegel, 'falscheseite']);
+  return { titel:stufe === 1 ? 'Heisses und kaltes Wasser' : stoff + ' in Wasser', daten:{ m1, c1, T1, m2, c2:W.cW, T2, TM },
+    text:R`${m('m_1 = ' + tex(m1, 'kg'))} ${name} von ${mz(T1, '°C')} ${stufe === 1 ? 'wird mit' : 'wird in'} ${m('m_2 = ' + tex(m2, 'kg'))} Wasser von ${mz(T2, '°C')} ${stufe === 1 ? 'gemischt' : 'gelegt'}. Keine Wärme geht verloren.${stufe === 2 ? R` (\(c_1 = ${tex(c1, 'J/(kg·K)')}\), \(c_2 = 4182\;\text{J/(kg·K)}\))` : ''}`,
+    schritte:[{ typ:'bild', frage:'Welcher Verlauf passt? (rot: heisser Körper, blau: kaltes Wasser)', optionen:z.optionen(verlauf(T1, T2, TM, TM, max), f), tipp:R`Vergleiche \(m \cdot c\) der beiden Körper. Der Körper mit dem grösseren Wert ändert seine Temperatur weniger.`,
+      weg:R`\(m_1 \cdot c_1 = ${tex(C1, 'J/K')}\) und \(m_2 \cdot c_2 = ${tex(C2, 'J/K')}\): Die gemeinsame Temperatur liegt näher bei der Anfangstemperatur des ${heiss ? 'heissen Körpers' : 'kalten Wassers'}.` },
+    { typ:'zahl', frage:'Berechne die Mischtemperatur.', zeichen:R`\vartheta_\text{M}`, einheit:'°C', soll:TM, tol:Math.max(0.015, 0.5 / TM), fehler:fz.filter(q => Math.abs(q[0] - TM) > 0.9), tipp:R`Wärmebilanz: abgegeben gleich aufgenommen, \(m_1 \cdot c_1 \cdot (\vartheta_1 - \vartheta_\text{M}) = m_2 \cdot c_2 \cdot (\vartheta_\text{M} - \vartheta_2)\).`,
+      weg:R`\(m_1 c_1 \cdot (\vartheta_1 - \vartheta_\text{M}) = m_2 c_2 \cdot (\vartheta_\text{M} - \vartheta_2)\)<br>\(\vartheta_\text{M} = \dfrac{m_1 c_1 \vartheta_1 + m_2 c_2 \vartheta_2}{m_1 c_1 + m_2 c_2}\)<br>\(\phantom{\vartheta_\text{M}} = \dfrac{${tex(C1, 'J/K', 4)} \cdot ${tex(T1, '°C')} + ${tex(C2, 'J/K', 4)} \cdot ${tex(T2, '°C')}}{${tex(C1 + C2, 'J/K', 4)}} \approx ${tex(TM, '°C')}\)` }] };
+}
+
+TR.start({ diagnosen:D, erzeuge:{ zuordnen, zeichnen, ablesen, mischen } });
+})();
+</script>
+</body>
+</html>

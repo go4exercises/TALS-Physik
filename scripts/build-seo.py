@@ -469,6 +469,51 @@ SEITEN = {
    typ='article', lrt='Werkzeug',
    beschreibung='Widerstandsschaltungen üben: Kurzformel, Ersatzwiderstand, Teilströme und Teilspannungen, Voltmeter und Amperemeter richtig einsetzen, mit Rückmeldung.',
    themen=['Reihenschaltung', 'Parallelschaltung', 'Ersatzwiderstand', 'Gemischte Schaltung', 'Ohmsches Gesetz', 'Voltmeter', 'Amperemeter']),
+ 'werkzeuge/was-passiert-wenn.html': dict(
+   ort='Werkzeuge · Was passiert, wenn …?',
+   typ='article', lrt='Werkzeug',
+   beschreibung='Proportionales Denken üben: vorhersagen, wie sich Bremsweg, Energie, Druck oder Strom ändern, wenn eine Grösse verdoppelt oder halbiert wird, mit Rückmeldung.',
+   themen=['Proportionalität', 'indirekt proportional', 'quadratischer Zusammenhang', 'Formeln verstehen', 'Graphen']),
+ 'werkzeuge/geschwindigkeitsvektoren.html': dict(
+   ort='Werkzeuge · Geschwindigkeitsvektoren',
+   typ='article', lrt='Werkzeug',
+   beschreibung='Geschwindigkeitsvektoren üben: auf dem Gitter addieren, Relativgeschwindigkeit und Vorhaltewinkel finden, Kreisbewegung einzeichnen, mit Rückmeldung.',
+   themen=['Vektoraddition', 'Relativbewegung', 'Geschwindigkeit', 'Kreisbewegung', 'Zentripetalbeschleunigung', 'Kinematik']),
+ 'werkzeuge/energiebilanzen.html': dict(
+   ort='Werkzeuge · Energiebilanzen',
+   typ='article', lrt='Werkzeug',
+   beschreibung='Energiebilanzen üben: potentielle, kinetische, Spann- und innere Energie als Balken setzen, Vorgänge deuten und mit dem Energiesatz rechnen, mit Rückmeldung.',
+   themen=['Energieerhaltung', 'potentielle Energie', 'kinetische Energie', 'Spannenergie', 'Reibung', 'Energiebilanz']),
+ 'werkzeuge/drehmoment-und-gleichgewicht.html': dict(
+   ort='Werkzeuge · Drehmoment und Gleichgewicht',
+   typ='article', lrt='Werkzeug',
+   beschreibung='Drehmoment üben: Hebelarm erkennen, Wippe ausgleichen, Kräfte am Balken ansetzen, Momentenbilanz und Auflagerkräfte berechnen, mit Rückmeldung.',
+   themen=['Drehmoment', 'Hebelarm', 'Hebelgesetz', 'Auflagerkräfte', 'Statik', 'Gleichgewicht']),
+ 'werkzeuge/druck-und-auftrieb.html': dict(
+   ort='Werkzeuge · Druck und Auftrieb',
+   typ='article', lrt='Werkzeug',
+   beschreibung='Druck und Auftrieb üben: Schweredruck vergleichen, Schwimmen und Sinken vorhersagen, hydraulische Presse und U-Rohr berechnen, mit Rückmeldung.',
+   themen=['Schweredruck', 'hydrostatisches Paradoxon', 'Auftrieb', 'Archimedes', 'hydraulische Presse', 'U-Rohr']),
+ 'werkzeuge/teilchenbilder.html': dict(
+   ort='Werkzeuge · Teilchenbilder und Temperatur',
+   typ='article', lrt='Werkzeug',
+   beschreibung='Teilchenmodell und Temperatur üben: Teilchenbild zum Vorgang wählen, Aussagen zu Wärme und Temperatur prüfen, Celsius und Kelvin umrechnen, mit Rückmeldung.',
+   themen=['Teilchenmodell', 'Temperatur', 'Aggregatzustände', 'Celsius', 'Kelvin', 'innere Energie']),
+ 'werkzeuge/temperaturverlaeufe.html': dict(
+   ort='Werkzeuge · Temperaturverläufe',
+   typ='article', lrt='Werkzeug',
+   beschreibung='Heizkurven üben: Temperaturverläufe zuordnen, selbst zeichnen und auslesen, Mischtemperatur und latente Wärme berechnen, mit Rückmeldung zu typischen Fehlern.',
+   themen=['Heizkurve', 'Temperaturverlauf', 'latente Wärme', 'spezifische Wärmekapazität', 'Mischtemperatur']),
+ 'werkzeuge/ausdehnung-und-gase.html': dict(
+   ort='Werkzeuge · Ausdehnung und Gase',
+   typ='article', lrt='Werkzeug',
+   beschreibung='Gasgesetz und Wärmeausdehnung üben: p-V-, V-T- und p-T-Diagramm zuordnen, Druck und Volumen in Kelvin berechnen, Ausdehnung vorhersagen, mit Rückmeldung.',
+   themen=['ideales Gas', 'Gasgesetz', 'isotherm', 'isobar', 'isochor', 'Wärmeausdehnung']),
+ 'werkzeuge/wellenbilder.html': dict(
+   ort='Werkzeuge · Wellenbilder',
+   typ='article', lrt='Werkzeug',
+   beschreibung='Wellen üben: Momentbild und Zeitdiagramm unterscheiden, Wellenlänge und Periode ablesen, Teilchen verfolgen, Quer- und Längswellen einordnen, mit Rückmeldung.',
+   themen=['Welle', 'Wellenlänge', 'Periode', 'Momentbild', 'Zeitdiagramm', 'Querwelle', 'Längswelle']),
  'simulationen/bungee-sprung.html': dict(
    ort='Simulationen · Bungee-Sprung',
    typ='article', lrt='Simulation',

@@ -35,7 +35,7 @@ Werkzeug.
 
 ## 3 · Seitenaufbau
 
-**Vorlage:** `werkzeuge/einheitentrainer.html` — Skelett einer Themenseite (`#nav-root`,
+**Vorlage** (Trainer mit Aufgaben in Schritten: siehe §3a): `werkzeuge/einheitentrainer.html` — Skelett einer Themenseite (`#nav-root`,
 `.page-wrap`, `main.content`, `aside.toc-wrap`, leere FUSS-Marken — den Footer schreibt `build-seo.py`) mit Kopf, Werkzeug,
 Erklärungsverweisen, Tabellen, häufigen Fehlern und Zusammenfassung; ohne Aufgaben und
 Ressourcen.
@@ -91,6 +91,33 @@ Einbindungen, alle relativ eine Ebene hoch — **kein fremder Host**:
     Luftwiderstand stehen am Achsenkreuz der Skizze (\(x\), \(y\), \(F_W = 0\)).
   - Ausnahme: der Einheitentrainer. Lern- und Prüfungsmodus passen schon; das Freie Üben ist ein
     Arbeitsblatt mit zwei Spalten.
+
+## 3a · Trainer auf dem gemeinsamen Rahmen
+
+Ein Trainer mit Aufgaben in Schritten braucht kein eigenes Oberflächen-Skript. `werkzeuge/trainer-rahmen.js` (global `TR`)
+und `trainer-rahmen.css` (Präfix `tr-`) liefern Steuerspalte, Karte, Schritte, Tipp, Lösung, Rückmeldung, Tastatur, Anker
+`#aufgabe-<art>`, die «Stolpersteine» (häufige Fehler dieser Sitzung, nur im Arbeitsspeicher) und die bevorzugte
+Wiedervorlage. Die Seite liefert nur den Fachinhalt. **Vorlage:** `werkzeuge/wellenbilder.html`.
+
+```js
+TR.start({
+  diagnosen: { halb: { n: 'Kurzname', t: 'Rückmeldung, die zum Fehler passt' } },
+  erzeuge:   { ablesen: (stufe, z) => ({ titel, text, bild, daten, schritte: [ … ] }) }
+});
+```
+
+- Schritttypen: `wahl` (Text), `bild` (Kacheln), `zahl` (Eingabe mit `soll`, `einheit`, `fehler:[[wert, diagnose]]`), `feld`
+  (im SVG ziehen, mit `muster`, `pruefe`, `falsch`). Jeder Schritt hat `frage`, `tipp`, `weg`. Die genaue Beschreibung
+  steht im Kopfkommentar von `trainer-rahmen.js`.
+- **Jede falsche Antwort trägt eine Diagnose**, und jede steht für ein echtes Fehlerbild, nicht für eine beliebige Zahl.
+- `z` ist der Zufall (`z.ganz`, `z.wahl`, `z.misch`, `z.optionen`); nie `Math.random`, sonst ist die Aufgabe nicht
+  wiederholbar. `daten` enthält die Grössen für die Nachrechnung.
+- **Fachprüfung:** zu jeder Seite gehört in `scripts/verify_trainer_fach.js` ein Eintrag `F['<name>']`, der die Lösung auf
+  einem anderen Weg nachrechnet. Fehlt er, meldet `verify_trainer.js` einen Fehler.
+- `node scripts/verify_trainer.js [name …] [--gross]` findet alle Seiten mit `trainer-rahmen.js` selbst; er prüft Lösung,
+  Diagnosen (jede muss vorkommen), Eindeutigkeit der Optionen, Formelsatz und die Fachprüfung. Im Pre-Flight läuft er mit.
+- Beschriftungen in Kacheln so gross wählen, dass sie auf der Seite mindestens rund 8.5 px messen: kleine `viewBox`
+  statt kleiner Schrift.
 
 ## 4 · Eintragen
 

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drehmoment und Gleichgewicht — Physik begreifbar</title>
+<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<meta name="description" content="Drehmoment üben: Hebelarm erkennen, Wippe ausgleichen, Kräfte am Balken ansetzen, Momentenbilanz und Auflagerkräfte berechnen, mit Rückmeldung.">
+<meta name="author" content="Raphael Arnold Kohler">
+<link rel="canonical" href="https://physik.begreifbar.ch/werkzeuge/drehmoment-und-gleichgewicht.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Physik begreifbar">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Drehmoment und Gleichgewicht — Physik begreifbar">
+<meta property="og:description" content="Drehmoment üben: Hebelarm erkennen, Wippe ausgleichen, Kräfte am Balken ansetzen, Momentenbilanz und Auflagerkräfte berechnen, mit Rückmeldung.">
+<meta property="og:url" content="https://physik.begreifbar.ch/werkzeuge/drehmoment-und-gleichgewicht.html">
+<meta property="og:image" content="https://physik.begreifbar.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://physik.begreifbar.ch/werkzeuge/drehmoment-und-gleichgewicht.html#inhalt",
+   "url": "https://physik.begreifbar.ch/werkzeuge/drehmoment-und-gleichgewicht.html",
+   "name": "Drehmoment und Gleichgewicht — Physik begreifbar",
+   "description": "Drehmoment üben: Hebelarm erkennen, Wippe ausgleichen, Kräfte am Balken ansetzen, Momentenbilanz und Auflagerkräfte berechnen, mit Rückmeldung.",
+   "inLanguage": "de-CH",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+   "creator": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "dateModified": "2026-08-01",
+   "isPartOf": {
+    "@id": "https://physik.begreifbar.ch/#website"
+   },
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "name": "Drehmoment"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Hebelarm"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Hebelgesetz"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Auflagerkräfte"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Statik"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Gleichgewicht"
+    }
+   ],
+   "keywords": "Drehmoment, Hebelarm, Hebelgesetz, Auflagerkräfte, Statik, Gleichgewicht",
+   "learningResourceType": "Werkzeug",
+   "educationalLevel": "Sekundarstufe II — Berufsmaturität (Schweiz)",
+   "typicalAgeRange": "16-20",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "interactivityType": "active"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://physik.begreifbar.ch/#website",
+   "url": "https://physik.begreifbar.ch/",
+   "name": "Physik begreifbar"
+  }
+ ]
+}
+</script>
+<!-- SEO:ENDE -->
+<link rel="stylesheet" href="../schriften.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="trainer-rahmen.css">
+
+<script>
+MathJax = {
+  tex: { inlineMath:[['\\(','\\)']], displayMath:[['\\[','\\]']] },
+  svg: { fontCache:'global', scale:1.05 },
+  options: { skipHtmlTags:['script','noscript','style','textarea'] }
+};
+</script>
+<script src="../vendor/mathjax/tex-svg.js"></script>
+</head>
+<body>
+
+<div id="nav-root"></div>
+
+<div class="page-wrap">
+<main class="content">
+
+<!-- ══════════════ TITEL ══════════════ -->
+<div class="page-titel">
+  <div class="pt-bereich">WZ · Werkzeuge</div>
+  <h1 class="pt-h1">Drehmoment und Gleichgewicht</h1>
+  <p class="pt-untertitel">Balken, Wippen, Hebel: Hier kommt es darauf an, wo eine Kraft angreift. Du findest den Hebelarm, setzt Kräfte am richtigen Ort an und stellst die Momentenbilanz auf. Erklärt wird das Drehmoment auf der Themenseite unter <a href="../themen/p4-4-statik.html#drehmoment">4.4 Drehmoment einer Kraft</a>.</p>
+</div>
+
+<!-- ══════════════ TRAINER ══════════════ -->
+<h2 id="trainer">Der Trainer</h2>
+
+<div class="widget">
+  <div class="widget-header">
+    <div class="widget-titelzeile">
+      <h3 id="drehmoment-und-gleichgewicht-trainer">Hebelarm finden, Kräfte ansetzen, Momente bilanzieren</h3>
+      <div class="anim-hinweis links">
+        <span class="ah-trigger" tabindex="0" role="button" aria-haspopup="true" aria-label="Worauf achten? zum Trainer Drehmoment und Gleichgewicht">💡 Worauf achten?</span>
+        <div class="ah-pop" role="tooltip">
+          <span class="ah-titel">Worauf achten?</span>
+          <div class="ah-text"><ul><li>Der Hebelarm ist der senkrechte Abstand der Wirkungslinie vom Drehpunkt, nicht die Länge des Hebels.</li><li>Die Gewichtskraft eines gleichmässigen Balkens greift in seiner Mitte an.</li><li>Wähle den Drehpunkt dort, wo eine unbekannte Kraft angreift: Ihr Moment ist dann null.</li></ul></div>
+        </div>
+      </div>
+      <div class="anim-hinweis rechts">
+        <span class="ah-trigger" tabindex="0" role="button" aria-haspopup="true" aria-label="Erkenntnis zum Trainer Drehmoment und Gleichgewicht">✓ Erkenntnis</span>
+        <div class="ah-pop" role="tooltip">
+          <span class="ah-titel">Erkenntnis</span>
+          <div class="ah-text"><ul><li>Ein Körper ist erst im Gleichgewicht, wenn die Kräfte <em>und</em> die Momente aufgehen.</li><li>Kleine Kraft mit langem Hebelarm hält grosse Kraft mit kurzem Hebelarm.</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="widget-body tr-rahmen">
+   <div class="tr-raster">
+    <div class="tr-steuer">
+      <div class="tr-gruppe" role="group" aria-label="Aufgabe wählen">
+        <span class="tr-gruppe-titel">Aufgabe</span>
+        <button class="tr-art aktiv" id="aufgabe-hebelarm" data-art="hebelarm" aria-pressed="true" title="Den senkrechten Abstand zur Wirkungslinie erkennen und das Drehmoment berechnen"><b>1</b><span>Hebelarm finden</span></button>
+        <button class="tr-art" id="aufgabe-wippe" data-art="wippe" aria-pressed="false" title="Ein Gewicht so verschieben, dass die Wippe im Gleichgewicht ist"><b>2</b><span>Ausgleichen</span></button>
+        <button class="tr-art" id="aufgabe-ansetzen" data-art="ansetzen" aria-pressed="false" title="Das richtige Kräftebild eines ausgedehnten Körpers erkennen"><b>3</b><span>Kräfte ansetzen</span></button>
+        <button class="tr-art" id="aufgabe-auflager" data-art="auflager" aria-pressed="false" title="Drehpunkt wählen, Momentenbilanz aufstellen, Kräfte berechnen"><b>4</b><span>Auflagerkräfte</span></button>
+      </div>
+      <div class="tr-gruppe" role="group" aria-label="Stufe wählen">
+        <span class="tr-gruppe-titel">Stufe</span>
+        <button class="typ-btn aktiv" data-stufe="1" aria-pressed="true">1: Grundfälle</button>
+        <button class="typ-btn" data-stufe="2" aria-pressed="false">2: Mit Fallen</button>
+      </div>
+    </div>
+    <div class="tr-haupt" id="tr-haupt"></div>
+    <div class="tr-aktionen">
+      <button class="play-btn" id="tr-neu">Neue Aufgabe</button>
+      <button class="typ-btn" id="tr-tipp">Tipp</button>
+      <button class="typ-btn" id="tr-zeigen">Lösung zeigen</button>
+      <span class="tr-stand" id="tr-stand"></span>
+      <div class="tr-stolper" id="tr-stolper"></div>
+    </div>
+   </div>
+  </div>
+</div>
+
+<!-- ══════════════ EINORDNUNG ══════════════ -->
+<div class="rlp-kompetenzen">
+  <div class="rlp-titel">📋 Kompetenzen nach RLP-BM 2030, Lerngebiet 4.4, zu denen dieser Trainer übt</div>
+  <ul>
+    <li>das Drehmoment einer Kraft definieren und Anwendungsgebiete nennen</li>
+    <li>die Gesamtheit der auf einen Körper wirkenden Kräfte darstellen und daraus die resultierende Kraft bestimmen</li>
+    <li>das statische Gleichgewicht eines Körpers definieren (Gleichgewicht der Momente und der Kräfte) und anhand verschiedener Beispiele auf der horizontalen und schiefen Ebene aufzeigen</li>
+  </ul>
+</div>
+
+<details class="lernziele">
+  <summary>🎯 Lernziele — das kann ich nach dieser Seite</summary>
+  <div class="lz-body">
+  <ul>
+    <li>Ich kann den Hebelarm einer Kraft als senkrechten Abstand zur Wirkungslinie erkennen und das Drehmoment berechnen.</li>
+    <li>Ich kann alle Kräfte auf einen ausgedehnten Körper am richtigen Angriffspunkt einzeichnen.</li>
+    <li>Ich kann den Drehpunkt geschickt wählen und die Momentenbilanz mit richtigem Drehsinn aufstellen.</li>
+    <li>Ich kann Auflagerkräfte berechnen und mit dem Kräftegleichgewicht kontrollieren.</li>
+  </ul>
+  </div>
+</details>
+
+<!-- ══════════════ ÜBERBLICK ══════════════ -->
+<h2 id="vorgehen">Vorgehen beim ausgedehnten Körper</h2>
+
+<div class="block block-merksatz">
+  <div class="block-titel">📘 Vier Schritte</div>
+  <ol>
+    <li><strong>Kräfte ansetzen:</strong> jede Kraft am richtigen Ort. Gewichtskraft im Schwerpunkt, Auflagerkräfte an den Auflagern.</li>
+    <li><strong>Drehpunkt wählen:</strong> am besten dort, wo eine unbekannte Kraft angreift.</li>
+    <li><strong>Momentenbilanz:</strong> Summe der linksdrehenden gleich Summe der rechtsdrehenden Momente, jedes mit \(M = F \cdot r\).</li>
+    <li><strong>Kräftebilanz:</strong> Die letzte Unbekannte folgt aus \(\sum F_y = 0\).</li>
+  </ol>
+</div>
+
+<h2 id="fehler">Häufige Fehler</h2>
+
+<div class="block block-fehler">
+  <div class="block-titel">⚠ Hebellänge statt Hebelarm</div>
+  <p>Zieht man schräg am Schraubenschlüssel, ist der Hebelarm kürzer als der Schlüssel: \(r = l \cdot \sin\alpha\). Nur wenn die Kraft senkrecht zum Hebel steht, gilt \(r = l\).</p>
+</div>
+
+<div class="block block-fehler">
+  <div class="block-titel">⚠ Das Balkengewicht vergessen</div>
+  <p>Hat der Balken eine Masse, gehört seine Gewichtskraft ins Bild und in die Momentenbilanz. Sie greift in der Balkenmitte an, nicht bei der Last.</p>
+</div>
+
+<div class="block block-fehler">
+  <div class="block-titel">⚠ «Jede Stütze trägt die Hälfte»</div>
+  <p>Das stimmt nur, wenn alles symmetrisch ist. Sonst trägt die Stütze mehr, die näher bei der Last steht.</p>
+</div>
+
+<h2 id="zusammenfassung">Zusammenfassung</h2>
+
+<ul class="kernpunkte">
+  <li>Drehmoment: \(M = F \cdot r\), mit dem senkrechten Abstand \(r\) der Wirkungslinie vom Drehpunkt.</li>
+  <li>Eine Kraft, deren Wirkungslinie durch den Drehpunkt geht, dreht nicht.</li>
+  <li>Gleichgewicht: \(\sum F = 0\) und \(\sum M = 0\), um jeden beliebigen Drehpunkt.</li>
+</ul>
+
+<div class="merksatz">
+  Erst fragen, wo jede Kraft angreift, dann den Drehpunkt so wählen, dass eine Unbekannte wegfällt.
+</div>
+
+</main>
+<aside class="toc-wrap"><div id="toc"></div></aside>
+</div>
+
+<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<footer class="site-footer">
+  <p><strong>Physik begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
+  <p>Werkzeuge · Drehmoment und Gleichgewicht</p>
+  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+  <p><a href="../feedback.html">Kontakt &amp; Feedback</a> · <a href="../rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p>Keine Cookies · Kein Tracking · Version 2.0 · Stand 10. Oktober 2026</p>
+</footer>
+<!-- FUSS:ENDE -->
+
+<script src="../nav.js"></script>
+<script src="../suche.js"></script>
+<script src="../physiklib.js"></script>
+<script src="../anim-hinweise.js"></script>
+<script src="trainer-rahmen.js"></script>
+<script>
+buildNav({ id:'werkzeuge' });
+</script>
+<script>
+/* Trainer Drehmoment und Gleichgewicht (4.4). Rahmen: trainer-rahmen.js. */
+(function () {
+'use strict';
+const R = String.raw, { F, tex, m, mz, sy } = TR;
+
+const D = {
+  laenge:{ n:'Hebellänge statt Hebelarm', t:R`Das ist die Länge des Hebels bis zum Angriffspunkt. Der Hebelarm ist der <em>senkrechte</em> Abstand vom Drehpunkt zur Wirkungslinie; bei schräger Kraft ist er kürzer.` },
+  kuerzer:{ n:'Hebelarm zu kurz', t:'Kürzer ist der Hebelarm nur bei schräger Kraft. Hier steht der Hebel senkrecht zur Wirkungslinie.' },
+  winkelegal:{ n:'Winkel ohne Einfluss?', t:R`Mit dem Winkel ändert sich der Hebelarm \(r = l \cdot \sin\alpha\) und damit das Drehmoment.` },
+  falscherpunkt:{ n:'Gesuchte Kraft fällt weg', t:'Um diesen Punkt hat gerade die gesuchte Kraft den Hebelarm null. So erhältst du nur die andere Auflagerkraft.' },
+  lagersumme:{ n:'Lager trägt nicht alles', t:'Das Lager in der Mitte trägt alle Lasten zusammen, links und rechts.' },
+  ohneFGkraft:{ n:'Balkengewicht in der Kräftebilanz', t:R`In der Kräftebilanz fehlt das Balkengewicht: \(F_A + F_B = F_L + F_G\).` },
+  laengs:{ n:'Falsche Komponente', t:R`Diese Strecke liegt auf der Wirkungslinie selbst (\(l \cdot \cos\alpha\)). Sie beginnt nicht beim Drehpunkt und sagt nichts über die Drehwirkung.` },
+  cosinus:{ n:'cos statt sin', t:R`Mit \(\alpha\) zwischen Hebel und Kraft ist \(r = l \cdot \sin\alpha\). Probe: Bei \(\alpha = 90^\circ\) muss \(r = l\) sein.` },
+  kraftarm:{ n:'Durch den Arm geteilt', t:R`Moment heisst Kraft <em>mal</em> Hebelarm: \(M = F \cdot r\).` },
+  gleicherabstand:{ n:'Gleicher Abstand', t:'Gleiche Abstände halten nur gleiche Gewichte im Gleichgewicht. Die schwerere Last muss näher zum Drehpunkt.' },
+  verkehrt:{ n:'Verhältnis verkehrt', t:R`Die Abstände verhalten sich umgekehrt wie die Kräfte: \(F_1 \cdot r_1 = F_2 \cdot r_2\). Schwerer heisst näher.` },
+  linkskippt:{ n:'Kippt nach links', t:R`Das linksdrehende Moment ist noch grösser. Vergleiche \(F \cdot r\) auf beiden Seiten.` },
+  rechtskippt:{ n:'Kippt nach rechts', t:R`Das rechtsdrehende Moment ist noch grösser. Vergleiche \(F \cdot r\) auf beiden Seiten.` },
+  eineLast:{ n:'Zweite Last übersehen', t:'Auf der linken Seite sitzen zwei. Ihre Momente zählen zusammen.' },
+  ohneFG:{ n:'Gewichtskraft des Balkens fehlt', t:'Der Balken hat eine Masse. Seine Gewichtskraft gehört ins Bild, auch wenn die Last viel auffälliger ist.' },
+  FGort:{ n:'Gewichtskraft am falschen Ort', t:'Die Gewichtskraft eines gleichmässigen Balkens greift im Schwerpunkt an, also in seiner Mitte.' },
+  lagerfehlt:{ n:'Auflagerkraft fehlt', t:'Jede Stelle, an der der Körper gehalten wird, übt eine Kraft aus. Hier fehlt eine; der Körper würde wegkippen.' },
+  lagerrichtung:{ n:'Auflagerkraft verkehrt', t:'Eine Stütze kann den Balken nur nach oben drücken. Eingezeichnet werden die Kräfte <em>auf</em> den Balken, nicht jene, mit der er auf die Stütze drückt.' },
+  gleichgross:{ n:'Auflagerkräfte gleich gross?', t:'Gleich gross sind sie nur bei symmetrischer Belastung. Die Stütze näher bei der Last trägt mehr.' },
+  drehpunkt:{ n:'Ungünstiger Drehpunkt', t:R`Erlaubt ist jeder Drehpunkt. Hier blieben aber beide Unbekannten \(F_A\) und \(F_B\) in der Gleichung stehen. Lege ihn dorthin, wo eine Unbekannte angreift.` },
+  drehsinn:{ n:'Drehsinn vertauscht', t:R`Lasten drehen um A nach rechts, \(F_B\) dreht nach links. Diese beiden Seiten müssen gleich gross sein, nicht addiert null ergeben.` },
+  armfalsch:{ n:'Falscher Hebelarm', t:'Jeder Hebelarm wird vom gewählten Drehpunkt aus gemessen, nicht vom anderen Auflager oder von der Balkenmitte.' },
+  ohneBalken:{ n:'Balkengewicht vergessen', t:'In der Bilanz fehlt das Moment der Gewichtskraft des Balkens. Sie greift in der Balkenmitte an.' },
+  haelfte:{ n:'Last halbiert', t:'Die Last verteilt sich nur dann je zur Hälfte, wenn sie genau in der Mitte liegt.' },
+  andere:{ n:'Die andere Stütze', t:R`Das ist die Kraft am anderen Auflager. Kontrolliere, welche Stütze näher bei der Last steht.` },
+  summe:{ n:'Kräftebilanz geht nicht auf', t:R`Zusammen müssen die Auflager alle Lasten tragen: \(F_A + F_B\) ist gleich der Summe aller Gewichtskräfte.` },
+};
+
+/* ── 1 Hebelarm ── */
+function hebelarm(stufe, z) {
+  const l = z.wahl([0.2, 0.25, 0.3, 0.4, 0.5]), al = stufe === 1 ? z.wahl([90, 60, 60, 45, 30]) : z.wahl([25, 35, 50, 65, 70, 120, 135, 150]), kr = z.wahl([80, 120, 150, 200, 250]);
+  const px = 70, py = 122, L = 170, ax = px + L, ay = py, rad = al * Math.PI / 180;                 // Winkel zwischen Hebel (vom Angriffspunkt weg) und Kraft
+  const ex = Math.cos(rad), ey = -Math.sin(rad), t = -(L * ex), fx = ax + t * ex, fy = ay + t * ey; // Lotfusspunkt des Drehpunkts auf der Wirkungslinie
+  const len = 62, gl = 90;
+  const strecke = (x1, y1, x2, y2, c, f, dx, dy) => TR.linie(x1, y1, x2, y2, f, 3.5) + TR.text((x1 + x2) / 2 + dx, (y1 + y2) / 2 + dy, c, { fett:true, g:15, f, a:'middle' });
+  const quer = al === 90, s = Math.min(t, 0), hoch = fy;
+  const grund = TR.zug([[px, py - 9], [ax + 6, py - 7], [ax + 6, py + 7], [px, py + 9]], F.grau, 1.2, false, '#d8dce1') + TR.linie(ax + Math.min(t, -gl) * ex * 1.05, ay + Math.min(t, -gl) * ey * 1.05, ax + gl * 1.05 * ex, ay + gl * 1.05 * ey, F.blau, 1.3, true) + TR.kreis(px, py, 9, '#fff', F.tinte, 2.5) + TR.kreis(px, py, 2.5, F.tinte) + TR.text(px - 14, py + 26, 'D', { fett:true, a:'middle' }) + TR.pfeil(ax, ay, ax + len * ex, ay + len * ey, F.blau, 3.5) + TR.text(ax + (len + 4) * ex + (ex < 0 ? -10 : 10), ay + (len + 4) * ey + 8, sy('F'), { g:16, f:F.blau, a:ex < 0 ? 'end' : 'start' });
+  void s; void hoch;
+  const r = l * Math.sin(rad), M = kr * r, b = 340, oben = Math.min(fy, ay + gl * 1.05 * ey) - 26, unten = Math.max(fy, ay + Math.min(t, -gl) * ey * 1.05, py + 30) + 26, hB = unten - oben, ly = fy >= py ? py - 24 : py + 34;
+  const kipp = (inhalt) => `<svg viewBox="0 ${oben.toFixed(1)} ${b} ${hB.toFixed(1)}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hebel mit schräger Kraft">${inhalt}</svg>`;
+  /* Strecken: A Hebel, B Lot, C längs der Wirkungslinie, in zufälliger Benennung */
+  const [n1, n2, n3] = z.misch(['a', 'b', 'c']);
+  const bild = kipp(grund + (quer ? '' : strecke(px, py, fx, fy, n2, F.orange, fx < px + 60 ? -12 : -6, fy < py ? -8 : 20) + strecke(fx, fy, ax, ay, n3, F.lila, 14, fy < py ? -8 : 20)) + strecke(px, ly, ax, ly, quer ? sy('l') : n1, F.gruen, 0, ly < py ? -8 : 18) + TR.linie(px, ly - 6, px, ly + 6, F.gruen, 1.5) + TR.linie(ax, ly - 6, ax, ly + 6, F.gruen, 1.5) + TR.linie(ax + 6, ay, ax + 62, ay, F.grau, 1, true) + TR.zug(Array.from({ length:19 }, (_, i) => [ax + 34 * Math.cos(rad * i / 18), ay - 34 * Math.sin(rad * i / 18)]), F.grau, 1.3) + TR.text(ax + 52 * Math.cos(rad / 2), ay - 46 * Math.sin(rad / 2) + 5, al + '°', { g:12, f:F.grau, a:'middle' }));
+  const st = [];
+  if (!quer) st.push({ typ:'wahl', frage:R`Welche Strecke ist der Hebelarm \(r\) der Kraft \(F\) bezüglich D?`, optionen:[[n1, false, 'laenge'], [n2, true], [n3, false, 'laengs']].sort((x, y) => x[0] < y[0] ? -1 : 1).map(q => ({ h:'Strecke ' + q[0], ok:q[1], d:q[2] })), tipp:'Verlängere die Kraft zu ihrer Wirkungslinie (gestrichelt). Welche Strecke führt vom Drehpunkt senkrecht dorthin?',
+    weg:R`Strecke ${n2} steht senkrecht auf der Wirkungslinie: \(r = l \cdot \sin\alpha\).` });
+  else st.push({ typ:'wahl', frage:R`Wie gross ist hier der Hebelarm \(r\)?`, optionen:z.misch([{ h:R`so lang wie der Hebel: \(r = l\)`, ok:true }, { h:R`kürzer als der Hebel: \(r \lt l\)`, d:'kuerzer' }, { h:R`null, weil die Kraft senkrecht steht: \(r = 0\)`, d:'cosinus' }]), tipp:'Die Kraft steht senkrecht zum Hebel. Wie weit ist ihre Wirkungslinie vom Drehpunkt weg?', weg:R`Die Kraft steht senkrecht zum Hebel, die Wirkungslinie ist genau \(l\) vom Drehpunkt entfernt.` });
+  st.push({ typ:'zahl', frage:'Wie gross ist das Drehmoment?', zeichen:'M', einheit:'Nm', soll:M, fehler:[[kr * l, 'laenge'], [Math.abs(kr * l * Math.cos(rad)), 'cosinus'], [kr / r, 'kraftarm']].filter(f => Math.abs(f[0]) > 1e-9 && Math.abs(f[0] / M - 1) > 0.03), tipp:R`\(M = F \cdot r = F \cdot l \cdot \sin\alpha\)`, weg:R`\(M = F \cdot l \cdot \sin\alpha = ${tex(kr, 'N')} \cdot ${tex(l, 'm')} \cdot \sin ${al}^\circ \approx ${tex(M, 'Nm')}\)` });
+  const alt = stufe === 2 && !quer ? 'gleich' : null;
+  if (alt) st.push({ typ:'wahl', frage:'Bei welchem Winkel wäre die Drehwirkung derselben Kraft am grössten?', optionen:z.misch([{ h:R`bei \(90^\circ\)`, ok:true }, { h:R`bei \(0^\circ\), längs des Hebels`, d:'cosinus' }, { h:R`Der Winkel spielt keine Rolle.`, d:'winkelegal' }]), tipp:R`Wann ist \(\sin\alpha\) am grössten?`, weg:R`\(\sin\alpha\) ist bei \(90^\circ\) am grössten: Dann ist der Hebelarm so lang wie der Hebel.` });
+  return { titel:'Kraft am Hebel', bild, daten:{ l, al, kr, r, M, px, py, fx, fy, ax, ay, ex, ey }, text:R`Am Ende eines Hebels (Länge \(l = ${tex(l, 'm')}\), drehbar um D) greift die Kraft \(F = ${tex(kr, 'N')}\) an. Der Winkel zwischen Hebel und Kraft ist \(\alpha = ${al}^\circ\).`, schritte:st };
+}
+
+/* ── 2 Wippe ausgleichen ── */
+function wippe(stufe, z) {
+  let last, f2, x2, versuch = 0;
+  do { last = stufe === 1 ? [[z.wahl([200, 300, 400, 500, 600]), z.wahl([1, 1.5, 2, 2.5])]] : [[z.wahl([200, 300, 400]), z.wahl([2, 2.5])], [z.wahl([200, 300, 400, 500]), z.wahl([0.5, 1, 1.5])]]; f2 = z.wahl([250, 300, 400, 500, 600, 750, 800]); x2 = last.reduce((s, q) => s + q[0] * q[1], 0) / f2; versuch++; }
+  while ((x2 < 0.5 || x2 > 2.75 || Math.abs(x2 * 4 - Math.round(x2 * 4)) > 1e-9 || f2 === last[0][0] || (last[1] && last[0][1] - last[1][1] < 0.9)) && versuch < 5000);
+  const x0 = 170, E = 46, yB = 128, S0 = last.reduce((s, q) => s + q[0], 0);
+  const X = x => x0 + x * E, kiste = (x, fN, farbe, oben, dreh) => { const h = 16 + fN / 28, b = 24; return `<g transform="rotate(${dreh} ${x0} ${yB})">` + TR.rechteck(X(x) - b / 2, yB - 5 - h, b, h, farbe, F.tinte, 3) + TR.text(X(x), yB - 11 - h, fN + ' N', { a:'middle', g:11.5, fett:true }) + '</g>'; };
+  const zeichne = (x, fertig) => { const dreh = 0, sperre = fertig ? '' : [-2.6, 2.6].map(q => TR.rechteck(X(q) - 7, yB + 24, 14, 18, '#cfc8ba', F.grau, 2) + TR.linie(X(q), yB + 6, X(q), yB + 24, F.grau, 4)).join(''); let s = '';
+    for (let i = -6; i <= 6; i++) s += TR.linie(X(i / 2), yB - 5, X(i / 2), yB + 5, F.grau, i % 2 ? 0.8 : 1.6) + (i % 2 || !i ? '' : TR.text(X(i / 2), yB + 19, Math.abs(i / 2), { a:'middle', g:11, f:F.grau }));
+    const balken = `<g transform="rotate(${dreh} ${x0} ${yB})">` + TR.rechteck(X(-3) - 4, yB - 5, 6 * E + 8, 10, '#e8d5b5', F.bernstein, 3) + s + '</g>';
+    return TR.svg(340, 200, TR.zug([[x0, yB + 6], [x0 - 18, yB + 42], [x0 + 18, yB + 42]], F.tinte, 2, false, F.papier) + TR.linie(20, yB + 42, 320, yB + 42, F.tinte, 2) + sperre + balken + last.map(q => kiste(-q[1], q[0], '#cddff0', 0, dreh)).join('') + kiste(x, f2, fertig ? '#cfe8d6' : '#fbdcb4', 0, dreh) + TR.text(170, 193, 'Abstand vom Drehpunkt [m]', { a:'middle', g:11.5, f:F.grau })); };
+  const Ml = last.reduce((s, q) => s + q[0] * q[1], 0), r4 = x => Math.max(0.25, Math.min(3, Math.round(x * 4) / 4));
+  const verk = last.length === 1 ? last[0][1] * f2 / last[0][0] : null, eine = last.length > 1 ? last[0][0] * last[0][1] / f2 : null, x1 = last[0][1];
+  const pruefe = x => Math.abs(x - x2) < 0.01 ? true : last.length === 1 && Math.abs(x - x1) < 0.01 ? 'gleicherabstand' : verk && verk <= 3 && Math.abs(x - verk) < 0.13 ? 'verkehrt' : eine && Math.abs(x - eine) < 0.13 && Math.abs(eine - x2) > 0.15 ? 'eineLast' : f2 * x < Ml ? 'linkskippt' : 'rechtskippt';
+  const falsch = [[r4(x2 - 0.5), 'linkskippt'], [r4(x2 + 0.5), 'rechtskippt']]; if (last.length === 1) falsch.push([x1, 'gleicherabstand']); if (verk && verk <= 3) falsch.push([r4(verk), 'verkehrt']); if (eine) falsch.push([r4(eine), 'eineLast']);
+  return { titel:'Wippe ins Gleichgewicht bringen', daten:{ last, f2, x2 }, text:R`Links ${last.length > 1 ? 'sitzen zwei Lasten' : 'sitzt eine Last'}: ${last.map(q => m(tex(q[0], 'N') + R`\text{ bei }` + tex(q[1], 'm'))).join(' und ')}. Rechts soll ${mz(f2, 'N')} das Gleichgewicht halten. Der Balken selbst ist in der Mitte gelagert.`,
+    schritte:[{ typ:'feld', frage:'Verschiebe die orange Last, bis die Wippe im Gleichgewicht ist.', hinweis:'Die Wippe ist abgestützt, bis du prüfst: Rechne zuerst, schiebe dann. Rastet in Schritten von 0.25 m ein.', start:Math.abs(x2 - 3) < 0.01 ? 2 : 3, muster:x2, takt:[E / 4, 0], zeichne, griffe:x => [[X(x), yB - 20]], setze:(x, i, a) => r4((a - x0) / E), pruefe, falsch:falsch.filter(f => Math.abs(f[0] - x2) > 0.01),
+      tipp:R`Links drehen: \(\sum F \cdot r = ${last.map(q => tex(q[0], 'N') + R` \cdot ` + tex(q[1], 'm')).join(' + ')}\). Rechts muss dasselbe Moment stehen.`,
+      weg:R`\(F_2 \cdot r_2 = ${last.map(q => tex(q[0], 'N') + R` \cdot ` + tex(q[1], 'm')).join(' + ')} = ${tex(Ml, 'Nm', 4)}\)<br>\(r_2 = \dfrac{${tex(Ml, 'Nm', 4)}}{${tex(f2, 'N')}} = ${tex(x2, 'm')}\)` },
+      { typ:'zahl', frage:'Welche Kraft übt das Lager in der Mitte auf den Balken aus (Balken ohne Masse)?', zeichen:'F_D', einheit:'N', soll:S0 + f2, genau:true, stellen:4, fehler:[[Math.abs(S0 - f2), 'lagersumme'], [f2, 'lagersumme']], tipp:R`Auch die Kräfte müssen aufgehen: \(\sum F_y = 0\).`, weg:R`\(F_D = ${last.map(q => tex(q[0], 'N')).join(' + ')} + ${tex(f2, 'N')} = ${tex(S0 + f2, 'N', 4)}\)<br>In der Momentenbilanz kommt \(F_D\) nicht vor, weil sie im Drehpunkt angreift.` }] };
+}
+
+/* ── 3 Kräfte ansetzen ── */
+function ansetzen(stufe, z) {
+  const xl = 40, xr = 260, y = 95, mitte = 150, fall = stufe === 1 ? z.wahl(['last', 'masse']) : z.wahl(['krag', 'beide']);
+  const lastX = z.wahl([95, 205]), nah = lastX < mitte ? 'l' : 'r', K = (x, L, farbe, name, auf) => auf ? TR.pfeil(x, y + 8 + L, x, y + 8, farbe, 3) + (name ? TR.text(x + 6, y + 8 + L - 3, name, { f:farbe, g:13.5 }) : '') : TR.pfeil(x, y, x, y + L, farbe, 3) + (name ? TR.text(x + 6, y + L, name, { f:farbe, g:13.5 }) : '');
+  const PX = { masse:1.7, last:1.5, beide:1.2, krag:1.25 }[fall];                                              // px je Einheit, für alle Pfeile eines Bildes gleich
+  const last = x => TR.pfeil(x, y - 7 - (fall === 'krag' ? 30 : 50) * PX, x, y - 7, F.rot, 3) + TR.text(x + 6, y - 24, sy('F', 'L'), { f:F.rot, g:13.5 });
+  const krag = fall === 'krag', b1 = krag ? 110 : xl, b2 = krag ? 215 : xr;                          // Stützen
+  const brett = TR.rechteck(xl - 12, y - 6, xr - xl + 24, 12, '#e8d5b5', F.bernstein, 2);
+  const mitG = fall !== 'last', mitL = fall !== 'masse', lx = krag ? 252 : lastX;
+  const A = sy('F', 'A'), B = sy('F', 'B'), G = sy('F', 'G');
+  /* echte Beträge für das Bild: Brett 40 Einheiten, Last 60 */
+  const wG = mitG ? 40 : 0, wL = mitL ? (krag ? 30 : 50) : 0, fb = (wG * (mitte - b1) + wL * (lx - b1)) / (b2 - b1), fa = wG + wL - fb;
+  const zeig = (o) => { const lg = o.la === undefined ? fa : o.la, rg = o.lb === undefined ? fb : o.lb;
+    return TR.svg(300, 180, brett + (mitL ? last(lx) : '') + (mitG && !o.ohneG ? (o.gx ? K(o.gx, wG * PX, F.bernstein, G) : K(mitte, wG * PX, F.bernstein, G)) : '') + (o.ohneA ? '' : K(b1, lg * PX, F.blau, A, !o.unten)) + (o.ohneB ? '' : K(b2, rg * PX, F.blau, B, !o.unten)) ); };
+  const szene = TR.svg(300, 180, TR.rechteck(b1 - 9, y + 8, 18, 50, '#d9d3c7', F.grau) + TR.rechteck(b2 - 9, y + 8, 18, 50, '#d9d3c7', F.grau) + TR.linie(10, y + 58, 290, y + 58, F.tinte, 2) + brett + (mitL ? TR.rechteck(lx - 13, y - 34, 26, 28, '#cddff0', F.tinte, 3) + TR.text(lx, y - 40, 'Last', { a:'middle', g:12 }) : '') + TR.text(b1, y + 74, 'A', { a:'middle', fett:true, g:14 }) + TR.text(b2, y + 74, 'B', { a:'middle', fett:true, g:14 }) + TR.text(150, 18, mitG ? 'Brett mit Masse' : 'Brett ohne nennenswerte Masse', { a:'middle', g:12, f:F.grau }));
+  const f = [[zeig({ unten:true }), 'lagerrichtung'], [zeig({ ohneB:true }), 'lagerfehlt'], [zeig({ ohneA:true }), 'lagerfehlt']]; void nah;
+  if (mitG) { f.push([zeig({ ohneG:true }), 'ohneFG']); if (mitL) f.push([zeig({ gx:krag ? 180 : lx === 95 ? 205 : 95 }), 'FGort']); else f.push([zeig({ gx:xl + 20 }), 'FGort']); }
+  if (mitL && !krag) f.push([zeig({ la:(fa + fb) / 2, lb:(fa + fb) / 2 }), 'gleichgross']);
+  const ges = z.wahl(['A', 'B']), geg = ges === 'A' ? 'B' : 'A', wunsch = z.misch(f).sort((p, q) => (q[1] === 'ohneFG' || q[1] === 'FGort' || q[1] === 'gleichgross') - (p[1] === 'ohneFG' || p[1] === 'FGort' || p[1] === 'gleichgross')).slice(0, 3);
+  return { titel:krag ? 'Überstehendes Brett' : 'Brett auf zwei Stützen', bild:szene, daten:{ ansetzen:true, wG, wL, fa, fb, b1, b2, mitte, lx }, text:`Ein gleichmässiges Brett liegt auf den Stützen A und B. ${mitL ? 'Darauf steht eine Last' + (krag ? ' auf dem überstehenden Ende' : '') + '.' : 'Es trägt keine Last.'} ${mitG ? 'Das Brett hat eine Masse.' : 'Die Masse des Bretts ist vernachlässigbar.'}`,
+    schritte:[{ typ:'bild', frage:'Welches Bild zeigt alle Kräfte auf das Brett: Ort, Richtung und Grössenverhältnis?', hinweis:'Die Pfeillängen sind massstäblich.', optionen:z.optionen(zeig({}), wunsch), tipp:'Zähle: Wer wirkt auf das Brett? Die Erde (im Schwerpunkt), die Last, jede Stütze. In welche Richtung?', weg:R`${mitG ? R`\(F_G\) greift in der Mitte des Bretts an. ` : ''}${mitL ? R`\(F_L\) wirkt dort, wo die Last steht. ` : ''}Beide Stützen drücken nach oben, ${fa === fb ? 'hier gleich stark.' : R`die näher bei der Last stärker. Zusammen tragen sie alles.`}` }].concat(
+      [{ typ:'wahl', frage:R`Um welchen Punkt stellst du die Momentenbilanz auf, um \(F_${ges}\) direkt zu erhalten?`, optionen:z.misch([{ h:'um Punkt ' + geg, ok:true }, { h:'um Punkt ' + ges, d:'falscherpunkt' }, { h:'um die Brettmitte', d:'drehpunkt' }]), tipp:R`Welche unbekannte Kraft soll aus der Gleichung verschwinden?`, weg:R`Um ${geg} hat \(F_${geg}\) den Hebelarm null und fällt weg: \(F_${ges}\) ist die einzige Unbekannte.` }]) };
+}
+
+/* ── 4 Auflagerkräfte ── */
+function auflager(stufe, z) {
+  const L = z.wahl([4, 5, 6, 8]), mitG = stufe === 2, FG = mitG ? z.wahl([200, 300, 400, 600]) : 0; let x; do { x = z.ganz(1, L * 2 - 1) / 2; } while (Math.abs(x - L / 2) < 0.4 || x < 0.5);
+  const FL = z.wahl([300, 400, 500, 600, 800, 1000]), FB = (FL * x + FG * L / 2) / L, FA = FL + FG - FB, X = q => 45 + q / L * 250, y = 78;
+  const bild = TR.svg(340, 190, TR.zug([[X(0), y + 8], [X(0) - 11, y + 28], [X(0) + 11, y + 28]], F.tinte, 1.8, false, F.papier) + TR.zug([[X(L), y + 8], [X(L) - 11, y + 28], [X(L) + 11, y + 28]], F.tinte, 1.8, false, F.papier) + TR.rechteck(X(0) - 10, y - 5, 270, 12, '#e8d5b5', F.bernstein, 2) + TR.pfeil(X(x), 24, X(x), y - 6, F.rot, 3) + TR.text(X(x) + 7, 34, sy('F', 'L'), { f:F.rot, g:15 }) +
+    (mitG ? TR.pfeil(X(L / 2), y + 1, X(L / 2), y + 44, F.bernstein, 3) + TR.text(X(L / 2) + 7, y + 42, sy('F', 'G'), { f:F.bernstein, g:15 }) : '') + TR.text(X(0), y + 46, 'A', { a:'middle', fett:true, g:15 }) + TR.text(X(L), y + 46, 'B', { a:'middle', fett:true, g:15 }) +
+    TR.pfeil(X(x / 2), 142, X(0), 142, F.grau, 1.2) + TR.pfeil(X(x / 2), 142, X(x), 142, F.grau, 1.2) + TR.text(X(x / 2), 137, x + ' m', { a:'middle', g:12 }) + TR.pfeil(X(L / 2), 168, X(0), 168, F.grau, 1.2) + TR.pfeil(X(L / 2), 168, X(L), 168, F.grau, 1.2) + TR.text(X(L / 2), 184, L + ' m', { a:'middle', g:12 }) + TR.linie(X(x), 125, X(x), 147, F.grau, 0.8));
+  const lm = R`F_L \cdot ${tex(x, 'm')}`, gm = mitG ? R` + F_G \cdot ${tex(L / 2, 'm')}` : '', bm = R`F_B \cdot ${tex(L, 'm')}`;
+  const falsch = [[bm + ' + ' + lm + gm + ' = 0', 'drehsinn'], [R`${bm} = F_L \cdot ${tex(L - x, 'm')}${gm}`, 'armfalsch'], mitG ? [bm + ' = ' + lm, 'ohneBalken'] : [R`F_B \cdot ${tex(L / 2, 'm')} = ${lm}`, 'armfalsch']];
+  if (mitG) falsch.push([R`${bm} = ${lm} + F_G \cdot ${tex(L, 'm')}`, 'FGort']);
+  return { titel:mitG ? 'Balken mit Masse und Last' : 'Balken mit einer Last', bild, daten:{ L, x, FL, FG, FA, FB }, text:R`Ein Balken liegt bei A und B auf. Die Last \(F_L = ${tex(FL, 'N', 4)}\) steht \(${tex(x, 'm')}\) von A entfernt. ${mitG ? R`Der gleichmässige Balken selbst wiegt \(F_G = ${tex(FG, 'N')}\).` : 'Die Masse des Balkens ist vernachlässigbar.'}`,
+    schritte:[{ typ:'wahl', frage:'Welche Momentenbilanz um A ist richtig?', optionen:z.optionen(m(bm + ' = ' + lm + gm), falsch.map(f => [m(f[0]), f[1]])), tipp:R`\(F_A\) geht durch den Drehpunkt. Welche Kräfte drehen den Balken um A nach unten (rechtsherum), welche hält dagegen? Miss alle Abstände ab A.`, weg:R`\(F_B\) dreht um A linksherum, ${mitG ? 'die Last und das Balkengewicht drehen' : 'die Last dreht'} rechtsherum. Beide Seiten sind gleich gross.` },
+      { typ:'zahl', frage:R`Berechne \(F_B\).`, zeichen:'F_B', einheit:'N', soll:FB, fehler:[[FA, 'andere'], [(FL + FG) / 2, 'haelfte']].concat(mitG ? [[FL * x / L, 'ohneBalken'], [(FL * x + FG * L) / L, 'FGort']] : []).filter(f => Math.abs(f[0] / FB - 1) > 0.03), tipp:R`Teile die Bilanz durch \(${tex(L, 'm')}\).`, weg:R`\(F_B = \dfrac{${tex(FL, 'N', 4)} \cdot ${tex(x, 'm')}${mitG ? ' + ' + tex(FG, 'N') + R` \cdot ` + tex(L / 2, 'm') : ''}}{${tex(L, 'm')}} \approx ${tex(FB, 'N')}\)` },
+      { typ:'zahl', frage:R`Wie gross ist \(F_A\)?`, zeichen:'F_A', einheit:'N', soll:FA, tol:0.025, fehler:[[FB, 'gleichgross'], [FL + FG + FB, 'summe']].concat(mitG ? [[FL - FB, 'ohneFGkraft']] : []).filter(f => f[0] > 0 && Math.abs(f[0] / FA - 1) > 0.03), tipp:R`Jetzt hilft das Kräftegleichgewicht: \(\sum F_y = 0\).`, weg:R`\(F_A = F_L ${mitG ? '+ F_G ' : ''}- F_B = ${tex(FL, 'N', 4)} ${mitG ? '+ ' + tex(FG, 'N') + ' ' : ''}- ${tex(FB, 'N')} \approx ${tex(FA, 'N')}\)<br>${x < L / 2 ? 'Die Last steht näher bei A, also trägt A mehr.' : 'Die Last steht näher bei B, also trägt B mehr.'}` }] };
+}
+
+TR.start({ diagnosen:D, erzeuge:{ hebelarm, wippe, ansetzen, auflager } });
+})();
+</script>
+</body>
+</html>

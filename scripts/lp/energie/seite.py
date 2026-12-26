@@ -814,7 +814,7 @@ k3 = kapitel(3, 'energieerhaltung', 'Energieerhaltung', 'K3', 55,
     ('p4-3-lp-erhaltung', 'Energie sehen: die Summe bleibt'),
     sim3, ('p4-3-lp-kontrolle-erhaltung', 'Kontrollfragen zur Energieerhaltung'),
     fest3, [uebung('fall', 'Tempo nach dem Fall'), uebung('hoehe', 'Steighöhe'), uebung('huegel', 'Über den Hügel')],
-    auf3, f'<a href="{TS}#erhaltung">Themenseite 4.3, Energieerhaltung</a>')
+    auf3, f'<a href="{TS}#erhaltung">Themenseite 4.3, Energieerhaltung</a> · Werkzeug: <a href="../werkzeuge/energiebilanzen.html#aufgabe-balken">Energiebilanzen, Balken setzen</a>')
 
 # ------------------------------------------------------------------ Kapitel 4
 sim4 = figur_anim('sim4', 'Wagen auf einer 40 m langen Rampe mit Reibung und Motor; darunter zwei gleich hohe Säulen: zugeführte Energie und wohin sie gegangen ist', '-4 -4 308 324',
@@ -853,7 +853,7 @@ k4 = kapitel(4, 'reibung-motor', 'Reibung und Motor', 'K4', 55,
     ('p4-3-lp-reibung', 'Energie sehen: wohin die Energie geht'),
     sim4, ('p4-3-lp-kontrolle-reibung', 'Kontrollfragen zu Reibung und Motor'),
     fest4, [uebung('reibung', 'Mit Reibung hinunter'), uebung('waerme', 'Wie viel wird Wärme?'), uebung('motor', 'Mit Motor hinauf')],
-    auf4, f'<a href="{TS}#erhaltung">Themenseite 4.3, Energieerhaltung</a> · <a href="{TS}#wirkungsgrad">Energiefluss und Verluste</a>')
+    auf4, f'<a href="{TS}#erhaltung">Themenseite 4.3, Energieerhaltung</a> · <a href="{TS}#wirkungsgrad">Energiefluss und Verluste</a> · Werkzeug: <a href="../werkzeuge/energiebilanzen.html#aufgabe-rechnen">Mit der Bilanz rechnen, Stufe 2 mit Reibung und Motor</a>')
 
 # ------------------------------------------------------------------ Kapitel 5
 sim5 = figur_anim('sim5', 'Kran hebt eine Last in der Hubzeit t; daneben Säulen: zugeführte Energie, Nutzen (Lageenergie) und Verlust', '0 0 300 300',

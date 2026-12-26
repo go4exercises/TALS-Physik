@@ -881,7 +881,7 @@ k4 = kapitel(4, 'drehmoment', 'Das Drehmoment', 'K2', 65,
     ('p4-4-lp-drehmoment', 'Statik sehen: Kraft mal Hebelarm'),
     sim4, ('p4-4-lp-kontrolle-drehmoment', 'Kontrollfragen zum Drehmoment'),
     fest4, [uebung('moment', 'Drehmoment berechnen'), uebung('kraft', 'Kraft oder Hebelarm'), uebung('losbrechen', 'Schräg am Schlüssel')],
-    auf4, f'<a href="{TS}#drehmoment">Themenseite 4.4, Drehmoment</a>')
+    auf4, f'<a href="{TS}#drehmoment">Themenseite 4.4, Drehmoment</a> · Werkzeug: <a href="../werkzeuge/drehmoment-und-gleichgewicht.html#aufgabe-hebelarm">Hebelarm finden</a>')
 
 # ------------------------------------------------------------------ Kapitel 5
 sim5 = figur_anim('sim5', 'Wippe mit zwei Personen, zuerst waagrecht gehalten; auf Knopfdruck losgelassen, kippt sie zur Seite des grösseren Drehmoments oder bleibt waagrecht; darunter Balken für beide Drehmomente', '-4 -4 308 238',
@@ -920,7 +920,7 @@ k5 = kapitel(5, 'hebelgesetz', 'Das Hebelgesetz', 'K5 · K2', 65,
     ('p4-4-lp-hebel', 'Statik sehen: das Hebelgesetz'),
     sim5, ('p4-4-lp-kontrolle-hebel', 'Kontrollfragen zum Hebelgesetz'),
     fest5, [uebung('wippe', 'Gleichgewicht auf der Wippe'), uebung('hebel', 'Kraft am Hebel'), uebung('mobile', 'Zwei Kinder auf einer Seite')],
-    auf5, f'<a href="{TS}#hebel">Themenseite 4.4, Hebelgesetz</a> · <a href="{TS}#einstieg">Die Wippe</a>')
+    auf5, f'<a href="{TS}#hebel">Themenseite 4.4, Hebelgesetz</a> · <a href="{TS}#einstieg">Die Wippe</a> · Werkzeug: <a href="../werkzeuge/drehmoment-und-gleichgewicht.html#aufgabe-wippe">Wippe ausgleichen</a>')
 
 # ------------------------------------------------------------------ Kapitel 6
 sim6 = figur_anim('sim6', 'Ein Wagen fährt auf Knopfdruck über eine Brücke auf zwei Stützen und hält an der Stelle x; die Auflagerkräfte FA und FB passen sich an; darunter ihre Spur über x', '-4 -4 308 340',
@@ -960,7 +960,7 @@ k6 = kapitel(6, 'auflagerkraefte', 'Statisches Gleichgewicht: Auflagerkräfte', 
     ('p4-4-lp-auflager', 'Statik sehen: zwei Stützen teilen sich die Last'),
     sim6, ('p4-4-lp-kontrolle-auflager', 'Kontrollfragen zum statischen Gleichgewicht'),
     fest6, [uebung('auflager', 'Auflagerkräfte'), uebung('auflager-e', 'Mit Eigengewicht'), uebung('zwei-lasten', 'Zwei Lasten auf einem Brett')],
-    auf6, f'<a href="{TS}#auflager">Themenseite 4.4, Auflagerkräfte</a> · <a href="{TS}#definition">Statisches Gleichgewicht</a>')
+    auf6, f'<a href="{TS}#auflager">Themenseite 4.4, Auflagerkräfte</a> · <a href="{TS}#definition">Statisches Gleichgewicht</a> · Werkzeug: <a href="../werkzeuge/drehmoment-und-gleichgewicht.html#aufgabe-auflager">Auflagerkräfte berechnen</a>')
 
 # ------------------------------------------------------------------ Gesamttest
 PDF = '../downloads/leitprogramme/statik/'

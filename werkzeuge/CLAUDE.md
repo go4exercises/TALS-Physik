@@ -106,3 +106,19 @@ Ordner gearbeitet wird. Die Regeln der Wurzel-`CLAUDE.md` gelten weiter; bei Wid
   gleicher Strom und «parallel» ⇔ gleiche Knoten für jedes Paar in jedem Zwischenstand, jedes
   Fehlerbild bekommt seine Diagnose, Beschriftungen ohne Überlappung bei 280/300/380/1000 px,
   berührende Leitungen im selben Knoten. Testhaken `window.__sz`. Kein `localStorage`.
+- **Neun Trainer auf dem gemeinsamen Rahmen** (seit 26.12.2026; `trainer-rahmen.js`, `trainer-rahmen.css`, HOWTO-werkzeuge.md
+  §3a). Sie üben Verständnis (vorhersagen, Bilder wählen, Ansatz finden) und erst danach das Rechnen; reine
+  Rechenserien stehen in den Übungen der Leitprogramme. Stufe 2 bringt die Fallen. Aufgabenarten (Anker `#aufgabe-<art>`):
+  - `was-passiert-wenn` (0.1): `faktor`, `zurueck`, `graph`. Formeln in `FO`, je Grösse die Potenz; alles andere folgt daraus.
+  - `geschwindigkeitsvektoren` (4.1): `addieren`, `beobachter`, `kreis`. Gitter 1:1, ein Häuschen 1 m/s. Der Startpfeil
+    (`frei`) verdeckt keinen gegebenen Pfeil und ist keine Lösung.
+  - `energiebilanzen` (4.3): `balken`, `deuten`, `rechnen`.
+  - `drehmoment-und-gleichgewicht` (4.4): `hebelarm`, `wippe`, `ansetzen`, `auflager`. Die Wippe ist abgestützt, bis
+    geprüft wird, sonst liesse sich die Lösung ohne Rechnen erschieben.
+  - `druck-und-auftrieb` (4.5): `vergleichen`, `schwimmen`, `presse` (dazu das U-Rohr).
+  - `teilchenbilder` (5.1): `bilder`, `aussagen`, `skalen`. Pfeillänge = Tempo; ein Fehlerbild ändert genau eine Eigenschaft.
+  - `temperaturverlaeufe` (5.2): `zuordnen`, `zeichnen`, `ablesen`, `mischen`. Stoffwerte wie Themenseite 5.2.
+  - `ausdehnung-und-gase` (5.3): `zuordnen`, `uebersetzen`, `rechnen`, `ausdehnung`. Stoffwerte wie Themenseite 5.3.
+  - `wellenbilder` (6.1): `ablesen`, `bewegung`, `einordnen`.
+  Verweise: aus den Themenseiten 0.1, 4.1, 4.3, 4.4, 4.5, 5.1, 5.2, 5.3, 6.1 und 6.1a sowie aus den «Mehr dazu»-Zeilen der
+  gleichnamigen Leitprogramme und aus dem Leitprogramm Rechnen (Schritt 2).

@@ -738,7 +738,7 @@ k4 = kapitel(3, 'vektoren', 'Geschwindigkeit als Vektor', 'K2', 50,
     sim4, ('p4-1-lp-kontrolle-vektor', 'Kontrollfragen zur Vektoraddition', '0:43'),
     fest4, [uebung('eindim', 'Relativ und gegenüber dem Boden'), uebung('quer', 'Quer zur Strömung: Betrag und Winkel'),
             uebung('fluss', 'Querzeit und Versatz')],
-    auf4, f'<a href="{TS}#relativbewegung">Themenseite 4.1, Vektoraddition — Relativbewegung</a> · Präsentation (neues Fenster): <a href="../praesentationen/kinematik.html#5" target="_blank" rel="noopener">Boot im Fluss</a>')
+    auf4, f'<a href="{TS}#relativbewegung">Themenseite 4.1, Vektoraddition — Relativbewegung</a> · Präsentation (neues Fenster): <a href="../praesentationen/kinematik.html#5" target="_blank" rel="noopener">Boot im Fluss</a> · Werkzeug: <a href="../werkzeuge/geschwindigkeitsvektoren.html#aufgabe-addieren">Geschwindigkeiten zusammensetzen</a>')
 
 # ------------------------------------------------------------------ Kapitel 4: Fall und Wurf (intern sim3, t3: der gespeicherte Fortschritt hängt an den Kennungen)
 sim3 = figur('sim3', 'Wurfbahn in der x-y-Ebene, Massstab 1:1: der Ort alle 0.25 s als Punkte, mit Abwurfhöhe, Abwurfgeschwindigkeit und Winkel', '-4 -4 308 220',
@@ -863,7 +863,7 @@ k5 = kapitel(5, 'kreisbewegung', 'Gleichförmige Kreisbewegung', 'K4 · K1', 50,
     sim5, ('p4-1-lp-kontrolle-kreis', 'Kontrollfragen zur Kreisbewegung', '0:41'),
     fest5, [uebung('umlauf', 'Frequenz und Winkelgeschwindigkeit'), uebung('bahn', 'Bahngeschwindigkeit und Zentripetalbeschleunigung'),
             uebung('zentripetal', 'Kurvenfahrt')],
-    auf5, f'<a href="{TS}#kreisbewegung">Themenseite 4.1, Gleichförmige Kreisbewegung</a> · Präsentation (neues Fenster): <a href="../praesentationen/kreisbewegung.html" target="_blank" rel="noopener">Kreisbewegungen in bewegten Bildern</a>')
+    auf5, f'<a href="{TS}#kreisbewegung">Themenseite 4.1, Gleichförmige Kreisbewegung</a> · Präsentation (neues Fenster): <a href="../praesentationen/kreisbewegung.html" target="_blank" rel="noopener">Kreisbewegungen in bewegten Bildern</a> · Werkzeug: <a href="../werkzeuge/geschwindigkeitsvektoren.html#aufgabe-kreis">Kreisbewegung, Vektoren einzeichnen</a>')
 
 # ------------------------------------------------------------------ Gesamttest
 PDF = '../downloads/leitprogramme/kinematik/'

@@ -734,7 +734,7 @@ k1 = kapitel(1, 'laenge', 'Längenausdehnung', 'K1', 60,
     ('p5-3-lp-laenge', 'Ausdehnung sehen: der Stab wird länger'),
     sim1, ('p5-3-lp-kontrolle-laenge', 'Kontrollfragen zur Längenausdehnung'),
     fest1, [uebung('laenge', 'Längenänderung'), uebung('temperatur', 'Wann schliesst sich die Fuge?'), uebung('alpha', 'Welcher Werkstoff?')],
-    auf1, f'<a href="{TS}#laenge">Themenseite 5.3, Längenausdehnung berechnen</a> · <a href="{TS}#definition">Grundbegriffe</a>')
+    auf1, f'<a href="{TS}#laenge">Themenseite 5.3, Längenausdehnung berechnen</a> · <a href="{TS}#definition">Grundbegriffe</a> · Werkzeug: <a href="../werkzeuge/ausdehnung-und-gase.html#aufgabe-ausdehnung">Wärmeausdehnung vorhersagen und berechnen</a>')
 
 # ------------------------------------------------------------------ Kapitel 2
 sim2 = figur_anim('sim2', 'Eine Flüssigkeit in einem Gefäss mit Steigrohr oder ein Würfel wird erwärmt; die Volumenzunahme steigt im Rohr bzw. der Würfel wächst; darunter die Volumenzunahme über der Erwärmung für vier Stoffe', '-4 -4 308 346',
@@ -849,7 +849,7 @@ k4 = kapitel(4, 'gasgleichung', 'Ideales Gas: die allgemeine Gasgleichung', 'K2'
     ('p5-3-lp-gas', 'Gase sehen: ein Gas, drei Grössen'),
     sim4, ('p5-3-lp-kontrolle-gas', 'Kontrollfragen zur Gasgleichung'),
     fest4, [uebung('gas-p', 'Druck nach der Zustandsänderung'), uebung('gas-v', 'Volumen der Luftblase'), uebung('reifen', 'Was zeigt das Manometer?')],
-    auf4, f'<a href="{TS}#gasgesetz">Themenseite 5.3, Das ideale Gasgesetz im Kolben</a>')
+    auf4, f'<a href="{TS}#gasgesetz">Themenseite 5.3, Das ideale Gasgesetz im Kolben</a> · Werkzeug: <a href="../werkzeuge/ausdehnung-und-gase.html#aufgabe-rechnen">Gase berechnen</a>')
 
 # ------------------------------------------------------------------ Kapitel 5
 sim5 = figur_anim('sim5', 'Dieselbe Gasmenge wahlweise bei konstanter Temperatur, konstantem Druck oder konstantem Volumen; darunter das passende Diagramm', '-4 -4 308 346',
@@ -891,7 +891,7 @@ k5 = kapitel(5, 'spezialfaelle', 'Isotherm, isobar, isochor', 'K2', 60,
     ('p5-3-lp-spezialfaelle', 'Gase sehen: eine Grösse hält still'),
     sim5, ('p5-3-lp-kontrolle-spezialfaelle', 'Kontrollfragen zu den Spezialfällen'),
     fest5, [uebung('isotherm', 'Isotherm: Druck oder Volumen'), uebung('isobar', 'Isobar: Volumen'), uebung('fall', 'Welcher Fall — und wie viel?')],
-    auf5, f'<a href="{TS}#diagramme">Themenseite 5.3, Die beiden Spezialfälle grafisch</a> · <a href="{TS}#gasgesetz">Das ideale Gasgesetz</a>')
+    auf5, f'<a href="{TS}#diagramme">Themenseite 5.3, Die beiden Spezialfälle grafisch</a> · <a href="{TS}#gasgesetz">Das ideale Gasgesetz</a> · Werkzeug: <a href="../werkzeuge/ausdehnung-und-gase.html#aufgabe-zuordnen">Vorgänge den Diagrammen zuordnen</a>')
 
 # ------------------------------------------------------------------ Gesamttest
 PDF = '../downloads/leitprogramme/ausdehnung/'

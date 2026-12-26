@@ -907,7 +907,7 @@ k2 = kapitel(2, 'waermebilanz', 'Wärmebilanz und thermisches Gleichgewicht', 'K
     ('p5-2-lp-bilanz', 'Wärme sehen: was der eine abgibt, nimmt der andere auf'),
     sim2, ('p5-2-lp-kontrolle-bilanz', 'Kontrollfragen zur Wärmebilanz'),
     fest2, [uebung('mischen', 'Mischtemperatur'), uebung('abschrecken', 'Metall im Wasser'), uebung('mischen-rueck', 'Rückwärts: Masse oder Temperatur')],
-    auf2, f'<a href="{TS}#mischung">Themenseite 5.2, Mischtemperatur berechnen</a> · <a href="{TS}#einstieg">Thermisches Gleichgewicht</a>')
+    auf2, f'<a href="{TS}#mischung">Themenseite 5.2, Mischtemperatur berechnen</a> · <a href="{TS}#einstieg">Thermisches Gleichgewicht</a> · Werkzeug: <a href="../werkzeuge/temperaturverlaeufe.html#aufgabe-mischen">Verlauf und Mischtemperatur</a>')
 
 # ------------------------------------------------------------------ Kapitel 3
 sim3 = figur_anim('sim3', 'Eis in einem Topf auf einer Heizplatte schmilzt, wird zu Wasser und verdampft; darunter die Heizkurve: Temperatur über der Zeit', '-4 -4 308 336',
@@ -950,7 +950,7 @@ k3 = kapitel(3, 'heizkurve', 'Latente Wärme und Heizkurve', 'K2 · K3', 75,
     ('p5-2-lp-heizkurve', 'Wärme sehen: wenn die Temperatur stehen bleibt'),
     sim3, ('p5-2-lp-kontrolle-heizkurve', 'Kontrollfragen zu latenter Wärme und Heizkurve'),
     fest3, [uebung('latent', 'Latente Wärme'), uebung('abschnitte', 'Vom Eis zum Wasser'), uebung('eiswuerfel', 'Eiswürfel im Getränk'), uebung('plateau', 'Wie lange dauert der Phasenwechsel?')],
-    auf3, f'<a href="{TS}#heizkurve">Themenseite 5.2, der Temperaturverlauf: Eis, Wasser, Dampf</a>')
+    auf3, f'<a href="{TS}#heizkurve">Themenseite 5.2, der Temperaturverlauf: Eis, Wasser, Dampf</a> · Werkzeug: <a href="../werkzeuge/temperaturverlaeufe.html#aufgabe-zeichnen">Heizkurve selbst zeichnen</a>')
 
 # ------------------------------------------------------------------ Kapitel 4
 sim4 = figur_anim('sim4', 'Ein Kessel verbrennt Brennstoff und heizt einen Boiler mit 200 Liter Wasser; ein Teil der Energie geht durch den Kamin; darunter die Energien als Balken', '-4 -4 308 332',

@@ -49,8 +49,12 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
   und je Präsentation `scripts/verify_<name>.js`. Anleitung
   `HOWTO-praesentationen.md`, Einbau mit `/einbau`, Details je Präsentation in `praesentationen/CLAUDE.md`.
 - `simulationen/bungee-sprung.html` und `simulationen/schiefe-ebene.html` — Simulationen Bungee-Jumping und Schiefe Ebene (Fassungen des Auftraggebers, Texte wörtlich). `simulationen/virtuelles-elektrolabor.html` — extern gebaut, fast unverändert, eigenes Aussehen ohne Menü, öffnet in neuem Fenster. Seit 24.12.2026 sieben im Haus gebaute: `anhalteweg` (4.1), `turmdrehkran` (4.4), `tauchfahrt` (4.5), `temperaturausgleich` (5.1/5.2), `eis-im-getraenk` (5.2), `wetterballon` (5.3), `wellenwanne` (6.1), Selbsttests `scripts/verify_sim_<name>.js`. Details: `simulationen/CLAUDE.md`.
-- `werkzeuge/` — sechs Trainer (Einheitentrainer, Freischneiden, Bewegungsdiagramme, Fall und Wurf, Formeln umstellen,
-  Schaltungen zusammenfassen), je mit Selbsttest `scripts/verify_*.js` im Pre-Flight. **`localStorage` nutzen nur der
+- `werkzeuge/` — fünfzehn Trainer: sechs mit eigenem Skript (Einheitentrainer, Freischneiden, Bewegungsdiagramme, Fall und
+  Wurf, Formeln umstellen, Schaltungen zusammenfassen) und seit 26.12.2026 neun auf dem gemeinsamen Rahmen
+  `trainer-rahmen.js`/`.css` (`was-passiert-wenn` 0.1, `geschwindigkeitsvektoren` 4.1, `energiebilanzen` 4.3,
+  `drehmoment-und-gleichgewicht` 4.4, `druck-und-auftrieb` 4.5, `teilchenbilder` 5.1, `temperaturverlaeufe` 5.2,
+  `ausdehnung-und-gase` 5.3, `wellenbilder` 6.1). Neuer Trainer: HOWTO-werkzeuge.md §3a. Je mit Selbsttest
+  `scripts/verify_*.js` im Pre-Flight, die neun gemeinsam über `verify_trainer.js`. **`localStorage` nutzen nur der
   Einheitentrainer** (Key `tals-physik-p0-4-lernstand-v1`) **und das Virtuelle Elektrolabor** (Key `velab-messuebung-v1`);
   beide stehen in `rechtliches.html`. Details je Trainer:
   `werkzeuge/CLAUDE.md`.

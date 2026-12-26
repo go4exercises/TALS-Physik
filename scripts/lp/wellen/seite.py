@@ -906,7 +906,7 @@ k2 = kapitel(2, 'momentbild-zeitdiagramm', 'Momentbild und Zeitdiagramm', 'K1', 
     ('p6-1-lp-diagramme', 'Wellen sehen: Momentbild und Zeitdiagramm'),
     sim2, ('p6-1-lp-kontrolle-diagramme', 'Kontrollfragen zu Momentbild und Zeitdiagramm'),
     fest2, [uebung('ablesen', 'λ oder T ablesen'), uebung('phasengeschw', 'Phasengeschwindigkeit')],
-    auf2, f'<a href="{TS}#wellengleichung">Themenseite 6.1, die Wellengleichung</a> · <a href="{TSA}#gesichter">Vertiefung 6.1a: die zwei Gesichter der Welle</a>')
+    auf2, f'<a href="{TS}#wellengleichung">Themenseite 6.1, die Wellengleichung</a> · <a href="{TSA}#gesichter">Vertiefung 6.1a: die zwei Gesichter der Welle</a> · Werkzeug: <a href="../werkzeuge/wellenbilder.html#aufgabe-bewegung">Ein Teilchen verfolgen</a>')
 
 # ------------------------------------------------------------------ Kapitel 3
 sim3 = figur_anim('sim3', 'Ein Sender schwingt links; die Welle läuft durch ein erstes Seil und an einer Knotenstelle in ein zweites, dünneres, gleiches oder dickeres Seil', '-4 -4 308 172',
@@ -952,7 +952,7 @@ k3 = kapitel(3, 'sender-medium', 'Sender und Medium: die Wellengleichung', 'K1 �
     ('p6-1-lp-medium', 'Wellen sehen: Sender und Medium'),
     sim3, ('p6-1-lp-kontrolle-medium', 'Kontrollfragen zu Sender, Medium und Schall'),
     fest3, [uebung('wellengleichung', 'Wellengleichung'), uebung('medium', 'Ein anderes Medium'), uebung('hoerbar', 'Hörbar oder nicht?')],
-    auf3, f'<a href="{TS}#wellengleichung">Themenseite 6.1, die Wellengleichung</a> · <a href="{TS}#schall">Schall in verschiedenen Medien</a>')
+    auf3, f'<a href="{TS}#wellengleichung">Themenseite 6.1, die Wellengleichung</a> · <a href="{TS}#schall">Schall in verschiedenen Medien</a> · Werkzeug: <a href="../werkzeuge/wellenbilder.html#aufgabe-ablesen">Diagramme ablesen und Tempo berechnen</a>')
 
 # ------------------------------------------------------------------ Kapitel 4
 sim4 = figur_anim('sim4', 'Oben das elektromagnetische Spektrum mit einer Marke beim gewählten Gerät, unten das elektrische und das magnetische Feld der Welle', '-4 -4 308 296', '',
@@ -1006,7 +1006,7 @@ k4 = kapitel(4, 'elektromagnetische-wellen', 'Elektromagnetische Wellen und das 
     ('p6-1-lp-em', 'Wellen sehen: elektromagnetische Wellen'),
     sim4, ('p6-1-lp-kontrolle-em', 'Kontrollfragen zu den elektromagnetischen Wellen'),
     fest4, [uebung('em-rechnen', 'Frequenz und Wellenlänge'), uebung('bereich', 'Wo im Spektrum?'), uebung('wellentyp', 'Welche Art Welle?')],
-    auf4, f'<a href="{TS}#spektrum">Themenseite 6.1, das elektromagnetische Spektrum</a> · <a href="{TS}#definition">Grundbegriffe, elektromagnetische Wellen</a>')
+    auf4, f'<a href="{TS}#spektrum">Themenseite 6.1, das elektromagnetische Spektrum</a> · <a href="{TS}#definition">Grundbegriffe, elektromagnetische Wellen</a> · Werkzeug: <a href="../werkzeuge/wellenbilder.html#aufgabe-einordnen">Wellen einordnen</a>')
 
 # ------------------------------------------------------------------ Kapitel 5
 sim5 = figur_anim('sim5', 'Links die Energiestufen eines Modellatoms mit dem Elektron, rechts je nach Modus das Atom mit ausgesandtem Photon, ein Gas im weissen Licht oder ein Laser zwischen zwei Spiegeln', '-4 48 308 224', '',

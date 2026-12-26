@@ -1,0 +1,87 @@
+/* Trainer-Rahmen (Physik): gemeinsames Aussehen der Trainer, die auf trainer-rahmen.js laufen (Präfix tr-).
+   Aufbau und Gebrauch: HOWTO-werkzeuge.md §3a. Farben aus style.css; Aussehen wie die ersten Trainer
+   (Karte mit Bernsteinrand, Steuerspalte rechts, unter 640 px Breite oben bzw. unten). */
+.tr-rahmen { container-type:inline-size; }
+.tr-rahmen.widget-body { padding:14px 18px 16px; }
+.tr-raster { display:grid; grid-template-columns:minmax(0,1fr) 176px; grid-template-areas:"haupt steuer" "haupt aktion"; grid-template-rows:auto 1fr; gap:0 16px; }
+.tr-haupt { grid-area:haupt; min-width:0; }
+.tr-steuer { grid-area:steuer; display:flex; flex-direction:column; gap:12px; }
+.tr-gruppe { display:flex; flex-direction:column; gap:3px; }
+.tr-gruppe-titel { font-family:var(--mono); font-size:0.6rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--tinte-2); margin:0 0 1px 2px; }
+.tr-gruppe .typ-btn { text-align:left; padding:3px 10px; line-height:1.3; }
+.tr-art { display:flex; align-items:baseline; gap:7px; text-align:left; padding:5px 10px; border-radius:7px; cursor:pointer; scroll-margin-top:66px;
+  border:1.5px solid var(--linie); background:var(--papier-2); color:var(--tinte); font-family:var(--sans); font-size:0.84rem; font-weight:700; line-height:1.25; transition:all 0.15s; }
+.tr-art b { font-family:var(--mono); font-size:0.66rem; color:var(--tinte-2); }
+.tr-art:hover { border-color:var(--bernstein-rand); background:var(--bernstein-hell); }
+.tr-art.aktiv { border-color:var(--bernstein); background:var(--bernstein-hell); box-shadow:inset 3px 0 0 var(--bernstein); }
+.tr-art.aktiv b { color:var(--bernstein); }
+.tr-aktionen { grid-area:aktion; align-self:start; display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; padding-top:12px; border-top:1px solid var(--linie); }
+.tr-aktionen .play-btn { width:100%; }
+.tr-aktionen .typ-btn { flex:1 1 auto; }
+.tr-stand { width:100%; font-family:var(--mono); font-size:0.66rem; line-height:1.45; color:var(--tinte-2); }
+.tr-stolper { width:100%; font-size:0.74rem; line-height:1.4; color:var(--tinte-2); border-left:3px solid var(--rot-rand); padding-left:7px; }
+.tr-stolper:empty { display:none; }
+.tr-stolper b { display:block; color:var(--rot); }
+
+.tr-karte { background:var(--papier); border:1.5px solid var(--linie); border-left:4px solid var(--bernstein); border-radius:8px; padding:7px 13px 8px; margin-bottom:10px; }
+.tr-kopf { display:flex; flex-wrap:wrap; gap:4px 10px; align-items:baseline; }
+.tr-titel { font-family:var(--serif); font-size:1rem; font-weight:700; }
+.tr-pille { font-family:var(--mono); font-size:0.64rem; font-weight:700; padding:1px 7px; border-radius:11px; background:var(--bernstein-hell); border:1px solid var(--bernstein-rand); color:var(--bernstein); }
+.tr-karte p { margin:2px 0 0; font-size:0.9rem; line-height:1.5; }
+
+.tr-buehne { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); gap:12px; align-items:start; }
+.tr-buehne.breit { grid-template-columns:minmax(0,1fr); }
+.tr-buehne.neben { grid-template-columns:minmax(0,1fr) minmax(0,1.75fr); }   /* Vorlage links, Kacheln rechts */
+.tr-bild:empty { display:none; }
+.tr-bild svg, .tr-kachel svg { display:block; width:100%; height:auto; background:var(--weiss); border:1.5px solid var(--linie); border-radius:8px; }
+.tr-bild svg.feld { touch-action:none; cursor:grab; border-color:var(--orange-rand); }
+.tr-bild svg.feld:focus-visible { outline:2px solid var(--bernstein); outline-offset:1px; }
+.tr-bild svg.fertig { cursor:default; border-color:var(--gruen-rand); touch-action:auto; }
+.tr-arbeit { min-width:0; }
+.tr-erledigt { font-size:0.84rem; line-height:1.5; background:var(--gruen-hell); border-left:3px solid var(--gruen); border-radius:0 6px 6px 0; padding:5px 10px 6px; margin-bottom:7px; overflow-x:auto; }
+.tr-erledigt.gezeigt { background:var(--papier-2); border-color:var(--tinte-2); }
+.tr-erledigt > b { color:var(--gruen); }
+.tr-erledigt.gezeigt > b { color:var(--tinte-2); }
+.tr-erledigt p { margin:3px 0 0; }
+.tr-erledigt p.tr-bruch { margin:4px 0; line-height:1.7; }
+.tr-erledigt p.tr-bruch mjx-container > svg { margin-top:0.5em; }          /* Brüche in umbrechenden Zeilen berühren sich sonst; oben, damit die Grundlinie bleibt */
+.tr-erledigt mjx-container[display="true"] { margin:5px 0 !important; }
+.tr-frage { font-size:0.9rem; font-weight:700; line-height:1.45; margin:0 0 6px; }
+.tr-hinweis { font-size:0.76rem; color:var(--tinte-2); margin:0 0 6px; line-height:1.4; }
+.tr-wahl { display:flex; flex-direction:column; gap:6px; }
+.tr-knopf { font-family:var(--sans); font-size:0.88rem; line-height:1.4; text-align:left; padding:7px 12px; min-height:40px; border-radius:7px; cursor:pointer;
+  border:1.5px solid var(--linie); background:var(--papier); color:var(--tinte); overflow-x:auto; }
+.tr-knopf:hover:not(:disabled), .tr-kachel:hover:not(:disabled) { border-color:var(--bernstein-rand); background:var(--bernstein-hell); }
+.tr-knopf:focus-visible, .tr-kachel:focus-visible { outline:2px solid var(--bernstein); outline-offset:1px; }
+.tr-knopf:disabled, .tr-kachel:disabled { cursor:default; }
+.tr-knopf.falsch, .tr-kachel.falsch { border-color:var(--rot-rand); background:var(--rot-hell); }
+.tr-knopf.falsch { color:var(--tinte-2); }
+.tr-kacheln { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.tr-kachel { position:relative; padding:0; border:1.5px solid var(--linie); border-radius:8px; background:var(--weiss); cursor:pointer; overflow:hidden; color:var(--tinte); }
+.tr-kachel svg { border:none; border-radius:0; background:transparent; }
+.tr-kachel > b { position:absolute; top:4px; right:8px; font-family:var(--mono); font-size:0.78rem; color:var(--tinte-2); }
+.tr-kachel.falsch svg { opacity:0.45; }
+.tr-zeile { display:flex; flex-wrap:wrap; gap:7px; align-items:center; font-size:0.95rem; }
+.tr-zeile input { font-family:var(--mono); font-size:1rem; width:7.5em; padding:6px 8px; border-radius:6px; border:1.5px solid var(--orange-rand); background:var(--weiss); color:var(--tinte); }
+.tr-zeile input:focus { outline:2px solid var(--bernstein); }
+.tr-rueck { margin-top:8px; }
+.tr-rueck:empty { display:none; }
+.tr-meldung { font-size:0.86rem; line-height:1.5; border-left:4px solid var(--rot); background:var(--rot-hell); border-radius:0 6px 6px 0; padding:6px 11px 7px; overflow-x:auto; }
+.tr-meldung.tipp { border-color:var(--blau); background:var(--blau-hell); }
+.tr-meldung.format { border-color:var(--tinte-2); background:var(--papier-2); }
+.tr-meldung b:first-child { display:block; font-size:0.78rem; }
+.tr-meldung + .tr-meldung { margin-top:6px; }
+.tr-weiter { margin-top:8px; }
+.tr-weiter .play-btn { padding:8px 18px; font-size:0.86rem; background:var(--gruen); }
+
+@container (max-width: 640px) {
+  .tr-raster { grid-template-columns:minmax(0,1fr); grid-template-areas:"steuer" "haupt" "aktion"; grid-template-rows:auto; }
+  .tr-steuer { gap:6px; margin-bottom:10px; }
+  .tr-gruppe { flex-direction:row; flex-wrap:wrap; gap:5px; }
+  .tr-gruppe-titel { width:100%; margin:0 0 0 2px; }
+  .tr-aktionen { align-items:center; margin-top:10px; padding-top:10px; }
+  .tr-aktionen .play-btn, .tr-aktionen .typ-btn { width:auto; flex:0 0 auto; }
+  .tr-buehne, .tr-buehne.neben { grid-template-columns:minmax(0,1fr); }
+}
+@container (max-width: 430px) { .tr-kacheln:not(.klein) { grid-template-columns:minmax(0,1fr); } }
+@media (max-width: 700px) { .tr-rahmen.widget-body { padding:10px 9px 12px; } }
