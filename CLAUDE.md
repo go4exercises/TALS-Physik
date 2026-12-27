@@ -155,10 +155,10 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
 - `leitprogramme.html` + `leitprogramme/` — Selbstlerneinheiten, gebaut mit `scripts/lp/<name>/`. Details (Bestand,
   veraltete Programme, Freischaltung mit `/lp-pruefung`): `scripts/lp/CLAUDE.md`.
 - `kompetenzen.html` — **Kompetenzmatrix** (seit 26.12.2026, alle 44 Kompetenzen von 4.1 bis 6.2; Menü «Nachschlagen» unter dem Glossar,
-  Startseite unter «Lernen»). Je RLP-Kompetenz eine Zeile mit den vier Spalten **Lernen** (Präsentation, Leitprogramm,
+  Startseite neben dem Titel). Je RLP-Kompetenz eine Zeile mit den vier Spalten **Lernen** (Präsentation, Leitprogramm,
   Clips, Themenseite), **Üben** (Lernpfad, folgt mit der neuen Aufgabensammlung), **Automatisieren** (Werkzeuge),
   **Verknüpfen** (Simulationen), dazu drei Stufen mit Prüfaufgaben und die Selbsteinschätzung (nur `localStorage`,
-  Key `tals-physik-kompetenzen-v1`). Dieselben vier Gruppen gliedern die Wege auf `index.html`. **Generiert** zwischen den
+  Key `tals-physik-kompetenzen-v1`). Dieselben vier Gruppen gliedern die Wege auf `index.html` (zwei Zeilen: Lernen, darunter die drei übrigen). **Generiert** zwischen den
   MATRIX- und den AUSWAHL-Marken: gepflegt werden `scripts/kompetenzen_lg4.py`, `_lg5.py`, `_lg6.py` (Regeln in
   `kompetenzen_daten.py`), gebaut mit `python3 scripts/build-kompetenzen.py`; der
   Wortlaut kommt aus dem `.rlp-kompetenzen`-Block der Themenseite. `--check` läuft im Pre-Flight und meldet tote Links,

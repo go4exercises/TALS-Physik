@@ -156,8 +156,7 @@ in Mathe zeigt `git show 17a39e2b` im Mathe-Repo, nur lesen):
 2. **`nav.js`**: in der Liste «Nachschlagen» nach `werkzeuge.html` ein Eintrag
    `{ href:\`${prefix}praesentationen.html\`, nr:'PRÄ', tit:'Präsentationen', cur:(cfg.id==='praesentationen') }`
    und `'praesentationen'` in `refAktiv`. Danach Pre-Flight über alle Seiten (`nav.js` ändert jede).
-3. **`index.html`**: Kachel `clip-hinweis` nach «Werkzeuge», `<span class="ch-ic">PRÄ</span>` (seit 26.12.2026 in der
-   Gruppe «Lernen»).
+3. **`index.html`**: Kachel `clip-hinweis` in der Gruppe «Lernen» (seit 27.12.2026 ohne Symbol `ch-ic`).
 4. **`scripts/build-seo.py`**: `'praesentationen.html'` mit `ort='Nachschlagen · Präsentationen'`,
    `typ='article'`, `lrt='Präsentation'`, Beschreibung 140–165 Zeichen.
 5. **Suchindex:** nichts einzutragen. `build-suchindex.py` kennt `praesentationen.html` und den Ordner

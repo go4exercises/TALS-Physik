@@ -114,6 +114,13 @@
   .hero h1 a:hover, .hero h1 a:focus-visible { text-decoration: underline; }
   .h-ext { font-size: 0.5em; margin-left: 5px; vertical-align: 3px; opacity: 0.7; }
 
+  /* Kompetenzmatrix rechts neben dem Titel; reicht der Platz nicht, darunter (Auftraggeber, 27.12.2026) */
+  .hero-zeile { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 26px; }
+  .hero-km { font-family: var(--serif); font-size: 0.95rem; font-weight: 700; color: var(--bernstein); white-space: nowrap; text-decoration: none;
+    padding: 7px 14px; background: var(--bernstein-hell); border: 1.5px solid var(--bernstein-rand); border-radius: 8px; transition: background 0.15s; }
+  .hero-km:hover { background: var(--weiss); }
+  .hero-km:focus-visible { outline: 2px solid var(--bernstein); outline-offset: 2px; }
+
   .page { max-width: 1100px; margin: 0 auto; padding: 18px 22px 80px; }
   .st { display: flex; align-items: center; gap: 7px; font-size: 0.78rem; color: var(--tinte-2); }
 
@@ -126,59 +133,62 @@
   .kap:first-of-type { border-top: 1.5px solid var(--bernstein-rand); border-radius: 10px 10px 0 0; }
   .kap:last-of-type { border-radius: 0 0 10px 10px; }
 
-  .kap-hdr { display: flex; align-items: center; gap: 10px; padding: 9px 16px; background: color-mix(in srgb, var(--bernstein-hell) 45%, var(--weiss)); border-bottom: 1px solid var(--bernstein-rand); cursor: pointer; user-select: none; transition: background 0.15s; }
+  .kap-hdr { display: flex; align-items: center; gap: 10px; padding: 6px 14px; background: color-mix(in srgb, var(--bernstein-hell) 45%, var(--weiss)); border-bottom: 1px solid var(--bernstein-rand); cursor: pointer; user-select: none; transition: background 0.15s; }
   .kap-hdr:hover, .kap-hdr.offen { background: var(--bernstein-hell); }
   .k-nr { font-family: var(--mono); font-size: 0.66rem; font-weight: 700; padding: 2px 7px; border-radius: 4px; white-space: nowrap;
           background: var(--bernstein); color: #fff; }
-  /* Titel und Lektionsangabe stehen untereinander: die Angabe bekommt die volle
-     Zeilenbreite und konkurriert nicht mehr mit dem Titel um den Platz. */
-  .k-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+  /* Titel und Lektionsangabe auf einer Zeile; reicht der Platz nicht, rutscht die Angabe darunter. */
+  .k-txt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 12px; min-width: 0; flex: 1; }
   .k-name { font-family: var(--serif); font-size: 0.96rem; font-weight: 600; color: var(--tinte); line-height: 1.2; }
   .k-lek { font-family: var(--mono); font-size: 0.6rem; color: var(--tinte-2); line-height: 1.25; }
   .k-tog { color: var(--bernstein); font-size: 0.72rem; transition: transform 0.2s; flex-shrink: 0; }
   .kap-hdr.offen .k-tog { transform: rotate(180deg); }
 
-  .tc { background: var(--papier); display: none; padding: 14px; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
-  .tc.vis { display: grid; }
+  .tc { background: var(--papier); display: none; flex-wrap: wrap; padding: 8px 10px; gap: 6px; }
+  .tc.vis { display: flex; }
 
-  .karte { background: var(--weiss); border: 1px solid var(--linie); border-radius: 8px; padding: 12px 14px 12px 17px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 6px; box-shadow: var(--s); position: relative; overflow: hidden; transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
+  /* Nummer und Titel auf einer Zeile, Kachel nur so breit wie ihr Inhalt */
+  .karte { background: var(--weiss); border: 1px solid var(--linie); border-radius: 7px; padding: 6px 11px 6px 13px; text-decoration: none; color: inherit; display: flex; align-items: baseline; gap: 7px; box-shadow: var(--s); position: relative; overflow: hidden; transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
   .karte::before { content:''; position:absolute; left:0; top:0; bottom:0; width:4px; }
   .karte.fertig::before { background: var(--gruen); }
   .karte:hover { transform: translateY(-2px); box-shadow: var(--sl); border-color: var(--bernstein-rand); }
   .k-id  { font-family: var(--mono); font-size: 0.62rem; color: var(--bernstein); font-weight: 700; }
-  .karte .k-tit { font-family: var(--serif); font-size: 0.93rem; font-weight: 600; color: var(--tinte); line-height: 1.25; }
+  .karte .k-tit { font-family: var(--serif); font-size: 0.88rem; font-weight: 600; color: var(--tinte); line-height: 1.25; }
 
-  /* Design-System-Legende */
   /* Wege unter den Lerngebieten, gegliedert nach Lernen, Üben, Automatisieren, Verknüpfen
-     (Auftraggeber, 26.12.2026) — dieselben vier Spalten wie in kompetenzen.html. Glossar und
-     Formelsammlung stehen nur im Menü. Das Symbol erscheint nur schmal, wo die Wege
-     untereinander stehen. */
-  .wege { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 18px; margin-top: 20px; }
+     (Auftraggeber, 26.12.2026) — dieselben vier Spalten wie in kompetenzen.html. Zwei Zeilen
+     (27.12.2026): Lernen, darunter die drei übrigen; die Titel stehen links neben den Kacheln.
+     Glossar und Formelsammlung stehen nur im Menü. */
+  .wege { display: grid; grid-template-columns: repeat(3, auto); gap: 8px 20px; margin-top: 16px; }
+  .weg { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .weg-lernen { grid-column: 1 / -1; }
-  .weg-titel { font-family: var(--serif); font-size: 1rem; font-weight: 700; color: var(--tinte); margin-bottom: 5px; line-height: 1.3; }
-  .weg-leiste { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+  .weg-titel { font-family: var(--serif); font-size: 0.95rem; font-weight: 700; color: var(--tinte); line-height: 1.3; }
+  .weg-lernen .weg-titel, .weg-ueben .weg-titel { min-width: 56px; }
+  .weg-leiste { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; flex: 1; min-width: 0; }
+  .clip-hinweis { display: flex; align-items: center; justify-content: center;
+    min-width: 0; min-height: 34px; padding: 4px 9px;
+    background: var(--weiss); border: 1px solid var(--linie); border-left: 4px solid var(--bernstein);
+    border-radius: 7px; text-decoration: none; color: inherit;
+    box-shadow: var(--s); transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
+  .clip-hinweis:hover { transform: translateY(-1px); box-shadow: var(--sl); border-color: var(--bernstein-rand); }
+  .clip-hinweis:focus-visible { outline: 2px solid var(--bernstein); outline-offset: 2px; }
+  .ch-t { font-family: var(--serif); font-size: 0.86rem; font-weight: 700; color: var(--bernstein); white-space: nowrap; }
   .clip-hinweis.weg-folgt { border-style: dashed; border-left: 4px solid var(--linie); box-shadow: none; }
   .clip-hinweis.weg-folgt:hover { transform: none; box-shadow: none; border-color: var(--linie); }
   .weg-folgt .ch-t { color: var(--tinte-2); }
   .weg-folgt .ch-t small { font-family: var(--sans); font-weight: 400; font-style: italic; }
-  .weg-folgt .ch-ic { background: var(--tinte-2); }
-  .clip-hinweis { display: flex; align-items: center; justify-content: center; gap: 7px;
-    min-width: 0; min-height: 43.5px; padding: 8px 9px;
-    background: var(--weiss); border: 1px solid var(--linie); border-left: 4px solid var(--bernstein);
-    border-radius: 8px; text-decoration: none; color: inherit;
-    box-shadow: var(--s); transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
-  .clip-hinweis:hover { transform: translateY(-1px); box-shadow: var(--sl); border-color: var(--bernstein-rand); }
-  .clip-hinweis:focus-visible { outline: 2px solid var(--bernstein); outline-offset: 2px; }
-  .ch-ic { display: none; flex-shrink: 0; width: 24px; height: 24px; place-items: center;
-    border-radius: 50%; background: var(--bernstein); color: var(--weiss); font-size: 0.58rem; }
-  .ch-t { font-family: var(--serif); font-size: 0.86rem; font-weight: 700; color: var(--bernstein); white-space: nowrap; }
-  @media (max-width: 760px) { .weg-lernen .weg-leiste { grid-auto-flow: row; grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 600px) { .wege { grid-template-columns: minmax(0, 1fr); }
-    .weg-leiste, .weg-lernen .weg-leiste { grid-auto-flow: row; grid-template-columns: 1fr; }
-    .clip-hinweis { justify-content: flex-start; gap: 10px; padding: 8px 13px; }
-    .ch-ic { display: grid; } }
+  /* Schmal: Titel über den Kacheln, Lernen zu zweit, die drei übrigen nebeneinander */
+  @media (max-width: 760px) {
+    .wege { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 6px; }
+    .weg { flex-direction: column; align-items: stretch; gap: 3px; }
+    .weg-titel { font-size: 0.86rem; } }
+  @media (max-width: 600px) {
+    .weg-lernen .weg-leiste { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+    .clip-hinweis { min-height: 38px; padding: 4px 5px; border-left-width: 3px; }
+    .ch-t { font-size: 0.8rem; } }
 
-  .ds { margin-top: 50px; padding: 14px 18px; background: var(--weiss); border: 1px solid var(--linie); border-radius: 10px; box-shadow: var(--s); }
+  /* Design-System-Legende */
+  .ds { margin-top: 28px; padding: 14px 18px; background: var(--weiss); border: 1px solid var(--linie); border-radius: 10px; box-shadow: var(--s); }
   .ds-t { font-family: var(--mono); font-size: 0.62rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--tinte-2); margin-bottom: 11px; padding-bottom: 8px; border-bottom: 1px solid var(--linie); display: flex; gap: 9px; align-items: baseline; }
   .ds-t span { font-family: var(--mono); font-size: 0.6rem; background: var(--papier-2); color: var(--tinte-2); padding: 2px 7px; border-radius: 4px; }
   /* Feste Spaltenzahl statt auto-fill: so passen alle sechs Kacheln in eine
@@ -199,9 +209,7 @@
   @media (max-width: 600px) {
     .hero { padding: 16px 16px 14px; } .page { padding: 12px 12px 60px; }
     .ds-grid { grid-template-columns: repeat(2, 1fr); }
-    /* Die Angabe steht ohnehin unter dem Titel — hier nur die Polsterung
-       weiter zurücknehmen. */
-    .kap-hdr { padding: 8px 12px; }
+    .kap-hdr { padding: 7px 12px; }
   }
 </style>
 </head>
@@ -213,9 +221,12 @@
   <!-- Text in einem span: .hero-ew ist ein Flex-Container mit gap — einzelne
        <strong> würden sonst zu eigenen Flex-Items mit Lücken davor und danach. -->
   <div class="hero-ew"><span>Berufsmaturität <strong>T</strong>echnik, <strong>A</strong>rchitektur, <strong>L</strong>ife <strong>S</strong>ciences — <strong>TALS</strong></span></div>
+  <div class="hero-zeile">
   <h1><a href="https://www.sbfi.admin.ch/dam/de/sd-web/umUlonTbNY5o/Rahmenlehrplan_de_web.pdf#page=88"
          target="_blank" rel="noopener"
          title="Rahmenlehrplan Berufsmaturität 2030, Ziff. 7.5 «Physik» im Schwerpunktbereich (SBFI, PDF)">Physik <span>nach BM RLP 2030</span><span class="h-ext">↗</span></a></h1>
+  <a href="kompetenzen.html" class="hero-km">Kompetenzmatrix</a>
+  </div>
 </div>
 
 <main class="page" id="lerngebiete">
@@ -366,33 +377,24 @@
     <section class="weg weg-lernen" aria-labelledby="weg-lernen">
       <h2 class="weg-titel" id="weg-lernen">Lernen</h2>
       <div class="weg-leiste">
-        <a href="kompetenzen.html" class="clip-hinweis">
-          <span class="ch-ic" aria-hidden="true">KM</span>
-          <span class="ch-t">Kompetenzmatrix</span>
-        </a>
         <a href="praesentationen.html" class="clip-hinweis">
-          <span class="ch-ic" aria-hidden="true">PRÄ</span>
           <span class="ch-t">Präsentationen</span>
         </a>
         <a href="leitprogramme.html" class="clip-hinweis">
-          <span class="ch-ic" aria-hidden="true">LP</span>
           <span class="ch-t">Leitprogramme</span>
         </a>
         <a href="clips.html" class="clip-hinweis">
-          <span class="ch-ic" aria-hidden="true">▶</span>
           <span class="ch-t">Clips</span>
         </a>
         <a href="#lerngebiete" class="clip-hinweis" id="weg-themenseiten">
-          <span class="ch-ic" aria-hidden="true">4–6</span>
           <span class="ch-t">Themenseiten</span>
         </a>
       </div>
     </section>
-    <section class="weg" aria-labelledby="weg-ueben">
+    <section class="weg weg-ueben" aria-labelledby="weg-ueben">
       <h2 class="weg-titel" id="weg-ueben">Üben</h2>
       <div class="weg-leiste">
         <span class="clip-hinweis weg-folgt">
-          <span class="ch-ic" aria-hidden="true">LPF</span>
           <span class="ch-t">Lernpfad <small>folgt</small></span>
         </span>
       </div>
@@ -401,7 +403,6 @@
       <h2 class="weg-titel" id="weg-automatisieren">Automatisieren</h2>
       <div class="weg-leiste">
         <a href="werkzeuge.html" class="clip-hinweis">
-          <span class="ch-ic" aria-hidden="true">WZ</span>
           <span class="ch-t">Werkzeuge</span>
         </a>
       </div>
@@ -410,7 +411,6 @@
       <h2 class="weg-titel" id="weg-verknuepfen">Verknüpfen</h2>
       <div class="weg-leiste">
         <a href="simulationen.html" class="clip-hinweis">
-          <span class="ch-ic" aria-hidden="true">SIM</span>
           <span class="ch-t">Simulationen</span>
         </a>
       </div>
