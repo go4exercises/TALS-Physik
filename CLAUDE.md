@@ -170,6 +170,7 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
 - `rechtliches.html` — Haftung + Datenschutz, verlinkt aus Footer und Feedbackformular
   (bewusst **kein** eigener Headerpunkt). Kontakt läuft ausschliesslich über
   `feedback.html` („Kontakt & Feedback") — es gibt keine veröffentlichte E-Mail-Adresse.
+  Das Formular erkennt das Fach am Hostnamen, lokal am Ordnernamen.
 - Pilot-/Referenzseite für jedes Skelett: `themen/p4-1-kinematik.html`.
 
 ## Ein Leitprogramm und eine Themenseite je RLP-Teilgebiet
@@ -269,7 +270,7 @@ Render-Prüfung), `verify_js_runtime.js` (JS-Laufzeit) und `verify_einheitentrai
 aller übrigen Trainer, Simulationen und Präsentationen — die Liste steht in `run_deep`), dazu `check_clips` — die Clip-Ablage gegen `clips/clips.json`:
 Clip ohne Eintrag, Eintrag ohne Datei, `lektion`-Code, den `nav.js` nicht kennt
 (alle `[FEHLER]`), fehlender Sprechertext (`[WARN]`); Drehbücher mit `probe: true`
-sind ausgenommen. Aus tals-mathe übernommen (26.09.2026). Dazu `check_sim_wz` — Seiten in `simulationen/` und `werkzeuge/` gegen ihre Übersicht, die Verweise aus den Themenseiten und die Rücklink-Anker (seit 10.10.2026). Dazu `check_todo_schwester` — offene Einträge in `../tals-mathe/TODO-schwesterprojekt.md` als `[WARN]`. `verify_js_runtime.js` bekommt nur `themen/`-Seiten zu sehen —
+sind ausgenommen. Aus tals-mathe übernommen (26.09.2026). Dazu `check_sim_wz` — Seiten in `simulationen/` und `werkzeuge/` gegen ihre Übersicht, die Verweise aus den Themenseiten und die Rücklink-Anker (seit 10.10.2026). Dazu `check_todo_schwester` — offene Einträge in `../tals-mathe/TODO-schwesterprojekt.md` als `[WARN]`, aber nur solche der Form `- **…**` (siehe «Schwesterprojekt»). `verify_js_runtime.js` bekommt nur `themen/`-Seiten zu sehen —
 es ersetzt Einbindungen der Form `src="../nav.js"` und meldet auf Wurzelseiten sonst
 einen Fehler, der keiner ist. Stufe 2 braucht einmalig `npm install mathjax-full jsdom` im
 Repo-Root; fehlen die Module, werden diese Checks als `[WARN]` übersprungen.
@@ -353,7 +354,10 @@ Jetzt steht die Regel auf beiden Seiten.
   `[WARN] todo-schwester` (Check `check_todo_schwester`, liest nur); vorher
   sah man sie nur, wenn man daran dachte. Die Warnung bleibt stehen, bis
   Mathe den Eintrag löscht — ein bewusst zurückgestellter Eintrag meldet
-  sich also bei jedem Lauf.
+  sich also bei jedem Lauf. **Grenze (Stand 27.12.2026):** Der Check erkennt
+  nur Einträge der Form `- **…**`; Mathe führt sie inzwischen als
+  `### Datum · Titel`, und der Pre-Flight schweigt dazu. Bis der Check
+  angepasst ist, den Abschnitt «## Offen» dort von Hand lesen.
 - **Ein guter Eintrag ist nachgezählt, nicht geschätzt.** Vor dem Schreiben im
   Mathe-Repo nachsehen und die konkreten Zahlen aufnehmen: wie viele Dateien
   betroffen sind, welche Sonderfälle es dort gibt, was dort anders heisst. Ein

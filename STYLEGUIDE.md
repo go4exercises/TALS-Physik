@@ -642,6 +642,10 @@ Verbindliche Regeln:
 
 **Vertiefung steht am Ende der Reihe (verbindlich seit 30.09.2026, aus Mathe §5.4).** Aufgaben mit der Pille «Vertiefung» kommen nach allen übrigen. Kommt später eine reguläre Aufgabe dazu, wird sie *vor* der Vertiefung eingereiht und die Vertiefung umnummeriert — mit allen IDs, `toggleL`-Argumenten und Prüffunktionen. Nicht zu verwechseln mit `.task-id .kern` / `.vert` in den Leitprogrammen: dieselbe Idee, andere Klassen — nicht vermischen.
 
+**Zusatzaufgaben im Abschnitt (Z1, Z2 …, bisher nur p6-2).** Sie stehen nicht in der Reihe A1 ff. am Seitenende, sondern in dem Abschnitt, dessen Stoff sie üben, und tragen dieselbe Struktur mit `Z` statt `A` und `lz1` statt `l1`. Die Nummern folgen der Reihenfolge auf der Seite: Wer eine einfügt, nummeriert alle folgenden um (Pille, `id`, `toggleL`-Argument). Die Regel «Vertiefung am Ende» gilt für die Reihe A, nicht für Z. Die Pille «Vertiefung» tragen auch hier nur Aufgaben über den Kern hinaus.
+
+**Lösung am Handy lesbar (360 px).** Eine lange Rechenkette in einem `<li>` wird in mehrere Inline-Formeln geteilt, damit sie vor einem `=` umbrechen kann (§2.8): `\(E = P\cdot t\) \({}= 2.0\;\text{kW}\cdot 0.5\;\text{h}\)`. Ein gezeichnetes Diagramm steht als `<svg>` vor der `aufg-liste`, nicht in einem `<li>`: Dort bleiben am Handy nur rund 200 px Breite, und die Beschriftung wird unlesbar. Vorbild: p6-2, Z7.
+
 ### 5.6 Animations-Hinweise («Worauf achten?» / «Erkenntnis»)
 
 Jede Animation trägt in der **Titelzeile** zwei dezente Rollover-Hinweise: nach dem Titel «💡 Worauf achten?», ganz rechts «✓ Erkenntnis». Sie ersetzen die frühere Bedienungszeile unter dem Titel (deren Inhalt steht jetzt in «Worauf achten?»).

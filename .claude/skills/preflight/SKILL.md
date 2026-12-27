@@ -60,6 +60,8 @@ und Slot-Limit (≤4 Links je Sektion).
 - **check_todo_schwester** — liest `TODO-schwesterprojekt.md` im Schwesterrepo
   (Physik liest Mathes; Physik führt keine solche Datei, in Mathe schweigt der
   Check) und meldet offene Einträge unter «## Offen» als `[WARN]`. Schreibt nie.
+  Erkannt wird nur die Form `- **…**`; Einträge als `### Datum · Titel` (so führt
+  Mathe sie heute) meldet er nicht — von Hand nachsehen.
 - **check_sim_wz** — Seiten in `simulationen/`, `werkzeuge/` und `praesentationen/`: fehlt die Kachel oder ihr
   Vorschaubild (`<ordner>/bilder/<name>.jpg`) in der Übersicht, zeigt ein Rücklink-Anker ins Leere oder verlinkt eine Themenseite
   eine Datei, die es nicht gibt, ist das ein **[FEHLER]**; verlinkt keine Themenseite

@@ -243,7 +243,7 @@ Nach jedem Einfügen, Löschen oder Verschieben einer Animation `python3 scripts
 
 ### 4.1 nav.js
 
-In `nav.js` sind alle bestehenden Themenseiten der Sidebar über die zentrale Seitenliste (`id`/`nr`/`titel`/`url`) erfasst; ein Status-Feld („fertig\"/„geplant\") führt `nav.js` nicht — der Status lebt allein in den Karten von `index.html`. **Für eine zusätzliche Seite genügt ein neuer Listeneintrag** mit korrekter `url`, sobald die HTML-Datei am erwarteten Pfad existiert. Das «Ausblick»-Panel in `nav.js` (Abschnitte „Erstellt\"/„Ideen für den Ausbau\") bei Bedarf an den neuen Stand anpassen.
+In `nav.js` sind alle bestehenden Themenseiten der Sidebar über die zentrale Seitenliste (`id`/`nr`/`titel`/`url`) erfasst; ein Status-Feld („fertig\"/„geplant\") führt `nav.js` nicht — der Status lebt allein in den Karten von `index.html`. **Für eine zusätzliche Seite genügt ein neuer Listeneintrag** mit korrekter `url`, sobald die HTML-Datei am erwarteten Pfad existiert. Das «Ausblick»-Panel in `nav.js` (Menü «Über», Abschnitte „Erstellt\"/„Ideen für den Ausbau\") nachführen, wenn sich ändert, was dort steht: die Zahl der Teilgebiete, der Vorwissenseiten oder der Kompetenzen und die Rubriken. Umgesetzte Ideen dort streichen.
 
 ### 4.2 index.html
 
@@ -256,9 +256,10 @@ Auf der Startseite im Feld des Lerngebiets (`<div class="tc" id="tc-…">`) eine
 </a>
 ```
 
-Im Kopf des Lerngebiets die Zahl der Teilgebiete nachführen («100 Lektionen · 5 Teilgebiete»); einen Zahlenblock
+Nummer und Titel stehen auf einer Zeile, die Karte ist nur so breit wie ihr Text (seit 27.12.2026) — kurze Titel halten ein
+Lerngebiet in einer Reihe. Im Kopf des Lerngebiets die Zahl der Teilgebiete nachführen («100 Lektionen · 5 Teilgebiete»); einen Zahlenblock
 mit «fertig» und «geplant» gibt es nicht mehr. Die Leiste unter den Lerngebieten (Lernen, Üben, Automatisieren, Verknüpfen) zeigt auf
-die Übersichten und bleibt, wie sie ist.
+die Übersichten und bleibt, wie sie ist, ebenso der Knopf «Kompetenzmatrix» neben dem Seitentitel.
 
 ### 4.3 prev/next in Nachbar-Seiten
 

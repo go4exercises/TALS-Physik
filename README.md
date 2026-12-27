@@ -136,7 +136,7 @@ bleibt. Sie umfasst alle 44 Kompetenzen der Lerngebiete 4 bis 6. Gepflegt werden
 `_lg5.py` und `_lg6.py`, gebaut wird mit `python3 scripts/build-kompetenzen.py`.
 
 Mit `kompetenzen.html#tg-4-3` öffnet sich nur ein Teilgebiet; so verweisen die Themenseiten und Leitprogramme darauf
-(«Meinen Stand einschätzen»). Dieselben vier Gruppen gliedern die Startseite. Die Spalte «Üben» füllt sich mit der
+(«Meinen Stand einschätzen»). Dieselben vier Gruppen gliedern die Startseite, der Link zur Matrix steht dort neben dem Titel. Die Spalte «Üben» füllt sich mit der
 neuen Aufgabensammlung (Lernpfad).
 
 ## Lokal testen
@@ -269,4 +269,4 @@ Veröffentlicht unter [Creative Commons BY-NC 4.0](https://creativecommons.org/l
 
 ## Feedback
 
-Fehler oder Verbesserungen bitte über den [GitHub-Issue-Tracker](https://github.com/go4exercises/tals-physik/issues) melden.
+Fehler oder Verbesserungen bitte über das Formular [Kontakt & Feedback](https://physik.begreifbar.ch/feedback.html) oder den [GitHub-Issue-Tracker](https://github.com/go4exercises/tals-physik/issues) melden.
