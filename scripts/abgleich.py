@@ -132,6 +132,12 @@ BAUSTELLE = {
 # liegt; abgearbeitet wird im jeweils anderen. Wer einen Eintrag erledigt,
 # streicht ihn hier und uebernimmt die Datei ins eigene Repo.
 OFFEN = [
+    dict(quelle='Physik', was='feedback.html: Projekterkennung am Hostnamen (27.12.2026)',
+         wie='Seit dem Umzug auf mathe.begreifbar.ch steht das Fach im Hostnamen, das Formular sucht es '
+             'aber nur in location.pathname (Mathe Z. 365-367) — jede Rueckmeldung kommt als '
+             'PROJEKT «TALS» an, ohne Fach. Der Block «Projekt automatisch aus der URL erkennen» ist '
+             'in Physik auf (location.hostname + location.pathname) umgestellt und 1:1 uebernehmbar; '
+             'sonst keine Stelle betroffen. Danach diesen Eintrag streichen.'),
 ]
 FACH = {
     '.claude/skills/preflight/preflight.py': 'Seit 30.11.2026 FACH (vorher KERN, Grundlinie 0.880): Ordner, Bibliothek, '

@@ -360,10 +360,11 @@ button[type=submit]:focus-visible{outline:2px solid var(--tinte);outline-offset:
      Dieselbe URL funktioniert für beide Projekte.             */
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbziLFXA0wpX_kMDR7PTnHplzOctA0gJY7PM1zgJaHYVo2C315H5P3l03tqTzYMI1qs9/exec';
 
-  /* Projekt automatisch aus der URL erkennen (Repo-Name) */
-  const pfad = location.pathname.toLowerCase();
-  const PROJEKT = pfad.includes('physik') ? 'TALS-Physik'
-                : pfad.includes('mathe')  ? 'TALS-Mathe'
+  /* Projekt automatisch aus der URL erkennen: online am Hostnamen
+     (physik.begreifbar.ch), lokal am Ordnernamen des Repos */
+  const adresse = (location.hostname + location.pathname).toLowerCase();
+  const PROJEKT = adresse.includes('physik') ? 'TALS-Physik'
+                : adresse.includes('mathe')  ? 'TALS-Mathe'
                 : 'TALS';
   document.title = 'Kontakt & Feedback — ' + PROJEKT;
 
