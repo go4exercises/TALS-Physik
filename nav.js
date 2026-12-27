@@ -150,12 +150,11 @@ function buildNav(cfg) {
     <ul>
       <li>Lernpfad zum Üben mit einer neuen Aufgabensammlung</li>
       <li>Erweiterungen über die RLP-Grundlagen hinaus (z.B. Magnetismus / Elektromagnetismus, Schwingungen)</li>
-      <li>Animationen, die Lehrerdemos und Schülerexperimente visualisieren</li>
+      <li>Weitere Lehrerdemos und Schülerexperimente als Animation, wie bei den Wellenexperimenten</li>
       <li>Übersetzung in Englisch</li>
       <li>Kapitelweise Moodle-Fragesammlungen</li>
       <li>Animierte Lösungen zu alten BM-Abschlussprüfungen</li>
       <li>Erweiterung für die Vorbereitung auf die Passerelle und die eidgenössische Maturitätsprüfung</li>
-      <li>Mathematik erweitern mit Kombinatorik für die Gruppe GS</li>
     </ul>`;
 
   const metaLizenzHTML = `
