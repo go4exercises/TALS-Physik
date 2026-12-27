@@ -140,12 +140,15 @@ function buildNav(cfg) {
     <ul>
       <li>Alle 10 Teilgebiete vollständig (Lerngebiete 4 Mechanik, 5 Thermodynamik, 6 Wellen und Elektrizität)</li>
       <li>Kapitel 0 Vorwissen (5 Seiten: Alltagstour, Rechnen, Grössen, Messen, SI-Basiseinheiten)</li>
-      <li>Werkzeuge (Einheitentrainer) und Simulationen (Sonnenfinsternis) als eigene Seiten</li>
-      <li>Je Themenseite: interaktive Animationen, Aufgaben, Zusammenfassung, Druckseiten/Materialien und externe Ressourcen</li>
+      <li>Je Teilgebiet: interaktive Animationen, Aufgaben, Zusammenfassung, Druckseiten, Anki-Deck und externe Ressourcen</li>
+      <li>Zu jedem Lerngebiet: Präsentationen, Leitprogramme, Clips, Werkzeuge und Simulationen</li>
+      <li>Kompetenzmatrix zu allen 44 Kompetenzen des RLP, mit Prüfaufgaben und Selbsteinschätzung</li>
+      <li>Nachschlagen: Glossar und Formelsammlung, auch illustriert als PDF</li>
       <li>Schwesterprojekt: <a href="https://mathe.begreifbar.ch/" target="_blank" rel="noopener" class="meta-link">Mathe begreifbar</a> — gleicher Aufbau für das Fach Mathematik</li>
     </ul>
     <div class="meta-sub">Ideen für den Ausbau</div>
     <ul>
+      <li>Lernpfad zum Üben mit einer neuen Aufgabensammlung</li>
       <li>Erweiterungen über die RLP-Grundlagen hinaus (z.B. Magnetismus / Elektromagnetismus, Schwingungen)</li>
       <li>Animationen, die Lehrerdemos und Schülerexperimente visualisieren</li>
       <li>Übersetzung in Englisch</li>
