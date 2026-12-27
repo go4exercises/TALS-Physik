@@ -39,7 +39,7 @@ und Slot-Limit (≤4 Links je Sektion).
   (`themen/`, `simulationen/`, `werkzeuge/`) und kennt `werkzeuge/trainer-rahmen.js`.
 - **Selbsttests** (Liste in `run_deep`, brauchen `node_modules/jsdom`; sie laufen bei jedem Aufruf alle mit, gleich
   welche Datei genannt ist — darum mehrere Dateien in **einem** Aufruf prüfen und einige Minuten einrechnen):
-  - Werkzeuge: `verify_einheitentrainer.js`, `verify_freischneiden.js`, `verify_schaltungen.js`,
+  - Werkzeuge: `verify_einheitentrainer.js` (auch jeder Verweis im Repo mit Vorauswahl), `verify_freischneiden.js`, `verify_schaltungen.js`,
     `verify_bewegungsdiagramme.js`, `verify_formeln.js`, `verify_fall_und_wurf.js`; die neun Trainer auf dem
     gemeinsamen Rahmen zusammen über `verify_trainer.js` (Fachprüfungen in `verify_trainer_fach.js`).
   - Simulationen: `verify_bungee.js`, `verify_schiefe_ebene.js`, `verify_elektrolabor.js`, je ein
@@ -48,7 +48,8 @@ und Slot-Limit (≤4 Links je Sektion).
     dazu je Präsentation `verify_<name>.js` (Szenen gegen Sollwerte aus python3).
 - **build-animationen.py --check** — Animationsnummern und Textverweise; Abweichung
   ist ein **[FEHLER]**.
-- **build-kompetenzen.py --check** — Kompetenzmatrix: tote Links, fehlendes Material, veralteter Stand (`[FEHLER]`).
+- **build-kompetenzen.py --check** — Kompetenzmatrix: tote Links und Anker, eine leere Spalte, eine Vorauswahl, die der
+  Einheitentrainer nicht kennt, veralteter Stand (`[FEHLER]`). Neues Material, das noch nicht eingetragen ist, meldet es nicht.
 - **build-suchindex.py --check** und **build-seo.py --check** — veralteter Index
   beziehungsweise veraltete Metadaten sind ein `[WARN]`; neu bauen mit demselben
   Skript ohne `--check`.

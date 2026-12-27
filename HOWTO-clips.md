@@ -988,6 +988,10 @@ eine Seite mit zwanzig Clips. Die Zeile in der Bibliothek trägt dafür ihre ID;
 vergeben wird sie beim **ersten** Vorkommen, denn ein Clip zweier Lerngebiete
 steht zweimal in der Liste.
 
+Trägt der Clip eine RLP-Kompetenz, kommt er auch in die **Kompetenzmatrix**: in `scripts/kompetenzen_lg4.py`, `_lg5.py`
+oder `_lg6.py` unter `lernen`/`clips` (Ziel `CL + '<name>'`), dann `python3 scripts/build-kompetenzen.py`. Das macht
+`build-clips-einbau.py` nicht mit.
+
 Ein Clip lädt nie beim Seitenaufruf — sichtbar ist zuerst nur der Startknopf,
 erst der Klick setzt das `<iframe>` ein (`clipStart` in `physiklib.js`).
 Leitprogramme benutzen dieselbe Bühne über `clipBuehne`; wer an ihr etwas

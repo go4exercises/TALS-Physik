@@ -1075,6 +1075,8 @@ Hier nur, was für beide Arten nicht verhandelbar ist.
   Folie durch ein Thema (`praesentationen/`, Übersicht `praesentationen.html`, Baustein «📽 Präsentation:
   Titel» … «Zur Präsentation (neues Fenster) →»). Extern oder im Haus gebaut, Titel = Thema allein ohne Zusatz,
   eigenes Aussehen ohne `style.css` und `nav.js`, darum öffnet jeder Link darauf ein neues Fenster. Am Handy nicht lesbar, so gewollt.
+- **Kompetenzmatrix:** Eine neue Seite zu einem Teilgebiet der Lerngebiete 4 bis 6 kommt auch in die passende Zeile von
+  `kompetenzen.html` (§4.1): Präsentation unter «Lernen», Werkzeug unter «Automatisieren», Simulation unter «Verknüpfen».
 - Alles Weitere: `HOWTO-simulationen.md`, `HOWTO-werkzeuge.md`, `HOWTO-praesentationen.md`.
 
 ---
@@ -1142,6 +1144,7 @@ Bevor eine Themenseite live geht, prüfe:
 
 **Inhalt**
 - [ ] Alle RLP-Kompetenzen des Themas abgedeckt
+- [ ] Zeile «🎯 Meinen Stand einschätzen» unter dem Kompetenzblock, Teilgebiet in der Kompetenzmatrix (§4.1)
 - [ ] „mit/ohne Hilfsmittel"-Hinweise gemäss RLP gesetzt
 - [ ] Mindestens ein Alltagsphänomen im Einstieg
 - [ ] 5–10 Canvas-Animationen, Spezialfälle visualisiert

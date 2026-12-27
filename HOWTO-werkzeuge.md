@@ -121,7 +121,7 @@ TR.start({
 
 ## 4 · Eintragen
 
-An drei Stellen, sonst fehlt die Seite in Übersicht, Suche oder Sitemap:
+An vier Stellen, sonst fehlt die Seite in Übersicht, Suche, Sitemap oder Kompetenzmatrix:
 
 1. **Übersicht `werkzeuge.html`**, zwischen `<!-- WERKZEUGE:ANFANG -->` und
    `<!-- WERKZEUGE:ENDE -->`, unter dem Lerngebiet (`<h2 id="lg0">` usw., bei Bedarf neu
@@ -150,6 +150,10 @@ An drei Stellen, sonst fehlt die Seite in Übersicht, Suche oder Sitemap:
    Kopfkommentar des Skripts).
 3. **Suchindex:** nichts einzutragen — `build-suchindex.py` liest `werkzeuge/` von selbst
    (Titel aus `<title>`). Nur `python3 scripts/build-suchindex.py` laufen lassen.
+4. **Kompetenzmatrix** (nur Lerngebiete 4 bis 6): in `scripts/kompetenzen_lg4.py`, `_lg5.py` oder `_lg6.py` bei jeder
+   Kompetenz, zu der das Werkzeug passt, unter `automatisieren` den Link mit Anker eintragen, je Aufgabenart
+   (`#aufgabe-<art>`), dann
+   `python3 scripts/build-kompetenzen.py`. Dass ein Eintrag fehlt, meldet der Pre-Flight nicht.
 
 ## 5 · Verlinken in der Themenseite
 
@@ -182,6 +186,9 @@ An drei Stellen, sonst fehlt die Seite in Übersicht, Suche oder Sitemap:
   `datei.html?aufgabe=x` für eine fehlende Datei.
   Ein Werkzeug mit Auswahl (Bewegung, Stufe) darf zusätzlich `#aufgabe-<art>-<auswahl>` lesen (Vorbild
   `werkzeuge/fall-und-wurf.html`, `#aufgabe-stellen-schief`).
+- **Einheitentrainer immer mit der Auswahl verlinken, die an der Stelle gebraucht wird** (Auftraggeber, 26.12.2026):
+  `#aufgabe-druck`, `#aufgabe-kraft-masse`, `#aufgabe-laenge:nm.um.mm.m`. Schreibweise: `werkzeuge/CLAUDE.md`. Ohne Auswahl
+  nur dort, wo es um das Umrechnen im Allgemeinen geht (Themenseite 0.2, Leitprogramme Rechnen und Vorwissen).
 - **Fokus nach dem Anker lösen** (Auftraggeber, 11.10.2026): Chrome setzt den Fokus auf den angesprungenen
   Reiterknopf und zeigt den Fokusrahmen. Nach dem Laden und bei `hashchange` den Fokus wieder lösen (`blur`), ausser
   die Bedienung lief schon über die Tastatur; mit Tab erscheint der Rahmen wie gewohnt.
@@ -228,6 +235,7 @@ Vorbild: der Umzug vom 10.10.2026 (`themen/p0-4-einheitentrainer.html` →
 - [ ] Selbsttest-Funktion und `scripts/verify_<name>.js`, im Pre-Flight.
 - [ ] Kachel mit Vorschaubild in `werkzeuge.html`, Pille je verweisende Themenseite.
 - [ ] `build-seo.py` eingetragen und gelaufen (zweimal), `build-suchindex.py` gelaufen.
+- [ ] Lerngebiete 4 bis 6: in der Kompetenzmatrix unter `automatisieren` eingetragen, `build-kompetenzen.py` gelaufen.
 - [ ] Baustein «🛠 Werkzeug: …» im Abschnitt der Themenseite.
 - [ ] Pre-Flight `ALLE CHECKS BESTANDEN`, ohne `[WARN]` aus `check_sim_wz`.
 - [ ] Render-Check 1280/360 px, Bilder angesehen.

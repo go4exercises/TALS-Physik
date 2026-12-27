@@ -64,3 +64,7 @@ Ordner gearbeitet wird. Die Regeln der Wurzel-`CLAUDE.md` gelten weiter; bei Wid
   `leitprogramm-schaltungen` vom 13.09. bis 27.09.2026). Verbindlich bleiben: keine Fremdhosts
   (`../schriften.css`, `../vendor/mathjax/tex-svg.js`) und je ein Anker auf den
   `<h2>`, damit `build-suchindex.py` dort Abschnitte schneiden kann.
+- **Kompetenzmatrix** (seit 26.12.2026): Die zehn nach dem Kapitelmuster verweisen nach der Bewertung des Gesamttests mit
+  «🎯 Meinen Stand einschätzen» auf ihr Teilgebiet (`../kompetenzen.html#tg-…`, gepflegt in `seite.py`). Die Matrix verweist
+  umgekehrt auf Kapitel und Aufgaben: Wer Kapitelanker oder Aufgabennummern ändert, führt `scripts/kompetenzen_lg*.py` nach.
+  Tote Anker meldet `build-kompetenzen.py --check`, falsche Aufgabennummern nicht.

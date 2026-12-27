@@ -2,7 +2,7 @@
 
 Schritt-für-Schritt-Anleitung für das Hinzufügen einer neuen RLP-Themenseite zu Physik begreifbar. Folgt dem Master-Schema aus `STYLEGUIDE.md` §4.
 
-> **Projektstand (September 2026):** Alle 10 RLP-Teilgebiete (p4-1 bis p6-2) sind vollständig ausgebaut, dazu die sechsteilige Vorwissen-Reihe p0-0 bis p0-5 und die Vertiefungsseite p6-1a. Jede Themenseite der Lerngebiete 4 bis 6 trägt eine Reihe vertonter Erklärclips, und jede Animation der Themen- und Vorwissenseiten hat ihren eigenen Clip (Abschnitt 7). Diese Anleitung dient damit als Referenz für **zusätzliche oder optionale** Seiten über die RLP-Grundlagen hinaus (z.B. Magnetismus / Elektromagnetismus, Schwingungen) sowie als Nachschlagewerk für Aufbau und Konventionen. Als gespiegelte Vorlage eignet sich jede fertige Themenseite; als Referenzmuster für Animationsstruktur dient `p4-5-hydrostatik.html`.
+> **Projektstand (Dezember 2026):** Alle 10 RLP-Teilgebiete (p4-1 bis p6-2) sind vollständig ausgebaut, dazu die fünfteilige Vorwissen-Reihe (p0-0 bis p0-3 und p0-5) und die Vertiefungsseite p6-1a. Jede Themenseite der Lerngebiete 4 bis 6 trägt eine Reihe vertonter Erklärclips, und jede Animation der Themen- und Vorwissenseiten hat ihren eigenen Clip (Abschnitt 7). Diese Anleitung dient damit als Referenz für **zusätzliche oder optionale** Seiten über die RLP-Grundlagen hinaus (z.B. Magnetismus / Elektromagnetismus, Schwingungen) sowie als Nachschlagewerk für Aufbau und Konventionen. Als gespiegelte Vorlage eignet sich jede fertige Themenseite; als Referenzmuster für Animationsstruktur dient `p4-5-hydrostatik.html`.
 
 ---
 
@@ -136,6 +136,12 @@ Zwei bis drei Abschnitte, nicht mehr, und **immer mit Anker** — ein blosser
 Seitenlink lässt die Leserin in einer 200-kB-Seite stehen. Die Gegenrichtung
 pflegt die Vorwissenseite selbst (Kasten «💡 Lieber geführt durcharbeiten?»).
 
+### 2.2c Verweis auf die Kompetenzmatrix
+
+Zwischen Kompetenzblock und Vorwissen-Kasten steht die Zeile «🎯 Meinen Stand einschätzen» mit dem Link auf das
+Teilgebiet (`../kompetenzen.html#tg-4-2`, STYLEGUIDE §4.1; Vorlage: eine der zehn Themenseiten). Eine Seite über den
+RLP hinaus hat keinen Kompetenzblock und darum auch diese Zeile nicht.
+
 ### 2.3 Vorlage zum Spiegeln
 
 Die beste Vorlage ist `themen/p4-1-kinematik.html`. Reihenfolge zum Bauen:
@@ -241,7 +247,7 @@ In `nav.js` sind alle bestehenden Themenseiten der Sidebar über die zentrale Se
 
 ### 4.2 index.html
 
-Auf der Index-Seite die Karte von `.karte geplant` auf `.karte fertig` umstellen:
+Auf der Startseite im Feld des Lerngebiets (`<div class="tc" id="tc-…">`) eine Karte ergänzen:
 
 ```html
 <a href="themen/p4-2-dynamik.html" class="karte fertig">
@@ -250,7 +256,9 @@ Auf der Index-Seite die Karte von `.karte geplant` auf `.karte fertig` umstellen
 </a>
 ```
 
-Und im Stats-Block die Zahlen anpassen: `fertig` hochzählen, `geplant` herunterzählen (Stand nach Abschluss aller RLP-Teilgebiete: `fertig: 10`, `in Arbeit: 0`, `geplant: 0`). Eine zusätzliche Seite über die 10 RLP-Teilgebiete hinaus erhöht entsprechend `fertig` und die Teilgebiet-Gesamtzahl.
+Im Kopf des Lerngebiets die Zahl der Teilgebiete nachführen («100 Lektionen · 5 Teilgebiete»); einen Zahlenblock
+mit «fertig» und «geplant» gibt es nicht mehr. Die Leiste unter den Lerngebieten (Lernen, Üben, Automatisieren, Verknüpfen) zeigt auf
+die Übersichten und bleibt, wie sie ist.
 
 ### 4.3 prev/next in Nachbar-Seiten
 

@@ -135,6 +135,10 @@ Automatisieren und Verknüpfen, dazu Prüfaufgaben in drei Stufen und eine Selbs
 bleibt. Sie umfasst alle 44 Kompetenzen der Lerngebiete 4 bis 6. Gepflegt werden `scripts/kompetenzen_lg4.py`,
 `_lg5.py` und `_lg6.py`, gebaut wird mit `python3 scripts/build-kompetenzen.py`.
 
+Mit `kompetenzen.html#tg-4-3` öffnet sich nur ein Teilgebiet; so verweisen die Themenseiten und Leitprogramme darauf
+(«Meinen Stand einschätzen»). Dieselben vier Gruppen gliedern die Startseite. Die Spalte «Üben» füllt sich mit der
+neuen Aufgabensammlung (Lernpfad).
+
 ## Lokal testen
 
 Da das Projekt vollständig statisch ist (HTML + CSS + JS), reicht ein einfacher Server:
@@ -151,7 +155,7 @@ sogar **ohne Netzverbindung**.
 ## Suche
 
 Das Suchfeld oben rechts im Header durchsucht den Fliesstext aller Themenseiten,
-der Leitprogramme, Clips, Simulationen, Werkzeuge und Präsentationen sowie Glossar und Formelsammlung —
+der Leitprogramme, Clips, Simulationen, Werkzeuge und Präsentationen sowie Glossar, Kompetenzmatrix und Formelsammlung —
 ohne Server, rein im Browser (`/` oder Strg/Cmd+K springt
 ins Feld). Grundlage ist `suchindex.js`, erzeugt aus den Seiten:
 
@@ -241,6 +245,8 @@ Formelsammlung, Volltextsuche, Rechtliches & Datenschutz) dazubringt:
   die alten Adressen leiten weiter) und die Trainer Formeln umstellen, Bewegungsdiagramme, Fall und Wurf, Freischneiden und Schaltungen zusammenfassen sowie seit 26. Dezember 2026 neun weitere (je einer für 0.1, 4.1, 4.3, 4.4, 4.5, 5.1, 5.2, 5.3 und 6.1), alle mit
   eingebautem Selbsttest. Verlinkt aus Themenseite und Leitprogramm, je Aufgabenart einmal pro Seite.
   Dazu die Vorwissenseiten 0.3 und 0.5.
+- **Kompetenzmatrix** (seit 26. Dezember 2026): alle 44 Kompetenzen mit Material, 132 Prüfaufgaben und
+  Selbsteinschätzung; die Startseite ist seither nach Lernen, Üben, Automatisieren und Verknüpfen gegliedert.
 - **Keine fremden Hosts:** Schriften und MathJax werden seit 30. August 2026 lokal ausgeliefert.
 - **Suche** über Themenseiten, Clips, Leitprogramme, Glossar und Formelsammlung.
 - **Eine Version für das ganze Lehrmittel:** Der Footer jeder Seite wird erzeugt und trägt

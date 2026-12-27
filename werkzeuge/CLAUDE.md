@@ -11,7 +11,7 @@ Ordner gearbeitet wird. Die Regeln der Wurzel-`CLAUDE.md` gelten weiter; bei Wid
   **einer** Datenstruktur (`ET_GRUPPEN`), aus der Aufgaben, Diagnosen und die
   Umrechnungstabellen zugleich entstehen; Faktoren nie an zweiter Stelle notieren.
   Verweise (eine Aufgabenart, also je Seite einmal): Themenseiten 0.2, 0.5 und 4.3, Leitprogramme
-  Vorwissen (Schluss), Rechnen, Energie und Statik (je in einer Lösung).
+  Vorwissen (Schluss), Rechnen, Energie und Statik (je in einer Lösung), dazu die Kompetenzmatrix.
   **Vorauswahl über die Adresse** (seit 26.12.2026): `#aufgabe-druck` wählt eine Gruppe, `#aufgabe-kraft-masse` mehrere,
   `#aufgabe-laenge:nm.um.mm.m` nur diese Einheiten (µ → u, ² → 2, ³ → 3, ° und / weglassen, Gross/klein zählt). Gruppen: die
   `id` in `ET_GRUPPEN`. Gilt für alle drei Modi; der Leser sieht «Ausgewählt: …» mit «Auswahl ändern». Verweise immer
@@ -126,3 +126,5 @@ Ordner gearbeitet wird. Die Regeln der Wurzel-`CLAUDE.md` gelten weiter; bei Wid
   - `wellenbilder` (6.1): `ablesen`, `bewegung`, `einordnen`.
   Verweise: aus den Themenseiten 0.1, 4.1, 4.3, 4.4, 4.5, 5.1, 5.2, 5.3, 6.1 und 6.1a sowie aus den «Mehr dazu»-Zeilen der
   gleichnamigen Leitprogramme und aus dem Leitprogramm Rechnen (Schritt 2).
+- **Kompetenzmatrix** (seit 26.12.2026): Die Spalte «Automatisieren» in `kompetenzen.html` verweist je Aufgabenart auf die
+  Trainer. Wer eine Aufgabenart ergänzt oder umbenennt, führt `scripts/kompetenzen_lg*.py` nach.

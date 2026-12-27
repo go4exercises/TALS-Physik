@@ -80,7 +80,7 @@ Einbindungen, alle relativ eine Ebene hoch — **kein fremder Host**:
 
 ## 4 · Eintragen
 
-An drei Stellen, sonst fehlt die Seite in Übersicht, Suche oder Sitemap:
+An vier Stellen, sonst fehlt die Seite in Übersicht, Suche, Sitemap oder Kompetenzmatrix:
 
 1. **Übersicht `simulationen.html`**, zwischen `<!-- SIMULATIONEN:ANFANG -->` und
    `<!-- SIMULATIONEN:ENDE -->`, unter dem Lerngebiet (`<h2 id="lg4">` usw., bei Bedarf neu
@@ -109,6 +109,9 @@ An drei Stellen, sonst fehlt die Seite in Übersicht, Suche oder Sitemap:
    Kopfkommentar des Skripts).
 3. **Suchindex:** nichts einzutragen — `build-suchindex.py` liest `simulationen/` von selbst
    (Titel aus `<title>`). Nur `python3 scripts/build-suchindex.py` laufen lassen.
+4. **Kompetenzmatrix** (nur Lerngebiete 4 bis 6): in `scripts/kompetenzen_lg4.py`, `_lg5.py` oder `_lg6.py` bei jeder
+   Kompetenz, zu der die Simulation passt, unter `verknuepfen` den Link mit Anker eintragen, dann
+   `python3 scripts/build-kompetenzen.py`. Dass ein Eintrag fehlt, meldet der Pre-Flight nicht.
 
 ## 5 · Verlinken in der Themenseite
 
@@ -168,6 +171,7 @@ Vorbild: der Umzug vom 10.10.2026 (`sonnenfinsternis-12-08-2026.html` →
 - [ ] Werte und Geometrie in Python nachgerechnet.
 - [ ] Kachel mit Vorschaubild in `simulationen.html`, Pille je verweisende Themenseite.
 - [ ] `build-seo.py` eingetragen und gelaufen (zweimal), `build-suchindex.py` gelaufen.
+- [ ] Lerngebiete 4 bis 6: in der Kompetenzmatrix unter `verknuepfen` eingetragen, `build-kompetenzen.py` gelaufen.
 - [ ] Baustein «🧪 Simulation: …» im Abschnitt der Themenseite.
 - [ ] Pre-Flight `ALLE CHECKS BESTANDEN`, ohne `[WARN]` aus `check_sim_wz`.
 - [ ] Render-Check 1280/360 px, Bilder angesehen.

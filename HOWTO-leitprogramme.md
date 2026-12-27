@@ -779,7 +779,7 @@ aufgebaut wird.
 
 ## 13 · Verknüpfen und Eintragen
 
-**Vier Stellen** — fehlt eine, ist die Seite unsichtbar, unauffindbar oder einseitig:
+**Fünf Stellen** — fehlt eine, ist die Seite unsichtbar, unauffindbar oder einseitig:
 
 | Datei | was |
 |---|---|
@@ -787,6 +787,7 @@ aufgebaut wird.
 | `scripts/build-seo.py` | Eintrag in `SEITEN` — sonst fehlen Beschreibung, Sitemap und Footer-Ortszeile (`ort='Leitprogramm · …'`) |
 | `scripts/build-suchindex.py` | nichts einzutragen: alles in `leitprogramme/` wird automatisch erfasst |
 | Themenseite / Vorwissenseite | `.block-tipp` «💡 Lieber geführt durcharbeiten?» mit Link aufs Leitprogramm und einem Satz, was nur auf der Seite steht |
+| Kompetenzmatrix (seit 26.12.2026) | `scripts/kompetenzen_lg4.py`, `_lg5.py` oder `_lg6.py`: je Kompetenz das Kapitel unter `lernen`/`leitprogramm` und die Aufgaben unter `uebergang`, dann `build-kompetenzen.py`. Zurück im Leitprogramm nach der Bewertung des Gesamttests die Zeile «🎯 Meinen Stand einschätzen» auf `../kompetenzen.html#tg-4-3` (STYLEGUIDE §4.1; Vorlage: `scripts/lp/energie/seite.py`) |
 | `nav.js` | nur beim **ersten** Leitprogramm nötig, der Menüeintrag steht schon |
 
 Danach `python3 scripts/build-seo.py` und `python3 scripts/build-suchindex.py` (beide
@@ -801,7 +802,7 @@ verweist auf das vorausgehende Leitprogramm, der Schluss auf das folgende und au
 bewusst Weggelassene.
 
 ⟂ Entscheid (aus Mathe): Die Technik-Fassung kannte drei Stellen, die Didaktik-Fassung
-forderte den Themenseiten-Kasten zusätzlich. Jetzt sind es vier; in Physik ist der
+forderte den Themenseiten-Kasten zusätzlich. Damit waren es vier, mit der Kompetenzmatrix sind es fünf; in Physik ist der
 Kasten seit dem Querverweis-Entscheid (`CLAUDE.md`, «Querverweise ins Vorwissen») ohnehin
 Teil der Verabredung.
 

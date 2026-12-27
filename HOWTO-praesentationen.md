@@ -156,7 +156,8 @@ in Mathe zeigt `git show 17a39e2b` im Mathe-Repo, nur lesen):
 2. **`nav.js`**: in der Liste «Nachschlagen» nach `werkzeuge.html` ein Eintrag
    `{ href:\`${prefix}praesentationen.html\`, nr:'PRÄ', tit:'Präsentationen', cur:(cfg.id==='praesentationen') }`
    und `'praesentationen'` in `refAktiv`. Danach Pre-Flight über alle Seiten (`nav.js` ändert jede).
-3. **`index.html`**: Kachel `clip-hinweis` nach «Werkzeuge», `<span class="ch-ic">PRÄ</span>`.
+3. **`index.html`**: Kachel `clip-hinweis` nach «Werkzeuge», `<span class="ch-ic">PRÄ</span>` (seit 26.12.2026 in der
+   Gruppe «Lernen»).
 4. **`scripts/build-seo.py`**: `'praesentationen.html'` mit `ort='Nachschlagen · Präsentationen'`,
    `typ='article'`, `lrt='Präsentation'`, Beschreibung 140–165 Zeichen.
 5. **Suchindex:** nichts einzutragen. `build-suchindex.py` kennt `praesentationen.html` und den Ordner
@@ -166,7 +167,7 @@ in Mathe zeigt `git show 17a39e2b` im Mathe-Repo, nur lesen):
 
 ### 4b · Jede Präsentation
 
-Eine Präsentation hängt an vier Stellen:
+Eine Präsentation hängt an fünf Stellen:
 
 1. **Übersicht** `praesentationen.html`, zwischen den Marken: eine Kachel unter dem Lerngebiet, wie in
    `werkzeuge.html`, der Link mit `target="_blank" rel="noopener"` und
@@ -179,6 +180,10 @@ Eine Präsentation hängt an vier Stellen:
    `python3 scripts/build-seo.py`, nach dem Commit ein zweites Mal.
 3. **Suchindex:** nichts einzutragen (Titel aus `<title>`); `python3 scripts/build-suchindex.py` laufen lassen.
 4. **Themenseite**, siehe §5.
+5. **Kompetenzmatrix** (nur Lerngebiete 4 bis 6): in `scripts/kompetenzen_lg4.py`, `_lg5.py` oder `_lg6.py` bei jeder
+   Kompetenz, zu der der Foliensatz passt, unter `lernen` den Link mit Anker eintragen (Feld
+   `praesentation`), mit `#n` auf die erste passende Folie, dann
+   `python3 scripts/build-kompetenzen.py`. Dass ein Eintrag fehlt, meldet der Pre-Flight nicht.
 
 Dazu ein Absatz in **`praesentationen/CLAUDE.md`** (beim ersten Mal anlegen, Kopf wie in
 `simulationen/CLAUDE.md`): Inhalt, Folien, Besonderheiten, Abweichungen.
@@ -239,5 +244,6 @@ umstellen.
 - [ ] Lösungen in `python3` nachgerechnet; bei Rechenkern: `KERN`-Marken und eigener Selbsttest im Pre-Flight
 - [ ] Kachel mit Vorschaubild in `praesentationen.html`, Titel ohne Zusatz, `build-seo.py` (zweimal laufen lassen), `build-suchindex.py`
 - [ ] Baustein «📽 Präsentation:» im Abschnitt jeder Themenseite, mit `target="_blank"`
+- [ ] in der Kompetenzmatrix unter `lernen`/`praesentation` eingetragen, `build-kompetenzen.py` gelaufen
 - [ ] Absatz in `praesentationen/CLAUDE.md`
 - [ ] Pre-Flight `ALLE CHECKS BESTANDEN`, jede Folie im Browser angesehen

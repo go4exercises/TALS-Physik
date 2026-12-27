@@ -83,7 +83,7 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
 - `scripts/verify_einheitentrainer.js` — Selbsttest des Einheitentrainers: lädt
   `werkzeuge/einheitentrainer.html` in jsdom und ruft dort `etSelbsttest(n)` auf (jedes angebotene
   Einheitenpaar hin und zurück, Referenzwerte, Grenzfälle, Generator, Toleranz,
-  Eingabeformate, Diagnosekategorien). Standard 5 Zufallsaufgaben je Paar,
+  Eingabeformate, Diagnosekategorien, dazu jeden Verweis im Repo, der eine Vorauswahl trägt). Standard 5 Zufallsaufgaben je Paar,
   `--gross` fährt 200 je Paar (über 50 000). Läuft im Pre-Flight mit.
 - `suche.js` — Volltextsuche (Logik + Trefferpanel). `suchindex.js` — **generiert**,
   nie von Hand ändern: `python3 scripts/build-suchindex.py` (siehe Pre-Flight).
@@ -99,7 +99,7 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
   Name steht im geteilten Generator, und eine einseitige Änderung wäre Drift
   gegen Mathe. Nicht von Hand «korrigieren».
 - `scripts/abgleich.py` — vergleicht das **geteilte Werkzeug** mit dem
-  Schwesterrepo `tals-mathe`. Physik und Mathe teilen rund 7400 Zeilen
+  Schwesterrepo `tals-mathe`. Physik und Mathe teilen rund 8500 Zeilen
   Build-Skripte und Prüfer; gepflegt werden sie zweimal, und sie laufen
   auseinander. Das Skript verhindert das nicht, es macht es sichtbar: drei
   Klassen (`GLEICH` Fremdgut — jeder Unterschied ist ein Befund; `KERN`
@@ -162,7 +162,8 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
   MATRIX- und den AUSWAHL-Marken: gepflegt werden `scripts/kompetenzen_lg4.py`, `_lg5.py`, `_lg6.py` (Regeln in
   `kompetenzen_daten.py`), gebaut mit `python3 scripts/build-kompetenzen.py`; der
   Wortlaut kommt aus dem `.rlp-kompetenzen`-Block der Themenseite. `--check` läuft im Pre-Flight und meldet tote Links,
-  fehlendes Material und einen veralteten Stand als `[FEHLER]`. Neues Material dort eintragen.
+  eine leere Spalte und einen veralteten Stand als `[FEHLER]`. **Neues Material von Hand eintragen** (Clip, Präsentation,
+  Leitprogramm, Simulation, Trainer): Dass es in der Matrix fehlt, meldet niemand.
   `#tg-4-3` zeigt nur dieses Teilgebiet (Verweis «Meinen Stand einschätzen» auf Themenseite und im Leitprogramm). Die
   Formeln der Prüfaufgaben setzt MathJax erst beim Öffnen der Zeile. Verweise auf den Einheitentrainer tragen eine
   Vorauswahl (`werkzeuge/CLAUDE.md`).
