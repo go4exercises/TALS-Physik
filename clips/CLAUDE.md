@@ -120,5 +120,7 @@ Ordner gearbeitet wird. Die Regeln der Wurzel-`CLAUDE.md` gelten weiter; bei Wid
   (HOWTO-clips, «Später einblenden, bewegen, mitlaufen»). Seit 08.10.2026 (dritte Runde aus Mathe)
   trägt jedes Element ein `aus`, auch `bild` und `formel`; dazu Kreisbewegung über einen Winkel,
   Grad-Kurven, Strecken als Klickziel u. a. (HOWTO-clips, «Dritte Runde»). Klickfragen: Liegt ein
-  Tipp in mehreren Fallen, gewinnt die nächste. Bewegte Kurven mit `"gleichmaessig": true` laufen linear statt weich
+  Tipp in mehreren Fallen, gewinnt die nächste, seit 28.12.2026 auch gegen das Ziel. Seither steht der
+  Fragekasten am Handy in echter Grösse und rückt am grossen Bildschirm selbst hoch; geprüft mit
+  `pruef-fragen.mjs`. Bewegte Kurven mit `"gleichmaessig": true` laufen linear statt weich
   (laufende Wellen, seit 08.10.2026 aus Physik, von Mathe übernommen).

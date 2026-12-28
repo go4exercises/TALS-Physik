@@ -201,10 +201,76 @@ const FRAGEN = [{"typ": "wahl", "text": "Wie rechnest du die Anzeige in Grad Cel
     #frage .fr-weiter{margin-top:20px}
     #frage .fr-eingabe{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:30px;margin-top:14px;width:100%}
     #frage .fr-eingabe input{font:inherit;font-size:30px;width:4.2em;padding:4px 10px;border:2.5px solid var(--f2);border-radius:12px}
-    .fr-tippbar, .fr-tippbar svg{pointer-events:auto !important;cursor:crosshair}`;
+    .fr-tippbar, .fr-tippbar svg{pointer-events:auto !important;cursor:crosshair}
+    #frage .fr-bild{display:none}
+    #frage.fr-oben{top:100px;width:1700px}
+    #frage.fr-eng{padding:20px 34px}
+    #frage.fr-eng .fr-kopf{margin-bottom:6px}
+    #frage.fr-eng .fr-text{margin-bottom:14px}
+    #frage.fr-eng .fr-rueck,#frage.fr-eng .fr-weiter{margin-top:12px}
+    #frage.fr-schmal{left:0;right:0;top:auto;bottom:0;width:auto;max-height:100%;overflow-y:auto;z-index:100;background:#fff;
+      border-width:2px;border-bottom:0;border-radius:14px 14px 0 0;padding:10px 12px 12px;
+      box-shadow:0 -4px 18px rgba(0,0,0,.3);font-family:'Source Serif 4',Georgia,serif;color:var(--tinte);
+      -webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:contain}
+    #frage.fr-schmal::after{content:"";display:block;clear:both}
+    #frage.fr-schmal .fr-kopf{font-size:12px;line-height:1.3;margin-bottom:5px}
+    #frage.fr-schmal .fr-text{font-size:16px;margin-bottom:10px}
+    #frage.fr-schmal .fr-knoepfe{gap:8px;clear:both}
+    #frage.fr-schmal button{font-size:16px;line-height:1.2;min-height:44px;padding:6px 16px;border-width:2px;border-radius:22px;touch-action:manipulation}
+    #frage.fr-schmal .fr-knoepfe>span{font-size:15px !important;line-height:1.3}
+    #frage.fr-schmal .fr-rueck{font-size:15px;margin-top:10px}
+    #frage.fr-schmal .fr-weiter{margin-top:10px}
+    #frage.fr-schmal .fr-eingabe{font-size:16px;gap:8px 12px;margin-top:8px}
+    #frage.fr-schmal .fr-eingabe input{font-size:16px;min-height:44px;border-width:2px}
+    #frage.fr-schmal .fr-bild{display:block;float:right;margin:0 0 6px 10px;min-height:40px;font-size:14px;padding:4px 12px;background:#fff}
+    #frage.fr-schmal.fr-klein{overflow:hidden;padding-top:8px;padding-bottom:8px}
+    #frage.fr-schmal.fr-klein>:not(.fr-kopf):not(.fr-bild){display:none}
+    #frage.fr-schmal.fr-klein .fr-bild{margin-bottom:0}`;
   document.head.appendChild(css);
   const box = document.createElement('div'); box.id = 'frage'; stage.appendChild(box);
+  // Schmale Buehne: Kasten in echter Groesse ausserhalb der skalierten Buehne (siehe oben)
+  const SCHMAL = 600, rahmen = document.getElementById('wrap');
+  const bild = document.createElement('button'); bild.type = 'button'; bild.className = 'fr-bild';
+  const klein = an => { box.classList.toggle('fr-klein', an);
+    bild.textContent = an ? 'Frage zeigen' : 'Bild zeigen'; bild.setAttribute('aria-expanded', an ? 'false' : 'true'); };
+  bild.onclick = () => klein(!box.classList.contains('fr-klein'));
+  const lage = () => {
+    const s = rahmen.clientWidth < SCHMAL, ort = s ? document.body : stage;
+    if (box.parentNode !== ort) ort.appendChild(box);
+    box.classList.toggle('fr-schmal', s);
+    if (!s) klein(false);
+    platz();
+  };
   let letzt = 0, offen = null, tippen = null, stimme = null, sprung = false;
+  // Breite Buehne: so weit nach oben, dass auch die laengste Rueckmeldung samt «Weiter» Platz hat (siehe oben)
+  const RAND = 24;
+  function platz() {
+    if (!offen) return;
+    const F = FRAGEN[offen.i], fertig = box.dataset.fertig, oben = F.kasten === 'oben';
+    if (!fertig) box.classList.toggle('fr-eng', oben);
+    box.style.top = '';
+    if (box.classList.contains('fr-schmal')) return;
+    const r = box.querySelector('.fr-rueck'), kn = box.querySelector('.fr-knoepfe');
+    const texte = F.typ === 'klick' ? [...(F.fallen || []).map(f => f.text), F.falsch_text || FALSCH]
+      : F.optionen.map((o, j) => j === F.richtig ? '' : (F.rueck || {})[j] || SCHAU);
+    const ueber = () => {          // px, um die der hoechste Zustand unten uebersteht
+      let h = box.offsetHeight;
+      if (!fertig) {
+        const w = document.createElement('button'); w.className = 'fr-weiter'; w.textContent = 'Weiter ▶'; box.appendChild(w);
+        if (F.typ === 'klick') kn.style.display = 'none';      // die Antwort leert ihn
+        texte.forEach(x => { r.innerHTML = x; h = Math.max(h, box.offsetHeight); });
+        r.innerHTML = ''; w.remove(); kn.style.display = '';
+      }
+      return box.offsetTop + h + RAND - stage.offsetHeight;
+    };
+    if (!fertig && !oben && ueber() > 0) box.classList.add('fr-eng');
+    const u = ueber();
+    if (u > 0) box.style.top = (box.offsetTop - u) + 'px';
+  }
+  const SCHAU = 'Schau, was der Clip zeigt.', FALSCH = 'Nicht ganz — der grüne Kreis zeigt die Stelle.';
+  window.addEventListener('resize', lage);
+  document.addEventListener('fullscreenchange', () => setTimeout(lage, 60));
+  lage();
   // Vorlesen mit derselben Stimme wie der Clip — nur wenn dessen Ton an ist.
   const hauptton = document.getElementById('ton');
   const vorlesen = src => {
@@ -222,6 +288,7 @@ const FRAGEN = [{"typ": "wahl", "text": "Wie rechnest du die Anzeige in Grad Cel
     const fo = document.activeElement;
     if (!fo || fo === document.body || box.contains(fo)) pp.focus({ preventScroll: true });
     box.style.display = 'none'; box.innerHTML = '';
+    delete box.dataset.frage;
     document.querySelectorAll('.fr-marke').forEach(m => m.remove());
     document.querySelectorAll('.fr-tippbar').forEach(l => l.classList.remove('fr-tippbar'));
     if (tippen) { stage.removeEventListener('click', tippen); tippen = null; }
@@ -235,18 +302,27 @@ const FRAGEN = [{"typ": "wahl", "text": "Wie rechnest du die Anzeige in Grad Cel
     const r = box.querySelector('.fr-rueck');
     r.innerHTML = (ok ? '✓ ' : '') + text;
     r.style.color = ok ? 'var(--f3)' : '';
+    const schmal = box.classList.contains('fr-schmal');
+    klein(false);
+    // Schmal und hoeher als der Clip: so weit rollen, dass die Rueckmeldung oben steht — reicht der Platz
+    // fuer mehr, bleibt mehr stehen (scrollTop endet von selbst am unteren Anschlag, «Weiter» ist dann im Bild)
+    const rollen = () => { if (schmal) box.scrollTop = Math.max(0, r.offsetTop - 10); };
+    rollen();
     if (ok) {                      // richtig: kurz bestaetigen, dann von selbst weiter
       setTimeout(() => { if (offen === o) { schliessen(); weiter(); } }, 1300);
       return;
     }
     const w = document.createElement('button'); w.className = 'fr-weiter'; w.textContent = 'Weiter ▶';
     w.onclick = () => { schliessen(); weiter(); };
-    box.appendChild(w); w.focus();
+    box.appendChild(w); w.focus({ preventScroll: schmal }); rollen();
   }
   function zeigen(i, F) {
     offen = { i, t: F.t }; pause(); delete box.dataset.fertig;
+    box.classList.toggle('fr-oben', F.kasten === 'oben');
+    box.dataset.frage = i;         // Index der offenen Frage — fuer pruef-fragen.mjs (seit 27.12.2026)
     box.innerHTML = '<div class="fr-kopf"></div><div class="fr-text"></div>'
       + '<div class="fr-knoepfe"></div><div class="fr-rueck"></div>';
+    box.insertBefore(bild, box.firstChild); klein(false); lage(); box.scrollTop = 0;
     box.querySelector('.fr-kopf').textContent = F.kopf || 'Deine Vorhersage';  // "kopf": z. B. «Dein Vorgehen»
     box.querySelector('.fr-text').textContent = F.text;
     const kn = box.querySelector('.fr-knoepfe');
@@ -256,7 +332,7 @@ const FRAGEN = [{"typ": "wahl", "text": "Wie rechnest du die Anzeige in Grad Cel
         b.onclick = () => {
           kn.querySelectorAll('button').forEach(x => x.disabled = true);
           b.classList.add(j === F.richtig ? 'ok' : 'nein');
-          antwort(F, j === F.richtig, (F.rueck || {})[j] || (j === F.richtig ? 'Richtig.' : 'Schau, was der Clip zeigt.'), 'r' + j);
+          antwort(F, j === F.richtig, (F.rueck || {})[j] || (j === F.richtig ? 'Richtig.' : SCHAU), 'r' + j);
         };
         kn.appendChild(b);
       });
@@ -269,18 +345,41 @@ const FRAGEN = [{"typ": "wahl", "text": "Wie rechnest du die Anzeige in Grad Cel
       // Toleranz: eine Zahl (Abstand in Dateneinheiten) oder [dx, dy] je Achse —
       // Letzteres, wenn die Achsen verschiedene Grössen tragen (s und C).
       const tol = F.toleranz || 0.5;
-      const nah = (x, y, z) => Array.isArray(tol) ? Math.abs(x - z[0]) <= tol[0] && Math.abs(y - z[1]) <= tol[1]
-                                                  : Math.hypot(x - z[0], y - z[1]) <= tol;
+      // Ziel und Fallen sind ein Punkt [x, y] oder eine Strecke [[x1, y1], [x2, y2]] (seit 08.10.2026):
+      // Bei einer Strecke zaehlt ihr naechster Punkt — gerechnet in Toleranz-Einheiten, wenn die Achsen
+      // verschiedene Toleranzen tragen.
+      const tx_ = Array.isArray(tol) ? tol[0] : 1, ty_ = Array.isArray(tol) ? tol[1] : 1;
+      const fuss = (x, y, z) => {
+        if (!Array.isArray(z[0])) return z;
+        const [[ax, ay], [bx, by]] = z, dx = (bx - ax) / tx_, dy = (by - ay) / ty_, l2 = dx * dx + dy * dy;
+        const q = l2 ? Math.max(0, Math.min(1, ((x - ax) / tx_ * dx + (y - ay) / ty_ * dy) / l2)) : 0;
+        return [ax + (bx - ax) * q, ay + (by - ay) * q];
+      };
+      const nah = (x, y, z) => { z = fuss(x, y, z);
+        return Array.isArray(tol) ? Math.abs(x - z[0]) <= tol[0] && Math.abs(y - z[1]) <= tol[1]
+                                  : Math.hypot(x - z[0], y - z[1]) <= tol; };
+      // Wie weit weg, in Toleranzen — liegt ein Tipp in zwei Fallen, gewinnt die naechste (seit 08.10.2026)
+      const weit = (x, y, z) => { z = fuss(x, y, z);
+        return Array.isArray(tol) ? Math.max(Math.abs(x - z[0]) / tol[0], Math.abs(y - z[1]) / tol[1])
+                                  : Math.hypot(x - z[0], y - z[1]) / tol; };
       const px = (x, y) => [rd + (x - x0) / (x1 - x0) * (b - 2 * rd), h - rd - (y - y0) / (y1 - y0) * (h - 2 * rd)];
       const mk = (cx, cy, farbe) => { const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
         c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', 16); c.setAttribute('class', 'fr-marke');
         c.setAttribute('fill', 'none'); c.setAttribute('stroke', farbe); c.setAttribute('stroke-width', 6); svg.appendChild(c); };
       const pruefePunkt = (x, y) => {
         mk(...px(x, y), 'var(--f2)');
-        if (nah(x, y, F.ziel)) return antwort(F, true, F.richtig_text || 'Getroffen.', 'ok');
-        mk(...px(F.ziel[0], F.ziel[1]), 'var(--f3)');
-        const fk = (F.fallen || []).findIndex(f => nah(x, y, f.bei));
-        antwort(F, false, fk >= 0 ? F.fallen[fk].text : (F.falsch_text || 'Nicht ganz — der grüne Kreis zeigt die Stelle.'),
+        // Naechste Falle; liegt der Tipp in Ziel UND Falle, entscheidet der kleinere Abstand (seit 28.12.2026) —
+        // sonst gaelte eine falsche Strecke nahe der gemeinsamen Ecke als richtig
+        let fk = -1;
+        (F.fallen || []).forEach((f, k) => { if (nah(x, y, f.bei) && (fk < 0 || weit(x, y, f.bei) < weit(x, y, F.fallen[fk].bei))) fk = k; });
+        if (nah(x, y, F.ziel) && !(fk >= 0 && weit(x, y, F.fallen[fk].bei) < weit(x, y, F.ziel))) return antwort(F, true, F.richtig_text || 'Getroffen.', 'ok');
+        if (Array.isArray(F.ziel[0])) {        // Strecke als Ziel: grün nachgezogen
+          const [a, e] = [px(...F.ziel[0]), px(...F.ziel[1])], l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          l.setAttribute('x1', a[0]); l.setAttribute('y1', a[1]); l.setAttribute('x2', e[0]); l.setAttribute('y2', e[1]);
+          l.setAttribute('class', 'fr-marke'); l.setAttribute('stroke', 'var(--f3)'); l.setAttribute('stroke-width', 14);
+          l.setAttribute('stroke-linecap', 'round'); l.setAttribute('stroke-opacity', '.6'); svg.appendChild(l);
+        } else mk(...px(F.ziel[0], F.ziel[1]), 'var(--f3)');
+        antwort(F, false, fk >= 0 ? F.fallen[fk].text : (F.falsch_text || FALSCH),
                 fk >= 0 ? 'fall' + fk : 'falsch');
       };
       // Am Stage horchen, nicht am Layer: unsichtbare spaetere Layer (Deckkraft 0)
@@ -293,24 +392,26 @@ const FRAGEN = [{"typ": "wahl", "text": "Wie rechnest du die Anzeige in Grad Cel
         pruefePunkt(x0 + (sx - rd) / (b - 2 * rd) * (x1 - x0), y0 + (h - rd - sy) / (h - 2 * rd) * (y1 - y0));
       };
       stage.addEventListener('click', tippen);
-      kn.innerHTML = '<span style="font-size:30px;color:var(--f2)">👉 Tipp ins Bild rechts.</span>';
+      kn.innerHTML = '<span style="font-size:30px;color:var(--f2)">👉 Tipp ins Bild' + (box.classList.contains('fr-schmal') ? ': zuerst «Bild zeigen».' : F.kasten === 'oben' ? ' unten.' : ' rechts.') + '</span>';
       // Ohne Zeigegeraet: dieselbe Antwort als zwei Zahlen ("eingabe": [Name x, Name y])
       if (F.eingabe) {
         const f = document.createElement('form'); f.className = 'fr-eingabe';
+        // Reicht die Achse ins Negative, die ganze Tastatur: Der Ziffernblock mancher Handys hat kein Minus.
+        // Entschieden nach der Achse, nicht nach dem Ziel — sonst verriete die Tastatur das Vorzeichen.
         f.innerHTML = '<span>oder eingeben:</span>' + F.eingabe.map((n, k) =>
-          '<label>' + n + ' <input inputmode="decimal" autocomplete="off" data-k="' + k + '"></label>').join('')
+          '<label>' + n + ' <input inputmode="' + ((k ? y0 : x0) < 0 ? 'text' : 'decimal') + '" autocomplete="off" data-k="' + k + '"></label>').join('')
           + '<button type="submit">Prüfen</button>';
         f.onsubmit = ev => {
           ev.preventDefault();
           if (box.dataset.fertig) return;
-          const w = [...f.querySelectorAll('input')].map(i => parseFloat(i.value.replace(',', '.')));
+          const w = [...f.querySelectorAll('input')].map(i => parseFloat(i.value.replace(/[\u2212\u2010-\u2014]/g, '-').replace(/\s/g, '').replace(',', '.')));
           if (w.some(isNaN)) { f.querySelector('input').focus(); return; }
           pruefePunkt(w[0], w[1]);
         };
         kn.appendChild(f);
       }
     }
-    box.style.display = 'block';
+    box.style.display = 'block'; platz();
     // Fokus auf die erste Antwort: Tab, Enter und Leertaste reichen dann
     const erst = box.querySelector('.fr-knoepfe button, .fr-eingabe input');
     if (erst) erst.focus({ preventScroll: true });

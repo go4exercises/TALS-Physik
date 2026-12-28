@@ -40,6 +40,7 @@ python3 scripts/build-seo.py
 
 # 5. Prüfen
 node .claude/tools/pruef-clip.mjs clips/<name>.html 2 6 10 14 18 22 26 30 34 38 42 46 50
+node .claude/tools/pruef-fragen.mjs <name>          # nur Clips mit `fragen` (Ablauf und Fragekasten)
 node .claude/tools/pruef-mathjax.mjs http://localhost:8912/clips/<name>.html
 python3 .claude/skills/preflight/preflight.py themen/<lektionsseite>.html
 ```
@@ -558,8 +559,7 @@ mehr über den Bildrand — sie klappt auf die andere Seite des Punkts oder wird
 **Dritte Runde (aus Mathe, 08.10.2026; dort aus den LPs 5.3–5.5).** Ohne die Felder baut jeder Clip Byte für
 Byte wie vorher (in Mathe alle 543 neu gebaut; in Physik eine Stichprobe von 22, die zehn ohne Fragen byte-gleich);
 neuer Abspielcode kommt nur in Clips, die das Feld benutzen. Einzige Ausnahme ist die nächstgelegene Falle unten —
-sie ändert den Abspielcode aller Clips mit Fragen (in Physik 102; noch nicht alle neu gebaut, das geschieht beim
-nächsten Bau des jeweiligen Clips).
+sie ändert den Abspielcode aller Clips mit Fragen (in Physik 114, seit 28.12.2026 alle neu gebaut).
 
 | Feld | wo | was |
 |---|---|---|
@@ -579,8 +579,8 @@ Rückmeldung der nächstgelegenen, nicht mehr die der ersten in der Liste; bei G
 waren vier Kontrollclips mit überlappenden Fallen (`g3-2-lp-kontrolle-typen`, `g3-3-lp-kontrolle-extremwert`,
 `g5-3-lp-kontrolle-seiten`, `g5-4-lp-kontrolle-periode-umkehr`) — dort sagte ein Tipp bei \(x = 2.3\) bisher
 «3 ist der halbe Abstand» statt «Bei x = 2 …». In Physik überlappen keine Fallen (fünf Klickfragen, gezählt 08.10.2026).
-Ist das Ziel eine **Strecke**, tippt Mathes `pruef-fragen.mjs` ihre Mitte an; die Fassung in Physik kann das noch
-nicht (hier hat keine Klickfrage eine Strecke als Ziel, Stand 28.12.2026).
+Seit 28.12.2026 gilt dasselbe gegen das **Ziel**: Liegt der Tipp in Ziel und Falle, entscheidet der kleinere Abstand.
+`pruef-fragen.mjs` tippt bei einer Strecke ihre Mitte an.
 
 ```json
 {"typ": "graf", "aus": 6.5, "zahlen_neben_kreis": true, "xteilung": [[-1, "−1"], [1, "1"]], "yteilung": [[-1, "−1"], [1, "1"]],
@@ -647,18 +647,37 @@ Voraussage (predict–observe–explain) wandert in den Clip selbst:
   Parabel, Gerade oder Kurve —, denn dessen Fenster rechnet den Tipp in Koordinaten um;
   zeigt die Szene nur feste Kurven, wird die Frage **stumm übersprungen** — dann
   `"tippbar": true` im `graf` setzen, aus Mathe seit 07.10.2026). `fallen` sind typische falsche
-  Stellen mit eigener Rückmeldung (liegt ein Tipp in mehreren, gewinnt die nächste; Ziel und Fallen
+  Stellen mit eigener Rückmeldung (liegt ein Tipp in mehreren, gewinnt die nächste, auch gegen das Ziel; Ziel und Fallen
   auch als Strecke — «Dritte Runde» oben); ein grüner Kreis zeigt danach die richtige Stelle.
   `toleranz` ist ein Abstand in Dateneinheiten — oder `[dx, dy]` je Achse, sobald die
   Achsen verschiedene Grössen tragen (`[0.4, 1.2]` bei \(t\) in s und \(Q\) in C: Sonst
   zählt ein Klick eine Sekunde daneben noch als Treffer). Mit `"eingabe": ["t in s", "Q in C"]`
   bekommt die Frage zwei Zahlfelder als gleichwertigen Weg ohne Maus (Tastatur,
-  Screenreader); sie werden wie ein Tipp ausgewertet, `fallen` eingeschlossen. Seit
+  Screenreader); sie werden wie ein Tipp ausgewertet, `fallen` eingeschlossen. Angenommen
+  werden Punkt und Komma, «-» und das typografische «−»; reicht die Achse ins Negative, erscheint am
+  Handy die ganze Tastatur (der Ziffernblock mancher Geräte hat kein Minus). Seit
   04.10.2026 für jede neue `klick`-Frage setzen.
 - **Bedienung per Tastatur:** Erscheint eine Frage, liegt der Fokus auf der ersten
   Antwort; Tab, Enter und Leertaste genügen. Die Leertaste schaltet nur ausserhalb von
   Knöpfen Play/Pause, Tastenkürzel wirken nicht in Eingabefeldern. Nach der Frage kehrt
   der Fokus zu Play/Pause zurück.
+- **Schmale Bühne — der Kasten in echter Grösse** (seit 28.12.2026, aus Mathe): Die Bühne wird als Ganzes
+  skaliert; im Leitprogramm am Handy (Fenster 390 px, Bühne 374 × 210 px) erschien der Fragetext darum mit 7.4 px,
+  die Knöpfe waren 13 px hoch. Ist die Bühne **schmaler als 600 px** (`SCHMAL` in `FRAGEN_JS`), hängt der Kasten
+  jetzt in `<body>` (Klasse `fr-schmal`): unskaliert am unteren Rand des Clips, über Bedienleiste und unterem
+  Bildteil, Fragetext und Knöpfe 16 px, Knöpfe und Felder 44 px hoch. Wird er höher als der Clip, rollt er in sich.
+  **«Bild zeigen»** klappt ihn auf die Kopfzeile zusammen und gibt die ganze Bühne frei, «Frage zeigen» klappt ihn
+  wieder auf; eine Antwort (auch ein Tipp ins Bild) ebenso. Der Hinweis einer Klickfrage heisst dort «Tipp ins Bild:
+  zuerst «Bild zeigen».». Im Drehbuch ist dafür nichts zu tun.
+- **Breite Bühne — der Kasten macht sich selbst Platz** (seit 28.12.2026, `platz()` in `FRAGEN_JS`): Er steht links
+  auf 560 px Höhe. Schon beim Stellen der Frage misst der Abspieler den höchsten Zustand (jede Rückmeldung samt
+  «Weiter»); reicht der Platz nicht, strafft er die Abstände (`fr-eng`) und setzt den Kasten höher, sodass 24 px bis
+  zur Unterkante bleiben. In Physik trifft das 207 der 337 Fragen; keine verdeckt dabei etwas (nachgemessen am
+  28.12.2026, der Kasten beginnt nie höher als 263 px). Steht in einer neuen Szene links über dem Kasten eine Formel, am Bild nachsehen:
+  `pruef-fragen` meldet das nicht.
+- **`"kasten": "oben"`** in der Frage stellt den Kasten breit und flach über das Bild (ab 100 px, 1700 px breit;
+  Hinweis «Tipp ins Bild unten.»). Nötig, wenn die Figur über die ganze Bühnenbreite geht — in Physik bisher nirgends.
+  Am Handy ohne Wirkung.
 - **Richtige Antwort nicht immer an derselben Stelle:** `richtig` über die Positionen
   verteilen — am 04.10.2026 hatten alle 24 Auswahlfragen der Physik-Kontrollclips
   `richtig: 0`, und der erste Knopf löste jede. `rueck` bleibt an die Option gebunden,
@@ -695,8 +714,14 @@ Voraussage (predict–observe–explain) wandert in den Clip selbst:
   der Ton beim Spulen auf den Anfang zurück. Auf GitHub Pages tritt das nicht auf.
 
 Im Einsatz (in Mathe): `g3-3-lp-verschieben` (drei Fragen) und die vier Kontrollclips
-`g3-2-lp-kontrolle-*` (je fünf, `wahl` und `klick` gemischt). Prüfen:
-`node .claude/tools/pruef-fragen.mjs clips/<name>.html`.
+`g3-2-lp-kontrolle-*` (je fünf, `wahl` und `klick` gemischt).
+
+**Prüfen:** `node .claude/tools/pruef-fragen.mjs <name> …` (im Prüfmodus von `pruef-clip` gibt es keine Fragen). Neben
+dem Ablauf (Fälle A bis H) misst er seit 28.12.2026 den **Fragekasten in jedem Zustand** — gestellt und nach jeder
+Antwort, bei einer Klickfrage nach einem Tipp aufs Ziel, auf jede Falle und daneben: **K** bei 1600 px (ganz in der
+Bühne) und **K2** am Handy (Fenster 374 × 270 px: Schrift mindestens 14 px, Knöpfe mindestens 40 px hoch, Rückmeldung
+sichtbar, «Bild zeigen» gibt die Bühne frei). `--kasten` lässt nur K und K2 laufen (rund 30 s je Clip, sonst rund
+zwei Minuten). Mehrere Clips laufen am schnellsten als getrennte Aufrufe nebeneinander (`xargs -P 14`).
 
 ### Kurven im `graf`: `kurven`, `xteilung`/`yteilung`, `von`/`bis`
 

@@ -1043,9 +1043,11 @@ Wer baut, geht sie vor §15 selbst durch; wer prüft, prüft gegen sie und darü
   Reglerwerten, sagt der Auftrag «auf 0.1 genau» und die Vergleichsantwort, welcher Wert reicht.
 - **Startwerte der Regler** sind weder Clipbeispiel noch Leistenziel; sonst löst ein Knopfdruck die
   Aufgabe, deren Antwort der Clip eben vorgerechnet hat.
-- **Fragen eines Clips beginnen verschieden:** `pruef-fragen.mjs` erkennt eine offene Frage an den
-  ersten 20 Zeichen ihres Texts. Zwei Fragen mit gleichem Anfang («Ein Wagen fährt reib…») lassen
-  den Durchlauf-Test (H) die falsche Antwort klicken.
+- **Fragen eines Clips verschieden beginnen zu lassen** war bis 28.12.2026 nötig: `pruef-fragen.mjs` erkannte eine
+  offene Frage an den ersten 20 Zeichen ihres Texts. Seither liest er ihren Index (`#frage[data-frage]`).
+- **Fragekasten messen** (1600 px und Handy): `pruef-fragen.mjs` meldet seit 28.12.2026, wenn der Kasten in einem
+  Zustand aus der Bühne ragt oder am Handy zu klein ist (Fälle K und K2, `--kasten` nur diese). Ob er eine Formel
+  verdeckt, meldet er nicht: am Bild ansehen (HOWTO-clips «Fragen im Clip»).
 - **Zustand nach Reglerbewegung** (Statik 05.10.2026): Jede Meldung und jeder Pfeil, der zu einem
   Lauf gehört («Die Kiste rutscht», Gleitreibung), verschwindet, sobald ein Regler bewegt wird — der
   Rücksetzer der Simulation setzt *alle* Laufzustände zurück, nicht nur Zeit und Weg.

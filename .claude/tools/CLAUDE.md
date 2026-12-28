@@ -61,5 +61,6 @@ Dateikopf):
 - `pruef-leiste.mjs` — Aufgabenleisten der Simulationen: keine Aufgabe beim Erscheinen schon gelöst, Überspringen
   zählt als übersprungen. Ob eine Aufgabe lösbar ist, sieht es nicht.
 - `pruef-fragen.mjs` — Fragen im Clip im echten Abspieler: jede erscheint genau einmal und an ihrer Stelle, auch nach
-  Spulen, Neustart und langsamem Laden.
+  Spulen, Neustart und langsamem Laden; der Fragekasten liegt in jedem Zustand in der Bühne und ist am Handy lesbar
+  (K, K2; `--kasten` nur diese). Dieselbe Datei wie in Mathe.
 - `sprechzeiten.py` — wann in einem vertonten Clip gesprochen wird, je Szene (Python, braucht `numpy`, `soundfile`).
