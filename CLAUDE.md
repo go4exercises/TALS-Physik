@@ -372,10 +372,15 @@ Sagt der Auftraggeber «abgleichen», gehört die Durchsicht der MD-Dateien imme
    Fehlendes ändern; datierte Angaben («Stand 09.10.2026») sind Geschichte und bleiben.
 2. **Mathes `TODO-schwesterprojekt.md`, Abschnitt «## Offen», lesen** (nur lesen; Physik führt keine solche Datei):
    Was betrifft Physik, was ist hier schon umgesetzt? Umgesetztes räumt Mathe dort ab.
-3. **`python3 scripts/abgleich.py --diff scripts/abgleich.py`**, Einträge mit Quelle Mathe abarbeiten, eigene nach
+3. **Startseite, Menü und neue Seiten von Hand vergleichen** (seit 28.12.2026): `index.html` und `nav.js` sind Klasse
+   `FACH`, und eine Seite, die es nur in einem Repo gibt, meldet `abgleich.py` nicht. Darum `git log` beider Repos seit
+   dem letzten Abgleich für `index.html`, `nav.js`, `style.css` und die Seiten im Root durchsehen und fragen: Gehört das
+   auch ins andere Fach? Wenn ja, in die Liste `OFFEN`; im Zweifel im Bericht vorlegen. «Keine Drift» heisst nur, dass
+   das geteilte Werkzeug gleich ist.
+4. **`python3 scripts/abgleich.py --diff scripts/abgleich.py`**, Einträge mit Quelle Mathe abarbeiten, eigene nach
    `OFFEN`; dann `python3 scripts/abgleich.py --check` und die Drift erklären. Ein grosser Übertrag (viele Dateien
    neu zu bauen) bleibt in `OFFEN` stehen und wird im Bericht vorgelegt.
-4. Pre-Flight, Commit, kurzer Bericht: was veraltet war, was übernommen ist, was drüben wartet.
+5. Pre-Flight, Commit, kurzer Bericht: was veraltet war, was übernommen ist, was drüben wartet.
 
 ## Externe Ressourcen
 
