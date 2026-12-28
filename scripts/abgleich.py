@@ -156,6 +156,16 @@ OFFEN = [
              '«Kompetenzmatrix» rechts neben dem Titel (.hero-zeile, .hero-km), Menue Nachschlagen unter dem Glossar, '
              'SEITEN, Suchindex, Pre-Flight-Check (--check), Absatz in rechtliches.html, eigener Schluessel '
              'tals-mathe-kompetenzen-v1. Danach diesen Eintrag streichen.'),
+    dict(quelle='Physik', was='nav.js: «Ueber → Ausblick» nachfuehren, Kombinatorik streichen (28.12.2026)',
+         wie='Entscheid des Auftraggebers. In Mathe nav.js, metaAusblickHTML (Z. 153-171): (1) die Zeile «Kombinatorik fuer '
+             'die Gruppe GS ergaenzen» (Z. 169) streichen; sonst steht das Wort auf keiner Seite. (2) Unter «Erstellt» '
+             'fehlen Praesentationen, Leitprogramme, Clips, Werkzeuge (mit den 40 Kurzserien) und Simulationen; in Physik eine '
+             'Zeile: «Zu jedem Lerngebiet: Praesentationen, Leitprogramme, Clips, Werkzeuge und Simulationen». In Mathe gibt es '
+             'nur 2 Simulationen, «zu jedem Lerngebiet» stimmt dort also nicht. «23 Themenseiten» im Grundlagenfach nachzaehlen: '
+             'grundlagen/ hat 24 Dateien, darunter g2-modellieren und g4-0-praxisbeispiel. Die Kompetenzmatrix erst nennen, wenn es '
+             'sie gibt. (3) Als Idee zuoberst wie in Physik «Lernpfad zum Ueben mit einer neuen Aufgabensammlung», sobald die '
+             'Startseite ihn ankuendigt (Eintrag oben). (4) style.css Z. 328, .mobile-nav .mn-meta-body .meta-link: '
+             '«display: inline; padding: 0;» ergaenzen, sonst reissen die Links am Handy aus dem Satz. Danach diesen Eintrag streichen.'),
     dict(quelle='Physik', was='CLAUDE.md: «Abgleichen» schliesst Startseite, Menue und neue Seiten ein (28.12.2026)',
          wie='Schritt 3 der Regel ««Abgleichen» heisst: zuerst die MD-Dateien» aus Physiks CLAUDE.md sinngemaess '
              'uebernehmen. Anlass: Die zwei Eintraege oben fielen in drei Abgleichen nicht auf, weil index.html und nav.js '
