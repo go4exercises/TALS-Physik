@@ -110,6 +110,9 @@ Ordner gearbeitet wird. Die Regeln der Wurzel-`CLAUDE.md` gelten weiter; bei Wid
   gleicher Strom und «parallel» ⇔ gleiche Knoten für jedes Paar in jedem Zwischenstand, jedes
   Fehlerbild bekommt seine Diagnose, Beschriftungen ohne Überlappung bei 280/300/380/1000 px,
   berührende Leitungen im selben Knoten. Testhaken `window.__sz`. Kein `localStorage`.
+- **Einheitentrainer und Formeln umstellen bleiben auf ihrem eigenen Skript** (Entscheid des Auftraggebers, 28.12.2026): kein
+  Umzug auf `trainer-rahmen.js`. Beide funktionieren und haben eigene Selbsttests; ein Umbau brächte Aufwand und Fehlerrisiko
+  ohne Gewinn für die Lernenden. Neue Trainer kommen auf den Rahmen (HOWTO-werkzeuge.md §3a).
 - **Neun Trainer auf dem gemeinsamen Rahmen** (seit 26.12.2026; `trainer-rahmen.js`, `trainer-rahmen.css`, HOWTO-werkzeuge.md
   §3a). Sie üben Verständnis (vorhersagen, Bilder wählen, Ansatz finden) und erst danach das Rechnen; reine
   Rechenserien stehen in den Übungen der Leitprogramme. Stufe 2 bringt die Fallen. Aufgabenarten (Anker `#aufgabe-<art>`):

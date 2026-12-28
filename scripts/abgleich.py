@@ -131,7 +131,12 @@ BAUSTELLE = {
 # Offene Uebertraege. 'quelle' ist das Repo, in dem die bessere Fassung
 # liegt; abgearbeitet wird im jeweils anderen. Wer einen Eintrag erledigt,
 # streicht ihn hier und uebernimmt die Datei ins eigene Repo.
-OFFEN = []
+OFFEN = [
+    dict(quelle='Physik', was='TODO-schwesterprojekt.md: Eintrag «Trainer-Rahmen und Naechster Schritt» loeschen (28.12.2026)',
+         wie='Entscheid des Auftraggebers: einheitentrainer.html und formeln-umstellen.html bleiben in Physik auf ihrem eigenen Skript, '
+             'kein Umzug auf trainer-rahmen.js (festgehalten in werkzeuge/CLAUDE.md). Damit ist der letzte offene Eintrag fuer Physik '
+             'erledigt: unter «## Offen» loeschen, danach diesen Eintrag streichen.'),
+]
 FACH = {
     '.claude/skills/preflight/preflight.py': 'Seit 30.11.2026 FACH (vorher KERN, Grundlinie 0.880): Ordner, Bibliothek, '
         'Skelett-Ausnahmen, Slot-Limits, Animationsnummern und die Selbsttests sind je Fach verschieden. Eine neue Pruefung, '
