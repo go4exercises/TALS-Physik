@@ -126,7 +126,7 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
   **greek** — Letzteres ist Pflicht: ausserhalb von MathJax stehen im Repo rund
   hundert griechische Zeichen (Ω, Δ, ϑ, α, λ, …). `vendor/mathjax/` — **lokales
   MathJax 3.2.2** (dieselbe Fassung, die das CDN lieferte), samt
-  `input/tex/extensions/boldsymbol.js` (20 Seiten laden es), `output/chtml*` und
+  `input/tex/extensions/boldsymbol.js` (22 Seiten laden es), `output/chtml*` und
   `a11y/`+`sre/mathmaps/` für die Menüpunkte «Math Renderer» und «Accessibility».
   Umgestellt wird mit `scripts/schriften-lokal.py` und `scripts/mathjax-lokal.py`
   (`--schreiben`; wiederholbar, rechnen die `../`-Tiefe selbst aus).
