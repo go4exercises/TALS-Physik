@@ -23,7 +23,7 @@ for tex in sorted(glob.glob(os.path.join(BASIS, "**", "*.tex"), recursive=True))
     ordner, name = os.path.split(tex)
     with tempfile.TemporaryDirectory() as tmp:
         r = subprocess.run(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error",
-                            "-outdir=" + tmp, name], cwd=ordner, capture_output=True, text=True)
+                            "-outdir=" + tmp, name], cwd=ordner, capture_output=True, text=True, errors="replace")
         pdf = os.path.join(tmp, name[:-4] + ".pdf")
         log = open(os.path.join(tmp, name[:-4] + ".log"), errors="replace").read() if os.path.exists(os.path.join(tmp, name[:-4] + ".log")) else ""
         warn = [z for z in log.splitlines() if ("Overfull" in z and "hbox" in z) or "Missing character" in z]

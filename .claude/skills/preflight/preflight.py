@@ -501,7 +501,10 @@ def check_todo_schwester(wurzel, rep):
     if not m:
         return
     titel = []
-    for e in re.finditer(r"^- \*\*(.+?)(?:\*\*|$)", m.group(1), re.M):
+    # «### Datum · Titel» (so fuehrt Mathe sie); nur ohne solche Ueberschriften gilt die
+    # aeltere Form «- **Datum · Titel**» — sonst zaehlten fette Unterpunkte als Eintraege.
+    muster = r"^### +(.+)$" if re.search(r"^### ", m.group(1), re.M) else r"^- \*\*(.+?)(?:\*\*|$)"
+    for e in re.finditer(muster, m.group(1), re.M):
         teile = [t.strip() for t in e.group(1).split(" · ") if t.strip(" ·")]
         titel.append(" · ".join(teile[:2]).rstrip(" ·"))
     if not titel:

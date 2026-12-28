@@ -579,7 +579,8 @@ Rückmeldung der nächstgelegenen, nicht mehr die der ersten in der Liste; bei G
 waren vier Kontrollclips mit überlappenden Fallen (`g3-2-lp-kontrolle-typen`, `g3-3-lp-kontrolle-extremwert`,
 `g5-3-lp-kontrolle-seiten`, `g5-4-lp-kontrolle-periode-umkehr`) — dort sagte ein Tipp bei \(x = 2.3\) bisher
 «3 ist der halbe Abstand» statt «Bei x = 2 …». In Physik überlappen keine Fallen (fünf Klickfragen, gezählt 08.10.2026).
-`pruef-fragen.mjs` tippt bei einer Strecke ihre Mitte an.
+Ist das Ziel eine **Strecke**, tippt Mathes `pruef-fragen.mjs` ihre Mitte an; die Fassung in Physik kann das noch
+nicht (hier hat keine Klickfrage eine Strecke als Ziel, Stand 28.12.2026).
 
 ```json
 {"typ": "graf", "aus": 6.5, "zahlen_neben_kreis": true, "xteilung": [[-1, "−1"], [1, "1"]], "yteilung": [[-1, "−1"], [1, "1"]],

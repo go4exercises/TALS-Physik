@@ -13,8 +13,8 @@ Ordner gearbeitet wird. Die Regeln der Wurzel-`CLAUDE.md` gelten weiter; bei Wid
 
   **Keine Zweitstimme.** Mathe hatte zeitweise `--zweitstimme` samt
   Umschalter im Player — gebaut für das persönliche Modell, das hier nicht
-  verwendet wird. Am 26.09.2026 bewusst nicht übernommen; der Rückbau in
-  Mathe steht in der Warteschlange von `scripts/abgleich.py`.
+  verwendet wird. Am 26.09.2026 bewusst nicht übernommen; in Mathe
+  ist sie inzwischen ebenfalls ausgebaut (nachgesehen am 28.12.2026).
 
   **Stimme: `de_DE-thorsten-high` (verbindlich, bis der Auftraggeber es ändert).**
 

@@ -270,7 +270,7 @@ Render-Prüfung), `verify_js_runtime.js` (JS-Laufzeit) und `verify_einheitentrai
 aller übrigen Trainer, Simulationen und Präsentationen — die Liste steht in `run_deep`), dazu `check_clips` — die Clip-Ablage gegen `clips/clips.json`:
 Clip ohne Eintrag, Eintrag ohne Datei, `lektion`-Code, den `nav.js` nicht kennt
 (alle `[FEHLER]`), fehlender Sprechertext (`[WARN]`); Drehbücher mit `probe: true`
-sind ausgenommen. Aus tals-mathe übernommen (26.09.2026). Dazu `check_sim_wz` — Seiten in `simulationen/` und `werkzeuge/` gegen ihre Übersicht, die Verweise aus den Themenseiten und die Rücklink-Anker (seit 10.10.2026). Dazu `check_todo_schwester` — offene Einträge in `../tals-mathe/TODO-schwesterprojekt.md` als `[WARN]`, aber nur solche der Form `- **…**` (siehe «Schwesterprojekt»). `verify_js_runtime.js` bekommt nur `themen/`-Seiten zu sehen —
+sind ausgenommen. Aus tals-mathe übernommen (26.09.2026). Dazu `check_sim_wz` — Seiten in `simulationen/` und `werkzeuge/` gegen ihre Übersicht, die Verweise aus den Themenseiten und die Rücklink-Anker (seit 10.10.2026). Dazu `check_todo_schwester` — offene Einträge in `../tals-mathe/TODO-schwesterprojekt.md` als `[WARN]` (siehe «Schwesterprojekt»). `verify_js_runtime.js` bekommt nur `themen/`-Seiten zu sehen —
 es ersetzt Einbindungen der Form `src="../nav.js"` und meldet auf Wurzelseiten sonst
 einen Fehler, der keiner ist. Stufe 2 braucht einmalig `npm install mathjax-full jsdom` im
 Repo-Root; fehlen die Module, werden diese Checks als `[WARN]` übersprungen.
@@ -354,15 +354,28 @@ Jetzt steht die Regel auf beiden Seiten.
   `[WARN] todo-schwester` (Check `check_todo_schwester`, liest nur); vorher
   sah man sie nur, wenn man daran dachte. Die Warnung bleibt stehen, bis
   Mathe den Eintrag löscht — ein bewusst zurückgestellter Eintrag meldet
-  sich also bei jedem Lauf. **Grenze (Stand 27.12.2026):** Der Check erkennt
-  nur Einträge der Form `- **…**`; Mathe führt sie inzwischen als
-  `### Datum · Titel`, und der Pre-Flight schweigt dazu. Bis der Check
-  angepasst ist, den Abschnitt «## Offen» dort von Hand lesen.
+  sich also bei jedem Lauf. Als Eintrag
+  zählt `### Datum · Titel` (seit 28.12.2026), ohne solche Überschriften `- **…**`.
 - **Ein guter Eintrag ist nachgezählt, nicht geschätzt.** Vor dem Schreiben im
   Mathe-Repo nachsehen und die konkreten Zahlen aufnehmen: wie viele Dateien
   betroffen sind, welche Sonderfälle es dort gibt, was dort anders heisst. Ein
   Eintrag, aus dem sich die Portiersitzung direkt abarbeiten lässt, ist die
   halbe Arbeit; einer aus Vermutungen kostet sie doppelt.
+
+### «Abgleichen» heisst: zuerst die MD-Dateien (seit 28.12.2026, wie in Mathe)
+
+Sagt der Auftraggeber «abgleichen», gehört die Durchsicht der MD-Dateien immer dazu, in dieser Reihenfolge:
+
+1. **MD-Dateien durchsehen und nachführen.** `CLAUDE.md` (auch die in den Ordnern), `README.md`, `STYLEGUIDE.md`,
+   `HOWTO-*.md`, `.claude/skills/*/SKILL.md`, `scripts/lp/*/README.md`: Bestandszahlen am Bestand nachzählen,
+   genannte Dateien und Skripte müssen existieren, Regeln müssen zum heutigen Code passen. Nur Falsches und
+   Fehlendes ändern; datierte Angaben («Stand 09.10.2026») sind Geschichte und bleiben.
+2. **Mathes `TODO-schwesterprojekt.md`, Abschnitt «## Offen», lesen** (nur lesen; Physik führt keine solche Datei):
+   Was betrifft Physik, was ist hier schon umgesetzt? Umgesetztes räumt Mathe dort ab.
+3. **`python3 scripts/abgleich.py --diff scripts/abgleich.py`**, Einträge mit Quelle Mathe abarbeiten, eigene nach
+   `OFFEN`; dann `python3 scripts/abgleich.py --check` und die Drift erklären. Ein grosser Übertrag (viele Dateien
+   neu zu bauen) bleibt in `OFFEN` stehen und wird im Bericht vorgelegt.
+4. Pre-Flight, Commit, kurzer Bericht: was veraltet war, was übernommen ist, was drüben wartet.
 
 ## Externe Ressourcen
 

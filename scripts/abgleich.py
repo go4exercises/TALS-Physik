@@ -132,12 +132,15 @@ BAUSTELLE = {
 # liegt; abgearbeitet wird im jeweils anderen. Wer einen Eintrag erledigt,
 # streicht ihn hier und uebernimmt die Datei ins eigene Repo.
 OFFEN = [
-    dict(quelle='Physik', was='feedback.html: Projekterkennung am Hostnamen (27.12.2026)',
-         wie='Seit dem Umzug auf mathe.begreifbar.ch steht das Fach im Hostnamen, das Formular sucht es '
-             'aber nur in location.pathname (Mathe Z. 365-367) — jede Rueckmeldung kommt als '
-             'PROJEKT «TALS» an, ohne Fach. Der Block «Projekt automatisch aus der URL erkennen» ist '
-             'in Physik auf (location.hostname + location.pathname) umgestellt und 1:1 uebernehmbar; '
-             'sonst keine Stelle betroffen. Danach diesen Eintrag streichen.'),
+    dict(quelle='Mathe', was='Clip-Abspieler: Fragekasten am Handy, Pruefer K/K2 (27.12.2026)',
+         wie='scripts/build-clips.py (FRAGEN_JS): unter 600 px Buehnenbreite haengt der Fragekasten '
+             'unskaliert in <body>, mit Knopf «Bild zeigen»; darueber rueckt er hoch, statt unten aus der '
+             'Buehne zu ragen, und "kasten": "oben" stellt ihn ueber breite Figuren (28.12.2026). '
+             '.claude/tools/pruef-fragen.mjs: Faelle K und K2 (Kasten in jedem Zustand), Frage ueber '
+             '#frage[data-frage] statt ueber die ersten 20 Zeichen. Dazu Klickfragen (28.12.2026): Falle '
+             'gewinnt, wenn sie naeher liegt als das Ziel; Zahleneingabe nimmt «−». Beide Dateien 1:1 uebernehmen, '
+             'alle Clips mit Fragen neu bauen (in Physik 114); Einzelheiten in Mathes '
+             'TODO-schwesterprojekt.md, Eintrag vom 27.12.2026. Danach diesen Eintrag streichen.'),
 ]
 FACH = {
     '.claude/skills/preflight/preflight.py': 'Seit 30.11.2026 FACH (vorher KERN, Grundlinie 0.880): Ordner, Bibliothek, '
