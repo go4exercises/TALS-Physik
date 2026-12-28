@@ -790,7 +790,8 @@ aufgebaut wird.
 | Kompetenzmatrix (seit 26.12.2026) | `scripts/kompetenzen_lg4.py`, `_lg5.py` oder `_lg6.py`: je Kompetenz das Kapitel unter `lernen`/`leitprogramm` und die Aufgaben unter `uebergang`, dann `build-kompetenzen.py`. Zurück im Leitprogramm nach der Bewertung des Gesamttests die Zeile «🎯 Meinen Stand einschätzen» auf `../kompetenzen.html#tg-4-3` (STYLEGUIDE §4.1; Vorlage: `scripts/lp/energie/seite.py`) |
 | `nav.js` | nur beim **ersten** Leitprogramm nötig, der Menüeintrag steht schon |
 
-Danach `python3 scripts/build-seo.py` und `python3 scripts/build-suchindex.py` (beide
+Danach `python3 scripts/build-clips-einbau.py --schreiben` (trägt die Clips des Leitprogramms in `clips.html` ein; ohne den
+Schritt fehlen sie in der Bibliothek), dann `python3 scripts/build-seo.py` und `python3 scripts/build-suchindex.py` (beide
 schreiben ohne Schalter).
 
 **Nach jedem Bau mit `scripts/lp/<name>/seite.py` erneut `python3 scripts/build-seo.py`:** Das Bauskript gibt
