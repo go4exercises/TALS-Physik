@@ -131,46 +131,7 @@ BAUSTELLE = {
 # Offene Uebertraege. 'quelle' ist das Repo, in dem die bessere Fassung
 # liegt; abgearbeitet wird im jeweils anderen. Wer einen Eintrag erledigt,
 # streicht ihn hier und uebernimmt die Datei ins eigene Repo.
-OFFEN = [
-    dict(quelle='Physik', was='index.html: Startseite kompakter und gegliedert (28.12.2026)',
-         wie='Wunsch des Auftraggebers, in Physik umgesetzt (b5057a0; index.html ist FACH, darum meldet es niemand). '
-             '(1) Themenkacheln einzeilig: Nummer und Titel auf einer Linie, .karte mit padding 6px, Kapitelkopf .kap-hdr '
-             'einzeilig (Lektionen neben dem Namen). Mathe: 47 Karten, 46 davon mit .lp-link rechts oben, dazu '
-             '.ksub-Gruppen — der LP-Knopf muss in der flacheren Karte Platz finden. (2) Die fuenf Kacheln in .weg-leiste '
-             '(Clips, Leitprogramme, Simulationen, Werkzeuge, Praesentationen; heute auf zwei Zeilen, ohne Ordnung) '
-             'gliedern wie in Physik (.wege/.weg/.weg-titel, zwei Zeilen): Lernen = Praesentationen, Leitprogramme, '
-             'Clips, Themenseiten; darunter Ueben = Lernpfad (folgt), Automatisieren = Werkzeuge, '
-             'Verknuepfen = Simulationen; Symbole .ch-ic entfallen. Die Leiste steht in Mathe in der Spalte '
-             'Schwerpunktfach, nicht ueber die ganze Breite. Leitfarbe Blau. Bei 1280 und 360 px ansehen. Danach diesen Eintrag streichen.'),
-    dict(quelle='Physik', was='Kompetenzmatrix kompetenzen.html (28.12.2026)',
-         wie='In Physik seit 26.12.2026 (ab519f4, 3f819a4): je RLP-Kompetenz eine Zeile mit Lernen, Ueben, Automatisieren, '
-             'Verknuepfen, drei Stufen mit Pruefaufgabe und Loesung, Selbsteinschaetzung in localStorage. Vorlage: '
-             'kompetenzen.html, scripts/build-kompetenzen.py, scripts/kompetenzen_daten.py samt _lg4/_lg5/_lg6. '
-             'Nachgezaehlt in Mathe (28.12.2026): 46 Themenseiten mit .rlp-kompetenzen, 146 Listenpunkte, aber nur 97 '
-             'verschiedene Kompetenzen (48 Grundlagen-, 49 Schwerpunktfach): Unterseiten wie g5-2a bis g5-2d, '
-             's2-2a bis c, s4-2a bis c, s4-3a bis c wiederholen den Block ihres Teilgebiets. Je Kompetenz also EINE Zeile mit '
-             'mehreren Themenseiten; Physiks Bauskript kennt nur eine Seite je Teilgebiet. s3-6 und s4-3d sind '
-             'TALS-Ergaenzung ueber den RLP hinaus (10 der 97, bleiben 87 aus dem RLP) und so zu kennzeichnen. 62 Punkte tragen <span class="ohm"> '
-             '(auch ohne Hilfsmittel). Reihenfolge: zuerst ein Teilgebiet als Pilot, dem Auftraggeber zeigen, dann der Rest; '
-             'bei drei Stufen je Kompetenz 291 Pruefaufgaben, jede Zahl in python3 nachgerechnet. Mit dazu: Knopf '
-             '«Kompetenzmatrix» rechts neben dem Titel (.hero-zeile, .hero-km), Menue Nachschlagen unter dem Glossar, '
-             'SEITEN, Suchindex, Pre-Flight-Check (--check), Absatz in rechtliches.html, eigener Schluessel '
-             'tals-mathe-kompetenzen-v1. Danach diesen Eintrag streichen.'),
-    dict(quelle='Physik', was='nav.js: «Ueber → Ausblick» nachfuehren, Kombinatorik streichen (28.12.2026)',
-         wie='Entscheid des Auftraggebers. In Mathe nav.js, metaAusblickHTML (Z. 153-171): (1) die Zeile «Kombinatorik fuer '
-             'die Gruppe GS ergaenzen» (Z. 169) streichen; sonst steht das Wort auf keiner Seite. (2) Unter «Erstellt» '
-             'fehlen Praesentationen, Leitprogramme, Clips, Werkzeuge (mit den 40 Kurzserien) und Simulationen; in Physik eine '
-             'Zeile: «Zu jedem Lerngebiet: Praesentationen, Leitprogramme, Clips, Werkzeuge und Simulationen». In Mathe gibt es '
-             'nur 2 Simulationen, «zu jedem Lerngebiet» stimmt dort also nicht. «23 Themenseiten» im Grundlagenfach nachzaehlen: '
-             'grundlagen/ hat 24 Dateien, darunter g2-modellieren und g4-0-praxisbeispiel. Die Kompetenzmatrix erst nennen, wenn es '
-             'sie gibt. (3) Als Idee zuoberst wie in Physik «Lernpfad zum Ueben mit einer neuen Aufgabensammlung», sobald die '
-             'Startseite ihn ankuendigt (Eintrag oben). (4) style.css Z. 328, .mobile-nav .mn-meta-body .meta-link: '
-             '«display: inline; padding: 0;» ergaenzen, sonst reissen die Links am Handy aus dem Satz. Danach diesen Eintrag streichen.'),
-    dict(quelle='Physik', was='CLAUDE.md: «Abgleichen» schliesst Startseite, Menue und neue Seiten ein (28.12.2026)',
-         wie='Schritt 3 der Regel ««Abgleichen» heisst: zuerst die MD-Dateien» aus Physiks CLAUDE.md sinngemaess '
-             'uebernehmen. Anlass: Die zwei Eintraege oben fielen in drei Abgleichen nicht auf, weil index.html und nav.js '
-             'FACH sind. Danach diesen Eintrag streichen.'),
-]
+OFFEN = []
 FACH = {
     '.claude/skills/preflight/preflight.py': 'Seit 30.11.2026 FACH (vorher KERN, Grundlinie 0.880): Ordner, Bibliothek, '
         'Skelett-Ausnahmen, Slot-Limits, Animationsnummern und die Selbsttests sind je Fach verschieden. Eine neue Pruefung, '

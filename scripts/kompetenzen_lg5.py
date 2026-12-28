@@ -95,6 +95,7 @@ TEIL = [
    automatisieren=[('Teilchenbilder: Aussagen prüfen', WZ + 'teilchenbilder.html#aufgabe-aussagen'),
                    ('Einheitentrainer: Energie und Masse', ET + 'energie:J.kJ.MJ-masse:g.kg.t')],
    verknuepfen=[('Temperaturausgleich', SI + 'temperaturausgleich.html')],
+   verbindet=[('5.2-2', 'Mit der spezifischen Wärmekapazität rechnen')],
    stufen=[
     (r'Ich kann Wärme und Temperatur auseinanderhalten.',
      r'Ein Funke einer Wunderkerze ist rund \(1000\;°\text{C}\) heiss und tut auf der Haut kaum weh. Ein Glas Wasser von \(70\;°\text{C}\) verbrüht dich. Wie passt das zusammen?',
@@ -144,6 +145,7 @@ TEIL = [
    automatisieren=[('Temperaturverläufe: zuordnen', WZ + 'temperaturverlaeufe.html#aufgabe-zuordnen'),
                    ('Temperaturverläufe: zeichnen', WZ + 'temperaturverlaeufe.html#aufgabe-zeichnen')],
    verknuepfen=[('Heizkurve (3D)', SI + 'waerme-3d.html#heizen'), ('Eis im Getränk', SI + 'eis-im-getraenk.html')],
+   verbindet=[('5.2-2', 'Spezifische Wärmekapazität und latente Wärme'), ('4.3-6', 'Leistung')],
    stufen=[
     (r'Ich kann den Verlauf einer Heizkurve skizzieren und jeden Abschnitt benennen.',
      r'Eis von \(-10\;°\text{C}\) wird gleichmässig erwärmt, bis Dampf von \(110\;°\text{C}\) entstanden ist. Skizziere die Temperatur über der Zeit. Wie viele Abschnitte gibt es, und warum sind zwei davon waagrecht?',
@@ -168,6 +170,7 @@ TEIL = [
    automatisieren=[('Einheitentrainer: MJ und kWh', ET + 'energie:kJ.MJ.kWh'),
                    ('Formeln umstellen', WZ + 'formeln-umstellen.html#aufgabe-einsetzen')],
    verknuepfen=[('Simulation zum Heizkessel im Leitprogramm', L2 + '#k4'), ('Gasgesetz im Motor (3D)', SI + 'verbrennungsmotor-3d.html')],
+   verbindet=[('5.2-2', 'Wärmemenge berechnen'), ('5.2-5', 'Wärmepumpe')],
    stufen=[
     (r'Ich kann erklären, was der Heizwert angibt und welche Rolle der Wirkungsgrad spielt.',
      r'Heizöl hat den Heizwert \(H = 42.6\;\text{MJ/kg}\). Was bedeutet das? Warum kommt in den Heizkörpern weniger an, wenn der Kessel \(\eta = 0.90\) hat?',
@@ -191,6 +194,7 @@ TEIL = [
    uebergang=[('Aufgaben 5a bis 5c im Leitprogramm', L2 + '#k5')],
    automatisieren='Kein Trainer: Hier geht es ums Beschreiben und Vergleichen.',
    verknuepfen=[('Schweizer Stromnetz (3D)', SI + 'stromnetz-3d.html'), ('Wärmepumpe (3D)', SI + 'waermepumpe-3d.html')],
+   verbindet=[('4.3-6', 'Wirkungsgrad')],
    stufen=[
     (r'Ich kann erneuerbare Quellen, nicht erneuerbare Quellen und Techniken unterscheiden.',
      r'Ordne zu und begründe kurz: Wasserkraft, Windenergie, Solarenergie, Biogas, Kernenergie, Wärmepumpe, Wärme-Kraft-Kopplung.',
@@ -237,6 +241,7 @@ TEIL = [
    uebergang=[('Aufgaben 7a bis 7c im Leitprogramm', L2 + '#k7')],
    automatisieren='Kein Trainer: Hier geht es ums Beschreiben und Begründen.',
    verknuepfen=[('Simulation zur Atmosphäre im Leitprogramm', L2 + '#k7')],
+   verbindet=[('6.1-4', 'Elektromagnetisches Spektrum')],
    stufen=[
     (r'Ich kann sagen, welche Strahlung die Atmosphäre durchlässt und welche nicht.',
      r'Die Sonne scheint auf den Boden, der Boden strahlt zurück. Worin unterscheiden sich die beiden Strahlungen, und wie gut kommen sie durch die Atmosphäre?',
@@ -291,6 +296,7 @@ TEIL = [
                    ('Ausdehnung und Gase: Diagramme zuordnen', WZ + 'ausdehnung-und-gase.html#aufgabe-zuordnen'),
                    ('Einheitentrainer: Druck, Temperatur', ET + 'druck:Pa.hPa.kPa.bar-temperatur')],
    verknuepfen=[('Wetterballon', SI + 'wetterballon.html'), ('Gasgesetz im Motor (3D)', SI + 'verbrennungsmotor-3d.html')],
+   verbindet=[('5.1-3', 'In Kelvin umrechnen')],
    stufen=[
     (r'Ich kann das Modell des idealen Gases beschreiben und vorhersagen, wie sich ein Gas verhält.',
      r'Was stellt man sich unter einem idealen Gas vor? Sage voraus, was mit dem Druck geschieht: Das Volumen wird bei gleicher Temperatur halbiert. Oder das Gas wird im starren Behälter erwärmt.',

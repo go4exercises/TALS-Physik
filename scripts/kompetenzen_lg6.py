@@ -46,6 +46,7 @@ TEIL = [
    uebergang=[('Aufgaben 3a bis 3c', L1 + '#k3'), ('4a im Leitprogramm', L1 + '#k4')],
    automatisieren=[('Wellenbilder: einordnen', WZ + 'wellenbilder.html#aufgabe-einordnen')],
    verknuepfen=[('Schall (3D)', SI + 'wellen-3d.html#schall'), ('Elektromagnetische Welle (3D)', SI + 'wellen-3d.html#emwelle')],
+   verbindet=[('4.1-3', 'Gleichförmige Bewegung')],
    stufen=[
     (r'Ich kann Wellen nach Schwingungsrichtung und Medium einteilen.',
      r'Quer oder längs, mit oder ohne Medium: Seilwelle, Schall in Luft, Licht, Radiowelle?',
@@ -168,6 +169,7 @@ TEIL = [
    automatisieren=[('Einheitentrainer: Energie, Leistung und Zeit', ET + 'energie:J.kJ.Wh.kWh-leistung:W.kW-zeit:s.min.h'),
                    ('Schaltungen: Messgeräte anschliessen', WZ + 'schaltungen-zusammenfassen.html#aufgabe-messen')],
    verknuepfen=[('Was Strom bewirkt (3D)', SI + 'wirkungen-des-stroms-3d.html'), ('Motoren und Generatoren (3D)', SI + 'motoren-generatoren-3d.html')],
+   verbindet=[('6.2-3', 'Widerstand eines Leiters')],
    stufen=[
     (r'Ich kann die fünf Grössen erklären und ihre Einheiten nennen.',
      r'Erkläre Ladung, Stromstärke, Spannung, Energie und Leistung in je einem Satz und nenne die Einheit.',
@@ -192,6 +194,7 @@ TEIL = [
    automatisieren=[('Formeln umstellen', WZ + 'formeln-umstellen.html#aufgabe-einsetzen'),
                    ('Einheitentrainer: Länge und Querschnitt', ET + 'laenge:mm.cm.m.km-flaeche:mm2.cm2.m2')],
    verknuepfen=[('Leiterwiderstand (3D)', SI + 'strom-3d.html#leiter')],
+   verbindet=[('6.2-2', 'Spannung, Stromstärke und Leistung')],
    stufen=[
     (r'Ich kann vorhersagen, wie der Widerstand von Länge, Querschnitt und Material abhängt.',
      r'Wie ändert sich der Widerstand eines Kupferdrahts, wenn er doppelt so lang ist, den doppelten Querschnitt hat, den doppelten Durchmesser hat?',

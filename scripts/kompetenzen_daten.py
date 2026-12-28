@@ -12,6 +12,9 @@ Spalten:  lernen         dict mit praesentation, leitprogramm, clips, themenseit
 Die Spalte «Ueben» (Lernpfad) folgt mit der neuen Aufgabensammlung.
 `uebergang` ist, was bis dahin zum Ueben dient.
 Stufen: (Ich kann …, Aufgabe, Loesung) fuer 1 Verstehen, 2 Anwenden, 3 Uebertragen.
+Der Lehrplan kennt keine Stufen: keine Aufgabe heisst «Ziel des Lehrplans» oder «weiterfuehrend».
+`verbindet` (freiwillig): weitere Kompetenz, die Stufe 3 braucht und die nicht im Wortlaut der eigenen steht,
+z. B. [('4.4-3', 'Haftreibung')].
 Zahlen vor dem Eintragen mit python3 nachrechnen.
 """
 

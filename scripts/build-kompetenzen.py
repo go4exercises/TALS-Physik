@@ -28,7 +28,7 @@ LERNEN = [('praesentation', 'Präsentation'), ('leitprogramm', 'Leitprogramm'),
           ('clips', 'Clips'), ('themenseite', 'Themenseite')]
 STAND = ['noch nicht', 'mit Hilfe', 'meistens', 'sicher']
 STUFEN = ['Verstehen', 'Anwenden', 'Übertragen']
-fehler = []
+fehler, verweise, vorhanden = [], [], set()
 _text = {}
 
 
@@ -107,6 +107,15 @@ def wortlaut(tg):
     return [' '.join(x.split()) for x in re.findall(r'<li>(.*?)</li>', m.group(1), re.S)] if m else []
 
 
+def verbindung(k, wo):
+    """Stufe 3 braucht manchmal eine weitere Kompetenz: verbindet=[('4.4-3', 'Haftreibung')] nennt sie."""
+    teile = []
+    for nr, name in k.get('verbindet', []):
+        verweise.append((wo, nr))
+        teile.append(f'<a href="#k-{re.sub("[.]", "-", nr)}">{nr}</a> {html.escape(name)}')
+    return f'<p class="km-verbindet">Verbindet mit {", ".join(teile)}</p>' if teile else ''
+
+
 def schritte(k, wo):
     """Naechster Schritt je Einschaetzung: 0 Lernen, 1 Ueben, 2 Automatisieren, 3 Verknuepfen."""
     lernen = k['lernen']
@@ -125,6 +134,7 @@ def schritte(k, wo):
 def zeile(tg, i, text, k):
     nr = f"{tg['nr']}-{i}"
     kid = 'k-' + nr.replace('.', '-')
+    vorhanden.add(nr)
     zellen = []
     for art, name in LERNEN:
         if not k['lernen'].get(art):
@@ -147,10 +157,8 @@ def zeile(tg, i, text, k):
     stufen = ''
     for s, stufe in enumerate(k['stufen']):
         kann, aufgabe, loesung = map(binden, stufe)
-        marke = ' <span class="km-marke">Ziel des Lehrplans</span>' if s == 1 else \
-                ' <span class="km-marke km-weiter">Weiterführend</span>' if s == 2 else ''
-        stufen += (f'\n        <div class="km-stufe"><div class="km-stufe-kopf">{s + 1} · {STUFEN[s]}{marke}</div>'
-                   f'<p class="km-kann">{kann}</p><p>{aufgabe}</p>'
+        stufen += (f'\n        <div class="km-stufe"><div class="km-stufe-kopf">{s + 1} · {STUFEN[s]}</div>'
+                   f'<p class="km-kann">{kann}</p>{verbindung(k, nr) if s == 2 else ""}<p>{aufgabe}</p>'
                    f'<details class="km-loesung"><summary>Lösung</summary><div>{loesung}</div></details></div>')
     return f'''
   <tbody class="km-komp" id="{kid}" data-nr="{nr}">
@@ -215,6 +223,7 @@ def auswahl():
 
 def main(argv):
     matrix = ''.join(teilgebiet(tg) for tg in TEILGEBIETE)
+    fehler.extend(f'{wo}: verbindet {nr} gibt es nicht' for wo, nr in verweise if nr not in vorhanden)
     alt = open(SEITE, encoding='utf-8').read()
     if alt.count(ANFANG) != 1 or alt.count(ENDE) != 1:
         fehler.append('kompetenzen.html: MATRIX-Marken fehlen oder stehen doppelt')

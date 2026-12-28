@@ -76,6 +76,7 @@ SKIP_CLASSES = {
     'frage',                                 # Verstaendnisfragen ❓
     'block-aufg', 'aufg-liste', 'aufg',      # Aufgaben
     'loesung-toggle', 'loesung-body',        # Loesungen zu Aufgaben
+    'km-mehr', 'km-stand',                   # Kompetenzmatrix: Pruefaufgaben, naechster Schritt, Ankreuzen
     'dl-grid', 'links-grid',                 # Kachel-/Linklisten
     'clip-transkripte',                      # Clips stehen einzeln im Index
     'toc-wrap', 'site-footer', 'mobile-nav', 'site-hdr',

@@ -127,6 +127,7 @@ TEIL = [
    automatisieren=[('Was passiert, wenn …?', WZ + 'was-passiert-wenn.html#aufgabe-faktor'),
                    ('Einheitentrainer: Kraft und Masse', ET + 'kraft-masse')],
    verknuepfen=[('Luftkissenbahn (3D)', SI + 'mechanik-3d.html#bahn')],
+   verbindet=[('4.4-3', 'Haftreibung')],
    stufen=[
     (r'Ich kann beschreiben, wie Kraft, Masse und Beschleunigung zusammenhängen.',
      r'Ein leerer und ein voller Einkaufswagen werden gleich stark geschoben (Reibung vernachlässigt). Welcher wird stärker beschleunigt? Was ändert sich bei doppelter Kraft? Was geschieht, wenn die Kraft aufhört?',
@@ -152,6 +153,7 @@ TEIL = [
    automatisieren=[('Freischneiden', WZ + 'freischneiden.html#aufgabe-freischneiden'),
                    ('Formeln umstellen', WZ + 'formeln-umstellen.html#aufgabe-einsetzen')],
    verknuepfen=[('Schiefe Ebene', SI + 'schiefe-ebene.html'), ('Kettenkarussell (3D)', SI + 'mechanik-3d.html#karussell')],
+   verbindet=[('4.4-3', 'Haftreibung')],
    stufen=[
     (r'Ich kann bei einer Bewegung sagen, wohin die Gesamtkraft zeigt und ob sie null ist.',
      r'Du stehst im Lift auf einer Waage. Der Lift fährt nach oben an, fährt gleichmässig weiter und bremst dann ab. Zeigt die Waage jeweils mehr, gleich viel oder weniger als im Stillstand? Begründe mit der Gesamtkraft.',
@@ -249,6 +251,7 @@ TEIL = [
    uebergang=[('Aufgaben 4a bis 4d im Leitprogramm', L3 + '#k4')],
    automatisieren=[('Energiebilanzen: Bilanz deuten', WZ + 'energiebilanzen.html#aufgabe-deuten')],
    verknuepfen=[('Schiefe Ebene mit Reibung', SI + 'schiefe-ebene.html')],
+   verbindet=[('4.3-3', 'Lage- und Bewegungsenergie berechnen')],
    stufen=[
     (r'Ich kann das Prinzip der Energieerhaltung formulieren, auch wenn Reibung oder ein Motor mitspielt.',
      r'Ein Auto fährt auf ebener Strasse mit konstantem Tempo. Der Motor arbeitet ständig, trotzdem nimmt die Bewegungsenergie nicht zu. Ist das ein Widerspruch zur Energieerhaltung?',
@@ -296,6 +299,7 @@ TEIL = [
                    ('Formeln umstellen', WZ + 'formeln-umstellen.html#aufgabe-einsetzen')],
    verknuepfen=[('Schweizer Stromnetz (3D)', SI + 'stromnetz-3d.html'),
                 ('Flaschenzug (3D)', SI + 'mechanik-3d.html#flaschenzug')],
+   verbindet=[('4.3-2', 'Arbeit berechnen')],
    stufen=[
     (r'Ich kann Leistung und Energieeffizienz erklären und auseinanderhalten.',
      r'Zwei gleich schwere Personen steigen dieselbe Treppe hoch, die eine in der halben Zeit. Vergleiche Hubarbeit und Leistung. Und was bedeutet es, wenn ein Gerät effizienter ist als ein anderes?',
@@ -323,6 +327,7 @@ TEIL = [
    automatisieren=[('Freischneiden: Kräfteplan zeichnen', WZ + 'freischneiden.html#aufgabe-kraefteplan'),
                    ('Einheitentrainer: Kraft', ET + 'kraft')],
    verknuepfen=[('Schiefe Ebene: Kräfte als Pfeile', SI + 'schiefe-ebene.html')],
+   verbindet=[('4.4-3', 'Normalkraft und Reibung')],
    stufen=[
     (r'Ich kann sagen, was eine Kraft ist, woran man sie erkennt und welche Angaben sie braucht.',
      r'Du drückst mit \(30\;\text{N}\) gegen eine Tür. Warum genügt diese Angabe nicht, um zu wissen, was mit der Tür geschieht? Woran erkennt man eine Kraft überhaupt?',
@@ -394,6 +399,7 @@ TEIL = [
    automatisieren=[('Freischneiden', WZ + 'freischneiden.html#aufgabe-freischneiden'),
                    ('Freischneiden: Kräfteplan zeichnen', WZ + 'freischneiden.html#aufgabe-kraefteplan')],
    verknuepfen=[('Schiefe Ebene', SI + 'schiefe-ebene.html'), ('Flaschenzug (3D)', SI + 'mechanik-3d.html#flaschenzug')],
+   verbindet=[('4.4-5', 'Gleichgewicht der Kräfte')],
    stufen=[
     (r'Ich kann erklären, warum man Kräfte nicht einfach zusammenzählen darf.',
      r'Zwei Kräfte von \(30\;\text{N}\) und \(40\;\text{N}\) greifen am selben Punkt an. Welche Beträge kann ihre Resultierende haben? Wie gross ist sie, wenn die Kräfte senkrecht zueinander stehen?',
@@ -419,6 +425,7 @@ TEIL = [
    automatisieren=[('Drehmoment: Wippe ausgleichen', WZ + 'drehmoment-und-gleichgewicht.html#aufgabe-wippe'),
                    ('Drehmoment: Auflagerkräfte', WZ + 'drehmoment-und-gleichgewicht.html#aufgabe-auflager')],
    verknuepfen=[('Turmdrehkran', SI + 'turmdrehkran.html'), ('Schiefe Ebene', SI + 'schiefe-ebene.html')],
+   verbindet=[('4.4-3', 'Haftreibung')],
    stufen=[
     (r'Ich kann die beiden Bedingungen für das statische Gleichgewicht nennen und begründen, warum es beide braucht.',
      r'Welche zwei Bedingungen muss ein Körper im statischen Gleichgewicht erfüllen? Beschreibe eine Lage, in der die eine erfüllt ist, die andere aber nicht.',
@@ -515,6 +522,7 @@ TEIL = [
    uebergang=[('Aufgaben 4a bis 4d im Leitprogramm', L5 + '#k4')],
    automatisieren=[('Druck und Auftrieb: Presse', WZ + 'druck-und-auftrieb.html#aufgabe-presse')],
    verknuepfen=[('Hebebühne (3D)', SI + 'mechanik-3d.html#hebebuehne')],
+   verbindet=[('4.3-2', 'Arbeit berechnen')],
    stufen=[
     (r'Ich kann das Pascal’sche Gesetz erklären und sagen, was man bei der Presse gewinnt und bezahlt.',
      r'Zwei Zylinder mit verschieden grossen Kolben sind über eine Leitung voller Öl verbunden. Warum kann eine kleine Kraft am kleinen Kolben eine grosse Last am grossen heben? Bekommt man dabei Energie geschenkt?',

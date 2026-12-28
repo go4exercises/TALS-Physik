@@ -524,9 +524,10 @@ mit zusammen **44 Kompetenzen**.
 
 **Kompetenzmatrix.** Alle zehn Teilgebiete haben eine Matrix (`kompetenzen.html`). Direkt unter dem Block steht —
 ausserhalb des Zitats — eine Zeile «🎯 Meinen Stand einschätzen» mit dem Link auf ihr Teilgebiet (`../kompetenzen.html#tg-4-3`), ebenso im
-Leitprogramm nach der Bewertung des Gesamttests. In der Matrix ist der Wortlaut vom Eigenen getrennt: Die Stufen
-1 Verstehen, 2 Anwenden (Ziel des Lehrplans), 3 Übertragen («Weiterführend») und ihre Prüfaufgaben stammen aus diesem
-Lehrmittel, und die Seite sagt das. Prüfaufgaben folgen dem Ansatz-Prinzip; Formel und Zahlen stehen auf eigenen Zeilen,
+Leitprogramm nach der Bewertung des Gesamttests. In der Matrix ist der Wortlaut vom Eigenen getrennt: Der Lehrplan
+nennt die Kompetenz, aber keine Stufen. 1 Verstehen, 2 Anwenden, 3 Übertragen und ihre Prüfaufgaben sind eine Einteilung
+dieses Lehrmittels, und die Seite sagt das. Darum nie «Ziel des Lehrplans» oder «Weiterführend» an einer Stufe (Auftraggeber,
+28.12.2026). Braucht Stufe 3 eine weitere Kompetenz, steht «Verbindet mit 4.4-3 Haftreibung» dabei (Feld `verbindet`). Prüfaufgaben folgen dem Ansatz-Prinzip; Formel und Zahlen stehen auf eigenen Zeilen,
 damit sie bei 360 px nicht abgeschnitten sind.
 
 ### 4.2 Sub-Splits
