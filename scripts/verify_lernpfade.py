@@ -138,7 +138,7 @@ def reibungszahl(v, s):
 
 # ── Antworten zum Ankreuzen: werden hier ausgerechnet, nicht abgeschrieben ───────────────────────
 def urteil(aussage):
-    return 'richtig' if aussage else 'falsch'
+    return 'Richtig' if aussage else 'Falsch'
 
 
 def vergleich(x, y):

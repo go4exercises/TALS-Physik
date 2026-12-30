@@ -103,6 +103,7 @@ GRUNDLINIE = {
     '.claude/tools/render-check.mjs': 0.968,
     '.claude/tools/build-bilder.mjs': 0.753,
     '.claude/settings.json': 0.509,
+    'scripts/build-lernpfade.py': 0.539,   # seit 30.12.2026; Physik gliedert nach Abschnitten statt Kompetenzen und hat Figuren
 }
 
 # Projektdaten in KERN-Dateien: Diese Python-Zuweisungen auf oberster Ebene
@@ -131,8 +132,17 @@ BAUSTELLE = {
 # Offene Uebertraege. 'quelle' ist das Repo, in dem die bessere Fassung
 # liegt; abgearbeitet wird im jeweils anderen. Wer einen Eintrag erledigt,
 # streicht ihn hier und uebernimmt die Datei ins eigene Repo.
-OFFEN = []
+OFFEN = [
+    dict(quelle='Physik', was='Lernpfade: Filter «Niveau» (30.12.2026)',
+         wie='Auftrag des Auftraggebers: scripts/build-lernpfade.py bekommt einen Filter Alle | Kern | Vertiefung | ... mit Anzahl '
+             'Aufgaben. Vorlage in Physik: .lpf-filter, .lpf-gruppe, .lpf-abschnitt im STIL, lpfFilter() im SKRIPT, filter_ in seite(). '
+             'Jede Stufe steht in einem div.lpf-gruppe mit data-niveau, jeder Abschnitt samt h2 in einem div.lpf-abschnitt; ein Link auf '
+             'etwas Ausgeblendetes schaltet auf Alle zurueck. Die Angabe «mit/ohne Rechner» bleibt in Mathe. In Physik steht neu: «Die Kern- '
+             'und Vertiefungsaufgaben solltest du alle sicher können.» Mathe sagt das nur vom Kern: beim Auftraggeber nachfragen.'),
+]
 FACH = {
+    'scripts/verify_lernpfade.py': 'Seit 30.12.2026: Physik rechnet mit Einheiten und misst Kraeftepfeile, Mathe mit Termen und '
+        'Rechnereingaben. Aufgaben (lernpfad_*.py) und Figuren (lernpfad_figuren.py) gibt es nur je Fach.',
     '.claude/skills/preflight/preflight.py': 'Seit 30.11.2026 FACH (vorher KERN, Grundlinie 0.880): Ordner, Bibliothek, '
         'Skelett-Ausnahmen, Slot-Limits, Animationsnummern und die Selbsttests sind je Fach verschieden. Eine neue Pruefung, '
         'die beide brauchen, wird weiterhin per OFFEN uebertragen; check_duplicate_ids ist seit 30.11.2026 in beiden gleich.',

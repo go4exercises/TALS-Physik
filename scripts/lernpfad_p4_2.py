@@ -16,7 +16,7 @@ Teil      text, resultat, loesung (HTML mit MathJax), pruefung; freiwillig figur
 werte     Grössen des Lösungswegs als Python-Ausdruck mit Einheiten: dict(m='1200*kg', a='300*N/(1200*kg)'). Der Selbsttest
           setzt sie in jede Formel ein und prüft Zahl und Einheit. Schlüssel wie im LaTeX ohne Klammern: F_ges, v_0, mu_G.
           Reine Angaben (Zahl mal Einheit) müssen im Text stehen; probe nennt Grössen, die in der Aufgabe Buchstaben bleiben.
-wahl      Teil zum Ankreuzen (Helfer w): Antworten; resultat ist die richtige. skizze=False: Aufgabe ohne Kräfteskizze im
+wahl      Teil zum Antippen (Helfer w): Antworten; resultat ist die richtige. Zwei Antworten: ein Versuch, sonst mehrere. skizze=False: Aufgabe ohne Kräfteskizze im
           Lösungsweg. kraefte_gegeben=True: Die Ausgangsfigur zeigt Kräfte, weil die Aufgabe danach fragt, was folgt.
 pruefung  Python-Ausdruck mit Einheiten, aus dem AUFTRAG gebildet und nicht aus dem Lösungsweg abgeschrieben. Mehrere Resultate:
           Tupel. True/False ist eine Bedingung, None überspringt eine Formel. bremsweg() und anfahrt() rechnen die Bewegung in
@@ -34,13 +34,14 @@ SEITE = dict(
 )
 
 # Die sechs Abschnitte in fester Reihenfolge; auf der Seite steht nur, was Aufgaben hat.
-# lernen: Folien der Präsentation. werkzeuge, simulationen: Ziele aus der Kompetenzmatrix (kompetenzen_lg4.py).
+# lernen: Folien der Präsentation. themenseite, werkzeuge, simulationen: Ziele aus der Kompetenzmatrix (kompetenzen_lg4.py).
 ABSCHNITTE = [
     dict(id='A', titel='Kräfte erkennen, Trägheit, Wechselwirkung, Normalkraft'),
     dict(id='B', titel='Federkraft, Reibung, Luftwiderstand'),
     dict(id='C', titel='Grundgesetz auf gerader Bahn',
          kurz='Aus den Kräften folgt die Beschleunigung, aus der Bewegung folgt die Gesamtkraft. Danach kannst du beides berechnen und auch eine einzelne gesuchte Kraft bestimmen, bei gleitenden Körpern mit Reibung.',
          lernen=[8, 9, 10, 4, 12, 13],
+         themenseite=['themen/p4-2-dynamik.html#traegheit', 'themen/p4-2-dynamik.html#grundgesetz', 'themen/p4-2-dynamik.html#reibung'],
          werkzeuge=['werkzeuge/was-passiert-wenn.html#aufgabe-faktor', 'werkzeuge/freischneiden.html#aufgabe-freischneiden',
                     'werkzeuge/formeln-umstellen.html#aufgabe-einsetzen', 'werkzeuge/einheitentrainer.html#aufgabe-kraft-masse'],
          simulationen=['simulationen/mechanik-3d.html#bahn']),
@@ -49,7 +50,7 @@ ABSCHNITTE = [
     dict(id='F', titel='Kreisbewegung'),
 ]
 
-# Zum Nachlesen dienen die Folien der Präsentation (Entscheid des Auftraggebers, 30.12.2026); die Zahl ist die Foliennummer,
+# Zum Nachlesen bei der Aufgabe dienen die Folien der Präsentation (Entscheid des Auftraggebers, 30.12.2026); die Zahl ist die Foliennummer,
 # den Titel holt build-lernpfade.py aus der Präsentation.
 LERNEN = {'traegheit': 8, 'gesetz': 9, 'faktor': 10, 'tram': 12, 'lift': 13, 'reibung': 4}
 
@@ -74,7 +75,7 @@ def w(text, wahl, resultat, loesung, pruefung, **mehr):
     return dict(text=text, wahl=wahl, resultat=resultat, loesung=loesung, pruefung=pruefung, **mehr)
 
 
-RF = ('richtig', 'falsch')
+RF = ('Richtig', 'Falsch')
 TEMPO = ('wird schneller', 'bleibt gleich schnell', 'wird langsamer')
 GROSS = ('grösser', 'gleich gross', 'kleiner')
 
@@ -178,21 +179,21 @@ AUFGABEN = [
 
  # ══ C Grundgesetz auf gerader Bahn: Kern ══════════════════════════════════════════════════════════
  dict(id='ck8', abschnitt='C', kompetenz='4.2-1, 4.2-2', stufe='kern', titel='Kraft und Bewegung', lernen='traegheit', skizze=False,
-  auftrag=r'Richtig oder falsch?',
+  auftrag=r'Richtig oder falsch? Begründe oder nenne ein Gegenbeispiel.',
   werte=dict(F_ges='0*N', m='1000*kg', a='0*m/s**2'), probe=['m'], teile=[
-  w(r'Ein Zug fährt mit konstanter Geschwindigkeit geradeaus. Die Gesamtkraft auf ihn ist null.', RF, 'richtig',
+  w(r'Ein Zug fährt mit konstanter Geschwindigkeit geradeaus. Die Gesamtkraft auf ihn ist null.', RF, 'Richtig',
     r'<p>Die Geschwindigkeit ändert sich nicht, also ist \(a = 0\) und damit auch \(F_{\text{ges}} = m \cdot a = 0\). Antrieb und Fahrwiderstand heben sich auf.</p>',
     'urteil(((30*m/s - 30*m/s)/(10*s)*400*kg).v == 0)'),
-  w(r'Ein Körper bewegt sich immer in die Richtung, in die die Gesamtkraft zeigt.', RF, 'falsch',
+  w(r'Ein Körper bewegt sich immer in die Richtung, in die die Gesamtkraft zeigt.', RF, 'Falsch',
     r'<p>Beim Bremsen zeigt die Gesamtkraft gegen die Bewegung. Sie gibt die Richtung der Beschleunigung an, nicht die Richtung der Bewegung.</p>',
     'urteil(not (10*m/s - 500*N/(1000*kg)*(1*s)).v > 0)'),
-  w(r'Die Masse bleibt gleich, die Gesamtkraft wird verdoppelt. Dann verdoppelt sich die Beschleunigung.', RF, 'richtig',
+  w(r'Die Masse bleibt gleich, die Gesamtkraft wird verdoppelt. Dann verdoppelt sich die Beschleunigung.', RF, 'Richtig',
     r'<p>Kraft und Beschleunigung sind bei gleicher Masse proportional.</p>', 'urteil((1200*N/(300*kg)).v == 2*(600*N/(300*kg)).v)'),
-  w(r'Die Gesamtkraft bleibt gleich, die Masse wird verdoppelt. Dann verdoppelt sich die Beschleunigung.', RF, 'falsch',
+  w(r'Die Gesamtkraft bleibt gleich, die Masse wird verdoppelt. Dann verdoppelt sich die Beschleunigung.', RF, 'Falsch',
     r'<p>Sie halbiert sich. Die doppelte Masse ist doppelt so träge.</p>', 'urteil((600*N/(600*kg)).v == 2*(600*N/(300*kg)).v)'),
-  w(r'Um eine Kiste mit konstanter Geschwindigkeit zu schieben, muss die Schubkraft grösser sein als die Reibungskraft.', RF, 'falsch',
+  w(r'Um eine Kiste mit konstanter Geschwindigkeit zu schieben, muss die Schubkraft grösser sein als die Reibungskraft.', RF, 'Falsch',
     r'<p>Sie muss gleich gross sein. Wäre sie grösser, würde die Kiste schneller. Nur beim Anfahren braucht es mehr.</p>', 'urteil((40*N + 20*kg*(0*m/s**2)).v > 40)'),
-  w(r'Ein Wagen rollt ganz ohne Reibung geradeaus auf ebenem Boden. Niemand schiebt ihn. Er bleibt gleich schnell.', RF, 'richtig',
+  w(r'Ein Wagen rollt ganz ohne Reibung geradeaus auf ebenem Boden. Niemand schiebt ihn. Er bleibt gleich schnell.', RF, 'Richtig',
     r'<p>In Fahrtrichtung wirkt keine Kraft, also ändert sich die Geschwindigkeit nicht (Trägheitsgesetz).</p>', 'urteil(anfahrt(F=0*N, m=900*kg, t=10*s).v == 0)'),
  ]),
 
