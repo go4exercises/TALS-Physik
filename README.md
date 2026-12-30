@@ -22,6 +22,8 @@ Neben den Themenseiten stehen drei Rubriken mit eigenen Seiten. Jede hat eine Ü
 
 Anleitungen: `HOWTO-simulationen.md`, `HOWTO-praesentationen.md`, `HOWTO-werkzeuge.md`.
 
+Im Aufbau sind die **Lernpfade** (`lernpfade/`): Übungsaufgaben je Teilgebiet mit Resultat und Lösungsweg. Der Pilot zur Dynamik (4.2) ist noch nicht verlinkt.
+
 Die Vorwissenseiten sind zum **Nachschlagen** gebaut; wer denselben Stoff als Kurs durcharbeiten will, nimmt die beiden Vorwissen-Leitprogramme «Rechnen und Schliessen» und «Grössen, Messen, Druck». Kästen auf beiden Seiten verweisen aufeinander.
 
 | Nr | Teilgebiet | Lektionen | Status |
@@ -138,6 +140,18 @@ bleibt. Sie umfasst alle 44 Kompetenzen der Lerngebiete 4 bis 6. Gepflegt werden
 Mit `kompetenzen.html#tg-4-3` öffnet sich nur ein Teilgebiet; so verweisen die Themenseiten und Leitprogramme darauf
 («Meinen Stand einschätzen»). Dieselben vier Gruppen gliedern die Startseite, der Link zur Matrix steht dort neben dem Titel. Die Spalte «Üben» füllt sich mit der
 neuen Aufgabensammlung (Lernpfad).
+
+## Lernpfade
+
+`lernpfade/dynamik.html` ist der Pilot der neuen Aufgabensammlung, seit 30. Dezember 2026. Fertig sind die Abschnitte A bis C mit
+30 Aufgaben. Resultat und Lösungsweg klappen getrennt auf, Fragen zum Antippen melden sofort zurück. Die Aufgaben lassen sich nach
+Niveau filtern, nach Teilkapitel oder Kompetenz ordnen und als Aufgabenblatt drucken. Gepflegt werden `scripts/lernpfad_p4_2.py`
+(Aufgaben) und `scripts/lernpfad_figuren.py` (Kräfteskizzen):
+
+```bash
+python3 scripts/build-lernpfade.py     # Seite bauen, danach build-seo.py
+python3 scripts/verify_lernpfade.py    # jede Gleichung mit Einheiten nachrechnen, Pfeile messen
+```
 
 ## Lokal testen
 

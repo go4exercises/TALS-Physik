@@ -50,6 +50,8 @@ und Slot-Limit (≤4 Links je Sektion).
   ist ein **[FEHLER]**.
 - **build-kompetenzen.py --check** — Kompetenzmatrix: tote Links und Anker, eine leere Spalte, eine Vorauswahl, die der
   Einheitentrainer nicht kennt, veralteter Stand (`[FEHLER]`). Neues Material, das noch nicht eingetragen ist, meldet es nicht.
+- **build-lernpfade.py --check** und **verify_lernpfade.py** — Lernpfade: veralteter Stand, tote Links, jede Gleichung mit Einheiten
+  nachgerechnet, Kräftepfeile gegen die Beträge gemessen (`[FEHLER]`).
 - **build-suchindex.py --check** und **build-seo.py --check** — veralteter Index
   beziehungsweise veraltete Metadaten sind ein `[WARN]`; neu bauen mit demselben
   Skript ohne `--check`.

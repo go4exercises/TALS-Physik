@@ -126,7 +126,7 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
   **greek** — Letzteres ist Pflicht: ausserhalb von MathJax stehen im Repo rund
   hundert griechische Zeichen (Ω, Δ, ϑ, α, λ, …). `vendor/mathjax/` — **lokales
   MathJax 3.2.2** (dieselbe Fassung, die das CDN lieferte), samt
-  `input/tex/extensions/boldsymbol.js` (22 Seiten laden es), `output/chtml*` und
+  `input/tex/extensions/boldsymbol.js` (23 Seiten laden es), `output/chtml*` und
   `a11y/`+`sre/mathmaps/` für die Menüpunkte «Math Renderer» und «Accessibility».
   Umgestellt wird mit `scripts/schriften-lokal.py` und `scripts/mathjax-lokal.py`
   (`--schreiben`; wiederholbar, rechnen die `../`-Tiefe selbst aus).
@@ -156,7 +156,7 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
   veraltete Programme, Freischaltung mit `/lp-pruefung`): `scripts/lp/CLAUDE.md`.
 - `kompetenzen.html` — **Kompetenzmatrix** (seit 26.12.2026, alle 44 Kompetenzen von 4.1 bis 6.2; Menü «Nachschlagen» unter dem Glossar,
   Startseite neben dem Titel). Je RLP-Kompetenz eine Zeile mit den vier Spalten **Lernen** (Präsentation, Leitprogramm,
-  Clips, Themenseite), **Üben** (Lernpfad, folgt mit der neuen Aufgabensammlung), **Automatisieren** (Werkzeuge),
+  Clips, Themenseite), **Üben** («Lernpfad folgt», bis `lernpfade/dynamik.html` freigegeben ist), **Automatisieren** (Werkzeuge),
   **Verknüpfen** (Simulationen), dazu drei Stufen mit Prüfaufgaben (Einteilung dieses Lehrmittels, nicht des Lehrplans; STYLEGUIDE §4.1) und die Selbsteinschätzung (nur `localStorage`,
   Key `tals-physik-kompetenzen-v1`). Dieselben vier Gruppen gliedern die Wege auf `index.html` (zwei Zeilen: Lernen, darunter die drei übrigen). **Generiert** zwischen den
   MATRIX- und den AUSWAHL-Marken: gepflegt werden `scripts/kompetenzen_lg4.py`, `_lg5.py`, `_lg6.py` (Regeln in
