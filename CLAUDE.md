@@ -175,7 +175,9 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
   oder Prüfungen. Entscheide vom 30.12.2026: Niveau nach RLP-BM und Berufsmaturitätsprüfungen; zum Lernen auf
   Folien der Präsentation und auf die Themenseite verweisen (bei der Aufgabe nur auf die Folie), nicht auf Leitprogramm und Clips;
   Reibungszahlen nur mit Quelle (`REIBUNG`); im Kern auch einfache Aufgaben und solche zum Antippen mit sofortiger Rückmeldung;
-  Kern und Vertiefung sollen alle sicher können; Filter «Niveau» über den Aufgaben.
+  Kern und Vertiefung sollen alle sicher können; über den Aufgaben Filter «Niveau», Ordnung nach
+  Teilkapitel oder Kompetenz (eine Aufgabe steht dort bei ihrer ersten, Kurztitel in `KOMPETENZEN`) und «Aufgabenblatt drucken» (gewählte
+  Ansicht ohne Lösungen, Platz je Teilaufgabe aus `platz()`). Taschenrechner und Formelsammlung sind in Physik immer erlaubt.
 - `rechtliches.html` — Haftung + Datenschutz, verlinkt aus Footer und Feedbackformular
   (bewusst **kein** eigener Headerpunkt). Kontakt läuft ausschliesslich über
   `feedback.html` („Kontakt & Feedback") — es gibt keine veröffentlichte E-Mail-Adresse.

@@ -50,6 +50,9 @@ ABSCHNITTE = [
     dict(id='F', titel='Kreisbewegung'),
 ]
 
+# Kurztitel für die Ordnung nach Kompetenzen; eine Aufgabe steht dort bei ihrer ersten Kompetenz
+KOMPETENZEN = {'4.2-1': 'Kraft, Masse und Beschleunigung', '4.2-2': 'Grundgesetz anwenden'}
+
 # Zum Nachlesen bei der Aufgabe dienen die Folien der Präsentation (Entscheid des Auftraggebers, 30.12.2026); die Zahl ist die Foliennummer,
 # den Titel holt build-lernpfade.py aus der Präsentation.
 LERNEN = {'traegheit': 8, 'gesetz': 9, 'faktor': 10, 'tram': 12, 'lift': 13, 'reibung': 4}
