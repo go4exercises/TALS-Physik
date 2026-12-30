@@ -297,7 +297,7 @@ MathJax = {{
 <h2 id="anleitung">So arbeitest du</h2>
 <div class="lpf-anleitung">{pilot}
   <p>Löse zuerst die <strong>Kernaufgaben</strong>, in jeder Aufgabe von a) an. Zeichne zu jeder Aufgabe selbst eine Kräfteskizze, bevor du rechnest. Vergleiche mit «Resultat». Stimmt etwas nicht, suche den Fehler zuerst selbst und öffne dann «Ganzer Lösungsweg». Danach folgen die <strong>Vertiefungsaufgaben</strong>.</p>
-  <p><strong>Kräfteskizzen im Lösungsweg:</strong> Die Pfeile sind massstäblich. Pfeile mit zwei Querstrichen sind verkürzt gezeichnet, sonst wären sie zu lang. Die Gesamtkraft \\(F_{{\\text{{ges}}}}\\) steht getrennt vom Körper: Sie ist die Summe der Kräfte und keine zusätzliche Kraft.</p>
+  <p><strong>Kräfteskizzen im Lösungsweg:</strong> Innerhalb einer Skizze sind die Pfeile massstäblich. Pfeile mit zwei Querstrichen sind verkürzt gezeichnet, sonst wären sie zu lang. \\(F_G\\) und \\(F_N\\) sind leicht versetzt, damit man beide sieht. Die Gesamtkraft \\(F_{{\\text{{ges}}}}\\) steht getrennt vom Körper: Sie ist die Summe der Kräfte und keine zusätzliche Kraft.</p>
   <p><strong>Rechnen:</strong> \\(g = 9.81\\;\\text{{m/s}}^2\\). Gerundet wird erst am Schluss, meist auf drei signifikante Ziffern.</p>
   <p>Die Stufen ordnen die Aufgaben. Sie sind eine andere Einteilung als Verstehen, Anwenden und Übertragen in der <a href="../kompetenzen.html#tg-{tg['nr'].replace('.', '-')}">Kompetenzmatrix</a>. Die Nummer rechts im Titel nennt die Kompetenz des Lehrplans.</p>
   <p><strong>Vorwissen:</strong> {binden(S['vorwissen'])} Unsicher? {vor}</p>

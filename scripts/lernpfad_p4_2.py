@@ -24,7 +24,7 @@ G = 9.81
 
 SEITE = dict(
     datei='lernpfade/dynamik.html', nr='4.2', titel='Dynamik', matrix=['4.2', '4.4'], pilot=True,
-    vorwissen=r'gleichmässig beschleunigte Bewegung: \(v = a \cdot t\), \(s = \frac{v}{2} \cdot t\) und \(v^2 = 2 \cdot a \cdot s\) aus der Ruhe oder bis zum Stillstand.',
+    vorwissen=r'gleichmässig beschleunigte Bewegung mit \(a = \frac{\Delta v}{\Delta t}\), auch als Steigung im \(v\)-\(t\)-Diagramm. Aus der Ruhe gilt \(v = a \cdot t\), beim Bremsen bis zum Stillstand \(v_0^2 = 2 \cdot a \cdot s\).',
     vorlink=('Leitprogramm Kinematik', 'leitprogramme/leitprogramm-kinematik.html'),
 )
 
@@ -35,7 +35,7 @@ ABSCHNITTE = [
     dict(id='A', titel='Kräfte erkennen, Trägheit, Wechselwirkung, Normalkraft'),
     dict(id='B', titel='Federkraft, Reibung, Luftwiderstand'),
     dict(id='C', titel='Grundgesetz auf gerader Bahn',
-         kurz='Aus den Kräften folgt die Beschleunigung, aus der Bewegung folgt die Gesamtkraft.',
+         kurz='Aus den Kräften folgt die Beschleunigung, aus der Bewegung folgt die Gesamtkraft. Danach kannst du beides berechnen und auch eine einzelne gesuchte Kraft bestimmen, bei gleitenden Körpern mit Reibung.',
          lernen=[_D + '9', _D + '10', _D + '12', _LP + 'k1', _LP + 'k2', _LP + 'k3', _C + 'grundgesetz', _C + 'anim-wagen',
                  _C + 'lp-gesamtkraft', _C + 'lp-aufzug', _T + 'grundgesetz', _T + 'reibung'],
          werkzeuge=['werkzeuge/was-passiert-wenn.html#aufgabe-faktor', 'werkzeuge/freischneiden.html#aufgabe-freischneiden',
@@ -111,17 +111,17 @@ def f_balken():
 
 def f_foerderband():
     s = linie(0, 0, 96, 0, TINTE, 3) + linie(0, 20, 96, 20, TINTE, 3) + ''.join(kreis(x, 10, 9, FLAECHE, GRAU) for x in (8, 34, 60, 88))
-    s += recht(104, 0, 200, 8, '#cfd8e2') + linie(120, 8, 120, 62, GRAU, 5) + linie(288, 8, 288, 62, GRAU, 5) + recht(62, -40, 42, 38, HOLZ)
-    s += linie(83, -40, 83, -2, GRAU, 1.2) + tempo(112, -22, 48, '0') + text(40, 40, 'Förderband', gr=13) + text(204, 26, 'Blechtisch', gr=13) + mass(104, 304, -58, '')
-    s += text(204, -66, '1.50 m')
-    return svg(s, -8, -86, 312, 66, 'Ein Paket verlässt ein Förderband nach rechts und rutscht auf einen waagrechten, 1.50 Meter langen Blechtisch.')
+    s += recht(102, 0, 210, 8, '#cfd8e2') + linie(118, 8, 118, 62, GRAU, 5) + linie(296, 8, 296, 62, GRAU, 5) + recht(106, -39, 42, 38, HOLZ)
+    s += linie(127, -39, 127, -1, GRAU, 1.2) + tempo(156, -20, 48, '0') + text(40, 40, 'Förderband', gr=13) + text(207, 26, 'Blechtisch', gr=13) + mass(148, 312, -58, '')
+    s += text(230, -66, '1.50 m')
+    return svg(s, -8, -86, 320, 66, 'Ein Paket liegt am Anfang eines waagrechten Blechtischs und rutscht nach rechts. Links davon endet das Förderband. Von der Vorderseite des Pakets bis zur Tischkante sind es 1.50 Meter.')
 
 
-def f_hubwagen():
+def f_hubplattform():
     s = linie(20, -150, 20, 6, GRAU, 6) + linie(60, -132, 60, -84, TINTE, 2) + kreis(60, -140, 9, FLAECHE)
     s += linie(20, -148, 60, -148, GRAU, 5) + recht(14, -84, 82, 12, GRAU) + recht(36, -120, 48, 30, HOLZ) + recht(34, -90, 52, 6, '#b98f55')
-    s += boden(0, 120, 6) + text(70, -56, 'Hubwagen', gr=13) + text(74, -138, 'Seil', 'start', gr=13)
-    return svg(s, -6, -160, 126, 20, 'Ein Hubwagen mit Palette hängt an einem Seil und fährt an einem Mast senkrecht nach oben.')
+    s += boden(0, 120, 6) + text(70, -56, 'Hubplattform', gr=13) + text(74, -138, 'Seil', 'start', gr=13)
+    return svg(s, -6, -160, 126, 20, 'Eine Hubplattform mit Palette hängt an einem Seil und fährt an einem Mast senkrecht nach oben.')
 
 
 def f_pruefkoerper():
@@ -158,7 +158,7 @@ AUFGABEN = [
 
  # ══ C Grundgesetz auf gerader Bahn: Kern (7 Aufgaben, 16 Teile) ══════════════════════════════════
  dict(id='ck1', abschnitt='C', kompetenz='4.2-1', stufe='kern', titel='Maschine auf Luftkissen', lernen='gesetz', figur=f_luftkissen(),
-  auftrag=r'Eine Werkzeugmaschine (\(1200\;\text{kg}\)) schwebt auf Luftkissen und lässt sich fast ohne Reibung über den ebenen Boden schieben. '
+  auftrag=r'Eine Werkzeugmaschine (\(1200\;\text{kg}\)) schwebt auf Luftkissen und lässt sich über den ebenen Boden schieben. Die Reibung ist vernachlässigbar. '
           r'Die Schubkraft ist waagrecht und beträgt \(300\;\text{N}\).',
   werte=dict(m='1200*kg', F_Schub='300*N', F_ges='300*N', a='300*N/(1200*kg)'), teile=[
   t(r'Wie gross ist die Beschleunigung der Maschine?', r'\(a = 0.25\;\text{m/s}^2\)',
@@ -211,10 +211,10 @@ AUFGABEN = [
  ]),
 
  dict(id='ck4', abschnitt='C', kompetenz='4.2-2', stufe='kern', titel='Kiste im Warenlift', lernen='waage', figur=f_lift(),
-  auftrag=r'In einem Warenlift steht eine Kiste (\(45.0\;\text{kg}\)) auf einer Waage. Die Waage zeigt die Kraft an, mit der sie auf die Kiste drückt. Was zeigt sie an?',
+  auftrag=r'In einem Warenlift steht eine Kiste (\(45.0\;\text{kg}\)) auf einer Waage. Die Waage zeigt an, mit welcher Kraft die Kiste auf sie drückt. Wie gross ist diese Kraft in den drei Fällen?',
   werte=dict(m='45.0*kg'), teile=[
   t(r'Der Lift fährt mit konstant \(1.50\;\text{m/s}\) nach oben.', r'\(F_N \approx 441\;\text{N}\)',
-    r'<p><strong>Ansatz:</strong> Konstante Geschwindigkeit heisst \(a = 0\). Die Gesamtkraft ist null.</p>'
+    r'<p>Die Kiste drückt gleich stark auf die Waage wie die Waage auf die Kiste (Wechselwirkungsgesetz). Gesucht ist also die Normalkraft \(F_N\) auf die Kiste.</p><p><strong>Ansatz:</strong> Konstante Geschwindigkeit heisst \(a = 0\). Die Gesamtkraft ist null.</p>'
     r'\[ F_N - F_G = 0 \]\[ F_N = F_G = m \cdot g \]\[ F_N = 45.0\;\text{kg} \cdot 9.81\;\text{m/s}^2 \approx 441\;\text{N} \]'
     r'<p>Dasselbe zeigt die Waage im Stillstand. Auf die Geschwindigkeit kommt es nicht an.</p>',
     '45.0*kg*g', werte=dict(a='0*m/s**2', F_G='45*kg*g', F_N='45*kg*g'), figur_loesung=senkrecht(45, 'F_N', 0, 0.24)),
@@ -252,51 +252,52 @@ AUFGABEN = [
   t(r'Wie gross ist die Reibungskraft?', r'\(F_R \approx 70.6\;\text{N}\)',
     r'<p><strong>Ansatz:</strong> Reibungsgesetz. Auf ebenem Boden mit waagrechtem Seil ist \(F_N = F_G\).</p>'
     r'\[ F_R = \mu_{\text{G}} \cdot F_N = \mu_{\text{G}} \cdot m \cdot g \]\[ F_R = 0.30 \cdot 24.0\;\text{kg} \cdot 9.81\;\text{m/s}^2 \approx 70.6\;\text{N} \]'
-    r'<p>Die Reibungskraft hängt nicht davon ab, wie stark das Seil zieht.</p>',
+    r'<p>Solange der Balken gleitet und das Seil waagrecht zieht, hängt die Reibungskraft nicht von der Seilkraft ab.</p>',
     '0.30*(24.0*kg*g)', figur_loesung=waagrecht(24, {'F_S': 100}, {'F_R': 0.3 * 24 * G}, 0.42, kurz=())),
   t(r'Wie gross ist die Beschleunigung?', r'\(a \approx 1.22\;\text{m/s}^2\)',
     r'<p>Die Kräfte sind dieselben wie bei a).</p><p><strong>Ansatz:</strong> Die Gesamtkraft ist die Differenz von Seilkraft und Reibungskraft.</p>'
-    r'\[ F_S - F_R = m \cdot a \]\[ a = \frac{F_S - F_R}{m} \]\[ a = \frac{100\;\text{N} - 70.6\;\text{N}}{24.0\;\text{kg}} \approx 1.22\;\text{m/s}^2 \]'
+    r'\[ F_S - F_R = m \cdot a \]\[ a = \frac{F_S - F_R}{m} \]\[ a = \frac{100\;\text{N} - 70.63\;\text{N}}{24.0\;\text{kg}} \approx 1.22\;\text{m/s}^2 \]'
+    r'<p>Hier steht die Reibungskraft mit einer Stelle mehr als im Resultat von a). Mit \(70.6\;\text{N}\) käme gerundet \(1.23\;\text{m/s}^2\) heraus.</p>'
     r'<p>Ohne Reibung wären es \(4.17\;\text{m/s}^2\). Mehr als zwei Drittel der Seilkraft gleichen hier nur die Reibung aus.</p>',
     '100*N/(24.0*kg) - 0.30*g'),
  ]),
 
  dict(id='ck7', abschnitt='C', kompetenz='4.2-2, 4.4-3', stufe='kern', titel='Paket auf dem Blechtisch', lernen='reibung', figur=f_foerderband(),
-  auftrag=r'Ein Paket (\(6.0\;\text{kg}\)) verlässt ein Förderband mit \(2.4\;\text{m/s}\) und rutscht auf einem waagrechten Blechtisch weiter. '
+  auftrag=r'Ein Paket (\(6.0\;\text{kg}\)) ist vom Förderband auf einen waagrechten Blechtisch gerutscht. Jetzt liegt es ganz auf dem Tisch und hat noch die Geschwindigkeit \(2.4\;\text{m/s}\). '
           r'Die Gleitreibungszahl beträgt \(\mu_{\text{G}} = 0.25\).',
   werte=dict(m='6.0*kg', v_0='2.4*m/s', mu_G='0.25', F_N='6*kg*g', F_G='6*kg*g', F_R='0.25*6*kg*g', a='0.25*g', s='(2.4*m/s)**2/(2*0.25*g)'), teile=[
-  t(r'Wie gross ist die Beschleunigung auf dem Tisch, und wohin zeigt sie?', r'\(a \approx 2.45\;\text{m/s}^2\), gegen die Bewegung',
+  t(r'Wie gross ist die Beschleunigung des Pakets, und wohin zeigt sie?', r'\(a \approx 2.45\;\text{m/s}^2\), gegen die Bewegung',
     r'<p>In Bewegungsrichtung wirkt keine Kraft: Das Band schiebt nicht mehr. Waagrecht bleibt nur die Reibung, sie zeigt nach hinten.</p><p><strong>Ansatz:</strong> Die Reibungskraft ist die Gesamtkraft (Beträge).</p>'
     r'\[ F_R = m \cdot a \]\[ \mu_{\text{G}} \cdot m \cdot g = m \cdot a \]\[ a = \mu_{\text{G}} \cdot g \]\[ a = 0.25 \cdot 9.81\;\text{m/s}^2 \approx 2.45\;\text{m/s}^2 \]'
     r'<p>Das Paket wird langsamer. Seine Masse kürzt sich weg: Ein schweres Paket wird gleich stark gebremst wie ein leichtes.</p>',
     '0.25*(6.0*kg*g)/(6.0*kg)', figur_loesung=waagrecht(6, {}, {'F_R': 0.25 * 6 * G}, 1.25, kurz=())),
-  t(r'Der Tisch ist \(1.50\;\text{m}\) lang. Bleibt das Paket darauf liegen? Begründe mit einer Rechnung.', r'Ja, es rutscht nur \(s \approx 1.17\;\text{m}\) weit.',
+  t(r'Von der Vorderseite des Pakets bis zur Tischkante sind es \(1.50\;\text{m}\). Kommt das Paket vorher zum Stillstand? Begründe mit einer Rechnung.', r'Ja, es rutscht nur noch \(s \approx 1.17\;\text{m}\) weit.',
     r'<p>Die Kräfte sind dieselben wie bei a).</p><p><strong>Ansatz:</strong> Bremsweg bis zum Stillstand, mit \(a\) aus Teil a).</p>'
     r'\[ v_0^2 = 2 \cdot a \cdot s \]\[ s = \frac{v_0^2}{2 \cdot a} = \frac{v_0^2}{2 \cdot \mu_{\text{G}} \cdot g} \]\[ s = \frac{(2.4\;\text{m/s})^2}{2 \cdot 0.25 \cdot 9.81\;\text{m/s}^2} \approx 1.17\;\text{m} \]'
-    r'<p>\(1.17\;\text{m}\) ist kürzer als \(1.50\;\text{m}\): Das Paket bleibt auf dem Tisch, etwa \(30\;\text{cm}\) vor der Kante.</p>',
+    r'<p>\(1.17\;\text{m}\) ist kürzer als \(1.50\;\text{m}\): Das Paket steht rund \(30\;\text{cm}\) vor der Kante still.</p>',
     '(bremsweg(F=0.25*6.0*kg*g, m=6.0*kg, v=2.4*m/s), bremsweg(F=0.25*6.0*kg*g, m=6.0*kg, v=2.4*m/s) < 1.50*m)'),
  ]),
 
  # ══ C: Vertiefung (3 Aufgaben, 6 Teile) ══════════════════════════════════════════════════════════
- dict(id='cv1', abschnitt='C', kompetenz='4.2-2', stufe='vertiefung', titel='Hubwagen im Hochregallager', lernen='k3',
-  figur=[f_hubwagen(), vt([(0, 0), (2, 2), (6, 2), (7, 0)], 7, 2, 0.5, 'v-t-Diagramm: Die Geschwindigkeit steigt in 2 Sekunden gleichmässig auf 2.0 Meter pro Sekunde, '
+ dict(id='cv1', abschnitt='C', kompetenz='4.2-2', stufe='vertiefung', titel='Hubplattform im Hochregallager', lernen='k3',
+  figur=[f_hubplattform(), vt([(0, 0), (2, 2), (6, 2), (7, 0)], 7, 2, 0.5, 'v-t-Diagramm: Die Geschwindigkeit steigt in 2 Sekunden gleichmässig auf 2.0 Meter pro Sekunde, '
                            'bleibt bis 6 Sekunden konstant und sinkt bis 7 Sekunden gleichmässig auf null.', [(1.4, '1'), (4, '2'), (6.36, '3')])],
-  auftrag=r'Ein Seil zieht einen Hubwagen mit Palette (zusammen \(600\;\text{kg}\)) senkrecht nach oben. Das Diagramm zeigt seine Geschwindigkeit. Reibung und Masse des Seils sind vernachlässigbar.',
+  auftrag=r'Ein Seil zieht eine Hubplattform mit Palette (zusammen \(600\;\text{kg}\)) senkrecht nach oben. Das Diagramm zeigt ihre Geschwindigkeit. Reibung und Masse des Seils sind vernachlässigbar.',
   werte=dict(m='600*kg'), teile=[
   t(r'Wie gross ist die Seilkraft in jeder der drei Phasen?', r'Phase 1: \(6.49\;\text{kN}\); Phase 2: \(5.89\;\text{kN}\); Phase 3: \(4.69\;\text{kN}\)',
     r'<p><strong>Ansatz:</strong> Grundgesetz, positiv nach oben. Die Beschleunigung ist die Steigung im \(v\)-\(t\)-Diagramm.</p>'
     r'\[ F_S - F_G = m \cdot a \]\[ F_S = m \cdot (g + a) \]'
-    r'<p>Phase 1, von \(0\) bis \(2\;\text{s}\):</p>\[ a_1 = \frac{2.0\;\text{m/s}}{2.0\;\text{s}} = 1.0\;\text{m/s}^2 \]\[ F_1 = 600\;\text{kg} \cdot (9.81\;\text{m/s}^2 + 1.0\;\text{m/s}^2) \approx 6.49\;\text{kN} \]'
+    r'<p>\(F_1\), \(F_2\) und \(F_3\) sind die Seilkräfte in den drei Phasen. Phase 1, von \(0\) bis \(2\;\text{s}\):</p>\[ a_1 = \frac{2.0\;\text{m/s}}{2.0\;\text{s}} = 1.0\;\text{m/s}^2 \]\[ F_1 = 600\;\text{kg} \cdot (9.81\;\text{m/s}^2 + 1.0\;\text{m/s}^2) \approx 6.49\;\text{kN} \]'
     r'<p>Phase 2, von \(2\) bis \(6\;\text{s}\): Die Geschwindigkeit ist konstant, \(a_2 = 0\).</p>\[ F_2 = 600\;\text{kg} \cdot 9.81\;\text{m/s}^2 \approx 5.89\;\text{kN} \]'
     r'<p>Phase 3, von \(6\) bis \(7\;\text{s}\):</p>\[ a_3 = \frac{0 - 2.0\;\text{m/s}}{1.0\;\text{s}} = -2.0\;\text{m/s}^2 \]\[ F_3 = 600\;\text{kg} \cdot (9.81\;\text{m/s}^2 - 2.0\;\text{m/s}^2) \approx 4.69\;\text{kN} \]'
-    r'<p>Der Wagen fährt immer nach oben, auch in Phase 3. Trotzdem ist die Seilkraft dort kleiner als die Gewichtskraft: Nur so wird er langsamer.</p>',
+    r'<p>Die Plattform fährt immer nach oben, auch in Phase 3. Trotzdem ist die Seilkraft dort kleiner als die Gewichtskraft: Nur so wird die Plattform langsamer.</p>',
     '(600*kg*(g + 2.0*m/s/(2*s)), 600*kg*g, 600*kg*(g - 2.0*m/s/(1*s)))',
     werte=dict(F_G='600*kg*g', a='1*m/s**2', F_S='600*kg*(g + 1*m/s**2)', a_1='1*m/s**2', a_2='0*m/s**2', a_3='-2*m/s**2', F_1='600*kg*(g + 1*m/s**2)', F_2='600*kg*g', F_3='600*kg*(g - 2*m/s**2)'),
     figur_loesung=[senkrecht(600, 'F_S', 1, 0.0185, 'Phase 1'), senkrecht(600, 'F_S', 0, 0.0185, 'Phase 2'), senkrecht(600, 'F_S', -2, 0.0185, 'Phase 3')]),
-  t(r'Das Seil darf mit höchstens \(7.50\;\text{kN}\) belastet werden. In welcher Zeit kann der Hubwagen aus der Ruhe frühestens \(2.0\;\text{m/s}\) erreichen?', r'\(t \approx 0.743\;\text{s}\)',
+  t(r'Das Seil darf mit höchstens \(7.50\;\text{kN}\) belastet werden. Wie lange dauert es mindestens, bis die Plattform aus der Ruhe \(2.0\;\text{m/s}\) erreicht?', r'\(t \approx 0.743\;\text{s}\)',
     r'<p><strong>Ansatz:</strong> Die grösste erlaubte Seilkraft gibt die grösste Beschleunigung. Daraus folgt die kürzeste Zeit.</p>'
     r'\[ F_S - m \cdot g = m \cdot a \]\[ a = \frac{F_S}{m} - g \]\[ a = \frac{7500\;\text{N}}{600\;\text{kg}} - 9.81\;\text{m/s}^2 = 2.69\;\text{m/s}^2 \]\[ v = a \cdot t \]\[ t = \frac{v}{a} \]\[ t = \frac{2.0\;\text{m/s}}{2.69\;\text{m/s}^2} \approx 0.743\;\text{s} \]'
-    r'<p>Im Diagramm dauert das Anfahren \(2.0\;\text{s}\), also gut zweieinhalbmal so lang. Das Seil ist dort nicht am Limit.</p>',
+    r'<p>Im Diagramm dauert das Anfahren \(2.0\;\text{s}\), also gut zweieinhalbmal so lang. Die Seilkraft bleibt dort deutlich unter dem erlaubten Wert.</p>',
     '2.0*m/s/((7.50*kN - 600*kg*g)/(600*kg))', werte=dict(F_S='7.50*kN', a='7500*N/(600*kg) - g', v='2.0*m/s', t='2*m/s/(7500*N/(600*kg) - g)'),
     figur_loesung=senkrecht(600, 'F_S', 7500 / 600 - G, 0.0185)),
  ]),
@@ -304,7 +305,7 @@ AUFGABEN = [
  dict(id='cv2', abschnitt='C', kompetenz='4.2-2, 4.4-3', stufe='vertiefung', titel='Bodenbelag im Prüflabor', lernen='reibung', figur=f_pruefkoerper(),
   auftrag=r'Ein Prüfkörper der Masse \(m\) wird angestossen und gleitet mit der Anfangsgeschwindigkeit \(v_0\) über einen waagrechten Bodenbelag. Nach der Strecke \(s\) steht er still.',
   werte=dict(m='4.0*kg', v_0='2.80*m/s', s='1.30*m', mu_G='(2.8*m/s)**2/(2*g*1.3*m)', a='(2.8*m/s)**2/(2*1.3*m)', F_R='4*kg*(2.8*m/s)**2/(2*1.3*m)', F_N='4*kg*g', F_G='4*kg*g'), probe=['m', 'v_0', 's'], teile=[
-  t(r'Leite eine Formel für die Gleitreibungszahl her. Spielt es eine Rolle, wie schwer der Prüfkörper ist?', r'\(\mu_{\text{G}} = \frac{v_0^2}{2 \cdot g \cdot s}\); die Masse spielt keine Rolle.',
+  t(r'Leite eine Formel her, mit der du aus \(v_0\) und \(s\) die Gleitreibungszahl berechnen kannst. Hängt das Ergebnis von der Masse ab?', r'\(\mu_{\text{G}} = \frac{v_0^2}{2 \cdot g \cdot s}\); sie hängt nicht von der Masse ab.',
     r'<p><strong>Ansatz:</strong> Waagrecht wirkt nur die Reibungskraft, sie ist die Gesamtkraft (Beträge). Die Beschleunigung folgt aus dem Bremsweg.</p>'
     r'\[ F_R = m \cdot a \]\[ \mu_{\text{G}} \cdot m \cdot g = m \cdot a \]\[ \mu_{\text{G}} = \frac{a}{g} \]\[ v_0^2 = 2 \cdot a \cdot s \]\[ a = \frac{v_0^2}{2 \cdot s} \]<p>Eingesetzt:</p>\[ \mu_{\text{G}} = \frac{v_0^2}{2 \cdot g \cdot s} \]'
     r'<p>Die Masse \(m\) steht auf beiden Seiten und kürzt sich weg: Ein schwerer Körper hat mehr Reibung, ist aber im gleichen Verhältnis träger. Zur Messung genügen Geschwindigkeit und Strecke.</p>',
