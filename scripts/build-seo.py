@@ -231,10 +231,10 @@ SEITEN = {
            'Wurf', 'Relativbewegung', 'Kreisbewegung', 'Leitprogramm']),
  'lernpfade/dynamik.html': dict(
    ort='Lernpfad · Dynamik',
-   typ='article', lrt='Aufgabensammlung', noindex=True,  # Pilot: Abschnitte A bis C, noch nirgends verlinkt
+   typ='article', lrt='Aufgabensammlung', noindex=True,  # Pilot: Abschnitte A bis F, noch nirgends verlinkt
    titel='Lernpfad Dynamik (4.2): Aufgaben mit Lösungsweg',
-   beschreibung='Aufgaben zur Dynamik mit Resultat, Kräfteskizze und ganzem Lösungsweg: Kräfte einzeichnen, Trägheit, Federkraft, Reibung, Luftwiderstand und Grundgesetz, Berufsmaturität TALS.',
-   themen=['Dynamik', 'Grundgesetz der Mechanik', 'Kräfteskizze', 'Trägheitsgesetz', 'Federkraft', 'Reibung', 'Aufgaben mit Lösungen', 'Lernpfad']),
+   beschreibung='Aufgaben zur Dynamik mit Resultat, Kräfteskizze und ganzem Lösungsweg: Kräfte, Federkraft, Reibung, Grundgesetz, schiefe Ebene, gekoppelte Körper und Kreisbewegung, Berufsmaturität TALS.',
+   themen=['Dynamik', 'Grundgesetz der Mechanik', 'Kräfteskizze', 'Trägheitsgesetz', 'Federkraft', 'Reibung', 'Schiefe Ebene', 'Kreisbewegung', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'leitprogramme/leitprogramm-dynamik.html': dict(
    ort='Leitprogramm · Dynamik',
    # Freigeschaltet am 06.10.2026 (nach /lp-pruefung).

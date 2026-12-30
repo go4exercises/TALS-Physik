@@ -143,8 +143,8 @@ neuen Aufgabensammlung (Lernpfad).
 
 ## Lernpfade
 
-`lernpfade/dynamik.html` ist der Pilot der neuen Aufgabensammlung, seit 30. Dezember 2026. Fertig sind die Abschnitte A bis C mit
-30 Aufgaben. Resultat und Lösungsweg klappen getrennt auf, Fragen zum Antippen melden sofort zurück. Die Aufgaben lassen sich nach
+`lernpfade/dynamik.html` ist der Pilot der neuen Aufgabensammlung, seit 30. Dezember 2026. Fertig sind die Abschnitte A bis F mit
+50 Aufgaben. Resultat und Lösungsweg klappen getrennt auf, Fragen zum Antippen melden sofort zurück. Die Aufgaben lassen sich nach
 Niveau filtern, nach Teilkapitel oder Kompetenz ordnen und als Aufgabenblatt drucken. Gepflegt werden `scripts/lernpfad_p4_2.py`
 (Aufgaben) und `scripts/lernpfad_figuren.py` (Kräfteskizzen):
 

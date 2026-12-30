@@ -1,7 +1,7 @@
 r"""Lernpfad 4.2 Dynamik: nur die Aufgaben. Darstellung: scripts/build-lernpfade.py, Figuren: scripts/lernpfad_figuren.py,
 Nachrechnung: scripts/verify_lernpfade.py. Alle laufen im Pre-Flight.
 
-Massstab für das Niveau sind der RLP-BM (4.2-1, 4.2-2, 4.4-1, 4.4-3, 4.4-4) und die Berufsmaturitätsprüfungen: kurze Verständnisfragen mit
+Massstab für das Niveau sind der RLP-BM (4.2-1, 4.2-2, 4.4-1, 4.4-3, 4.4-4, 4.4-5) und die Berufsmaturitätsprüfungen: kurze Verständnisfragen mit
 Auswahl (Kern) und Rechnungen über etwa drei Schritte mit eigenem Ansatz (Vertiefung).
 
 Eigene Aufgaben: Nichts aus Lehrbüchern oder Sammlungen übernehmen (öffentliches Repo) und keine Zahlen aus Themenseite,
@@ -25,8 +25,8 @@ pruefung  Python-Ausdruck mit Einheiten, aus dem AUFTRAG gebildet und nicht aus 
 """
 import math
 
-from lernpfad_figuren import (FEIN, FLAECHE, GRAU, GRUEN, HOLZ, STRICH, TINTE, boden, fachwerk, feder, gleich, graph, kreis, linie, mass, mass_senkrecht, person,
-                              pfeil, plan, rad, recht, svg, tempo, text, vt, winde, zeichen)
+from lernpfad_figuren import (FEIN, FLAECHE, GRAU, GRUEN, HOLZ, STRICH, TINTE, boden, fachwerk, feder, gedreht, gleich, graph, hang, kreis, linie, mass, mass_senkrecht,
+                              person, pfeil, plan, rad, recht, spitze, svg, tempo, text, von_oben, vt, winde, winkelbogen, zeichen)
 
 G = 9.81
 
@@ -58,27 +58,40 @@ ABSCHNITTE = [
          werkzeuge=['werkzeuge/was-passiert-wenn.html#aufgabe-faktor', 'werkzeuge/freischneiden.html#aufgabe-freischneiden',
                     'werkzeuge/formeln-umstellen.html#aufgabe-einsetzen', 'werkzeuge/einheitentrainer.html#aufgabe-kraft-masse'],
          simulationen=['simulationen/mechanik-3d.html#bahn']),
-    dict(id='D', titel='Schiefe Ebene'),
-    dict(id='E', titel='Gekoppelte Körper'),
-    dict(id='F', titel='Kreisbewegung'),
+    dict(id='D', titel='Schiefe Ebene',
+         kurz=r'Auf einer schiefen Ebene zerlegst du die Gewichtskraft in die Hangabtriebskraft \(F_H = F_G \cdot \sin\alpha\) und eine Komponente senkrecht zur Ebene. In den Skizzen sind die Komponenten gestrichelt. '
+              r'Verwechsle \(F_H\) nicht mit \(F_{\text{H,max}}\), der grössten Haftreibungskraft.',
+         lernen=[15, 17],
+         themenseite=['themen/p4-4-statik.html#schiefe-ebene', ('Kräfte zerlegen', 'themen/p4-2-dynamik.html#schiefe-ebene')],
+         werkzeuge=['werkzeuge/freischneiden.html#aufgabe-freischneiden', 'werkzeuge/freischneiden.html#aufgabe-kraefteplan'],
+         simulationen=['simulationen/schiefe-ebene.html']),
+    dict(id='E', titel='Gekoppelte Körper',
+         kurz='Zwei Körper sind durch eine Kupplung oder ein Seil verbunden. Dieser Abschnitt baut auf C auf und hat darum nur Vertiefungsaufgaben.',
+         lernen=[14, 18], themenseite=['themen/p4-2-dynamik.html#grundgesetz'], werkzeuge=[], simulationen=[]),
+    dict(id='F', titel='Kreisbewegung',
+         kurz=r'Auch bei konstantem Tempo braucht eine Kreisbahn eine Gesamtkraft zum Mittelpunkt, die Zentripetalkraft \(F_z = \frac{m \cdot v^2}{r}\). Die Frage ist immer: Welche Kraft liefert sie?',
+         lernen=[19, 20, 21], themenseite=['themen/p4-2-dynamik.html#kreisbewegung'], werkzeuge=['werkzeuge/freischneiden.html#aufgabe-freischneiden'],
+         simulationen=['simulationen/mechanik-3d.html#karussell']),
 ]
 
 # Kurztitel für die Ordnung nach Kompetenzen; eine Aufgabe steht dort bei ihrer ersten Kompetenz
 KOMPETENZEN = {'4.2-1': 'Kraft, Masse und Beschleunigung', '4.2-2': 'Grundgesetz anwenden', '4.4-1': 'Kraft und Gegenkraft',
-               '4.4-3': 'Gewichtskraft, Normalkraft, Reibung', '4.4-4': 'Alle Kräfte und ihre Summe'}
+               '4.4-3': 'Gewichtskraft, Normalkraft, Reibung', '4.4-4': 'Alle Kräfte und ihre Summe', '4.4-5': 'Gleichgewicht'}
 
 # Zum Nachlesen bei der Aufgabe dienen die Folien der Präsentation (Entscheid des Auftraggebers, 30.12.2026); die Zahl ist die Foliennummer,
 # den Titel holt build-lernpfade.py aus der Präsentation.
 LERNEN = {'traegheit': 8, 'gesetz': 9, 'faktor': 10, 'tram': 12, 'lift': 13, 'reibung': 4,
-          'feder': 2, 'normal': 3, 'luft': 5, 'federwaage': 6, 'kiste': 7, 'wechsel': 11}
+          'feder': 2, 'normal': 3, 'luft': 5, 'federwaage': 6, 'kiste': 7, 'wechsel': 11,
+          'hang': 15, 'schlitten': 17, 'koppel': 14, 'anhaenger': 18, 'kurve': 19, 'karussell': 20, 'kuppe': 21}
 
 # Gleitreibungszahlen und Haftreibungszahlen (Richtwerte, trocken). Gelesen am 30.12.2026 in der deutschen Wikipedia, «Reibungskoeffizient».
 # Nur Paare aus dieser Tabelle verwenden, verify_lernpfade.py vergleicht jede Angabe damit.
 REIBUNG = {'Holz auf Holz': 0.4, 'Stahl auf Holz': 0.4, 'Stahl auf Beton': 0.20, 'Leder auf Metall': 0.4, 'Stahl auf Stahl': 0.1}
-HAFTUNG = {'Holz auf Holz': 0.5, 'Stahl auf Beton': 0.35}
+# Reifen: ebenda, «max. Kraftschlussbeiwerte» nach Kuchling, trocken und nass (sauber).
+HAFTUNG = {'Holz auf Holz': (0.5,), 'Stahl auf Beton': (0.35,), 'Reifen auf Kopfsteinpflaster': (0.6, 0.4)}
 QUELLE = ('Reibungszahlen: Richtwerte für trockene Oberflächen aus Rainer Müller, Klassische Mechanik, de Gruyter 2009, S. 115, zitiert nach '
           '<a href="https://de.wikipedia.org/wiki/Reibungskoeffizient" target="_blank" rel="noopener">Wikipedia, Reibungskoeffizient</a> '
-          '(30.12.2026). Gemessene Werte können deutlich abweichen.</p>\n<p>'
+          '(30.12.2026). Reifen auf Kopfsteinpflaster (sauber): ebenda nach Horst Kuchling, Taschenbuch der Physik, 1986. Gemessene Werte können deutlich abweichen.</p>\n<p>'
           'Velo: \\(c_w = 0.69\\) für eine aufrecht sitzende Person aus '
           '<a href="https://de.wikipedia.org/wiki/Strömungswiderstandskoeffizient" target="_blank" rel="noopener">Wikipedia, Strömungswiderstandskoeffizient</a>. Die Rollreibungskraft '
           'passt zu den Werten für 40 mm breite Reifen auf Asphalt aus <a href="https://de.wikipedia.org/wiki/Rollwiderstand" target="_blank" rel="noopener">Wikipedia, Rollwiderstand</a> '
@@ -104,6 +117,9 @@ GROSS = ('grösser', 'gleich gross', 'kleiner')
 ARTEN = ('Gewichtskraft', 'Normalkraft', 'Reibungskraft', 'Seilkraft')
 SKIZZEN = ('Skizze 1', 'Skizze 2', 'Skizze 3')
 WOHIN = ('nach vorne', 'nach hinten', 'nach links', 'nach rechts', 'gar nicht')
+PFEILE = ('Pfeil 1', 'Pfeil 2', 'Pfeil 3', 'Pfeil 4')
+ZENTRI = ('Gewichtskraft', 'Normalkraft', 'Haftreibung', 'Seilkraft')
+FAKTOR = ('ein Viertel', 'halb so gross', 'gleich gross', 'doppelt so gross', 'viermal so gross')
 REIBARTEN = ('Haftreibung', 'Gleitreibung', 'Rollreibung')
 
 
@@ -325,6 +341,204 @@ def f_brett():
     return svg(s, -14, -138, 206, 14, 'Eine Person drückt ein Holzbrett waagrecht gegen eine senkrechte Holzwand. Das Brett berührt den Boden nicht.')
 
 
+def f_kipper():
+    s = boden(-10, 288) + recht(30, -34, 220, 8, GRAU)
+    s += linie(118, -34, 118 + 14, -66, '#aab4bf', 7) + linie(118, -34, 118 + 14, -66, TINTE, 1.2)                         # Hydraulikzylinder
+    bruecke = recht(-6, -6, 158, 6, '#aab4bf') + recht(146, -46, 6, 42, '#aab4bf') + recht(52, -36, 48, 29.5, HOLZ) + linie(52, -21, 100, -21, '#b98f55', 1)
+    s += gedreht(44, -35, 20, bruecke) + kreis(44, -35, 4, TINTE) + winkelbogen(44, -35, 20, 50)
+    s += f'<path d="M206 -26 V-92 H236 L252 -62 V-26 Z" fill="#8fa3b5" stroke="{TINTE}" stroke-width="1.6"/><path d="M216 -84 H233 L243 -64 H216 Z" fill="#fff" stroke="{GRAU}" stroke-width="1.2"/>'
+    s += rad(66, 14) + rad(98, 14) + rad(228, 14)
+    return svg(s, -14, -140, 292, 14, 'Ein Kipplaster hebt seine Ladebrücke an. Darauf liegt eine Kiste. Der Winkel zwischen Brücke und Boden heisst Alpha.')
+
+
+def f_rollenbahn():
+    w, L = 12, 262
+    c, sn = math.cos(math.radians(w)), math.sin(math.radians(w))
+    x0, y0 = 62, -40
+    s = boden(-10, 338)
+    for u in (40, 215):                                          # Stützen
+        s += linie(x0 + u * c, y0 - u * sn, x0 + u * c, -1, GRAU, 5)
+    bahn = ''.join(kreis(u, -7, 5, FLAECHE, GRAU, 1.4) for u in range(8, L, 13)) + recht(0, -4, L, 7, '#aab4bf')
+    bahn += recht(190, -50, 48, 37.5, HOLZ) + linie(214, -50, 214, -38, GRAU, 1.2)
+    s += gedreht(x0, y0, w, bahn) + recht(0, -47, 60, 8, '#cfd8e2') + linie(10, -39, 10, -1, GRAU, 5) + linie(52, -39, 52, -1, GRAU, 5)
+    s += linie(x0, y0 + 3, x0 + 92, y0 + 3, TINTE, 1, STRICH) + winkelbogen(x0, y0 + 3, w, 72, '12°')
+    u, v = 208, 64
+    s += text(x0 + u * c - v * sn, y0 - u * sn - v * c, 'Paket') + text(30, -56, 'Tisch', gr=13)
+    return svg(s, -14, -166, 342, 14, 'Ein Paket liegt auf einer Rollenbahn, die um 12 Grad geneigt ist. Unten schliesst ein Tisch an.')
+
+
+def f_betonrampe():
+    w, L = 12, 270
+    c, sn = math.cos(math.radians(w)), math.sin(math.radians(w))
+    s = boden(-24, L * c + 40) + f'<polygon points="0,0 {L * c:.1f},{-L * sn:.1f} {L * c:.1f},0" fill="#d9d6cf" stroke="{TINTE}" stroke-width="1.6" stroke-linejoin="round"/>'
+    kiste = recht(150, -35, 66, 34, '#aab4bf') + recht(147, -40, 72, 6, '#8fa3b5') + recht(177, -47, 12, 7, 'none', TINTE, 2, 2) + recht(179, -36, 8, 9, FEIN, GRAU)
+    s += gedreht(0, 0, w, kiste) + winkelbogen(0, 0, w, 78, '12°') + text(196, -14, 'Beton', gr=13)
+    u, v = 183, 58
+    s += text(u * c - v * sn, -u * sn - v * c, 'Werkzeugkiste')
+    return svg(s, -28, -118, L * c + 44, 14, 'Eine Werkzeugkiste aus Stahl steht auf einer Betonrampe mit 12 Grad Neigung.')
+
+
+def f_schraegaufzug():
+    w, L = 60, 226
+    c, sn = math.cos(math.radians(w)), math.sin(math.radians(w))
+    s = boden(-34, 236) + recht(118, -168, 92, 167, '#fff') + f'<polygon points="97,-163 164,-212 231,-163" fill="#c98b6b" stroke="{TINTE}" stroke-width="1.6" stroke-linejoin="round"/>'
+    s += recht(147, -130, 34, 38, '#cfd8e2') + linie(164, -130, 164, -92, GRAU, 1.2) + recht(147, -62, 34, 61, HOLZ)
+    schiene = recht(0, -3, L, 6, '#aab4bf') + recht(L - 14, -15, 16, 12, GRAU) + kreis(L - 6, -20, 8, FLAECHE) + kreis(L - 6, -20, 3, TINTE)     # Winde oben
+    schiene += linie(133, -12.5, L - 6, -12.5, TINTE, 2.2)
+    schiene += kreis(98, -8, 5, GRAU) + kreis(126, -8, 5, GRAU) + recht(90, -17, 44, 5, GRAU) + recht(88, -46, 5, 32, GRAU)
+    schiene += ''.join(recht(94 + 9 * i, -40, 8, 23, '#c98b6b', TINTE, 1, 1.1) for i in range(4))
+    s += gedreht(0, 0, w, schiene)
+    s += winkelbogen(0, 0, w, 46, '60°')
+    return svg(s, -38, -222, 240, 14, 'Ein Schrägaufzug mit 60 Grad Neigung führt an einem Haus zum Dach. Auf dem Schlitten liegen Ziegel, ein Seil zieht ihn entlang der Schiene nach oben.')
+
+
+def f_holzrutsche():
+    w, L = 35, 236
+    c, sn = math.cos(math.radians(w)), math.sin(math.radians(w))
+    s = boden(-24, 270) + recht(L * c - 12, -127, 76, 126, '#e8e4da', r=0) + linie(L * c * 0.52, -L * sn * 0.52, L * c * 0.52, -1, GRAU, 6)
+    s += gedreht(0, -2, w, recht(0, -7, L, 8, HOLZ) + recht(158, -41, 46, 34, '#d2ab72') + linie(158, -24, 204, -24, '#a67c45', 1.2) + linie(181, -41, 181, -7, '#a67c45', 1.2))
+    s += winkelbogen(4, -1, w, 52, '35°') + text(L * c + 30, -58, 'Rampe', gr=13)
+    return svg(s, -28, -182, 274, 14, 'Eine Holzkiste liegt oben auf einer Holzrutsche, die mit 35 Grad Neigung von einer Laderampe zum Boden führt.')
+
+
+def f_kehrichtwagen():
+    w, L = math.degrees(math.atan(0.12)), 322
+    c, sn = math.cos(math.radians(w)), math.sin(math.radians(w))
+    s = f'<polygon points="0,0 {L * c:.1f},{-L * sn:.1f} {L * c:.1f},0" fill="#d9d6cf" stroke="{TINTE}" stroke-width="1.6" stroke-linejoin="round"/>'
+    wagen = recht(76, -22, 160, 7, GRAU) + f'<path d="M84 -22 L74 -44 L88 -88 H188 V-22 Z" fill="#d98a3d" stroke="{TINTE}" stroke-width="1.6" stroke-linejoin="round"/>'
+    wagen += linie(108, -88, 108, -22, GRAU, 1.4) + linie(148, -88, 148, -22, GRAU, 1.4) + recht(66, -34, 12, 10, GRAU)
+    wagen += f'<path d="M193 -15 V-76 H222 L236 -48 V-15 Z" fill="#fff" stroke="{TINTE}" stroke-width="1.6" stroke-linejoin="round"/><path d="M203 -70 H219 L229 -48 H203 Z" fill="#cfd8e2" stroke="{GRAU}" stroke-width="1.2"/>'
+    s += gedreht(0, 0, w, wagen + rad(106, 12) + rad(134, 12) + rad(214, 12) + pfeil(252, -40, 44, 0, GRUEN, 2.2))
+    s += zeichen(276 * c + 47 * sn, -276 * sn - 48, 'v', '', 'middle', GRUEN)
+    return svg(s, -10, -132, L * c + 10, 10, 'Ein Kehrichtwagen fährt eine ansteigende Strasse hinauf.')
+
+
+def f_klotz_rampe():
+    w, L = 33, 236
+    c, sn = math.cos(math.radians(w)), math.sin(math.radians(w))
+    s = boden(-24, L * c + 24) + f'<polygon points="0,0 {L * c:.1f},{-L * sn:.1f} {L * c:.1f},0" fill="{HOLZ}" stroke="{TINTE}" stroke-width="1.6" stroke-linejoin="round"/>'
+    s += gedreht(0, 0, w, recht(70, -31, 44, 30, '#d2ab72') + linie(70, -16, 114, -16, '#a67c45', 1.2) + pfeil(122, -16, 50, 0, GRUEN, 2.2))
+    u, v = 146, 24
+    s += zeichen(u * c - v * sn - 4, -u * sn - v * c, 'v', '0', 'middle', GRUEN) + winkelbogen(0, 0, w, 40, '33°')
+    return svg(s, -28, -150, L * c + 28, 14, 'Ein Holzklotz auf einer Holzrampe mit 33 Grad Neigung bewegt sich mit der Geschwindigkeit v null die Rampe hinauf.')
+
+
+def f_gepaeckzug():
+    def wagen(x, name):
+        s = recht(x, -21, 92, 6, GRAU) + linie(x + 3, -21, x + 3, -62, GRAU, 3) + linie(x + 89, -21, x + 89, -62, GRAU, 3) + linie(x, -62, x + 92, -62, GRAU, 4)
+        s += recht(x + 8, -39, 26, 18, '#8fa3b5') + recht(x + 36, -45, 20, 24, '#c9543f') + recht(x + 58, -36, 26, 15, '#6d8f6a')
+        return s + rad(x + 18, 8) + rad(x + 74, 8) + text(x + 46, -72, name, gr=13)
+    s = boden(-10, 338) + wagen(4, 'Wagen 2') + wagen(120, 'Wagen 1')
+    s += linie(96, -18, 120, -18, TINTE, 3) + linie(212, -18, 238, -18, TINTE, 3) + kreis(108, -18, 3, TINTE) + kreis(225, -18, 3, TINTE)
+    s += recht(238, -34, 78, 22, '#d9a441', TINTE, 4) + linie(248, -34, 248, -76, GRAU, 3) + linie(296, -34, 290, -76, GRAU, 3) + linie(244, -76, 294, -76, GRAU, 4)
+    s += recht(254, -46, 20, 12, GRAU) + linie(254, -46, 252, -62, GRAU, 4) + linie(283, -34, 279, -52, TINTE, 2.4) + rad(256, 10) + rad(300, 10)
+    s += text(274, -86, 'Schlepper', gr=13)
+    return svg(s, -14, -104, 342, 14, 'Ein Schlepper zieht zwei hintereinander gekuppelte Gepäckwagen nach rechts. Wagen 1 ist am Schlepper angehängt, Wagen 2 an Wagen 1.')
+
+
+def f_gegengewicht():
+    s = boden(-14, 196) + recht(-2, -206, 9, 205, GRAU, GRAU, 0) + recht(175, -206, 9, 205, GRAU, GRAU, 0) + recht(-8, -214, 198, 9, '#aab4bf')         # Gerüst
+    s += recht(87, -205, 8, 20, GRAU, GRAU, 0) + kreis(91, -174, 33, FLAECHE) + kreis(91, -174, 27, 'none', FEIN, 1.4)
+    s += f'<path d="M58 -98 V-174 A33 33 0 0 1 124 -174 V-128" fill="none" stroke="{TINTE}" stroke-width="2.4"/>' + kreis(91, -174, 4, TINTE)
+    s += linie(58, -98, 28, -58, TINTE, 1.6) + linie(58, -98, 88, -58, TINTE, 1.6) + recht(22, -58, 72, 7, GRAU)                       # Plattform an zwei Hängeseilen
+    s += ''.join(recht(34 + 24 * i, -78, 22, 20, HOLZ) for i in range(2)) + recht(106, -128, 36, 54, '#8fa3b5')
+    s += text(58, -36, 'Plattform') + text(58, -19, '180 kg', gr=13) + text(124, -56, 'Gegen-') + text(124, -40, 'gewicht') + text(124, -23, '150 kg', gr=13)
+    return svg(s, -18, -220, 200, 14, 'Ein Seil läuft in einem Gerüst über eine Rolle. Links hängt eine beladene Plattform mit 180 Kilogramm, rechts ein Gegengewicht mit 150 Kilogramm.')
+
+
+BUS = (recht(-24, -9, 48, 18, '#d9a441', TINTE, 4) + recht(14, -7, 7, 14, '#cfd8e2', GRAU, 2, 1.1) + recht(-17, -5, 24, 10, '#f1ddb0', GRAU, 2, 1))
+
+
+def kreisel(pfeile=False, radius=False):
+    """Kreisverkehr von oben, Bus rechts unten auf der Fahrbahn; r = 86 Bildpunkte ist die Bahn des Busses."""
+    r, w = 86, math.radians(-35)
+    s = ''.join(recht(-20, -150, 40, 48, '#d9d6cf', '#d9d6cf', 0, 0, f' transform="rotate({k})"') for k in (0, 90, 180, 270))
+    s += kreis(0, 0, 108, '#d9d6cf', '#d9d6cf') + kreis(0, 0, 62, '#cfe0c4', GRAU, 1.4)
+    s += ''.join(f'<path d="M{z1} {z2} A108 108 0 0 1 {z3} {z4}" fill="none" stroke="{GRAU}" stroke-width="1.6" transform="rotate({k})"/>'
+                 for k in (0, 90, 180, 270) for z1, z2, z3, z4 in [(20, -106.1, 106.1, -20)])
+    s += ''.join(linie(x, -150, x, -106.1, GRAU, 1.6, f' transform="rotate({k})"') for k in (0, 90, 180, 270) for x in (-20, 20))
+    s += f'<circle cx="0" cy="0" r="{r}" fill="none" stroke="#fff" stroke-width="1.6"{STRICH}/>'
+    x, y = r * math.cos(w), -r * math.sin(w)
+    if radius:
+        s += linie(0, 0, x * 0.82, y * 0.82, TINTE, 1.3) + kreis(0, 0, 3, TINTE) + text(-2, 26, radius, 'middle', gr=14)
+    s += f'<g transform="translate({x:.1f} {y:.1f}) rotate(-55)">{BUS}</g>'
+    if pfeile:
+        s += kreis(0, 0, 3, TINTE)
+        for k in range(4):
+            u = w + math.pi / 2 - k * math.pi / 2                # 1 in Fahrtrichtung, dann im Uhrzeigersinn
+            dx, dy = math.cos(u), -math.sin(u)
+            a, e = (28, 34) if k % 2 == 0 else (13, 34)
+            s += pfeil(x + a * dx, y + a * dy, e * dx, e * dy, TINTE, 2.4)
+            tx, ty = x + (a + e + 11) * dx, y + (a + e + 11) * dy
+            s += kreis(tx, ty, 9, '#fff', TINTE, 1.3) + text(tx, ty + 5, str(k + 1), gr=13)
+    return svg(s, -152, -152, 152, 152, 'Ein Bus fährt im Gegenuhrzeigersinn durch einen Kreisel, von oben gesehen.'
+               + (' Vier nummerierte Pfeile gehen vom Bus aus: 1 in Fahrtrichtung, 2 vom Mittelpunkt weg, 3 gegen die Fahrtrichtung, 4 zum Mittelpunkt.' if pfeile else ''))
+
+
+def f_zentrifuge():
+    s = kreis(0, 0, 104, '#eef1f4', TINTE, 2.4) + kreis(0, 0, 97, '#fff', GRAU, 1.2) + kreis(0, 0, 30, '#aab4bf')
+    for k in (0, 180):
+        s += f'<g transform="rotate({k})">' + recht(26, -9, 14, 18, '#aab4bf') + f'<path d="M38 -7 H78 A7 7 0 0 1 78 7 H38 Z" fill="#fff" stroke="{TINTE}" stroke-width="1.6"/><path d="M60 -7 H78 A7 7 0 0 1 78 7 H60 Z" fill="#c9543f" stroke="{TINTE}" stroke-width="1.2"/></g>'
+    s += kreis(0, 0, 5, TINTE) + f'<path d="M-34 -52 A62 62 0 0 1 34 -52" fill="none" stroke="{GRUEN}" stroke-width="2.4"/>' + spitze(-39, -48, math.pi - 0.72, 10, GRUEN)
+    s += linie(0, 5, 0, 60, TINTE, 1, STRICH) + linie(78, 9, 78, 60, TINTE, 1, STRICH) + linie(4, 52, 74, 52, TINTE, 1.2) + spitze(0, 52, math.pi, 8, TINTE) + spitze(78, 52, 0, 8, TINTE)
+    s += text(39, 70, 'r = 9.0 cm', gr=13) + linie(-68, 4, -118, 40, GRAU, 1.2) + kreis(-68, 4, 2, GRAU, GRAU) + text(-122, 54, 'Probe', gr=13)
+    return svg(s, -146, -110, 112, 110, 'Laborzentrifuge von oben: Zwei Röhrchen liegen waagrecht und drehen sich um die Achse in der Mitte. Die Probe am Boden des Röhrchens ist 9.0 Zentimeter von der Achse entfernt.')
+
+
+def f_pendel():
+    s = boden(-10, 250) + recht(4, -196, 9, 195, GRAU, GRAU, 0) + recht(227, -196, 9, 195, GRAU, GRAU, 0) + recht(-4, -205, 248, 10, '#aab4bf') + recht(104, -195, 32, 9, TINTE)
+    P = lambda grad, r: (120 + r * math.sin(math.radians(grad)), -186 + r * math.cos(math.radians(grad)))
+    L = 118
+    a, e = P(-24, L + 13), P(24, L + 13)
+    s += f'<path d="M{a[0]:.1f} {a[1]:.1f} A{L + 13} {L + 13} 0 0 0 {e[0]:.1f} {e[1]:.1f}" fill="none" stroke="{FEIN}" stroke-width="1.6"{STRICH}/>'
+    last = recht(-20, 0, 40, 26, '#c7c2b8') + linie(0, 0, 0, 0)
+    for grad in (-24, 24):
+        s += f'<g opacity="0.35" transform="translate(120 -186) rotate({-grad})">' + linie(0, 0, 0, L, TINTE, 2) + f'<g transform="translate(0 {L})">{last}</g></g>'
+    s += linie(120, -186, 120, -186 + L, TINTE, 2.4) + f'<g transform="translate(120 {-186 + L})">{last}</g>' + kreis(120, -186, 3, TINTE)
+    s += pfeil(143, -186 + L + 13, 42, 0, GRUEN, 2.2) + zeichen(166, -186 + L + 32, 'v', '', 'middle', GRUEN)
+    s += text(113, -84, '12 m', 'end')
+    return svg(s, -14, -212, 254, 14, 'Eine Last hängt an einem Seil an der Katze eines Hallenkrans und pendelt hin und her. Gezeigt ist der tiefste Punkt der Bahn, blass die beiden Umkehrpunkte.')
+
+
+def f_altstadtkurve():
+    M, r = (30, 176), 104                                       # Mittelpunkt links unten, Fahrt von unten rechts nach links oben
+    aussen, innen = r + 26, r - 26
+    s = f'<path d="M{M[0]} {M[1] - aussen} A{aussen} {aussen} 0 0 1 {M[0] + aussen} {M[1]} V196 H{M[0] + innen} V{M[1]} A{innen} {innen} 0 0 0 {M[0]} {M[1] - innen} H-6 V{M[1] - aussen} Z" fill="#d9d6cf" stroke="{GRAU}" stroke-width="1.6"/>'
+    for i, rr in enumerate(range(innen + 7, aussen - 3, 9)):     # Pflastersteine in Reihen
+        n = round(rr * math.pi / 2 / 10)
+        s += ''.join(recht(-3.4, -3, 6.8, 6, '#c6c0b4', '#a9a295', 1.5, 0.8, f' transform="translate({M[0] + rr * math.cos(q):.1f} {M[1] - rr * math.sin(q):.1f}) rotate({90 - math.degrees(q):.1f})"')
+                     for q in [(k + (0.5 if i % 2 else 0.2)) * math.pi / 2 / n for k in range(n)])
+    s += ''.join(recht(M[0] - 9 - 10 * k - 3.4 + (3 if i % 2 else 0), M[1] - rr - 3, 6.8, 6, '#c6c0b4', '#a9a295', 1.5, 0.8) for i, rr in enumerate(range(innen + 7, aussen - 3, 9)) for k in range(3))
+    s += ''.join(recht(M[0] + rr - 3, M[1] + 5 + 8.5 * k - (0 if i % 2 else 2), 6, 6.8, '#c6c0b4', '#a9a295', 1.5, 0.8) for i, rr in enumerate(range(innen + 7, aussen - 3, 9)) for k in range(2))
+    q = math.radians(48)
+    x, y = M[0] + r * math.cos(q), M[1] - r * math.sin(q)
+    auto = recht(-21, -9.5, 42, 19, '#8fa3b5', TINTE, 6) + recht(-9, -7.5, 17, 15, '#cfd8e2', GRAU, 3, 1.2)
+    s += linie(M[0], M[1], x, y, TINTE, 1.3) + f'<g transform="translate({x:.1f} {y:.1f}) rotate({-48 - 90})">{auto}</g>' + kreis(*M, 3, TINTE) + text(M[0] + 4, M[1] - 46, '15 m', 'middle') + text(M[0] - 7, M[1] + 5, 'M', 'end')
+    return svg(s, -10, 40, 172, 200, 'Eine Kurve mit Kopfsteinpflaster, von oben gesehen. Ein Auto fährt auf einem Kreisbogen mit dem Radius 15 Meter um den Mittelpunkt M.')
+
+
+def f_achterbahn():
+    r, w = 104, math.radians(48)
+    a, h = r * math.sin(w), r * (1 - math.cos(w))
+    y0 = -132
+    tal = 88
+    ende = a + tal
+    yk = y0 + h                                                # Höhe am Ende des Kreisbogens
+    s = boden(-ende - 14, ende + 14)
+    k1, k2 = a + 42 * math.cos(w), yk + 42 * math.sin(w)         # ohne Knick: Der Übergang beginnt in Richtung der Tangente
+    bahn = f'M{-ende:.1f} -16 C{-ende + 34:.1f} -16 {-k1:.1f} {k2:.1f} {-a:.1f} {yk:.1f} A{r} {r} 0 0 1 {a:.1f} {yk:.1f} C{k1:.1f} {k2:.1f} {ende - 34:.1f} -16 {ende:.1f} -16'
+    for x in (-a, -a / 2, 0, a / 2, a):
+        s += linie(x, y0 + r - math.sqrt(r * r - x * x), x, -1, FEIN, 3.4)
+    for x in (-ende + 3, ende - 3):
+        s += linie(x, -16, x, -1, FEIN, 3.4)
+    s += f'<path d="{bahn}" fill="none" stroke="{TINTE}" stroke-width="4"/>'
+    s += linie(10, y0 - 38, 9, y0 - 18, GRAU, 8) + linie(-12, y0 - 38, -12, y0 - 18, GRAU, 8) + kreis(10, y0 - 44, 6, GRAU, GRAU) + kreis(-12, y0 - 44, 6, GRAU, GRAU)
+    s += f'<path d="M-27 {y0 - 10} H27 L22 {y0 - 26} H4 L0 {y0 - 20} H-22 L-26 {y0 - 32} Z" fill="#c9543f" stroke="{TINTE}" stroke-width="1.6" stroke-linejoin="round"/>' + kreis(-16, y0 - 7, 5, GRAU) + kreis(16, y0 - 7, 5, GRAU)
+    s += pfeil(36, y0 - 20, 46, 0, GRUEN, 2.2) + zeichen(60, y0 - 28, 'v', '', 'middle', GRUEN)
+    s += linie(0, y0 + 4, 0, y0 + r, TINTE, 1.2) + spitze(0, y0 + 3, -math.pi / 2, 8, TINTE) + kreis(0, y0 + r, 3, TINTE) + recht(-26, y0 + 44, 52, 19, '#fff', '#fff', 3, 0) + text(0, y0 + 59, '11 m')
+    return svg(s, -ende - 18, y0 - 56, ende + 18, 14, 'Ein Achterbahnwagen fährt nach rechts über eine kreisförmige Kuppe mit dem Radius 11 Meter. Er befindet sich am höchsten Punkt.')
+
+
 # ── Kräfteskizzen: Beträge in N, daraus zeichnet plan() die Pfeile ───────────────────────────────
 KURZ = ('F_G', 'F_N')
 
@@ -349,6 +563,13 @@ def an_der_wand(m, f):
     """Brett, das mit der Kraft f waagrecht gegen eine Wand rechts gedrückt wird; die Reibung trägt es."""
     return plan(m, (0, 0), {'F_G': (0, -m * G), 'F': (f, 0), 'F_N': (-f, 0), 'F_R': (0, m * G)}, 1.15, koerper=(60, 96), boden=False, wand=True, druck=('F', 'F_N'), fuell=HOLZ,
                 orte={'F': (-1, 0.55), 'F_N': (1, 0.55), 'F_R': (0.87, -0.8), 'F_G': (-0.35, 0)})
+
+
+def nur_gewicht(m, px):
+    return plan(m, (0, -G), {'F_G': (0, -m * G)}, px, koerper=(66, 40), boden=False)
+
+
+SIN, COS = (lambda grad: math.sin(math.radians(grad))), (lambda grad: math.cos(math.radians(grad)))
 
 
 AUFGABEN = [
@@ -857,5 +1078,298 @@ AUFGABEN = [
     r'<p>Kraft und Masse sind bei gleicher Beschleunigung proportional: \(1.41\)-mal so viel Kraft reicht für \(1.41\)-mal so viel Masse.</p>',
     '640*kg*(2.50*kN/(640*kg*((1.50*m/s - 0.30*m/s)/(1.50*s) + 0.20*g)))', werte=dict(F_S='2.50*kN', m='2500*N/(0.8*m/s**2 + 0.2*g)'),
     figur_loesung=waagrecht(2500 / (0.8 + 0.2 * G), {'F_S': 2500}, {'F_R': 0.2 * G * 2500 / (0.8 + 0.2 * G)}, 0.036, koerper=(100, 40), fuell='#d5dbe2')),
+ ]),
+
+ # ══ D Schiefe Ebene: Kern ════════════════════════════════════════════════════════════════════════
+ dict(id='dk1', abschnitt='D', kompetenz='4.4-4, 4.2-2', stufe='kern', titel='Kiste auf der Rampe', lernen='hang', skizze=False, kraefte_gegeben='richtung',
+  figur=gleich([hang(20, 24, {'F_R': 20 * G * SIN(24)}, 0.42, 'Skizze 1', ges=False, teile=False, unten=60, oben=70, fuell=HOLZ), hang(20, 24, {}, 0.42, 'Skizze 2', ges=False, teile=False, unten=60, oben=70, fuell=HOLZ),
+                hang(20, 24, {'F_R': -0.4 * 20 * G * COS(24)}, 0.42, 'Skizze 3', ges=False, teile=False, unten=60, oben=70, fuell=HOLZ)]),
+  auftrag=r'Eine Kiste befindet sich auf einer Rampe. Welche Kräfteskizze passt? Eine Skizze kann auch mehrmals passen.', teile=[
+  w(r'Die Kiste liegt still auf der Rampe.', SKIZZEN, 'Skizze 1',
+    r'<p>Ohne Reibung würde die Kiste hinunterrutschen. Die Haftreibung zeigt darum hangaufwärts und hält sie fest. Die drei Kräfte heben sich auf.</p>', 'skizze_hang(0, 1)'),
+  w(r'Die Rampe ist vereist, die Reibung ist vernachlässigbar. Die Kiste gleitet hinunter.', SKIZZEN, 'Skizze 2',
+    r'<p>Es wirken nur die Gewichtskraft und die Normalkraft. Ihre Summe zeigt hangabwärts, die Kiste wird schneller.</p>', 'skizze_hang(-1, 0)'),
+  w(r'Die Kiste gleitet mit konstanter Geschwindigkeit hinunter.', SKIZZEN, 'Skizze 1',
+    r'<p>Die Gleitreibung wirkt gegen die Bewegung, also hangaufwärts. Bei konstanter Geschwindigkeit heben sich die Kräfte auf wie bei a). Gleiten und Ruhen unterscheiden sich in der Skizze nicht.</p>', 'skizze_hang(-1, 1)'),
+  w(r'Die Kiste hat einen Stoss erhalten und gleitet jetzt noch die Rampe hinauf.', SKIZZEN, 'Skizze 3',
+    r'<p>Die Reibung wirkt gegen die Bewegung, jetzt also hangabwärts. Eine Kraft hangaufwärts gibt es nach dem Stoss nicht mehr. Die Kiste bewegt sich weiter, weil sie träge ist, und wird rasch langsamer.</p>', 'skizze_hang(1, 1)'),
+ ]),
+
+ dict(id='dk2', abschnitt='D', kompetenz='4.4-3', stufe='kern', titel='Aussagen zur schiefen Ebene', lernen='hang', skizze=False,
+  auftrag=r'Richtig oder falsch? Begründe oder nenne ein Gegenbeispiel. Es wirken nur Gewichtskraft, Normalkraft und Reibung.',
+  teile=[
+  w(r'Auf einer schiefen Ebene ist die Normalkraft kleiner als die Gewichtskraft.', RF, 'Richtig',
+    r'<p>Die Unterlage gleicht nur die Komponente senkrecht zur Ebene aus: \(F_N = F_G \cdot \cos\alpha\), und \(\cos\alpha\) ist kleiner als \(1\).</p>', 'urteil(50*kg*g*cos(25*grad) < 50*kg*g)', werte=dict(F_G='50*kg*g', F_N='50*kg*g*cos(25*grad)', alpha='25*grad')),
+  w(r'Die Hangabtriebskraft kommt zu Gewichtskraft, Normalkraft und Reibungskraft als vierte Kraft hinzu.', RF, 'Falsch',
+    r'<p>Sie ist eine Komponente der Gewichtskraft. Wer \(F_G\) und \(F_H\) addiert, zählt einen Teil der Gewichtskraft doppelt.</p>', 'urteil(not summe_null(50*kg*g*sin(25*grad), -(50*kg*g*sin(25*grad))))'),
+  w(r'Bei doppelter Masse ist auch die Hangabtriebskraft doppelt so gross.', RF, 'Richtig',
+    r'<p>\(F_H = m \cdot g \cdot \sin\alpha\) ist proportional zur Masse.</p>', 'urteil(abs((100*kg*g*sin(25*grad)).v - 2*(50*kg*g*sin(25*grad)).v) < 1e-9)', werte=dict(m='50*kg', F_H='50*kg*g*sin(25*grad)', alpha='25*grad')),
+  w(r'Bei doppeltem Winkel ist auch die Hangabtriebskraft doppelt so gross.', RF, 'Falsch',
+    r'<p>Der Sinus ist nicht proportional zum Winkel. Beispiel: \(\sin 30° = 0.5\), aber \(\sin 60° \approx 0.87\) und nicht \(1\).</p>', 'urteil(abs((50*kg*g*sin(60*grad)).v - 2*(50*kg*g*sin(30*grad)).v) < 1e-9)'),
+  w(r'Ohne Reibung gleiten eine leichte und eine schwere Kiste gleich schnell hinunter.', RF, 'Richtig',
+    r'<p>Aus \(m \cdot g \cdot \sin\alpha = m \cdot a\) kürzt sich die Masse weg: \(a = g \cdot \sin\alpha\).</p>', 'urteil(abs((5*kg*g*sin(25*grad)/(5*kg)).v - (90*kg*g*sin(25*grad)/(90*kg)).v) < 1e-9)', werte=dict(m='5*kg', a='g*sin(25*grad)', alpha='25*grad')),
+ ], probe=['m', 'alpha']),
+
+ dict(id='dk3', abschnitt='D', kompetenz='4.4-3, 4.4-5', stufe='kern', titel='Ladebrücke kippen', lernen='hang', skizze=False, figur=f_kipper(),
+  auftrag=r'Ein Kipplaster hebt seine Ladebrücke langsam an, der Winkel \(\alpha\) wächst von \(10°\) auf \(20°\). Die Kiste auf der Brücke rutscht noch nicht. Vergleiche die Kräfte auf die Kiste bei \(20°\) mit jenen bei \(10°\).', teile=[
+  w(r'Die Gewichtskraft ist bei \(20°\) …', GROSS, 'gleich gross', r'<p>Masse und Ortsfaktor ändern sich nicht: \(F_G = m \cdot g\).</p>', 'vergleich(80*kg*g, 80*kg*g)', werte=dict(m='80*kg', F_G='80*kg*g')),
+  w(r'Die Hangabtriebskraft ist bei \(20°\) …', GROSS, 'grösser', r'<p>\(F_H = m \cdot g \cdot \sin\alpha\), und der Sinus wächst mit dem Winkel.</p>', 'vergleich(80*kg*g*sin(20*grad), 80*kg*g*sin(10*grad))',
+    werte=dict(m='80*kg', F_H='80*kg*g*sin(20*grad)', alpha='20*grad'), figur_loesung=gleich([hang(80, 10, {'F_R': 80 * G * SIN(10)}, 0.15, 'bei 10°', unten=50, fuell=HOLZ), hang(80, 20, {'F_R': 80 * G * SIN(20)}, 0.15, 'bei 20°', unten=50, fuell=HOLZ)])),
+  w(r'Die Normalkraft ist bei \(20°\) …', GROSS, 'kleiner', r'<p>\(F_N = m \cdot g \cdot \cos\alpha\), und der Kosinus nimmt ab. Die Brücke trägt die Kiste immer weniger.</p>', 'vergleich(80*kg*g*cos(20*grad), 80*kg*g*cos(10*grad))', werte=dict(m='80*kg', F_N='80*kg*g*cos(20*grad)', alpha='20*grad')),
+  w(r'Die Reibungskraft ist bei \(20°\) …', GROSS, 'grösser',
+    r'<p>Solange die Kiste ruht, ist die Haftreibung so gross wie die Hangabtriebskraft, und diese wächst.</p><p>Nur ihr Höchstwert \(\mu_{\text{H}} \cdot F_N\) nimmt ab. Sobald die Hangabtriebskraft grösser wäre als dieser Höchstwert, rutscht die Kiste.</p>',
+    'vergleich(haftkraft(80*kg*g*sin(20*grad), 80*kg*cos(20*grad), 0.5), haftkraft(80*kg*g*sin(10*grad), 80*kg*cos(10*grad), 0.5))', werte=dict(mu_H='0.5', F_N='80*kg*g*cos(20*grad)')),
+ ], probe=['m', 'alpha', 'mu_H']),
+
+ dict(id='dk4', abschnitt='D', kompetenz='4.2-2, 4.4-4', stufe='kern', titel='Paket auf der Rollenbahn', lernen='hang', figur=f_rollenbahn(),
+  auftrag=r'In einem Paketzentrum rollt ein Paket (\(8.0\;\text{kg}\)) auf einer Rollenbahn hinunter. Die Bahn ist um \(12°\) geneigt, die Reibung ist vernachlässigbar.',
+  werte=dict(m='8.0*kg', alpha='12*grad', F_G='8*kg*g', F_H='8*kg*g*sin(12*grad)', F_N='8*kg*g*cos(12*grad)', a='g*sin(12*grad)'), teile=[
+  t(r'Wie gross sind Hangabtriebskraft und Normalkraft?', r'\(F_H \approx 16.3\;\text{N}\), \(F_N \approx 76.8\;\text{N}\)',
+    r'<p><strong>Ansatz:</strong> Die Gewichtskraft wird in zwei Komponenten zerlegt, längs und senkrecht zur Bahn. Die Normalkraft gleicht die senkrechte Komponente aus.</p>'
+    r'\[ F_H = m \cdot g \cdot \sin\alpha \]\[ F_H = 8.0\;\text{kg} \cdot 9.81\;\text{m/s}^2 \cdot \sin 12° \approx 16.3\;\text{N} \]\[ F_N = m \cdot g \cdot \cos\alpha \]\[ F_N = 8.0\;\text{kg} \cdot 9.81\;\text{m/s}^2 \cdot \cos 12° \approx 76.8\;\text{N} \]'
+    r'<p>Bei einem so kleinen Winkel ist die Normalkraft fast so gross wie die Gewichtskraft (\(78.5\;\text{N}\)). Die Hangabtriebskraft macht rund ein Fünftel davon aus.</p>',
+    '(8.0*kg*g*sin(12*grad), 8.0*kg*g*cos(12*grad))', figur_loesung=hang(8, 12, {}, 1.6, fuell=HOLZ)),
+  t(r'Wie gross ist die Beschleunigung?', r'\(a \approx 2.04\;\text{m/s}^2\)',
+    r'<p>Die Kräfte sind dieselben wie bei a).</p><p><strong>Ansatz:</strong> Längs der Bahn wirkt nur die Hangabtriebskraft. Sie ist die Gesamtkraft.</p>'
+    r'\[ F_H = m \cdot a \]\[ m \cdot g \cdot \sin\alpha = m \cdot a \]\[ a = g \cdot \sin\alpha \]\[ a = 9.81\;\text{m/s}^2 \cdot \sin 12° \approx 2.04\;\text{m/s}^2 \]'
+    r'<p>Die Masse kürzt sich weg: Schwere und leichte Pakete werden gleich schnell.</p>', '8.0*kg*g*sin(12*grad)/(8.0*kg)'),
+  t(r'Das Paket startet aus der Ruhe. Wie schnell ist es nach \(2.5\;\text{m}\)?', r'\(v \approx 3.19\;\text{m/s}\)',
+    r'<p>Auch jetzt sind die Kräfte dieselben wie bei a), die Beschleunigung bleibt konstant.</p><p><strong>Ansatz:</strong> gleichmässig beschleunigte Bewegung aus der Ruhe.</p>'
+    r'\[ v^2 = 2 \cdot a \cdot s \]\[ v = \sqrt{2 \cdot a \cdot s} \]\[ v = \sqrt{2 \cdot 2.04\;\text{m/s}^2 \cdot 2.5\;\text{m}} \approx 3.19\;\text{m/s} \]'
+    r'<p>Das sind gut \(11\;\text{km/h}\). Lange Rollenbahnen haben darum Bremsrollen.</p>',
+    'endtempo(8.0*kg*g*sin(12*grad), 8.0*kg, 2.5*m)', werte=dict(s='2.5*m', v='(2*g*sin(12*grad)*2.5*m)**0.5')),
+ ]),
+
+ dict(id='dk5', abschnitt='D', kompetenz='4.4-5, 4.4-3', stufe='kern', titel='Werkzeugkiste auf der Betonrampe', lernen='hang', quelle='Stahl auf Beton', figur=f_betonrampe(),
+  auftrag=r'Eine Werkzeugkiste aus Stahl (\(80\;\text{kg}\)) steht auf einer Betonrampe mit \(12°\) Neigung und rutscht nicht. Für Stahl auf Beton gilt \(\mu_{\text{H}} = 0.35\).',
+  werte=dict(m='80*kg', alpha='12*grad', mu_H='0.35', F_G='80*kg*g', F_H='80*kg*g*sin(12*grad)', F_N='80*kg*g*cos(12*grad)', F_R='80*kg*g*sin(12*grad)', F_Hmax='0.35*80*kg*g*cos(12*grad)'), teile=[
+  t(r'Wie gross ist die Haftreibungskraft?', r'\(F_R \approx 163\;\text{N}\)',
+    r'<p><strong>Ansatz:</strong> Die Kiste ruht, also ist die Gesamtkraft null. Längs der Rampe gleicht die Haftreibung die Hangabtriebskraft aus.</p>'
+    r'\[ F_R = F_H = m \cdot g \cdot \sin\alpha \]\[ F_R = 80\;\text{kg} \cdot 9.81\;\text{m/s}^2 \cdot \sin 12° \approx 163\;\text{N} \]'
+    r'<p>Die Haftreibungszahl braucht es hier nicht: Die Haftreibung ist nur so gross, wie sie sein muss.</p>',
+    '80*kg*g*sin(12*grad)', figur_loesung=hang(80, 12, {'F_R': 80 * G * SIN(12)}, 0.155, fuell='#d5dbe2')),
+  t(r'Wie gross könnte die Haftreibungskraft auf dieser Rampe höchstens werden?', r'\(F_{\text{H,max}} \approx 269\;\text{N}\)',
+    r'<p>Die Kräfte sind dieselben wie bei a). Gesucht ist der Höchstwert, nicht die wirkende Kraft.</p><p><strong>Ansatz:</strong> Reibungsgesetz mit der Normalkraft auf der schiefen Ebene.</p>'
+    r'\[ F_{\text{H,max}} = \mu_{\text{H}} \cdot F_N = \mu_{\text{H}} \cdot m \cdot g \cdot \cos\alpha \]\[ F_{\text{H,max}} = 0.35 \cdot 80\;\text{kg} \cdot 9.81\;\text{m/s}^2 \cdot \cos 12° \approx 269\;\text{N} \]'
+    r'<p>Gebraucht werden nur \(163\;\text{N}\). Die Kiste steht sicher.</p>', '0.35*(80*kg*g*cos(12*grad))'),
+  t(r'Ab welchem Neigungswinkel würde die Kiste rutschen? Spielt ihre Masse eine Rolle?', r'ab \(\alpha \approx 19.3°\); die Masse spielt keine Rolle.',
+    r'<p><strong>Ansatz:</strong> An der Grenze ist die Hangabtriebskraft gleich gross wie die grösste Haftreibungskraft.</p>'
+    r'\[ m \cdot g \cdot \sin\alpha = \mu_{\text{H}} \cdot m \cdot g \cdot \cos\alpha \]<p>Die Masse und \(g\) kürzen sich weg. Teilen durch \(\cos\alpha\) gibt:</p>\[ \tan\alpha = \mu_{\text{H}} \]\[ \alpha = \arctan(0.35) \approx 19.3° \]'
+    r'<p>Der Winkel ist grösser als \(12°\), das passt zu b). So lässt sich eine Haftreibungszahl auch messen: Ebene langsam kippen und den Winkel ablesen.</p>',
+    'grenzwinkel(0.35)', werte=dict(alpha='arctan(0.35)', F_H='80*kg*g*sin(arctan(0.35))', F_R='80*kg*g*sin(arctan(0.35))', F_N='80*kg*g*cos(arctan(0.35))', F_Hmax='0.35*80*kg*g*cos(arctan(0.35))'), figur_loesung=hang(80, math.degrees(math.atan(0.35)), {'F_R': 80 * G * math.sin(math.atan(0.35))}, 0.155, 'an der Grenze', fuell='#d5dbe2')),
+ ]),
+
+ dict(id='dk6', abschnitt='D', kompetenz='4.2-2, 4.4-4', stufe='kern', titel='Schrägaufzug am Dach', lernen='hang', figur=f_schraegaufzug(),
+  auftrag=r'Dachdecker ziehen Ziegel mit einem Schrägaufzug aufs Dach. Schlitten und Ziegel haben zusammen \(120\;\text{kg}\), die Schiene ist um \(60°\) geneigt. Das Seil zieht parallel zur Schiene. Die Reibungskraft beträgt \(90\;\text{N}\).',
+  werte=dict(m='120*kg', alpha='60*grad', F_R='90*N', F_G='120*kg*g', F_H='120*kg*g*sin(60*grad)', F_N='120*kg*g*cos(60*grad)'), teile=[
+  t(r'Wie gross ist die Seilkraft bei konstanter Geschwindigkeit nach oben?', r'\(F_S \approx 1.11\;\text{kN}\)',
+    r'<p><strong>Ansatz:</strong> Konstante Geschwindigkeit heisst, die Gesamtkraft ist null. Das Seil gleicht Hangabtriebskraft und Reibung aus. Der Schlitten fährt nach oben, die Reibung zeigt also nach unten.</p>'
+    r'\[ F_S - F_H - F_R = 0 \]\[ F_S = m \cdot g \cdot \sin\alpha + F_R \]\[ F_S = 120\;\text{kg} \cdot 9.81\;\text{m/s}^2 \cdot \sin 60° + 90\;\text{N} \]\[ F_S \approx 1.11\;\text{kN} \]'
+    r'<p>Senkrecht hochziehen bräuchte \(1.18\;\text{kN}\). Bei einem so steilen Aufzug spart man nur wenig Kraft.</p>',
+    '120*kg*g*sin(60*grad) + 90*N', werte=dict(F_S='120*kg*g*sin(60*grad) + 90*N', a='0*m/s**2'), figur_loesung=hang(120, 60, {'F_S': 120 * G * SIN(60) + 90, 'F_R': -90}, 0.12, koerper=(70, 26), fuell='#dcb39c')),
+  t(r'Wie gross ist sie beim Anfahren nach oben mit \(0.50\;\text{m/s}^2\)?', r'\(F_S \approx 1.17\;\text{kN}\)',
+    r'<p><strong>Ansatz:</strong> Grundgesetz längs der Schiene, positiv nach oben.</p>'
+    r'\[ F_S - F_H - F_R = m \cdot a \]\[ F_S = F_H + m \cdot a + F_R \]\[ F_H = 120\;\text{kg} \cdot 9.81\;\text{m/s}^2 \cdot \sin 60° \approx 1.02\;\text{kN} \]\[ m \cdot a = 120\;\text{kg} \cdot 0.50\;\text{m/s}^2 = 60\;\text{N} \]\[ F_S = F_H + 60\;\text{N} + 90\;\text{N} \]\[ F_S \approx 1.17\;\text{kN} \]'
+    r'<p>Das Beschleunigen braucht zusätzlich \(60\;\text{N}\). Der grösste Teil der Seilkraft gleicht immer noch die Hangabtriebskraft aus.</p>',
+    '120*kg*g*sin(60*grad) + 90*N + 120*kg*0.50*m/s**2', werte=dict(F_S='120*kg*(g*sin(60*grad) + 0.5*m/s**2) + 90*N', a='0.50*m/s**2'), figur_loesung=hang(120, 60, {'F_S': 120 * (G * SIN(60) + 0.5) + 90, 'F_R': -90}, 0.12, koerper=(70, 26), fuell='#dcb39c')),
+ ]),
+
+ dict(id='dk7', abschnitt='D', kompetenz='4.2-2, 4.4-3', stufe='kern', titel='Holzkiste auf der Rutsche', lernen='schlitten', quelle='Holz auf Holz', figur=f_holzrutsche(),
+  auftrag=r'Eine Holzkiste (\(15\;\text{kg}\)) gleitet auf einer Holzrutsche von der Laderampe zum Boden. Die Rutsche ist um \(35°\) geneigt. Für Holz auf Holz gilt \(\mu_{\text{G}} = 0.40\).',
+  werte=dict(m='15*kg', alpha='35*grad', mu_G='0.40', F_G='15*kg*g', F_H='15*kg*g*sin(35*grad)', F_N='15*kg*g*cos(35*grad)', F_R='0.4*15*kg*g*cos(35*grad)', a='g*(sin(35*grad) - 0.4*cos(35*grad))'), teile=[
+  t(r'Wie gross ist die Reibungskraft?', r'\(F_R \approx 48.2\;\text{N}\)',
+    r'<p><strong>Ansatz:</strong> Reibungsgesetz. Auf der schiefen Ebene ist die Normalkraft kleiner als die Gewichtskraft.</p>'
+    r'\[ F_R = \mu_{\text{G}} \cdot F_N = \mu_{\text{G}} \cdot m \cdot g \cdot \cos\alpha \]\[ F_R = 0.40 \cdot 15\;\text{kg} \cdot 9.81\;\text{m/s}^2 \cdot \cos 35° \approx 48.2\;\text{N} \]'
+    r'<p>Auf waagrechtem Boden wären es \(58.9\;\text{N}\).</p>', '0.40*(15*kg*g*cos(35*grad))', figur_loesung=hang(15, 35, {'F_R': 0.4 * 15 * G * COS(35)}, 0.75, fuell=HOLZ)),
+  t(r'Wie gross ist die Beschleunigung?', r'\(a \approx 2.41\;\text{m/s}^2\)',
+    r'<p>Die Kräfte sind dieselben wie bei a).</p><p><strong>Ansatz:</strong> Grundgesetz längs der Rutsche, positiv nach unten. Die Reibung zeigt gegen die Bewegung.</p>'
+    r'\[ F_H - F_R = m \cdot a \]\[ m \cdot g \cdot \sin\alpha - \mu_{\text{G}} \cdot m \cdot g \cdot \cos\alpha = m \cdot a \]\[ a = g \cdot (\sin\alpha - \mu_{\text{G}} \cdot \cos\alpha) \]\[ a = 9.81\;\text{m/s}^2 \cdot (\sin 35° - 0.40 \cdot \cos 35°) \]\[ a \approx 2.41\;\text{m/s}^2 \]'
+    r'<p>Ohne Reibung wären es \(5.63\;\text{m/s}^2\), mehr als doppelt so viel.</p>', '(15*kg*g*sin(35*grad) - 0.40*(15*kg*g*cos(35*grad)))/(15*kg)'),
+  w(r'Eine zweite Holzkiste ist doppelt so schwer. Ihre Beschleunigung ist …', GROSS, 'gleich gross',
+    r'<p>In der Formel für \(a\) kommt die Masse nicht vor. Die Kräfte sind dieselben wie in der Skizze zu a), nur alle doppelt so gross. Die Kiste ist aber auch doppelt so träge.</p>',
+    'vergleich((30*kg*g*sin(35*grad) - 0.40*(30*kg*g*cos(35*grad)))/(30*kg), (15*kg*g*sin(35*grad) - 0.40*(15*kg*g*cos(35*grad)))/(15*kg))'),
+ ]),
+
+ # ══ D: Vertiefung ════════════════════════════════════════════════════════════════════════════════
+ dict(id='dv1', abschnitt='D', kompetenz='4.4-4, 4.2-2', stufe='vertiefung', titel='Kehrichtwagen am Berg', lernen='hang', figur=f_kehrichtwagen(),
+  auftrag=r'Ein Kehrichtwagen (\(18\,000\;\text{kg}\)) fährt mit konstanter Geschwindigkeit eine Strasse hinauf. Rollreibung und Luftwiderstand betragen zusammen \(2.0\;\text{kN}\).',
+  werte=dict(m='18000*kg', F_R='2.0*kN', F_G='18000*kg*g'), teile=[
+  t(r'Die Strasse hat \(12\;\%\) Steigung, auf \(100\;\text{m}\) waagrecht gemessen steigt sie also \(12\;\text{m}\). Welche Antriebskraft braucht der Wagen?', r'\(F_A \approx 23.0\;\text{kN}\)',
+    r'<p>Statt \(F_G\) zeigt die Skizze nur ihre zwei Komponenten. Die Kräfte senkrecht zur Strasse sind verkürzt gezeichnet, \(F_R\) steht für beide Widerstände zusammen.</p><p><strong>Ansatz:</strong> Die Steigung ist der Tangens des Winkels. Bei konstanter Geschwindigkeit gleicht der Antrieb Hangabtriebskraft und Widerstände aus.</p>'
+    r'\[ \tan\alpha = \frac{12\;\text{m}}{100\;\text{m}} = 0.12 \]\[ \alpha = \arctan(0.12) \approx 6.84° \]\[ F_A - F_H - F_R = 0 \]\[ F_A = F_H + F_R \]\[ F_H = m \cdot g \cdot \sin\alpha \]\[ F_H = 18\,000\;\text{kg} \cdot 9.81\;\text{m/s}^2 \cdot \sin 6.84° \]\[ F_H \approx 21.0\;\text{kN} \]\[ F_A = F_H + 2.0\;\text{kN} \]\[ F_A \approx 23.0\;\text{kN} \]'
+    r'<p>In der Ebene genügen \(2.0\;\text{kN}\). Schon eine mässige Steigung braucht ein Vielfaches davon.</p>',
+    '18000*kg*g*(12*m)/((12*m)**2 + (100*m)**2)**0.5 + 2.0*kN', werte=dict(alpha='arctan(0.12)', F_H='18000*kg*g*sin(arctan(0.12))', F_N='18000*kg*g*cos(arctan(0.12))', F_A='18000*kg*g*sin(arctan(0.12)) + 2*kN'),
+    figur_loesung=hang(18000, math.degrees(math.atan(0.12)), {'F_A': 18000 * G * math.sin(math.atan(0.12)) + 2000, 'F_R': -2000}, 0.004, koerper=(74, 48), fuell='#efc79b', verkuerzt=True)),
+  t(r'Der Motor liefert höchstens eine Antriebskraft von \(32.0\;\text{kN}\). Welche Steigung in Prozent schafft der Wagen mit konstanter Geschwindigkeit höchstens?', r'rund \(17.2\;\%\)',
+    r'<p><strong>Ansatz:</strong> dieselbe Gleichung, zuerst nach \(\sin\alpha\) umgestellt. Der Winkel gibt die Steigung.</p>'
+    r'\[ F_A = m \cdot g \cdot \sin\alpha + F_R \]\[ \sin\alpha = \frac{F_A - F_R}{m \cdot g} \]\[ \sin\alpha = \frac{32\,000\;\text{N} - 2000\;\text{N}}{18\,000\;\text{kg} \cdot 9.81\;\text{m/s}^2} \approx 0.170 \]\[ \alpha \approx 9.78° \]\[ \tan\alpha \approx 17.2\;\% \]'
+    r'<p>Bei kleinen Winkeln sind Sinus und Tangens fast gleich gross.</p>',
+    'steigung(32.0*kN - 2.0*kN, 18000*kg)', werte=dict(F_A='32.0*kN', alpha='arcsin(30000*N/(18000*kg*g))', F_H='18000*kg*g*(30000*N/(18000*kg*g))', F_N='18000*kg*g*cos(arcsin(30000*N/(18000*kg*g)))'),
+    figur_loesung=hang(18000, math.degrees(math.asin(30000 / (18000 * G))), {'F_A': 32000, 'F_R': -2000}, 0.004, koerper=(74, 48), fuell='#efc79b', verkuerzt=True)),
+ ]),
+
+ dict(id='dv2', abschnitt='D', kompetenz='4.2-2, 4.4-3', stufe='vertiefung', titel='Hinauf und wieder hinunter', lernen='schlitten', quelle='Holz auf Holz', figur=f_klotz_rampe(),
+  auftrag=r'Ein Holzklotz wird auf einer Holzrampe mit \(33°\) Neigung angestossen und gleitet mit \(v_0 = 3.0\;\text{m/s}\) los, die Rampe hinauf. Für Holz auf Holz gilt \(\mu_{\text{H}} = 0.50\) und \(\mu_{\text{G}} = 0.40\).',
+  werte=dict(m='2.0*kg', alpha='33*grad', mu_H='0.50', mu_G='0.40', v_0='3.0*m/s', F_G='2*kg*g', F_H='2*kg*g*sin(33*grad)', F_N='2*kg*g*cos(33*grad)', F_R='0.4*2*kg*g*cos(33*grad)', s='(3*m/s)**2/(2*g*(sin(33*grad) + 0.4*cos(33*grad)))'), probe=['m'], teile=[
+  t(r'Wie weit gleitet er die Rampe hinauf?', r'\(s \approx 0.521\;\text{m}\)',
+    r'<p><strong>Ansatz:</strong> Beim Hinaufgleiten zeigen Hangabtriebskraft und Reibungskraft beide hangabwärts. Zusammen sind sie die Gesamtkraft (Beträge).</p>'
+    r'\[ F_H + F_R = m \cdot a \]\[ m \cdot g \cdot \sin\alpha + \mu_{\text{G}} \cdot m \cdot g \cdot \cos\alpha = m \cdot a \]\[ a = g \cdot (\sin\alpha + \mu_{\text{G}} \cdot \cos\alpha) \]\[ a = 9.81\;\text{m/s}^2 \cdot (\sin 33° + 0.40 \cdot \cos 33°) \]\[ a \approx 8.63\;\text{m/s}^2 \]'
+    r'<p>Bremsweg bis zum Stillstand:</p>\[ s = \frac{v_0^2}{2 \cdot a} \]\[ s = \frac{(3.0\;\text{m/s})^2}{2 \cdot 8.63\;\text{m/s}^2} \approx 0.521\;\text{m} \]'
+    r'<p>Die Masse ist nicht gegeben und kürzt sich weg.</p>',
+    'bremsweg(F=1*kg*g*sin(33*grad) + 0.40*(1*kg*g*cos(33*grad)), m=1*kg, v=3.0*m/s)', werte=dict(a='g*(sin(33*grad) + 0.4*cos(33*grad))'), figur_loesung=hang(2, 33, {'F_R': -0.4 * 2 * G * COS(33)}, 4.6, fuell=HOLZ)),
+  t(r'Bleibt er oben liegen? Wenn nicht: Mit welcher Geschwindigkeit kommt er wieder am Ausgangspunkt an?', r'Nein, er gleitet zurück und kommt mit \(v \approx 1.46\;\text{m/s}\) an.',
+    r'<p><strong>Haftet der Klotz?</strong> Er bliebe nur liegen, wenn die Haftreibung die Hangabtriebskraft ausgleichen könnte. Verglichen wird \(\tan\alpha\) mit der Haftreibungszahl:</p>\[ \tan 33° \approx 0.65 \]\[ 0.65 \gt 0.50 \]<p>Die Haftreibung reicht nicht, er gleitet zurück.</p>'
+    r'<p><strong>Ansatz:</strong> Jetzt zeigt die Reibung hangaufwärts. Die Beschleunigung ist darum kleiner als beim Hinaufgleiten.</p>'
+    r'\[ a = g \cdot (\sin\alpha - \mu_{\text{G}} \cdot \cos\alpha) \]\[ a = 9.81\;\text{m/s}^2 \cdot (\sin 33° - 0.40 \cdot \cos 33°) \]\[ a \approx 2.05\;\text{m/s}^2 \]\[ v = \sqrt{2 \cdot a \cdot s} \]\[ v = \sqrt{2 \cdot 2.05\;\text{m/s}^2 \cdot 0.521\;\text{m}} \approx 1.46\;\text{m/s} \]'
+    r'<p>Er kommt nur etwa halb so schnell zurück, wie er gestartet ist. Ohne Reibung wären es wieder \(3.0\;\text{m/s}\).</p>',
+    '(endtempo(1*kg*g*sin(33*grad) - 0.40*(1*kg*g*cos(33*grad)), 1*kg, bremsweg(F=1*kg*g*sin(33*grad) + 0.40*(1*kg*g*cos(33*grad)), m=1*kg, v=3.0*m/s)), grenzwinkel(0.50) < 33*grad)',
+    werte=dict(a='g*(sin(33*grad) - 0.4*cos(33*grad))', v='(2*g*(sin(33*grad) - 0.4*cos(33*grad))*(3*m/s)**2/(2*g*(sin(33*grad) + 0.4*cos(33*grad))))**0.5'), figur_loesung=hang(2, 33, {'F_R': 0.4 * 2 * G * COS(33)}, 4.6, fuell=HOLZ)),
+ ]),
+
+ # ══ E Gekoppelte Körper: nur Vertiefung ══════════════════════════════════════════════════════════
+ dict(id='ev1', abschnitt='E', kompetenz='4.2-2, 4.4-4', stufe='vertiefung', titel='Gepäckwagen am Flughafen', lernen='anhaenger', figur=f_gepaeckzug(),
+  auftrag=r'Ein Schlepper (\(3000\;\text{kg}\)) zieht zwei Gepäckwagen über das ebene Vorfeld und fährt mit \(0.60\;\text{m/s}^2\) an. Wagen 1 hat \(1200\;\text{kg}\), Wagen 2 hat \(800\;\text{kg}\). '
+          r'Die Fahrwiderstände betragen \(600\;\text{N}\) beim Schlepper, \(240\;\text{N}\) bei Wagen 1 und \(160\;\text{N}\) bei Wagen 2.', teile=[
+  t(r'Welche Antriebskraft braucht der Schlepper?', r'\(F_A = 4.00\;\text{kN}\)',
+    r'<p><strong>Ansatz:</strong> Schlepper und Wagen werden gleich beschleunigt. Sie lassen sich als ein einziger Körper betrachten.</p>'
+    r'\[ m = 3000\;\text{kg} + 1200\;\text{kg} + 800\;\text{kg} = 5000\;\text{kg} \]\[ F_R = 600\;\text{N} + 240\;\text{N} + 160\;\text{N} = 1000\;\text{N} \]\[ F_A - F_R = m \cdot a \]\[ F_A = m \cdot a + F_R \]\[ F_A = 5000\;\text{kg} \cdot 0.60\;\text{m/s}^2 + 1000\;\text{N} \]\[ F_A = 4000\;\text{N} = 4.00\;\text{kN} \]'
+    r'<p>Die Kräfte in den Kupplungen kommen hier nicht vor. Sie wirken innerhalb des Zugs und heben sich paarweise auf.</p>',
+    '(3000*kg + 1200*kg + 800*kg)*0.60*m/s**2 + 600*N + 240*N + 160*N', werte=dict(m='5000*kg', a='0.60*m/s**2', F_R='1000*N', F_A='4000*N'), figur_loesung=waagrecht(5000, {'F_A': 4000}, {'F_R': 1000}, 0.026, 'ganzer Zug')),
+  t(r'Wie gross ist die Kraft \(F_1\) in der Kupplung zwischen Schlepper und Wagen 1, wie gross die Kraft \(F_2\) zwischen den beiden Wagen?', r'\(F_1 = 1600\;\text{N}\), \(F_2 = 640\;\text{N}\)',
+    r'<p><strong>Ansatz:</strong> Freigeschnitten wird, was an der Kupplung hängt. An der vorderen Kupplung hängen beide Wagen, an der hinteren nur Wagen 2.</p>'
+    r'\[ F_1 = 2000\;\text{kg} \cdot 0.60\;\text{m/s}^2 + 400\;\text{N} = 1600\;\text{N} \]\[ F_2 = 800\;\text{kg} \cdot 0.60\;\text{m/s}^2 + 160\;\text{N} = 640\;\text{N} \]'
+    r'<p>Kontrolle an Wagen 1 allein: Vorne ziehen \(1600\;\text{N}\), nach hinten wirken Wagen 2 und der Fahrwiderstand.</p>\[ 1600\;\text{N} - 640\;\text{N} - 240\;\text{N} = 720\;\text{N} \]\[ 1200\;\text{kg} \cdot 0.60\;\text{m/s}^2 = 720\;\text{N} \]'
+    r'<p>Beides stimmt überein. Die vordere Kupplung wird am stärksten belastet.</p>',
+    '((1200*kg + 800*kg)*0.60*m/s**2 + 240*N + 160*N, 800*kg*0.60*m/s**2 + 160*N)', werte=dict(F_1='1600*N', F_2='640*N', a='0.60*m/s**2'),
+    figur_loesung=gleich([waagrecht(2000, {'F_1': 1600}, {'F_R': 400}, 0.05, 'beide Wagen'), waagrecht(800, {'F_2': 640}, {'F_R': 160}, 0.05, 'Wagen 2')])),
+  t(r'Die vordere Kupplung hält höchstens \(2.50\;\text{kN}\) aus. Wie gross darf die Beschleunigung höchstens sein?', r'\(a = 1.05\;\text{m/s}^2\)',
+    r'<p><strong>Ansatz:</strong> beide Wagen zusammen, wie bei b), nach der Beschleunigung umgestellt. Mit \(m\) und \(F_R\) sind hier beide Wagen gemeint.</p>'
+    r'\[ F_1 - F_R = m \cdot a \]\[ a = \frac{F_1 - F_R}{m} \]\[ a = \frac{2500\;\text{N} - 400\;\text{N}}{2000\;\text{kg}} = 1.05\;\text{m/s}^2 \]<p>Beim Anfahren mit \(0.60\;\text{m/s}^2\) bleibt also eine gute Reserve.</p>',
+    '(2.50*kN - 240*N - 160*N)/(1200*kg + 800*kg)', werte=dict(F_1='2.50*kN', F_R='240*N + 160*N', m='1200*kg + 800*kg', a='1.05*m/s**2'), figur_loesung=waagrecht(2000, {'F_1': 2500}, {'F_R': 400}, 0.04, 'beide Wagen')),
+ ]),
+
+ dict(id='ev2', abschnitt='E', kompetenz='4.2-2, 4.4-4', stufe='vertiefung', titel='Materialaufzug mit Gegengewicht', lernen='koppel', figur=f_gegengewicht(),
+  auftrag=r'Die Plattform eines Materialaufzugs hat mit Ladung \(180\;\text{kg}\), das Gegengewicht \(150\;\text{kg}\). Die Bremse wird gelöst, die Plattform sinkt aus der Ruhe. Die Massen von Seil und Rolle und die Reibung sind vernachlässigbar.',
+  werte=dict(m_1='180*kg', m_2='150*kg', a='(180*kg - 150*kg)*g/(180*kg + 150*kg)', F_S='150*kg*(g + 30*g/330)'), teile=[
+  t(r'Mit welcher Beschleunigung sinkt die Plattform?', r'\(a \approx 0.892\;\text{m/s}^2\)',
+    r'<p><strong>Ansatz:</strong> \(m_1\) ist die Plattform, \(m_2\) das Gegengewicht. Das Seil verbindet beide, sie haben dieselbe Beschleunigung. Das Grundgesetz gilt für jeden Körper einzeln, positiv in seiner Bewegungsrichtung.</p>'
+    r'<p>Plattform, nach unten:</p>\[ m_1 \cdot g - F_S = m_1 \cdot a \]<p>Gegengewicht, nach oben:</p>\[ F_S - m_2 \cdot g = m_2 \cdot a \]<p>Beide Gleichungen addiert, die Seilkraft fällt weg:</p>'
+    r'\[ (m_1 - m_2) \cdot g = (m_1 + m_2) \cdot a \]\[ a = \frac{(m_1 - m_2) \cdot g}{m_1 + m_2} \]\[ a = \frac{(180\;\text{kg} - 150\;\text{kg}) \cdot 9.81\;\text{m/s}^2}{180\;\text{kg} + 150\;\text{kg}} \]\[ a \approx 0.892\;\text{m/s}^2 \]'
+    r'<p>Nur der Unterschied von \(30\;\text{kg}\) treibt an, bewegt werden aber \(330\;\text{kg}\). Darum ist die Beschleunigung elfmal kleiner als \(g\).</p>',
+    '(180*kg*g - 150*kg*g)/(180*kg + 150*kg)', figur_loesung=gleich([senkrecht(180, 'F_S', -30 * G / 330, 0.062, 'Plattform'), senkrecht(150, 'F_S', 30 * G / 330, 0.062, 'Gegengewicht')])),
+  t(r'Wie gross ist die Seilkraft? Vergleiche sie mit den Gewichtskräften der beiden Körper.', r'\(F_S \approx 1.61\;\text{kN}\); sie liegt zwischen den Gewichtskräften \(1.77\;\text{kN}\) und \(1.47\;\text{kN}\).',
+    r'<p>Die Kräfte sind dieselben wie bei a).</p><p><strong>Ansatz:</strong> Gleichung des Gegengewichts, nach der Seilkraft umgestellt.</p>'
+    r'\[ F_S = m_2 \cdot (g + a) \]\[ F_S = 150\;\text{kg} \cdot (9.81\;\text{m/s}^2 + 0.892\;\text{m/s}^2) \approx 1.61\;\text{kN} \]<p>Zum Vergleich die Gewichtskräfte:</p>\[ m_1 \cdot g = 180\;\text{kg} \cdot 9.81\;\text{m/s}^2 \approx 1.77\;\text{kN} \]\[ m_2 \cdot g = 150\;\text{kg} \cdot 9.81\;\text{m/s}^2 \approx 1.47\;\text{kN} \]'
+    r'<p>Das muss so sein: Die Plattform sinkt immer schneller, also überwiegt dort die Gewichtskraft. Das Gegengewicht steigt immer schneller, also überwiegt dort die Seilkraft.</p>',
+    '(180*kg*g - 180*kg*(180*kg*g - 150*kg*g)/(180*kg + 150*kg), 180*kg*g, 150*kg*g)'),
+ ]),
+
+ # ══ F Kreisbewegung: Kern ════════════════════════════════════════════════════════════════════════
+ dict(id='fk1', abschnitt='F', kompetenz='4.2-2', stufe='kern', titel='Bus im Kreisel', lernen='kurve', skizze=False, figur=kreisel(pfeile=True),
+  auftrag=r'Ein Bus fährt mit konstantem Tempo durch einen Kreisel. Du siehst ihn von oben. Welcher Pfeil passt?', teile=[
+  w(r'Wohin zeigt die Geschwindigkeit des Busses?', PFEILE, 'Pfeil 1', r'<p>Die Geschwindigkeit liegt immer an der Kreisbahn an (tangential) und zeigt in Fahrtrichtung.</p>', "kreispfeil('v')"),
+  w(r'Wohin zeigt die Gesamtkraft auf den Bus?', PFEILE, 'Pfeil 4', r'<p>Zum Mittelpunkt des Kreisels. Ohne diese Kraft würde der Bus geradeaus fahren. Sie heisst Zentripetalkraft und ändert nur die Richtung der Geschwindigkeit, nicht das Tempo.</p>', "kreispfeil('F')"),
+  w(r'Auf einer Eisfläche verlieren die Reifen plötzlich jede Haftung. Wohin rutscht der Bus?', PFEILE, 'Pfeil 1', r'<p>Ohne Kraft gilt das Trägheitsgesetz: Der Bus rutscht mit gleicher Geschwindigkeit geradeaus weiter, nicht vom Mittelpunkt weg.</p>', "kreispfeil('frei')"),
+ ]),
+
+ dict(id='fk2', abschnitt='F', kompetenz='4.2-2, 4.4-3', stufe='kern', titel='Was hält den Körper auf der Bahn?', lernen='kurve', skizze=False,
+  auftrag=r'Jeder Körper bewegt sich mit konstantem Tempo auf einer Kreisbahn. Welche Kraft wirkt als Zentripetalkraft?', teile=[
+  w(r'Ein Velo fährt durch eine flache Kurve.', ZENTRI, 'Haftreibung', r'<p>Die Strasse hält die Reifen seitlich fest. Auf Glatteis fehlt diese Kraft, und das Velo rutscht geradeaus weiter.</p>', "zentripetal('flaeche', laengs=True)"),
+  w(r'Ein Wettersatellit umrundet die Erde.', ZENTRI, 'Gewichtskraft', r'<p>Die Erde zieht den Satelliten an, ohne ihn zu berühren. Eine andere Kraft wirkt im luftleeren Raum nicht.</p>', "zentripetal('')"),
+  w(r'Ein Puck gleitet reibungsfrei auf einem waagrechten Tisch und ist mit einer Schnur an einem Nagel befestigt.', ZENTRI, 'Seilkraft', r'<p>Nur die Schnur zieht waagrecht am Puck. Gewichtskraft und Normalkraft heben sich auf.</p>', "zentripetal('seil')"),
+  w(r'In einer rasch drehenden Trommel auf dem Jahrmarkt steht eine Person mit dem Rücken an der Wand.', ZENTRI, 'Normalkraft', r'<p>Die Wand drückt die Person zur Drehachse hin, senkrecht zur Wand. Die Person spürt das im Rücken. Eine Kraft nach aussen wirkt nicht.</p>', "zentripetal('flaeche', laengs=False)"),
+ ]),
+
+ dict(id='fk3', abschnitt='F', kompetenz='4.2-2', stufe='kern', titel='Aussagen zur Kreisbewegung', lernen='karussell', skizze=False,
+  auftrag=r'Richtig oder falsch? Begründe oder nenne ein Gegenbeispiel.', teile=[
+  w(r'Bewegt sich ein Körper mit konstantem Tempo auf einer Kreisbahn, ist die Gesamtkraft auf ihn null.', RF, 'Falsch',
+    r'<p>Die Richtung der Geschwindigkeit ändert sich dauernd. Das ist eine Beschleunigung, und dazu braucht es eine Gesamtkraft.</p>', 'urteil((2*kg*(3*m/s)**2/(1.5*m)).v == 0)'),
+  w(r'Die Zentripetalkraft zeichnet man zusätzlich zu den übrigen Kräften ein.', RF, 'Falsch',
+    r'<p>Zentripetalkraft heisst die Gesamtkraft, die zum Mittelpunkt zeigt. Sie besteht aus Kräften, die schon in der Skizze stehen, zum Beispiel aus der Haftreibung.</p>', 'urteil(not summe_null(800*N - 1600*N, 800*N))'),
+  w(r'Ein Stein kreist an einer Schnur. Reisst sie, fliegt der Stein vom Mittelpunkt weg nach aussen.', RF, 'Falsch',
+    r'<p>Er fliegt in der Richtung weiter, die seine Geschwindigkeit gerade hat, also entlang der Tangente an den Kreis.</p>', "urteil(kreispfeil('frei') == 'Pfeil 2')"),
+  w(r'Im Auto wirst du in einer Linkskurve gegen die rechte Türe gedrückt. Von der Strasse aus gesehen drückt die Türe dich nach links.', RF, 'Richtig',
+    r'<p>Dein Körper möchte geradeaus weiter. Die Türe zwingt ihn in die Kurve, sie drückt zum Mittelpunkt, hier also nach links.</p>', "urteil(koffer(links=1) == 'nach rechts')"),
+ ]),
+
+ dict(id='fk4', abschnitt='F', kompetenz='4.2-2', stufe='kern', titel='Doppelt und halb', lernen='kurve', skizze=False,
+  auftrag=r'Eine Kugel bewegt sich mit konstantem Tempo auf einer Kreisbahn. Jetzt wird etwas verändert. Wie gross ist die nötige Zentripetalkraft \(F_z\) im Vergleich zu vorher?',
+  werte=dict(m='0.5*kg', v='3*m/s', r='1.2*m', F_z='0.5*kg*(3*m/s)**2/(1.2*m)', omega='2.5/s'), probe=['m', 'v', 'r'], teile=[
+  w(r'Die Masse wird verdoppelt, Tempo und Radius bleiben gleich.', FAKTOR, 'doppelt so gross', r'<p>In \(F_z = \frac{m \cdot v^2}{r}\) steht die Masse im Zähler, ohne Quadrat.</p>', 'faktor(zentri(1*kg, 3*m/s, 1.2*m)/zentri(0.5*kg, 3*m/s, 1.2*m))'),
+  w(r'Das Tempo wird verdoppelt, Masse und Radius bleiben gleich.', FAKTOR, 'viermal so gross', r'<p>Das Tempo kommt im Quadrat vor: \(2^2 = 4\).</p>', 'faktor(zentri(0.5*kg, 6*m/s, 1.2*m)/zentri(0.5*kg, 3*m/s, 1.2*m))'),
+  w(r'Der Radius wird verdoppelt, Masse und Tempo bleiben gleich.', FAKTOR, 'halb so gross', r'<p>In \(F_z = \frac{m \cdot v^2}{r}\) steht der Radius im Nenner. Eine weite Kurve braucht bei gleichem Tempo weniger Kraft als eine enge.</p>', 'faktor(zentri(0.5*kg, 3*m/s, 2.4*m)/zentri(0.5*kg, 3*m/s, 1.2*m))'),
+  w(r'Der Radius wird verdoppelt, Masse und Umlaufzeit bleiben gleich.', FAKTOR, 'doppelt so gross',
+    r'<p>In derselben Zeit legt die Kugel jetzt den doppelten Umfang zurück, ihr Tempo ist also doppelt so gross. Das gibt den Faktor \(4\), der doppelte Radius den Faktor \(\frac{1}{2}\), zusammen \(2\).</p>'
+    r'<p>Schneller geht es mit \(F_z = m \cdot \omega^2 \cdot r\): \(\omega\) bleibt gleich, \(r\) verdoppelt sich.</p>', 'faktor(zentri(0.5*kg, 6*m/s, 2.4*m)/zentri(0.5*kg, 3*m/s, 1.2*m))'),
+ ]),
+
+ dict(id='fk5', abschnitt='F', kompetenz='4.2-2', stufe='kern', titel='Linienbus im Kreisel', lernen='kurve', figur=kreisel(radius='16 m'),
+  auftrag=r'Ein Bus (\(14\,000\;\text{kg}\)) fährt mit konstant \(18\;\text{km/h}\) durch einen Kreisel. Seine Bahn hat einen Radius von \(16\;\text{m}\).',
+  werte=dict(m='14000*kg', v='18*km/h', r='16*m', a_z='25/16*m/s**2', F_z='(14000*kg)*25/16*m/s**2', F_R='(14000*kg)*25/16*m/s**2'), teile=[
+  t(r'Wie gross ist die Zentripetalbeschleunigung?', r'\(a_z \approx 1.56\;\text{m/s}^2\)',
+    r'<p>Die Skizze zeigt den Bus von hinten, der Mittelpunkt des Kreisels liegt links.</p><p><strong>Ansatz:</strong> Formel für die Zentripetalbeschleunigung, Geschwindigkeit in \(\text{m/s}\).</p>\[ v = 18\;\text{km/h} = \frac{18 \cdot 1000\;\text{m}}{3600\;\text{s}} = 5.0\;\text{m/s} \]\[ a_z = \frac{v^2}{r} \]\[ a_z = \frac{(5.0\;\text{m/s})^2}{16\;\text{m}} \approx 1.56\;\text{m/s}^2 \]'
+    r'<p>Das spürt man deutlich. Stehende Fahrgäste müssen sich festhalten.</p>', '(18*km/h)**2/(16*m)', figur_loesung=waagrecht(14000, {}, {'F_R': 14000 * 25 / 16}, 0.0034, 'von hinten gesehen', koerper=(66, 52), fuell='#ecd29a')),
+  t(r'Wie gross ist die Zentripetalkraft, und welche Kraft liefert sie?', r'\(F_z \approx 21.9\;\text{kN}\); die Haftreibung zwischen Reifen und Strasse.',
+    r'<p>Die Kräfte sind dieselben wie bei a): Gewichtskraft und Normalkraft heben sich auf. Übrig bleibt die Haftreibung \(F_R\), sie zeigt zum Mittelpunkt.</p><p><strong>Ansatz:</strong> Grundgesetz.</p>'
+    r'\[ F_z = m \cdot a_z = \frac{m \cdot v^2}{r} \]\[ F_z = \frac{14\,000\;\text{kg} \cdot (5.0\;\text{m/s})^2}{16\;\text{m}} \]\[ F_z \approx 21.9\;\text{kN} \]<p>Das ist rund ein Sechstel der Gewichtskraft. So viel Haftung hat ein Bus auch auf nasser Strasse.</p>',
+    '14000*kg*(18*km/h)**2/(16*m)'),
+ ]),
+
+ dict(id='fk6', abschnitt='F', kompetenz='4.2-2', stufe='kern', titel='Laborzentrifuge', lernen='karussell', figur=f_zentrifuge(),
+  auftrag=r'Eine Laborzentrifuge macht \(3000\) Umdrehungen pro Minute. Eine Probe (\(12\;\text{g}\)) liegt am Boden des Röhrchens, \(9.0\;\text{cm}\) von der Drehachse entfernt.',
+  werte=dict(m='0.012*kg', r='0.090*m', v='2*pi*0.09*m/(0.02*s)', F_N='0.012*kg*(2*pi*0.09*m/(0.02*s))**2/(0.09*m)', F_z='0.012*kg*(2*pi*0.09*m/(0.02*s))**2/(0.09*m)', F_G='0.012*kg*g'), teile=[
+  t(r'Wie schnell bewegt sich die Probe?', r'\(v \approx 28.3\;\text{m/s}\)',
+    r'<p>In der Kräfteskizze siehst du die Zentrifuge von oben. Die Gewichtskraft zeigt ins Bild hinein. Sie ist im Vergleich winzig und nicht gezeichnet.</p><p><strong>Ansatz:</strong> In einer Umlaufzeit \(T\) legt die Probe einmal den Kreisumfang zurück.</p>'
+    r'\[ T = \frac{60\;\text{s}}{3000} = 0.020\;\text{s} \]\[ v = \frac{2 \cdot \pi \cdot r}{T} \]\[ v = \frac{2 \cdot \pi \cdot 0.090\;\text{m}}{0.020\;\text{s}} \approx 28.27\;\text{m/s} \]<p>Das sind rund \(100\;\text{km/h}\), auf einem Kreis von der Grösse eines Tellers.</p>',
+    '2*pi*9.0*cm*pro_minute(3000)', werte=dict(T='0.020*s'), figur_loesung=von_oben(0.012, 2 * math.pi * 0.09 / 0.02, 0.09, 'F_N', 0.52, f'<path d="M-9 -26 H9 V8 A9 9 0 0 1 -9 8 Z" fill="#fff" stroke="{GRAU}" stroke-width="1.6"/><path d="M-9 -9 H9 V8 A9 9 0 0 1 -9 8 Z" fill="#e3a69c" stroke="{GRAU}" stroke-width="1.2"/>', winkel=-20)),
+  t(r'Mit welcher Kraft drückt der Boden des Röhrchens auf die Probe? Vergleiche mit ihrer Gewichtskraft.', r'\(F_N \approx 107\;\text{N}\), rund \(900\)-mal so viel wie die Gewichtskraft',
+    r'<p>Die Kräfte sind dieselben wie bei a). Der Boden des Röhrchens drückt die Probe zur Achse hin, er liefert die Zentripetalkraft.</p><p><strong>Ansatz:</strong> Grundgesetz auf der Kreisbahn, mit \(v\) aus Teil a).</p>'
+    r'\[ F_N = \frac{m \cdot v^2}{r} \]\[ F_N = \frac{0.012\;\text{kg} \cdot (28.27\;\text{m/s})^2}{0.090\;\text{m}} \approx 107\;\text{N} \]\[ F_G = m \cdot g \]\[ F_G = 0.012\;\text{kg} \cdot 9.81\;\text{m/s}^2 \approx 0.118\;\text{N} \]'
+    r'<p>Die Probe wird so stark an den Boden gepresst, als wäre sie \(900\)-mal so schwer. Darum setzen sich schwere Bestandteile in kurzer Zeit ab.</p>',
+    '(12*gramm*(2*pi*9.0*cm*pro_minute(3000))**2/(9.0*cm), None)'),
+ ]),
+
+ dict(id='fk7', abschnitt='F', kompetenz='4.2-2, 4.4-4', stufe='kern', titel='Pendelnde Last', lernen='kuppe', figur=f_pendel(),
+  auftrag=r'Eine Last (\(450\;\text{kg}\)) hängt an einem Hallenkran und ist ins Pendeln gekommen. Ihr Schwerpunkt bewegt sich auf einem Kreisbogen mit \(12\;\text{m}\) Radius. Betrachte den tiefsten Punkt.',
+  werte=dict(m='450*kg', r='12*m', F_G='450*kg*g'), teile=[
+  w(r'Im tiefsten Punkt ist die Seilkraft im Vergleich zur Gewichtskraft …', GROSS, 'grösser',
+    r'<p>Der Mittelpunkt der Kreisbahn liegt oben. Auch die Gesamtkraft muss dorthin zeigen, also überwiegt die Seilkraft. Hängt die Last ruhig, sind beide gleich gross.</p>',
+    'vergleich(450*kg*g + zentri(450*kg, 2.4*m/s, 12*m), 450*kg*g)', figur_loesung=senkrecht(450, 'F_S', 0.48, 0.034)),
+  t(r'Dort bewegt sich die Last mit \(2.4\;\text{m/s}\). Wie gross ist die Seilkraft?', r'\(F_S \approx 4.63\;\text{kN}\)',
+    r'<p>Die Kräfte sind dieselben wie bei a).</p><p><strong>Ansatz:</strong> Grundgesetz, positiv nach oben zum Mittelpunkt. Die Gesamtkraft ist die Zentripetalkraft.</p>'
+    r'\[ F_S - F_G = \frac{m \cdot v^2}{r} \]\[ F_S = m \cdot \left(g + \frac{v^2}{r}\right) \]\[ F_S = 450\;\text{kg} \cdot \left(9.81\;\text{m/s}^2 + \frac{(2.4\;\text{m/s})^2}{12\;\text{m}}\right) \]\[ F_S \approx 4.63\;\text{kN} \]'
+    r'<p>Das sind rund \(220\;\text{N}\) mehr als bei ruhender Last (\(4.41\;\text{kN}\)). Bei doppeltem Tempo wäre es viermal so viel zusätzlich.</p>',
+    '450*kg*g + zentri(450*kg, 2.4*m/s, 12*m)', werte=dict(v='2.4*m/s', F_S='450*kg*(g + 0.48*m/s**2)')),
+ ]),
+
+ # ══ F: Vertiefung ════════════════════════════════════════════════════════════════════════════════
+ dict(id='fv1', abschnitt='F', kompetenz='4.2-2, 4.4-3', stufe='vertiefung', titel='Kurve in der Altstadt', lernen='kuppe', quelle='Reifen auf Kopfsteinpflaster', figur=f_altstadtkurve(),
+  auftrag=r'In einer Altstadt führt eine ebene Strasse mit Kopfsteinpflaster durch eine Kurve mit \(15\;\text{m}\) Radius. Für Reifen auf Kopfsteinpflaster gilt trocken \(\mu_{\text{H}} = 0.60\) und nass \(\mu_{\text{H}} = 0.40\).',
+  werte=dict(m='1300*kg', r='15*m', F_G='1300*kg*g', F_N='1300*kg*g'), probe=['m'], teile=[
+  t(r'Leite eine Formel für das grösste Tempo her, mit dem ein Auto die Kurve fahren kann, ohne zu rutschen. Darf ein leichtes Auto schneller fahren als ein schweres?', r'\(v = \sqrt{\mu_{\text{H}} \cdot g \cdot r}\); nein, die Masse spielt keine Rolle.',
+    r'<p>Die Skizze zeigt das Auto von hinten, der Mittelpunkt der Kurve liegt links.</p><p><strong>Ansatz:</strong> Die Haftreibung liefert die Zentripetalkraft. Beim grössten Tempo hat sie ihren Höchstwert erreicht.</p>'
+    r'\[ F_{\text{H,max}} = \frac{m \cdot v^2}{r} \]\[ \mu_{\text{H}} \cdot m \cdot g = \frac{m \cdot v^2}{r} \]<p>Die Masse kürzt sich weg:</p>\[ v^2 = \mu_{\text{H}} \cdot g \cdot r \]\[ v = \sqrt{\mu_{\text{H}} \cdot g \cdot r} \]'
+    r'<p>Ein schweres Auto hat mehr Haftreibung, braucht aber im gleichen Verhältnis mehr Zentripetalkraft.</p>',
+    '(0.60*g*15*m)**0.5', werte=dict(mu_H='0.60', v='(0.6*g*15*m)**0.5', F_Hmax='0.6*1300*kg*g'), figur_loesung=waagrecht(1300, {}, {'F_R': 0.6 * 1300 * G}, 0.0082, 'von hinten gesehen', kurz=(), koerper=(76, 50), fuell='#d5dbe2')),
+  t(r'Ist Tempo \(30\;\text{km/h}\) in dieser Kurve bei trockener und bei nasser Strasse möglich?', r'trocken ja (höchstens rund \(33.8\;\text{km/h}\)), nass nein (höchstens rund \(27.6\;\text{km/h}\))',
+    r'<p>Die Kräfte sind dieselben wie bei a), bei Nässe ist die Haftreibung kleiner.</p><p><strong>Ansatz:</strong> Formel aus Teil a). Das grösste Tempo heisst trocken \(v_1\) und nass \(v_2\).</p>'
+    r'\[ v_1 = \sqrt{0.60 \cdot 9.81\;\text{m/s}^2 \cdot 15\;\text{m}} \approx 9.40\;\text{m/s} \]\[ v_1 = 9.40 \cdot 3.6\;\text{km/h} \approx 33.8\;\text{km/h} \]\[ v_2 = \sqrt{0.40 \cdot 9.81\;\text{m/s}^2 \cdot 15\;\text{m}} \approx 7.67\;\text{m/s} \]\[ v_2 = 7.67 \cdot 3.6\;\text{km/h} \approx 27.6\;\text{km/h} \]'
+    r'<p>Auch trocken liegt \(30\;\text{km/h}\) nur knapp unter der Grenze. Wer in der Kurve noch bremsen muss, hat dafür kaum Haftung übrig. Vernünftig ist deutlich weniger.</p>',
+    '((0.60*g*15*m)**0.5, (0.40*g*15*m)**0.5, (0.60*g*15*m)**0.5 > 30*km/h, (0.40*g*15*m)**0.5 < 30*km/h)', werte=dict(v='(0.6*g*15*m)**0.5', v_1='(0.6*g*15*m)**0.5', v_2='(0.4*g*15*m)**0.5')),
+ ]),
+
+ dict(id='fv2', abschnitt='F', kompetenz='4.2-2, 4.4-4', stufe='vertiefung', titel='Kuppe der Achterbahn', lernen='kuppe', figur=f_achterbahn(),
+  auftrag=r'Ein Achterbahnwagen mit Fahrgästen (\(600\;\text{kg}\)) fährt über eine Kuppe. Die Bahn ist dort ein Kreisbogen mit \(11\;\text{m}\) Radius. Betrachte den höchsten Punkt.',
+  werte=dict(m='600*kg', r='11*m', F_G='600*kg*g'), teile=[
+  t(r'Der Wagen fährt oben mit \(7.0\;\text{m/s}\). Mit welcher Kraft drückt die Schiene auf ihn?', r'\(F_N \approx 3.21\;\text{kN}\)',
+    r'<p><strong>Ansatz:</strong> Der Mittelpunkt der Kreisbahn liegt unten. Positiv ist darum nach unten. Die Gesamtkraft ist die Zentripetalkraft.</p>'
+    r'\[ F_G - F_N = \frac{m \cdot v^2}{r} \]\[ F_N = m \cdot \left(g - \frac{v^2}{r}\right) \]\[ F_N = 600\;\text{kg} \cdot \left(9.81\;\text{m/s}^2 - \frac{(7.0\;\text{m/s})^2}{11\;\text{m}}\right) \]\[ F_N \approx 3.21\;\text{kN} \]'
+    r'<p>Die Gewichtskraft beträgt \(5.89\;\text{kN}\). Die Schiene trägt nur gut die Hälfte davon, die Fahrgäste fühlen sich entsprechend leicht.</p>',
+    '600*kg*g - zentri(600*kg, 7.0*m/s, 11*m)', werte=dict(v='7.0*m/s', F_N='600*kg*(g - 49/11*m/s**2)'), figur_loesung=senkrecht(600, 'F_N', -49 / 11, 0.016)),
+  t(r'Ab welchem Tempo würde der Wagen ohne Sicherung abheben? Hängt es davon ab, wie viele Leute mitfahren?', r'ab \(v \approx 10.4\;\text{m/s}\) (rund \(37\;\text{km/h}\)); nein, die Masse kürzt sich weg.',
+    r'<p><strong>Ansatz:</strong> Beim Abheben berührt der Wagen die Schiene gerade nicht mehr, \(F_N = 0\). Die Gewichtskraft allein ist die Zentripetalkraft.</p>'
+    r'\[ m \cdot g = \frac{m \cdot v^2}{r} \]\[ v = \sqrt{g \cdot r} \]\[ v = \sqrt{9.81\;\text{m/s}^2 \cdot 11\;\text{m}} \approx 10.4\;\text{m/s} \]'
+    r'<p>Achterbahnwagen haben deshalb auch Räder unter der Schiene. Sie halten den Wagen fest, wenn er schneller fährt.</p>',
+    '((g*11*m)**0.5, None)', werte=dict(v='(g*11*m)**0.5', F_N='0*N'), figur_loesung=nur_gewicht(600, 0.016)),
  ]),
 ]

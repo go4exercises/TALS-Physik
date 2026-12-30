@@ -2,6 +2,8 @@ r"""Figuren der Lernpfade als SVG, erzeugt aus Zahlenwerten.
 
   plan(...)      Kräfteskizze eines freigeschnittenen Körpers (Lösungsfigur). Die Pfeile sind massstäblich und tragen ihre
                  Werte als data-Attribute; scripts/verify_lernpfade.py misst die gezeichneten Pfeile nach.
+  hang(...)      dasselbe auf einer schiefen Ebene, mit den zwei Komponenten von F_G (gestrichelt, data-komp).
+  von_oben(...)  Kreisbahn von oben: Kraft zum Mittelpunkt und Geschwindigkeit (data-oben).
   vt(...)        v-t-Diagramm aus Eckpunkten. graph(...) ist die allgemeine Fassung mit freien Achsen und mehreren Linien.
   boden, rad, person, winde, mass, …   Bausteine der Ausgangsfiguren (in lernpfad_<seite>.py). Diese zeigen keine Kräfte.
 
@@ -25,6 +27,8 @@ KRAFT = {
     'F_L': ('L', 'Luftwiderstand', '#0f7480', 'seite'),
     'F': ('', 'Kraft', '#b85a00', 'rand'),
     'F_oben': ('oben', 'Kraft der oberen Harasse', '#b85a00', 'rand'),
+    'F_1': ('1', 'Kraft der vorderen Kupplung', '#b85a00', 'rand'),
+    'F_2': ('2', 'Kraft der hinteren Kupplung', '#b85a00', 'rand'),
     'F_unten': ('unten', 'Kraft der unteren Harasse', '#1f5fa8', (-0.24, -1)),
 }
 
@@ -67,7 +71,9 @@ def spitze(x, y, w, laenge, farbe):
 def pfeil(x, y, dx, dy, farbe, b=2.6, bruch=0, mehr=''):
     """Pfeil von (x, y) um (dx, dy) in Bildpunkten; bruch: Stelle des Unterbruchzeichens, 0 bis 1 (verkürzt gezeichnet)."""
     n = math.hypot(dx, dy)
-    w, kopf = math.atan2(dy, dx), min(10, 0.7 * n)
+    w, kopf = math.atan2(dy, dx), min(10, 0.8 * n)
+    if n < 16:                                                   # kurzer Pfeil: dünnerer Schaft, sonst ist die Spitze nicht zu erkennen
+        b = min(b, 1.8)
     ex, ey = dx / n, dy / n
     s = f'<g{mehr}>'
     # Schaft endet in der Spitze, die Datenlinie reicht bis ganz vorne (daran misst der Selbsttest)
@@ -196,6 +202,127 @@ def plan(masse, a, kraefte, px, titel='', koerper=(104, 46), kurz=(), boden=True
     return svg(s, x0, y0, x1, y1, alt, f' data-masse="{masse}" data-a="{a[0]:.6f};{a[1]:.6f}" data-pxn="{px}" data-ges="{int(ges)}"')
 
 
+# ── Kräfteskizze auf der schiefen Ebene ───────────────────────────────────────────────────────────
+def hang(masse, winkel, laengs, px, titel='', koerper=(54, 32), ges=True, teile=True, fuell=FLAECHE, unten=46, oben=40, verkuerzt=False):
+    """Körper auf einer Ebene, die nach rechts ansteigt. winkel in Grad, laengs = {Kurzname: Betrag in N, positiv hangaufwärts}.
+    F_G, F_N und die Beschleunigung längs der Ebene ergeben sich daraus. teile: F_G in Komponenten zerlegt (gestrichelt).
+    unten, oben: wie weit die Ebene mindestens über den Körper hinausreicht.
+    verkuerzt: Statt F_G stehen nur ihre zwei Komponenten im Bild, F_N und die senkrechte Komponente sind verkürzt gezeichnet."""
+    b, h = koerper
+    w = math.radians(winkel)
+    c, sn = math.cos(w), math.sin(w)
+    P = lambda u, v: (u * c - v * sn, -(u * sn + v * c))         # u hangaufwärts, v senkrecht zur Ebene
+    gewicht = masse * 9.81
+    fh, fs = gewicht * sn, gewicht * c
+    summe = sum(laengs.values()) - fh
+    ruht = abs(summe) < 1e-6 * gewicht
+    ab = max([unten] + [-f * px - b / 2 + 26 for f in laengs.values()] + [fh * px - b / 2 + 26])
+    auf = max([oben] + [f * px + 26 for f in laengs.values()])
+    r = 30 if winkel > 45 else min(108, max(40, 13 / math.tan(w)))                                                          # Bogen dort, wo α in den Keil passt
+    ab = max(ab, (r + 28 + h / 2 * sn) / c - b / 2)              # α links von F_G
+    A, B = P(-b / 2 - ab, -h / 2 - 1), P(b / 2 + auf, -h / 2 - 1)
+    s = f'<polygon points="{z(A[0])},{z(A[1])} {z(B[0])},{z(B[1])} {z(B[0])},{z(A[1])}" fill="#f7f3ea" stroke="{FEIN}" stroke-width="1.6" stroke-linejoin="round"/>'
+    s += f'<path d="M{z(A[0] + r)} {z(A[1])} A{r} {r} 0 0 0 {z(A[0] + r * c)} {z(A[1] - r * sn)}" fill="none" stroke="{TINTE}" stroke-width="1.3"/>'
+    s += zeichen(A[0] + (r + 6) * math.cos(w / 2), A[1] - 3 if winkel < 18 else A[1] - (r + 6) * math.sin(w / 2) + 5, 'α')
+    s += '<polygon points="' + ' '.join('{},{}'.format(*map(z, P(u, v))) for u, v in ((-b / 2, -h / 2), (b / 2, -h / 2), (b / 2, h / 2), (-b / 2, h / 2))) + f'" fill="{fuell}" stroke="{GRAU}" stroke-width="1.6" stroke-linejoin="round"/>'
+    grenzen, worte = [A, B, (B[0], A[1]), P(-b / 2, h / 2), P(b / 2, h / 2)], []
+
+    def name(x, y, dx, dy, index, farbe, sym='F', anker=None):
+        """Beschriftung hinter der Pfeilspitze, waagrecht gesetzt."""
+        n = math.hypot(dx, dy)
+        ex, ey = dx / n, dy / n
+        breite = 14 + 7 * len(index)
+        anker = anker or ('start' if ex > 0.35 else 'end' if ex < -0.35 else 'middle')
+        tx, ty = x + 6 * ex, y + 6 * ey + (0 if ey < -0.6 else 13 if ey > 0.6 else 5)
+        links = {'start': 0, 'end': -breite, 'middle': -breite / 2}[anker]
+        grenzen.extend([(tx + links, ty - 14), (tx + links + breite, ty + 8)])
+        return zeichen(tx, ty, sym, index, anker, farbe)
+
+    rot = KRAFT['F_G'][2]
+    if teile:
+        ecke, tief = P(-fh * px, -fs * px), 74 if verkuerzt else fs * px
+        for k, index, (u, v), kraft in (('F_H', 'H', (-fh * px, 0), (-fh * c, -fh * sn)), ('F_Gs', 'G⊥', (0, -tief), (fs * sn, -fs * c))):
+            x, y = P(u, v)
+            n = math.hypot(x, y)
+            if not verkuerzt:
+                s += linie(x, y, *ecke, FEIN, 1.2, ' stroke-dasharray="3 3"')
+            elif k == 'F_Gs':
+                s += ''.join(linie(x * q - 6 * c, y * q + 2, x * q + 6 * c, y * q - 6, rot, 1.6) for q in (0.62, 0.7))
+            s += (f'<g data-komp="{k}" data-n="{kraft[0]:.4f};{kraft[1]:.4f}" data-kurz="{int(verkuerzt and k == "F_Gs")}">' + linie(0, 0, x * (1 - 7 / n), y * (1 - 7 / n), rot, 2, ' stroke-dasharray="6 4"')
+                  + spitze(x, y, math.atan2(y, x), 9, rot) + '</g>')
+            if k == 'F_H' and n < b / 2 + 4:                     # Spitze im Körper: Beschriftung daneben
+                x, y = P(-b / 2, 0)
+            if k == 'F_H' and any(f < 0 for f in laengs.values()):    # Platz für die Reibungskraft darunter
+                x, y = x - 9 * sn, y - 9 * c
+            s += name(x, y, x, y, index, rot, anker='start' if k == 'F_Gs' else None)
+        worte.append('Gewichtskraft zerlegt in Hangabtriebskraft und Komponente senkrecht zur Ebene')
+    kraefte = {'F_G': ((0, -gewicht), (0, 0)), 'F_N': ((-fs * sn, fs * c), (-0.2 * b if summe >= 0 or ruht else 0.2 * b, -h / 2))}
+    if verkuerzt:
+        del kraefte['F_G']
+    for k, f in laengs.items():
+        kraefte[k] = ((f * c, f * sn), ((b / 2 if f > 0 else -b / 2), 0 if KRAFT[k][3] == 'rand' else -h / 2 + 4))
+    for k, ((fx, fy), ort) in kraefte.items():
+        index, wort, farbe, _ = KRAFT[k]
+        x, y = P(*ort)
+        q = 74 / math.hypot(fx, fy) if verkuerzt and k == 'F_N' else px
+        dx, dy = fx * q, -fy * q
+        s += pfeil(x, y, dx, dy, farbe, bruch=0.8 if q != px else 0, mehr=f' data-kraft="{k}" data-n="{fx:.4f};{fy:.4f}" data-px="{dx:.3f};{dy:.3f}" data-kurz="{int(q != px)}"')
+        s += f'<circle cx="{z(x)}" cy="{z(y)}" r="{2.2 if math.hypot(dx, dy) < 16 else 3}" fill="{farbe}"/>'
+        tx, ty = x + dx, y + dy
+        if k in laengs and ort[1] != 0:                          # an der Berührfläche: Beschriftung neben der Geraden, hangabwärts im Keil
+            if laengs[k] > 0:
+                tx, ty = tx - 9 * sn, ty - 9 * c
+            elif winkel > 45:                                    # im Keil, rechts von F_G
+                tx, ty = tx + 42 * sn, ty + 2 * c
+            else:                                                # vor der Spitze, über der Ebene
+                tx, ty = tx - 9 * c - 8 * sn, ty + 9 * sn - 8 * c - 2
+        s += name(tx, ty, dx, dy, index, farbe, anker='end' if k == 'F_G' and teile and winkel < 25 else 'middle' if k in laengs and laengs[k] < 0 else None)
+        lage = {'F_G': 'senkrecht nach unten', 'F_N': 'senkrecht zur Ebene'}.get(k) or ('hangaufwärts' if laengs[k] > 0 else 'hangabwärts')
+        worte.append(f'{wort} {lage}')
+    if ges and ruht:
+        x, y = P(b / 2 + 8, h / 2 + 34)
+        s += zeichen(x, y, 'F', 'ges', 'start', TINTE, ' = 0')
+        grenzen += [(x + 66, y), (x, y - 14)]
+        worte.append('die Kräfte heben sich auf')
+    elif ges:                                                    # getrennt vom Körper, längs der Ebene, auf der Seite ohne F_N
+        r = 1 if summe > 0 else -1
+        L = abs(summe) * px
+        u0 = 0.2 * b * -r + r * 26
+        x, y = P(u0, h / 2 + 16)
+        dx, dy = r * L * c, -r * L * sn
+        s += pfeil(x, y, dx, dy, TINTE, 4, mehr=f' data-kraft="F_ges" data-n="{summe * c:.4f};{summe * sn:.4f}" data-px="{dx:.3f};{dy:.3f}" data-kurz="0"')
+        tx, ty = P(u0 + r * max(L / 2, 12), h / 2 + 30)
+        s += zeichen(tx, ty, 'F', 'ges', 'end' if r < 0 else 'middle')
+        grenzen += [(x + dx, y + dy), (tx - 34 if r < 0 else tx - 18, ty - 14), (tx + 18, ty)]
+        worte.append('Gesamtkraft ' + ('hangaufwärts' if r > 0 else 'hangabwärts'))
+    xs, ys = [p[0] for p in grenzen], [p[1] for p in grenzen]
+    x0, x1, y0, y1 = min(xs) - 6, max(xs) + 6, min(ys) - 6, max(ys) + 6
+    if titel:
+        y0 -= 20
+        s += text(x0 + 4, y0 + 15, titel, 'start', TINTE, 14, ' font-weight="600"')
+    alt = f'Kräfteskizze auf der schiefen Ebene{" " + titel if titel else ""}: ' + ', '.join(worte) + '.'
+    a = 0 if ruht else summe / masse
+    return svg(s, x0, y0, x1, y1, alt, f' data-masse="{masse}" data-a="{a * c:.6f};{a * sn:.6f}" data-pxn="{px}" data-ges="{int(ges)}"')
+
+
+def von_oben(masse, v, r, name, px, koerper, radius=78, winkel=-35, mehr=''):
+    """Kreisbahn von oben (Gegenuhrzeigersinn). Die Kraft name zeigt zum Mittelpunkt, v liegt an der Bahn an. koerper: SVG um (0, 0), Fahrtrichtung nach rechts."""
+    w = math.radians(winkel)
+    x, y = radius * math.cos(w), -radius * math.sin(w)
+    f = masse * v * v / r
+    s = f'<circle cx="0" cy="0" r="{radius}" fill="none" stroke="{FEIN}" stroke-width="1.6"{STRICH}/>' + mehr + kreis(0, 0, 3, TINTE) + text(-8, -8, 'M', 'end')
+    s += f'<g transform="translate({z(x)} {z(y)}) rotate({z(-winkel - 90)})">{koerper}</g>'
+    index, wort, farbe, _ = KRAFT[name]
+    fx, fy = -f * math.cos(w), -f * math.sin(w)
+    s += pfeil(x, y, fx * px, -fy * px, farbe, mehr=f' data-kraft="{name}" data-n="{fx:.6f};{fy:.6f}" data-px="{fx * px:.3f};{-fy * px:.3f}" data-kurz="0"')
+    s += f'<circle cx="{z(x)}" cy="{z(y)}" r="3" fill="{farbe}"/>' + zeichen(x + fx * px * 0.86 + 12 * math.sin(w), y - fy * px * 0.86 - 13 * math.cos(w), 'F', index, 'middle', farbe)
+    tx, ty = -math.sin(w) * 46, -math.cos(w) * 46
+    s += pfeil(x, y, tx, ty, GRUEN, 2.2) + zeichen(x + tx + 7, y + ty + 6, 'v', '', 'start', GRUEN)
+    R = radius + 24
+    alt = f'Kreisbahn von oben: {wort} zum Mittelpunkt M, Geschwindigkeit entlang der Bahn.'
+    return svg(s, -R, -R, max(R, x + tx + 26), R, alt, f' data-oben="1" data-masse="{masse}" data-a="{fx / masse:.6f};{fy / masse:.6f}" data-pxn="{px}" data-ges="0"')
+
+
 # ── Diagramm ──────────────────────────────────────────────────────────────────────────────────────
 def vt(punkte, tmax, vmax, vschritt, alt, phasen=()):
     b, h = 250, 130
@@ -305,6 +432,18 @@ def mass_senkrecht(x, y1, y2, beschriftung):
     """Senkrechter Masspfeil, Beschriftung links davon."""
     return (linie(x - 7, y1, x + 7, y1, TINTE, 1.2) + linie(x - 7, y2, x + 7, y2, TINTE, 1.2) + linie(x, y1 + 4, x, y2 - 4, TINTE, 1.2)
             + spitze(x, y1, -math.pi / 2, 8, TINTE) + spitze(x, y2, math.pi / 2, 8, TINTE) + text(x - 9, (y1 + y2) / 2 + 5, beschriftung, 'end'))
+
+
+def winkelbogen(x, y, winkel, r=44, beschriftung='α'):
+    """Waagrechte Hilfslinie mit Bogen und Winkelzeichen, Scheitel (x, y), die Ebene steigt nach rechts an."""
+    w = math.radians(winkel)
+    return (f'<path d="M{z(x + r)} {z(y)} A{r} {r} 0 0 0 {z(x + r * math.cos(w))} {z(y - r * math.sin(w))}" fill="none" stroke="{TINTE}" stroke-width="1.3"/>'
+            + text(x + (r + 6) * math.cos(w / 2), y - (r + 6) * math.sin(w / 2) + 5, beschriftung, 'start'))
+
+
+def gedreht(x, y, winkel, inhalt):
+    """inhalt in Koordinaten der Ebene: Ursprung am unteren Ende, x hangaufwärts, y wie im SVG nach unten."""
+    return f'<g transform="translate({z(x)} {z(y)}) rotate({z(-winkel)})">{inhalt}</g>'
 
 
 STRICH = ' stroke-dasharray="5 4"'
