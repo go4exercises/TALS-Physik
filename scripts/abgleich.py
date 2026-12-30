@@ -103,7 +103,7 @@ GRUNDLINIE = {
     '.claude/tools/render-check.mjs': 0.968,
     '.claude/tools/build-bilder.mjs': 0.753,
     '.claude/settings.json': 0.509,
-    'scripts/build-lernpfade.py': 0.530,   # seit 30.12.2026; Physik gliedert nach Abschnitten statt Kompetenzen und hat Figuren
+    'scripts/build-lernpfade.py': 0.533,   # seit 30.12.2026; Physik gliedert nach Abschnitten statt Kompetenzen und hat Figuren
 }
 
 # Projektdaten in KERN-Dateien: Diese Python-Zuweisungen auf oberster Ebene
@@ -139,6 +139,8 @@ OFFEN = [
              'Text heute fest in Z. 168. Beschreibung des Felds in scripts/kompetenzen_daten.py.'),
 ]
 FACH = {
+    'HOWTO-lernpfade.md': 'Niveau, Felder und Pruefer je Fach.',
+    '.claude/tools/pruef-lernpfad.mjs': 'Mathe prueft Zuordnen und Themenlinks, Physik Antippen und die Leiste; Aufbau gleich.',
     'scripts/verify_lernpfade.py': 'Seit 30.12.2026: Physik rechnet mit Einheiten und misst Kraeftepfeile, Mathe mit Termen und '
         'Rechnereingaben. Aufgaben (lernpfad_*.py) und Figuren (lernpfad_figuren.py) gibt es nur je Fach.',
     '.claude/skills/preflight/preflight.py': 'Seit 30.11.2026 FACH (vorher KERN, Grundlinie 0.880): Ordner, Bibliothek, '

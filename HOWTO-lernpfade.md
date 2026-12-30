@@ -1,0 +1,97 @@
+# HOWTO — Lernpfade
+
+**Stand 30.12.2026.** Wie ein Lernpfad entsteht, geprüft und verlinkt wird. **Vorbild:** `lernpfade/dynamik.html` (4.2) mit
+`scripts/lernpfad_p4_2.py`; der Pilot ist noch nicht freigegeben. In Mathe ist das Verfahren freigegeben (dort `lernpfade/logarithmen.html`,
+eigene Fassung dieser Anleitung). Bei Widerspruch gilt `STYLEGUIDE.md`.
+
+---
+
+## 1 · Wozu und Abgrenzung
+
+Ein Lernpfad ist die Spalte **«Üben»** der Kompetenzmatrix: eine Aufgabensammlung zu einem Teilgebiet, je Aufgabe mit Resultat,
+Kräfteskizze und ganzem Lösungsweg. Wer nur damit arbeitet, übt den ganzen Stoff des Teilgebiets.
+
+| Angebot | Rolle | Im Lernpfad |
+|---|---|---|
+| Präsentation | Lernen | **die** Seite zum Nachlesen, bei jeder Aufgabe direkt auf die passende Folie |
+| Themenseite | Lernen | im Kasten «Lernen», für das Handy |
+| Leitprogramm, Clips | führen selbst durch das Thema | **nicht verlinkt** |
+| Werkzeuge | Automatisieren | Kasten am Schluss des Abschnitts, kein Ersatz für Aufgaben |
+| Simulationen | Verknüpfen | Kasten am Schluss des Abschnitts |
+
+## 2 · Niveau und Umfang
+
+| Stufe | Massstab | Pilot 4.2 |
+|---|---|---|
+| **Kern** | Niveau von RLP-BM und Berufsmaturitätsprüfung, auch einfache Aufgaben und solche zum Antippen | 38 Aufgaben, 130 Teile |
+| **Vertiefung** | geht über den Kern hinaus | 12 / 25 |
+| **Zusatz**, **Anwendung** | freiwillig bzw. Sachkontext mit mehreren Kompetenzen | fehlen noch |
+
+- **Kern und Vertiefung sollen alle sicher können.** So steht es auch auf der Seite.
+- **Mengen sind Richtwerte.** Jeder Aufgabentyp des Teilgebiets kommt vor; mit einfachen Aufgaben beginnen.
+- **Taschenrechner und Formelsammlung sind in Physik immer erlaubt.** Die Marke «oHm» gibt es nur in Mathe.
+- Der Massstab ist der Lehrplan, nicht eine einzelne Klasse.
+
+## 3 · Aufgaben schreiben
+
+**Das Repo ist öffentlich.** Keine Aufgaben, Zahlen, Bilder oder Formulierungen aus Lehrbüchern, Sammlungen, Arbeitsblättern oder
+Prüfungen, auch nicht in Kommentaren. Sie dienen nur als Massstab für Menge, Typen und Niveau.
+
+1. **Zuerst lesen, was es gibt:** Themenseite, Leitprogramm mit Gesamttest, Präsentation, Prüfaufgaben der Matrix. Gleiche Typen sind
+   erwünscht, dieselben Zahlen und Sachkontexte nicht.
+2. **Titel und Auftrag verraten keine Methode.** Die Ausgangsfigur zeigt keine Kraft.
+3. **Vernachlässigtes steht im Auftrag** («die Reibung ist vernachlässigbar»); die Teilaufgaben steigen von leicht zu schwer.
+4. **Der Lösungsweg beginnt mit dem Ansatz** (benannte Formel oder Kräftebilanz), dann erst kommen Zahlen, jede Umformung auf eigener Zeile.
+   Lange Zeilen teilen: Sie müssen bei 360 px Platz haben.
+5. **Richtwerte brauchen eine Quelle.** Gleitreibungszahlen stehen in `REIBUNG`, Haftreibungszahlen in `HAFTUNG`, anderes im Feld `beleg`.
+   Aussagen ohne Beleg («so steil sind nur wenige Strassen») weglassen.
+6. **Figuren gross ansehen**, bevor sie als fertig gelten: Nichts endet im Nichts, keine Beschriftung liegt auf einem Pfeil.
+
+Felder je Aufgabe und Teil: im Kopf von `scripts/lernpfad_p4_2.py`. Zwei sind leicht zu unterschätzen:
+
+- **`pruefung`** wird aus dem **Auftrag** gebildet, nie aus dem Resultat abgeschrieben. Sonst prüft der Test sich selbst.
+- **`werte`** gibt den Formelzeichen im Lösungsweg ihren Wert. Steht dort `a` und `m`, wird auch die Summe der gezeichneten Kräfte geprüft.
+
+Kräfteskizzen entstehen aus Beträgen in N (`scripts/lernpfad_figuren.py`): `hang()` für die schiefe Ebene, `von_oben()` für Kreisbahnen.
+Alle Pfeile einer Skizze haben denselben Massstab, verkürzte tragen zwei Querstriche. Ist ein Pfeil «kaum sichtbar», den Massstab oder
+die Angaben ändern, nicht die Grenze im Test.
+
+## 4 · Bauen
+
+1. `scripts/lernpfad_p<lg>_<nr>.py` anlegen (Kopie des Piloten, Inhalt ersetzen); Kürzel in `PFADE` von `build-lernpfade.py` **und**
+   `verify_lernpfade.py`, dort auch `UMFANG`.
+2. `python3 scripts/verify_lernpfade.py` rechnet alles nach. Was er nicht lesen kann, meldet er als Fehler.
+3. `python3 scripts/build-lernpfade.py`, danach `build-seo.py`. Die HTML-Datei ist ganz generiert, nie von Hand ändern.
+4. Einbinden (§6), erst nach der Freigabe.
+
+## 5 · Prüfen
+
+| Was | Womit |
+|---|---|
+| Resultate, Lösungswege, Einheiten, Kräftepfeile | `verify_lernpfade.py` (im Pre-Flight) |
+| Merkt der Test Fehler überhaupt? | `verify_lernpfade.py --gegenprobe` (rund 10 s): verfälscht jede Ziffer einzeln |
+| Knöpfe, Antippen, Filter, Ordnung, Breite, Druck | `node .claude/tools/pruef-lernpfad.mjs <url> <ordner>` |
+| Aussehen | die Bilder und die Seiten des Aufgabenblatts ansehen |
+| Fachlich und didaktisch | Skill `check-quali` |
+
+**Was der Selbsttest nicht sieht:** Zahlen, die allein im Satz stehen («das sind gut 11 km/h»), und die letzte Stelle, wenn sie in der
+Rundung verschwindet. Beim Piloten sind das 314 von 1782 Ziffern in den Lösungswegen; die Gegenprobe listet sie auf, die Satzzahlen
+rechnet man von Hand nach. Ebenso wenig sieht er unklare Aufträge, Doppelungen und ein falsches Niveau.
+
+Beim lokalen Server einen freien Port wählen: Auf 8899 läuft oft jener einer Mathe-Sitzung.
+
+## 6 · Einbinden (nach der Freigabe)
+
+1. **Kompetenzmatrix:** Spalte «Üben». `build-kompetenzen.py` schreibt heute fest «Lernpfad folgt»; das Feld `lernpfad` je Kompetenz steht
+   in der Warteschlange `OFFEN` von `scripts/abgleich.py`, Vorlage in Mathe.
+2. **Themenseite:** Kasten «✏️ Aufgaben zum Üben» oben beim Verweis auf das Leitprogramm.
+3. **Startseite:** Kachel «Lernpfad» unter «Üben» (heute «folgt»).
+4. **`build-seo.py`:** `noindex` in `SEITEN` entfernen; **`build-suchindex.py`** laufen lassen.
+5. **`nav.js`** (Panel «Ausblick»), `README.md`, `CLAUDE.md`.
+
+## 7 · Die Seite
+
+Der Kopf ist kompakt: «So arbeitest du» eingeklappt, Übersicht, darunter **eine Zeile** mit zwei Auswahllisten (Niveau, Ordnung) und dem
+Druckknopf, auch bei 360 px. Geordnet wird nach Teilkapitel oder Kompetenz (die erste im Feld `kompetenz` zählt). Das Aufgabenblatt zeigt
+die gewählte Ansicht ohne Lösungen: jede Aufgabe mit allen Teilaufgaben am Stück, danach der Platz zum Lösen aus `platz()`. Gespeichert
+wird nichts. Änderungen am Aussehen gehören in `build-lernpfade.py` und über `OFFEN` in `scripts/abgleich.py` auch nach Mathe.

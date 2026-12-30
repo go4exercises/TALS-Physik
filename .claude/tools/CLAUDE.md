@@ -52,7 +52,7 @@ ausgelagert. Alle vom Repo-Root aufrufen.
   Präsentationen wählt `folie('Stichwort')` die Folie über den Index. Jedes Bild ansehen. 3D-Seiten brauchen im
   Software-Renderer 5 bis 15 s, darum höchstens zwei Läufe nebeneinander. Fehlt ein Bild, meldet es der Pre-Flight.
 
-Für Leitprogramme und Clips (Gebrauch: `HOWTO-leitprogramme.md` §14/§15, `HOWTO-clips.md`; genauer Aufruf im
+Für Leitprogramme, Clips und Lernpfade (Gebrauch: `HOWTO-leitprogramme.md` §14/§15, `HOWTO-clips.md`; genauer Aufruf im
 Dateikopf):
 
 - `pruef-uebungen.mjs` — Zufallsübungen eines Leitprogramms mit vielen Fällen: richtige Eingabe gilt, gezielte Fehler
@@ -63,4 +63,6 @@ Dateikopf):
 - `pruef-fragen.mjs` — Fragen im Clip im echten Abspieler: jede erscheint genau einmal und an ihrer Stelle, auch nach
   Spulen, Neustart und langsamem Laden; der Fragekasten liegt in jedem Zustand in der Bühne und ist am Handy lesbar
   (K, K2; `--kasten` nur diese). Dieselbe Datei wie in Mathe.
+- `pruef-lernpfad.mjs` — spielt einen Lernpfad bei 1280 und 360 px durch (Filter, Ordnung, Antippen, Knöpfe, Formelsatz, Breite) und
+  rendert das Aufgabenblatt als PDF. Bilder und PDF ansehen. Gebrauch: `HOWTO-lernpfade.md` §5.
 - `sprechzeiten.py` — wann in einem vertonten Clip gesprochen wird, je Szene (Python, braucht `numpy`, `soundfile`).

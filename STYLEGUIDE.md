@@ -1057,7 +1057,7 @@ Hier nur, was für beide Arten nicht verhandelbar ist.
 - **Das Prüfungs-PDF misstrauisch lesen**; der Prüfungsrahmen bleibt weg, ohne dass die
   Aufgaben leiden. Einzelheiten: `HOWTO-uebungspruefung.md`.
 
-### 6.6 Simulationen und Werkzeuge (verbindlich seit 10.10.2026)
+### 6.6 Simulationen, Werkzeuge, Präsentationen und Lernpfade (verbindlich seit 10.10.2026)
 
 - **Drei Formen, eine Regel.** Eine *Animation* steht in der Themenseite. Eine eigene Seite
   bekommt ein Inhalt nur, wenn er mehr als einen Bildschirm braucht, eine eigene Abfolge hat
@@ -1082,7 +1082,9 @@ Hier nur, was für beide Arten nicht verhandelbar ist.
   eigenes Aussehen ohne `style.css` und `nav.js`, darum öffnet jeder Link darauf ein neues Fenster. Am Handy nicht lesbar, so gewollt.
 - **Kompetenzmatrix:** Eine neue Seite zu einem Teilgebiet der Lerngebiete 4 bis 6 kommt auch in die passende Zeile von
   `kompetenzen.html` (§4.1): Präsentation unter «Lernen», Werkzeug unter «Automatisieren», Simulation unter «Verknüpfen».
-- Alles Weitere: `HOWTO-simulationen.md`, `HOWTO-werkzeuge.md`, `HOWTO-praesentationen.md`.
+- **Lernpfad** (seit 30.12.2026, wie in Mathe): Aufgaben zu einem Teilgebiet mit Resultat und Lösungsweg (`lernpfade/`), ganz
+  generiert, mit `style.css` und `nav.js`. Er gehört in der Matrix unter «Üben» und wird erst nach der Freigabe verlinkt.
+- Alles Weitere: `HOWTO-simulationen.md`, `HOWTO-werkzeuge.md`, `HOWTO-praesentationen.md`, `HOWTO-lernpfade.md`.
 
 ---
 

@@ -17,6 +17,8 @@ r"""Selbsttest der Lernpfade (scripts/lernpfad_*.py), im Pre-Flight aufgerufen. 
 Was sich nicht auswerten lässt, ist ein Fehler, sonst würde ein unlesbarer Ausdruck still als geprüft gelten.
 
   python3 scripts/verify_lernpfade.py [--check]
+  python3 scripts/verify_lernpfade.py --gegenprobe   verfälscht jede Ziffer einzeln und zeigt, was der Test nicht merkt
+                                                     (nach dem Bau von Hand aufrufen, nicht im Pre-Flight)
 """
 import importlib
 import math
@@ -614,7 +616,38 @@ def teil_pruefen(a, wo, t, erster):
                     melde(f'Summe der gezeichneten Kräfte {summe:.1f} N, m · a = {ma:.1f} N')
 
 
+def gegenprobe():
+    """Jede Ziffer in den Formeln um 1 erhöhen: Merkt der Selbsttest es nicht, prüft er diese Stelle nicht. Figuren bleiben weg."""
+    for pfad in PFADE:
+        aufgaben = importlib.import_module('lernpfad_' + pfad).AUFGABEN
+        for feld in ('resultat', 'loesung', 'text'):
+            n, still = 0, []
+            for a in aufgaben:
+                ohne = {**a, 'auftrag': lesbar(a['auftrag']), 'skizze': False, 'teile': [{**t, **{k: lesbar(t[k]) for k in ('text', 'resultat', 'loesung')}} for t in a['teile']]}
+                for i, t in enumerate(ohne['teile']):
+                    t.pop('figur_loesung', None)
+                    s = t[feld]
+                    formel = [m.span() for m in MATHE.finditer(s)]
+                    for m in re.finditer(r'\d', s):
+                        if not any(x <= m.start() < y for x, y in formel):
+                            continue
+                        n += 1
+                        fehler.clear()
+                        falsch = {**t, feld: s[:m.start()] + str((int(m.group()) + 1) % 10) + s[m.end():]}
+                        teile = [*ohne['teile'][:i], falsch, *ohne['teile'][i + 1:]]
+                        try:
+                            teil_pruefen({**ohne, 'teile': teile}, pfad, falsch, i == 0)
+                        except Exception:                        # nicht mehr auswertbar: ebenfalls gemerkt
+                            continue
+                        if not fehler:
+                            still.append(f"{a['id']}{'abcdefghij'[i]}: …{s[max(0, m.start() - 22):m.start()]}>{m.group()}<{s[m.end():m.end() + 12]}…")
+            print(f'{pfad} {feld}: {n} Ziffern verfälscht, {len(still)} nicht gemerkt', *still, sep='\n   ')
+    return 0
+
+
 def main(argv):
+    if '--gegenprobe' in argv:
+        return gegenprobe()
     for pfad in PFADE:
         modul = importlib.import_module('lernpfad_' + pfad)
         aufgaben = modul.AUFGABEN

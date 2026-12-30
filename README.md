@@ -153,6 +153,8 @@ python3 scripts/build-lernpfade.py     # Seite bauen, danach build-seo.py
 python3 scripts/verify_lernpfade.py    # jede Gleichung mit Einheiten nachrechnen, Pfeile messen
 ```
 
+Anleitung: `HOWTO-lernpfade.md`.
+
 ## Lokal testen
 
 Da das Projekt vollständig statisch ist (HTML + CSS + JS), reicht ein einfacher Server:

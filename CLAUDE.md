@@ -138,7 +138,7 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
   `scan-live.mjs` (Malpunkt als Trennzeichen, auch in Canvas-Text), `aufnahme-anim.mjs` (Zustände einer
   Animation als JPEG für Clips), `build-bilder.mjs` (Favicons und `og-bild.png`),
   `build-sim-bilder.mjs` (Vorschaubilder der drei Übersichten); dazu die Prüfer für Leitprogramme und Clips
-  (`pruef-uebungen`, `pruef-leiste`, `pruef-fragen`, `pruef-formelsatz`, `sprechzeiten.py`).
+  (`pruef-uebungen`, `pruef-leiste`, `pruef-fragen`, `pruef-formelsatz`, `sprechzeiten.py`) und für Lernpfade (`pruef-lernpfad`).
   **Vor dem Gebrauch `.claude/tools/CLAUDE.md` lesen** — dort stehen Aufruf und Fallen je Werkzeug.
 - `.quellen/formelsammlung/` — LaTeX-Quelle der illustrierten Formelsammlung samt
   Bauanleitung (`README-Build.md`). Punkt-Ordner, damit GitHub Pages ihn nicht
@@ -167,16 +167,16 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
   `#tg-4-3` zeigt nur dieses Teilgebiet (Verweis «Meinen Stand einschätzen» auf Themenseite und im Leitprogramm). Die
   Formeln der Prüfaufgaben setzt MathJax erst beim Öffnen der Zeile. Verweise auf den Einheitentrainer tragen eine
   Vorauswahl (`werkzeuge/CLAUDE.md`).
-- `lernpfade/` — **Lernpfade** (Aufgabensammlung je Teilgebiet, seit 30.12.2026; wie in Mathe). Pilot `dynamik.html`: bisher
+- `lernpfade/` — **Lernpfade** (Aufgabensammlung je Teilgebiet, seit 30.12.2026; wie in Mathe). **Anleitung: `HOWTO-lernpfade.md`.** Pilot `dynamik.html`: bisher
   die Abschnitte A bis F (Anwendungs- und Zusatzaufgaben fehlen), noch nirgends verlinkt und `noindex`, bis der Auftraggeber Niveau und Stil freigibt. **Generiert** mit
   `python3 scripts/build-lernpfade.py` (danach `build-seo.py`) aus `scripts/lernpfad_p4_2.py` (Aufgaben, Regeln im Dateikopf) und
   `scripts/lernpfad_figuren.py` (Kräfteskizzen aus Beträgen in N, `hang()` für die schiefe Ebene, `von_oben()` für Kreisbahnen). `scripts/verify_lernpfade.py` rechnet jede Gleichung mit
-  Einheiten nach und misst die Pfeile; beide laufen im Pre-Flight. Nur eigene Aufgaben, nichts aus Lehrbüchern, Sammlungen
+  Einheiten nach und misst die Pfeile; beide laufen im Pre-Flight. Im Browser spielt `.claude/tools/pruef-lernpfad.mjs` die Seite durch. Nur eigene Aufgaben, nichts aus Lehrbüchern, Sammlungen
   oder Prüfungen. Entscheide vom 30.12.2026: Niveau nach RLP-BM und Berufsmaturitätsprüfungen; zum Lernen auf
   Folien der Präsentation und auf die Themenseite verweisen (bei der Aufgabe nur auf die Folie), nicht auf Leitprogramm und Clips;
   Reibungszahlen nur mit Quelle (`REIBUNG` Gleiten, `HAFTUNG` Haften), andere Richtwerte mit `beleg`; im Kern auch einfache Aufgaben und solche zum Antippen mit sofortiger Rückmeldung;
-  Kern und Vertiefung sollen alle sicher können; über den Aufgaben Filter «Niveau», Ordnung nach
-  Teilkapitel oder Kompetenz (eine Aufgabe steht dort bei ihrer ersten, Kurztitel in `KOMPETENZEN`) und «Aufgabenblatt drucken» (gewählte
+  Kern und Vertiefung sollen alle sicher können; über den Aufgaben in einer Zeile Auswahllisten für Niveau und Ordnung (nach
+  Teilkapitel oder Kompetenz; eine Aufgabe steht dort bei ihrer ersten, Kurztitel in `KOMPETENZEN`) und «Aufgabenblatt drucken» (gewählte
   Ansicht ohne Lösungen: ganze Aufgabe am Stück, danach Platz aus `platz()`). «So arbeitest du» ist eingeklappt. Figuren gross ansehen,
   bevor sie fertig sind: Kein Seil, Träger oder Tischbein endet im Nichts. Taschenrechner und Formelsammlung sind in Physik immer erlaubt.
 - `rechtliches.html` — Haftung + Datenschutz, verlinkt aus Footer und Feedbackformular

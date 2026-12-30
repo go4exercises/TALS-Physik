@@ -89,29 +89,31 @@ STIL = '''
 .lpf-antwort { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 2px; }
 .lpf-wahl { font: 600 0.92rem var(--sans); min-height: 40px; padding: 4px 13px; border: 1.5px solid var(--orange-rand); border-radius: 8px; background: var(--orange-hell); color: var(--tinte); cursor: pointer; }
 .lpf-wahl:hover { border-color: var(--orange); }
-.lpf-wahl:focus-visible, .lpf-filter button:focus-visible { outline: 3px solid var(--blau-rand); outline-offset: 2px; }
+.lpf-wahl:focus-visible { outline: 3px solid var(--blau-rand); outline-offset: 2px; }
 .lpf-wahl[aria-disabled="true"] { cursor: default; opacity: 0.55; }
 .lpf-wahl.lpf-ja { border-color: var(--gruen); background: var(--gruen-hell); color: var(--gruen); opacity: 1; }
 .lpf-wahl.lpf-nein { border-color: var(--rot); background: var(--rot-hell); color: var(--rot); opacity: 1; }
 .lpf-ja::after { content: ' ✓'; } .lpf-nein::after { content: ' ✗'; }
 .lpf-stand { font-size: 0.92rem; color: var(--tinte-2); }
-.lpf-leiste { display: grid; gap: 10px; margin: 14px 0 6px; }
-.lpf-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.lpf-filter strong { flex: 0 0 104px; } .lpf-hinweis { font-size: 0.86rem; color: var(--tinte-2); flex: 1 1 260px; }
+.lpf-leiste { display: flex; gap: 8px; margin: 12px 0 6px; }
+.lpf-leiste select, .lpf-druck { font: 600 0.9rem var(--sans); min-height: 40px; min-width: 0; border: 1.5px solid var(--bernstein); border-radius: 8px; background: var(--weiss); color: var(--bernstein); cursor: pointer; }
+.lpf-leiste select { padding: 4px 8px; } .lpf-druck { padding: 4px 14px; white-space: nowrap; } .lpf-druck b { display: none; font-weight: 600; }
+.lpf-leiste select:hover, .lpf-druck:hover { background: var(--bernstein-hell); }
+.lpf-leiste select:focus-visible, .lpf-druck:focus-visible { outline: 3px solid var(--blau-rand); outline-offset: 2px; }
 .lpf-druckkopf, .lpf-tafel[hidden], .lpf-abschnitt[hidden] { display: none !important; }
-.lpf-filter button { font: 600 0.9rem var(--sans); min-height: 40px; padding: 4px 14px; border: 1.5px solid var(--bernstein); border-radius: 20px; background: var(--weiss); color: var(--bernstein); cursor: pointer; }
-.lpf-filter button:hover { background: var(--bernstein-hell); }
-.lpf-filter button[aria-pressed="true"] { background: var(--bernstein); color: #fff; }
 .lpf-gruppe[hidden], .lpf-leer > :not(h2) { display: none; }
 .lpf-leer::after { content: 'Auf diesem Niveau gibt es hier keine Aufgaben.'; color: var(--tinte-2); }
 .lpf-quelle { font-size: 0.88rem; color: var(--tinte); margin: 2px 0 8px; }
 .lpf-pilot { border-left: 4px solid var(--bernstein); padding-left: 12px; }
 @media (max-width: 600px) {
-  .lpf-tafel { font-size: 0.8rem; } .lpf-tafel th, .lpf-tafel td { padding: 6px 4px; }
+  .lpf-tafel { font-size: 0.8rem; } .lpf-tafel small { white-space: nowrap; } .lpf-tafel th, .lpf-tafel td { padding: 6px 4px; }
   .lpf-nachlesen { margin-left: 0; flex-basis: 100%; }
   .lpf-aufg.block { padding: 12px 12px 12px 11px; } .lpf-weg { padding: 4px 10px; } .lpf-schritt { grid-template-columns: minmax(0, 1fr); }
   .lpf-weg .lpf-figuren { padding: 8px 6px; } .lpf-zeile { font-size: 0.86em; }
+  .lpf-leiste { gap: 6px; } .lpf-leiste select, .lpf-druck { font-size: 0.82rem; padding: 4px 6px; } .lpf-leiste select { flex: 1 1 auto; } .lpf-druck span { display: none; } .lpf-druck b { display: inline; }
 }
+@media (max-width: 345px) { .lpf-leiste select, .lpf-druck { font-size: 0.7rem; padding: 4px 3px; } }
+@media (min-width: 601px) { .lpf-tafel small { display: inline; margin-left: 8px; } .lpf-tafel th, .lpf-tafel td { padding: 5px 10px; } }
 @page { size: A4; margin: 14mm 15mm 16mm; @bottom-right { content: counter(page) ' / ' counter(pages); font: 9pt sans-serif; } }
 @media print {
   #nav-root, .lpf-knoepfe, .lpf-leiste, .toc-wrap { display: none !important; }
@@ -156,14 +158,14 @@ document.querySelectorAll('.lpf-antwort').forEach(feld => {
 });
 // Ansicht: Filter nach Niveau, Ordnung nach Teilkapitel oder Kompetenz. Die Aufgaben wandern, Nummern und Antworten bleiben.
 const lpfAufgaben = [...document.querySelectorAll('.lpf-aufg')];
-const lpfDruecke = (feld, wert) => document.querySelectorAll('button[data-' + feld + ']').forEach(k => k.setAttribute('aria-pressed', k.dataset[feld] === wert));
+const lpfNiveau = document.getElementById('lpf-niveau'), lpfOrdnung = document.getElementById('lpf-ordnung');
 function lpfFilter(niveau) {
-  lpfDruecke('filter', niveau);
+  lpfNiveau.value = niveau;
   document.querySelectorAll('.lpf-gruppe').forEach(g => { g.hidden = niveau !== 'alle' && g.dataset.niveau !== niveau; });
   document.querySelectorAll('.lpf-abschnitt').forEach(a => a.classList.toggle('lpf-leer', !a.querySelector('.lpf-gruppe:not([hidden])')));
 }
 function lpfOrdne(sicht) {
-  lpfDruecke('ordnung', sicht);
+  lpfOrdnung.value = sicht;
   document.querySelectorAll('.lpf-tafel, .lpf-abschnitt').forEach(e => {
     e.hidden = e.dataset.sicht !== sicht;
     const h = e.querySelector(':scope > h2');                  // ohne id fehlt der Titel im Inhaltsverzeichnis
@@ -182,16 +184,16 @@ function lpfZeige(id) {
   if (ziel.closest('.lpf-gruppe[hidden], .lpf-leer')) lpfFilter('alle');
   return ziel;
 }
-document.querySelectorAll('button[data-filter]').forEach(k => k.addEventListener('click', () => lpfFilter(k.dataset.filter)));
-document.querySelectorAll('button[data-ordnung]').forEach(k => k.addEventListener('click', () => lpfOrdne(k.dataset.ordnung)));
+lpfNiveau.addEventListener('change', () => lpfFilter(lpfNiveau.value));
+lpfOrdnung.addEventListener('change', () => lpfOrdne(lpfOrdnung.value));
 document.addEventListener('click', e => { const l = e.target.closest('a[href^="#"]'); if (l) lpfZeige(l.hash.slice(1)); }, true);
 document.addEventListener('DOMContentLoaded', () => {
   const zu = document.querySelector('.lpf-abschnitt[hidden] [data-anker="' + CSS.escape(location.hash.slice(1)) + '"]');
   if (zu) lpfZeige(zu.dataset.anker).scrollIntoView();
 });
 document.querySelector('.lpf-druck').addEventListener('click', () => {
-  const an = f => document.querySelector('button[data-' + f + '][aria-pressed="true"]').firstChild.textContent.trim();
-  document.querySelector('.lpf-ansicht').textContent = 'Niveau: ' + an('filter') + ' · geordnet nach ' + an('ordnung');
+  const an = wahl => wahl.selectedOptions[0].dataset.name;
+  document.querySelector('.lpf-ansicht').textContent = 'Niveau: ' + an(lpfNiveau) + ' · geordnet nach ' + an(lpfOrdnung);
   document.body.classList.add('lpf-blatt');
   window.print();
 });
@@ -416,7 +418,7 @@ def seite(modul):
                                    for (s, _, _), (_, n, zeit) in zip(stufen_da, teile)) + '</tr>')
     tafel_k = (f'\n<table class="lpf-tafel" data-sicht="komp" hidden>\n  <thead><tr><th scope="col">Teilaufgaben</th>'
                + ''.join(f'<th scope="col">{k}</th>' for _, _, k in stufen_da) + f'</tr></thead>\n  <tbody>{zeilen_k}\n  </tbody>\n</table>')
-    filter_ = ''.join(f'<button type="button" data-filter="{s}" aria-pressed="{str(s == "alle").lower()}"><span>{k}</span> ({n})</button>'
+    filter_ = ''.join(f'<option value="{s}" data-name="{k}">{"Alle Niveaus" if s == "alle" else k} ({n})</option>'
                       for s, k, n in [('alle', 'Alle', len(AUFG))] + [(s, k, zaehler[s]) for s, _, k in STUFEN if s in zaehler])
     n_alle = sum(len(a['teile']) for a in AUFG)
     offen = [x['id'] for x in modul.ABSCHNITTE if x not in fertig]
@@ -468,7 +470,7 @@ MathJax = {{
 <details class="lpf-anleitung">
   <summary><h2 id="anleitung">So arbeitest du</h2></summary>
   <p>Löse zuerst die <strong>Kernaufgaben</strong>, in jeder Aufgabe von a) an. Zeichne selbst eine Kräfteskizze, bevor du rechnest. Vergleiche mit «Resultat». Stimmt etwas nicht, suche den Fehler zuerst selbst und öffne dann «Ganzer Lösungsweg». Gibt es Antworten zur Auswahl, tippst du eine an und siehst sofort, ob sie stimmt.</p>
-  <p>Danach folgt die <strong>Vertiefung</strong>. Die Kern- und Vertiefungsaufgaben solltest du alle sicher können. Unter der Übersicht wählst du, welche Aufgaben du siehst und wie sie geordnet sind. Diese Auswahl kannst du auch als Aufgabenblatt drucken.</p>
+  <p>Danach folgt die <strong>Vertiefung</strong>. Die Kern- und Vertiefungsaufgaben solltest du alle sicher können. Unter der Übersicht wählst du, welche Aufgaben du siehst und wie sie geordnet sind. Diese Auswahl kannst du auch als Aufgabenblatt drucken, ohne Lösungen und mit Platz zum Lösen. Für ein PDF wählst du im Druckfenster «Als PDF speichern».</p>
   <p><strong>Kräfteskizzen im Lösungsweg:</strong> Innerhalb einer Skizze sind die Pfeile massstäblich. Pfeile mit zwei Querstrichen sind verkürzt gezeichnet, sonst wären sie zu lang. \\(F_G\\) und \\(F_N\\) sind leicht versetzt, damit man beide sieht. Die Gesamtkraft \\(F_{{\\text{{ges}}}}\\) steht getrennt vom Körper: Sie ist die Summe der Kräfte und keine zusätzliche Kraft.</p>
   <p><strong>Rechnen:</strong> \\(g = 9.81\\;\\text{{m/s}}^2\\). Gerundet wird erst am Schluss, meist auf drei signifikante Ziffern. Taschenrechner und Formelsammlung sind immer erlaubt.</p>
   <p>Die Niveaus ordnen die Aufgaben. Sie sind eine andere Einteilung als Verstehen, Anwenden und Übertragen in der <a href="../kompetenzen.html#tg-{tg['nr'].replace('.', '-')}">Kompetenzmatrix</a>. Die Nummer rechts im Titel nennt die Kompetenz des Lehrplans. Stehen dort zwei, zählt beim Ordnen die erste.</p>
@@ -481,9 +483,9 @@ MathJax = {{
   </tbody>
 </table>{tafel_k}
 <div class="lpf-leiste">
-  <div class="lpf-filter" role="group" aria-label="Aufgaben nach Niveau filtern"><strong>Niveau:</strong> {filter_}</div>
-  <div class="lpf-filter" role="group" aria-label="Aufgaben ordnen"><strong>Ordnen nach:</strong> <button type="button" data-ordnung="teil" aria-pressed="true">Teilkapitel</button><button type="button" data-ordnung="komp" aria-pressed="false">Kompetenz</button></div>
-  <div class="lpf-filter"><button type="button" class="lpf-druck">Aufgabenblatt drucken</button><span class="lpf-hinweis">Druckt die gewählte Ansicht ohne Lösungen, mit Platz zum Lösen. Für ein PDF im Druckfenster «Als PDF speichern» wählen.</span></div>
+  <select id="lpf-niveau" aria-label="Niveau" autocomplete="off">{filter_}</select>
+  <select id="lpf-ordnung" aria-label="Aufgaben ordnen" autocomplete="off"><option value="teil" data-name="Teilkapitel">Nach Teilkapitel</option><option value="komp" data-name="Kompetenz">Nach Kompetenz</option></select>
+  <button type="button" class="lpf-druck" aria-label="Aufgabenblatt drucken"><span>Aufgabenblatt drucken</span><b>Drucken</b></button>
 </div>
 <div class="lpf-druckkopf"><strong>Lernpfad {S['titel']}</strong><span>Name: ______________________ &nbsp; Datum: ____________</span><div><span class="lpf-ansicht"></span> · \\(g = 9.81\\;\\text{{m/s}}^2\\) · Lösungen{' und Quellen' if quellen else ''}: physik.begreifbar.ch/{datei}</div></div>{koerper}
 
