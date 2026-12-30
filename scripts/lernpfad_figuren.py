@@ -95,16 +95,18 @@ def richtung(fx, fy):
     return 'nach oben' if fy > 0 else 'nach unten'
 
 
-def plan(masse, a, kraefte, px, titel='', koerper=(104, 46), kurz=(), boden=True, fuell=FLAECHE):
+def plan(masse, a, kraefte, px, titel='', koerper=(104, 46), kurz=(), boden=True, fuell=FLAECHE, ges=True):
     """masse in kg, a = (ax, ay) in m/s², kraefte = {Kurzname: (Fx, Fy)} in N, px = Bildpunkte je Newton.
-    kurz: Kräfte, die verkürzt gezeichnet werden (Unterbruchzeichen); sie müssen sich gegenseitig aufheben."""
+    kurz: Kräfte, die verkürzt gezeichnet werden (Unterbruchzeichen); sie müssen sich gegenseitig aufheben.
+    ges=False: ohne Gesamtkraft, wenn die Aufgabe nach ihr fragt."""
     b, h = koerper
     grenzen, s, teile = [(-b / 2, -h / 2), (b / 2, h / 2)], '', []
     s += recht(-b / 2, -h / 2, b, h, fuell, GRAU, 3)
     if boden:
-        # Links endet die Bodenlinie am Körper, wenn dort eine Kraft beschriftet wird
+        # Die Bodenlinie endet am Körper, wo daneben eine Kraft beschriftet wird
+        rechts_x = b / 2 + (4 if any(KRAFT[n][3] == 'boden' and f[0] > 0 for n, f in kraefte.items()) else 26)
         links_x = -b / 2 - (4 if any(KRAFT[n][3] == 'boden' and f[0] < 0 for n, f in kraefte.items()) else 26)
-        s += linie(links_x, h / 2 + 1, b / 2 + 26, h / 2 + 1, FEIN, 2)
+        s += linie(links_x, h / 2 + 1, rechts_x, h / 2 + 1, FEIN, 2)
         grenzen += [(-b / 2 - 26, h / 2), (b / 2 + 26, h / 2)]
     for name, (fx, fy) in kraefte.items():
         index, wort, farbe, ort = KRAFT[name]
@@ -140,7 +142,9 @@ def plan(masse, a, kraefte, px, titel='', koerper=(104, 46), kurz=(), boden=True
     n, gross = math.hypot(gx, gy), max(math.hypot(*f) for f in kraefte.values())
     quer = any(abs(fx) > abs(fy) for fx, fy in kraefte.values())
     rand, hoch = (14, -h / 2 - 16) if quer else (max(p[0] for p in grenzen) + 26, 0)
-    if n < 1e-6 * gross:
+    if not ges:
+        pass
+    elif n < 1e-6 * gross:
         s += zeichen(rand, hoch + 5, 'F', 'ges', 'start', TINTE, ' = 0')
         grenzen += [(rand + 66, hoch), (rand, hoch - 14)]
         teile.append('die Kräfte heben sich auf')
@@ -161,7 +165,7 @@ def plan(masse, a, kraefte, px, titel='', koerper=(104, 46), kurz=(), boden=True
         y0 -= 20
         s += text(x0 + 4, y0 + 15, titel, 'start', TINTE, 14, ' font-weight="600"')
     alt = f'Kräfteskizze{" " + titel if titel else ""}: ' + ', '.join(teile) + '.'
-    return svg(s, x0, y0, x1, y1, alt, f' data-masse="{masse}" data-a="{a[0]:.6f};{a[1]:.6f}" data-pxn="{px}"')
+    return svg(s, x0, y0, x1, y1, alt, f' data-masse="{masse}" data-a="{a[0]:.6f};{a[1]:.6f}" data-pxn="{px}" data-ges="{int(ges)}"')
 
 
 # ── Diagramm ──────────────────────────────────────────────────────────────────────────────────────

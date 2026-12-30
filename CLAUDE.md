@@ -171,7 +171,9 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
   nur Abschnitt C, noch nirgends verlinkt und `noindex`, bis der Auftraggeber Niveau und Stil freigibt. **Generiert** mit
   `python3 scripts/build-lernpfade.py` (danach `build-seo.py`) aus `scripts/lernpfad_p4_2.py` (Aufgaben, Regeln im Dateikopf) und
   `scripts/lernpfad_figuren.py` (Kräfteskizzen aus Beträgen in N). `scripts/verify_lernpfade.py` rechnet jede Gleichung mit
-  Einheiten nach und misst die Pfeile; beide laufen im Pre-Flight. Nur eigene Aufgaben, nichts aus Lehrbüchern oder Sammlungen.
+  Einheiten nach und misst die Pfeile; beide laufen im Pre-Flight. Nur eigene Aufgaben, nichts aus Lehrbüchern, Sammlungen
+  oder Prüfungen. Entscheide vom 30.12.2026: Niveau nach RLP-BM und Berufsmaturitätsprüfungen; zum Lernen nur auf Folien der
+  Präsentation verweisen; Reibungszahlen nur mit Quelle (`REIBUNG`); im Kern auch einfache Aufgaben und solche zum Ankreuzen.
 - `rechtliches.html` — Haftung + Datenschutz, verlinkt aus Footer und Feedbackformular
   (bewusst **kein** eigener Headerpunkt). Kontakt läuft ausschliesslich über
   `feedback.html` („Kontakt & Feedback") — es gibt keine veröffentlichte E-Mail-Adresse.

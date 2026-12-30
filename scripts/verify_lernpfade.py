@@ -9,7 +9,8 @@ r"""Selbsttest der Lernpfade (scripts/lernpfad_*.py), im Pre-Flight aufgerufen. 
      stehen im Aufgabentext.
   4. Kräfteskizzen: Die Summe der Kräfte ist m · a, F_G ist m · g, und die gezeichneten Pfeile haben Länge und Richtung im
      Massstab (gemessen an den Koordinaten im SVG). Verkürzte Pfeile heben sich auf. Die Ausgangsfigur zeigt keine Kraft.
-  5. Umfang (UMFANG), Pflichtfelder, eindeutige ids, kein ß, kein Dezimalkomma.
+  5. Teile zum Ankreuzen: Die Antwort wird ausgerechnet und mit resultat verglichen. Jede Gleitreibungszahl steht in REIBUNG.
+  6. Umfang (UMFANG), Pflichtfelder, eindeutige ids, kein ß, kein Dezimalkomma.
 Was sich nicht auswerten lässt, ist ein Fehler, sonst würde ein unlesbarer Ausdruck still als geprüft gelten.
 
   python3 scripts/verify_lernpfade.py [--check]
@@ -22,11 +23,11 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 PFADE = ['p4_2']
-# (Abschnitt, Stufe): (Aufgaben, Teilaufgaben) nach dem Auftrag vom 30.12.2026; im Kern sind es Mindestwerte
+# (Abschnitt, Stufe): (Aufgaben, Teilaufgaben) nach dem Auftrag vom 30.12.2026; Richtwerte, im Kern dürfen es mehr sein
 UMFANG = {'p4_2': {('C', 'kern'): (7, 14), ('C', 'vertiefung'): (3, 6)}}
 PFLICHT = ('id', 'abschnitt', 'kompetenz', 'stufe', 'titel', 'auftrag', 'teile')
 MATHE = re.compile(r'\\\((.*?)\\\)|\\\[(.*?)\\\]', re.S)
-fehler, zahl = [], dict(resultate=0, gleichungen=0, terme=0, angaben=0, figuren=0, pfeile=0)
+fehler, zahl = [], dict(resultate=0, wahl=0, gleichungen=0, terme=0, angaben=0, figuren=0, pfeile=0)
 
 
 # ── Grössen mit Einheit: Dimension (kg, m, s) ─────────────────────────────────────────────────────
@@ -135,7 +136,28 @@ def reibungszahl(v, s):
     return Q(mu)
 
 
-NAMEN = dict(kg=kg, m=m, s=s, N=N, kN=1000 * N, km=1000 * m, h=h, g=g, bremsweg=bremsweg, anfahrt=anfahrt, reibungszahl=reibungszahl)
+# ── Antworten zum Ankreuzen: werden hier ausgerechnet, nicht abgeschrieben ───────────────────────
+def urteil(aussage):
+    return 'richtig' if aussage else 'falsch'
+
+
+def vergleich(x, y):
+    d = (x - y).v
+    return 'gleich gross' if abs(d) < 1e-9 * abs(y.v) else 'grösser' if d > 0 else 'kleiner'
+
+
+def tempo(f_ges):
+    """Körper fährt nach rechts (positiv), f_ges ist die waagrechte Gesamtkraft."""
+    v1 = 5 + (f_ges / (250 * kg)).v * 0.1
+    return 'bleibt gleich schnell' if v1 == 5 else 'wird schneller' if v1 > 5 else 'wird langsamer'
+
+
+def seilkraft(v0, v1):
+    """Seilkraft auf 500 kg, wenn sich die Geschwindigkeit (positiv nach oben) in 1 s von v0 auf v1 ändert."""
+    return 500 * kg * g + 500 * kg * (v1 - v0) / (1 * s)
+
+
+NAMEN = dict(urteil=urteil, vergleich=vergleich, tempo=tempo, seilkraft=seilkraft, kg=kg, m=m, s=s, N=N, kN=1000 * N, km=1000 * m, h=h, g=g, bremsweg=bremsweg, anfahrt=anfahrt, reibungszahl=reibungszahl)
 
 
 # ── LaTeX lesen ───────────────────────────────────────────────────────────────────────────────────
@@ -291,6 +313,7 @@ PFEIL = re.compile(r'<g data-kraft="(\w+)" data-n="([^"]+)" data-px="[^"]+" data
 
 
 def figur_pruefen(f, wo):
+    mit_ges = 'data-ges="0"' not in f
     melde = lambda t: fehler.append(f'{wo} Kräfteskizze: {t}')
     zahl['figuren'] += 1
     masse = float(re.search(r'data-masse="([^"]+)"', f).group(1))
@@ -332,7 +355,7 @@ def figur_pruefen(f, wo):
         melde('F_G ist nicht m · g nach unten')
     if math.hypot(*kurz) > 1e-6 * gross:
         melde('verkürzt gezeichnete Kräfte heben sich nicht auf')
-    if ('F_ges' in kraefte) != (math.hypot(ax, ay) > 1e-9):
+    if mit_ges and ('F_ges' in kraefte) != (math.hypot(ax, ay) > 1e-9):
         melde('F_ges gehört genau dann ins Bild, wenn der Körper beschleunigt')
     if 'F_ges' in kraefte and math.hypot(ges[0] - bild[0], ges[1] - bild[1]) > 0.4:
         melde('der Pfeil F_ges ist nicht die Summe der gezeichneten Pfeile')
@@ -353,7 +376,12 @@ def teil_pruefen(a, wo, t, erster):
     # 1. Resultat
     zahl['resultate'] += 1
     soll = rechne(t['pruefung'])
-    res = formeln(t['resultat'])
+    if 'wahl' in t:
+        zahl['wahl'] += 1
+        if len(set(t['wahl'])) < 2 or t['resultat'] not in t['wahl'] or soll != t['resultat']:
+            melde(f'Antwort «{t["resultat"]}», ausgerechnet «{soll}», zur Wahl stehen {t["wahl"]}')
+        soll = ()
+    res = [] if 'wahl' in t else formeln(t['resultat'])
     i = 0
     for x in soll if isinstance(soll, tuple) else (soll,):
         if isinstance(x, bool):
@@ -405,16 +433,17 @@ def teil_pruefen(a, wo, t, erster):
                 melde(f'{k} = {z}: steht weder im Auftrag noch im Lösungsweg')
 
     # 3b. Die pruefung rechnet mit den Zahlen der Aufgabenstellung (abgelesene Werte stehen im Diagramm)
-    if not any('data-vt' in f for f in liste(a.get('figur'))):
+    # Fragen zum Ankreuzen ohne Zahlen rechnen mit Beispielwerten
+    if ('wahl' not in t or a.get('kraefte_gegeben')) and not any('data-vt' in f for f in liste(a.get('figur'))):
         da = [wert(x, {}) for x in re.findall(r'\d+(?:\.\d+)?\s*\\;\s*\\text\{[\w/]+\}(?:\^\d)?', a['auftrag'] + ''.join(x['text'] for x in a['teile']))]
         for x in re.findall(r'(?<![\w.])\d+(?:\.\d+)?\*(?:kg|kN|km/h|N|m/s\*\*2|m/s|m|s)\b', t['pruefung']):
-            if not any(w.d == rechne(x).d and abs(w.v - rechne(x).v) <= 1e-9 * w.v for w in da):
+            if rechne(x).v and not any(w.d == rechne(x).d and abs(w.v - rechne(x).v) <= 1e-9 * w.v for w in da):
                 melde(f'pruefung: {x} steht nicht im Auftrag')
 
     # 4. Figuren
-    if erster and not t.get('figur_loesung'):
+    if a.get('skizze', True) and erster and not t.get('figur_loesung'):
         melde('der erste Teil braucht eine Kräfteskizze')
-    if not t.get('figur_loesung') and not re.search(r'Kräfte(skizze)? (sind|sieht|dieselben)', t['loesung']):
+    if a.get('skizze', True) and not t.get('figur_loesung') and not re.search(r'Kräfte(skizze)? (sind|sieht|dieselben)', t['loesung']):
         melde('ohne Kräfteskizze muss stehen, dass die Kräfte dieselben sind')
     for f in liste(t.get('figur_loesung')):
         kraefte = figur_pruefen(f, wo)
@@ -426,7 +455,8 @@ def teil_pruefen(a, wo, t, erster):
 
 def main(argv):
     for pfad in PFADE:
-        aufgaben = importlib.import_module('lernpfad_' + pfad).AUFGABEN
+        modul = importlib.import_module('lernpfad_' + pfad)
+        aufgaben = modul.AUFGABEN
         ids, ist = [a['id'] for a in aufgaben], {}
         if len(ids) != len(set(ids)):
             fehler.append(f'{pfad}: doppelte id')
@@ -443,8 +473,18 @@ def main(argv):
             alles = a['titel'] + a['auftrag'] + ''.join(t['text'] + t['resultat'] + t['loesung'] for t in a['teile'])
             if 'ß' in alles or '$' in alles or re.search(r'\d,\d', alles):
                 fehler.append(f'{wo}: ß, $ oder Dezimalkomma')
-            if any('data-kraft' in f for f in liste(a.get('figur'))):
-                fehler.append(f'{wo}: Die Ausgangsfigur zeigt eine Kraft')
+            mu = re.findall(r'\\mu_\{\\text\{G\}\} = ([\d.]+)', a['auftrag'] + ''.join(t['text'] for t in a['teile']))
+            if (mu or a.get('quelle')) and (a.get('quelle') not in modul.REIBUNG or any(float(x) != modul.REIBUNG[a['quelle']] for x in mu)
+                                            or not all(x in alles for x in re.split(' auf ', a['quelle']))):
+                fehler.append(f'{wo}: Reibungszahl {mu} ohne Beleg in REIBUNG (quelle = {a.get("quelle")})')
+            for f in liste(a.get('figur')):
+                if a.get('kraefte_gegeben'):
+                    # Die Pfeile müssen die Kräfte zeigen, die in der Aufgabe stehen
+                    for k, (x, y) in figur_pruefen(f, wo).items():
+                        if x and f'{math.hypot(x, y):.0f}\\;\\text{{N}}' not in alles:
+                            fehler.append(f'{wo}: {k} = {x} N steht nicht im Text')
+                elif 'data-kraft' in f:
+                    fehler.append(f'{wo}: Die Ausgangsfigur zeigt eine Kraft')
             for i, t in enumerate(a['teile']):
                 teil = f"{wo}{'abcdefghij'[i]}"
                 try:

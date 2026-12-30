@@ -3,7 +3,8 @@ r"""Baut die Lernpfade (lernpfade/*.html): Übungsaufgaben zu einem Teilgebiet i
 
 Gepflegt werden die Datendateien scripts/lernpfad_<seite>.py (Felder: Kopf von lernpfad_p4_2.py) und die Figuren
 (lernpfad_figuren.py). Die Seite ist ganz generiert; nur die Blöcke SEO und FUSS schreibt build-seo.py, sie werden übernommen.
-Der Text der Links «Lernen», «Werkzeuge» und «Verknüpfen» kommt aus der Kompetenzmatrix (kompetenzen_lg*.py).
+Zum Lernen verweist die Seite auf Folien der Präsentation (Titel aus data-stichwort). Der Text der Links «Werkzeuge» und
+«Verknüpfen» kommt aus der Kompetenzmatrix (kompetenzen_lg*.py).
 Aus tals-mathe übernommen (30.12.2026). In Physik gliedern Abschnitte (ABSCHNITTE) statt Kompetenzen, dazu kommen Figuren.
 Mit SEITE['pilot'] steht auf der Seite, welche Abschnitte fertig sind.
 
@@ -78,6 +79,15 @@ STIL = '''
 .lpf-fig { display: block; max-width: 100%; height: auto; font-family: var(--sans); }
 .lpf-weg .lpf-figuren { background: var(--weiss); border-radius: 8px; padding: 10px 14px; margin: 4px 0 10px; }
 @media (min-width: 760px) { .lpf-neben { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 22px; align-items: start; } }
+.lpf-wahl { border: 0; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.lpf-wahl label { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--linie); border-radius: 8px; padding: 5px 12px; background: var(--weiss); cursor: pointer; }
+.lpf-wahl label:has(input:checked) { border-color: var(--bernstein); background: var(--bernstein-hell); }
+.lpf-wahl label:has(input:focus-visible) { outline: 2px solid var(--bernstein); outline-offset: 2px; }
+.lpf-wahl input { margin: 0; accent-color: var(--bernstein); }
+.lpf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.lpf-urteil { font-weight: 400; color: var(--tinte); }
+.lpf-urteil.nein { color: var(--rot); font-weight: 600; }
+.lpf-quelle { font-size: 0.88rem; color: var(--tinte); margin: 2px 0 8px; }
 .lpf-pilot { border-left: 4px solid var(--bernstein); padding-left: 12px; }
 @media (max-width: 600px) {
   .lpf-tafel { font-size: 0.8rem; } .lpf-tafel th, .lpf-tafel td { padding: 6px 4px; }
@@ -89,12 +99,23 @@ STIL = '''
 '''
 
 SKRIPT = '''
+// Teile zum Ankreuzen: «Resultat» sagt, ob die Wahl stimmt. Gespeichert wird nichts.
+function lpfUrteil(aufgabe) {
+  aufgabe.querySelectorAll('.lpf-teil[data-richtig]').forEach(t => {
+    const wahl = t.querySelector('input:checked'), feld = t.querySelector('.lpf-urteil');
+    const stimmt = wahl && wahl.value === t.dataset.richtig;
+    feld.textContent = !wahl ? '' : stimmt ? ' ✓ Deine Wahl stimmt.' : ' ✗ Deine Wahl stimmt nicht.';
+    feld.classList.toggle('nein', !!wahl && !stimmt);
+  });
+}
+document.querySelectorAll('.lpf-aufg').forEach(a => a.addEventListener('change', () => lpfUrteil(a)));
 // Resultat und Lösungsweg getrennt; Formeln werden erst beim ersten Öffnen gesetzt
 document.querySelectorAll('.lpf-knopf').forEach(k => k.addEventListener('click', () => {
   const aufgabe = k.closest('.lpf-aufg'), auf = k.getAttribute('aria-expanded') !== 'true';
   const felder = [...aufgabe.querySelectorAll(k.dataset.zeigt)];
   k.setAttribute('aria-expanded', auf);
   felder.forEach(f => { f.hidden = !auf; });
+  lpfUrteil(aufgabe);
   if (!auf || k.dataset.gesetzt) return;
   k.dataset.gesetzt = '1';
   const setzen = () => MathJax.typesetPromise(felder.flatMap(f => [...f.querySelectorAll('.lpf-formeln')]));
@@ -122,14 +143,6 @@ def laenge(tex):
     return len(re.sub(r'[{}^_]', '', re.sub(r'\\[a-zA-Z]+', 'x', s)))
 
 
-def steht_da(t):
-    """Endet der Lösungsweg schon sichtbar beim Resultat? Sonst hängt aufgabe() es an, der Weg soll für sich stehen."""
-    glied = lambda f: [x.strip() for x in re.split(r'=|\\approx|\\iff', f)]
-    soll = [glied(f)[-1] for f in re.findall(r'\\\((.*?)\\\)', t['resultat'])]
-    ist = {x for a, b in re.findall(r'\\\((.*?)\\\)|\\\[(.*?)\\\]', t['loesung'], re.S) for x in glied(a or b)}
-    return bool(soll) and all(x in ist for x in soll)
-
-
 def zeilen_binden(t):
     """Abgesetzte Formelzeile: am Bildschirmrand bricht sie vor einem Gleichheitszeichen um (STYLEGUIDE §2.8)."""
     def zeile(m):
@@ -138,12 +151,32 @@ def zeilen_binden(t):
     return re.sub(r'\\\[(.*?)\\\]', zeile, t)
 
 
+def folie(nr, S, wo):
+    """(Linktext, Ziel) einer Folie der Präsentation; der Titel steht dort als data-stichwort."""
+    stichworte = re.findall(r'data-stichwort="([^"]*)"', km.lesen(S['praesentation']) or '')
+    if not 1 <= nr <= len(stichworte):
+        fehler.append(f'{wo}: Folie {nr} gibt es in {S["praesentation"]} nicht')
+        return f'Folie {nr}', S['praesentation']
+    return f'Folie {nr}, {html.unescape(stichworte[nr - 1])}', f"{S['praesentation']}#{nr}"
+
+
+def minuten(teile, stufe, modul):
+    return sum(modul.WAHL_MINUTEN if 'wahl' in t else modul.MINUTEN[stufe] for t in teile)
+
+
+def wahlfeld(a, b, t):
+    if 'wahl' not in t:
+        return ''
+    knoepfe = ''.join(f'<label><input type="radio" name="{a["id"]}-{b}" value="{i}"> {x}</label>' for i, x in enumerate(t['wahl']))
+    return f'<fieldset class="lpf-wahl"><legend class="lpf-sr">Antwort zu {b})</legend>{knoepfe}</fieldset>'
+
+
 def figuren(f):
     """Eine Figur oder eine Liste davon."""
     return f'\n<div class="lpf-figuren">{"".join(f if isinstance(f, list) else [f])}</div>' if f else ''
 
 
-def aufgabe(a, nr, modul, ziele):
+def aufgabe(a, nr, modul):
     wo = f"{modul.SEITE['datei']} {a['id']}"
     stufe = dict((s, k) for s, _, k in STUFEN)[a['stufe']]
     if 'niveau' in a:
@@ -152,22 +185,22 @@ def aufgabe(a, nr, modul, ziele):
         stufe += ' · ' + a['niveau']
     lesen = ''
     if a.get('lernen'):
-        text, ziel = modul.LERNEN[a['lernen']]
-        if ziel not in ziele:
-            fehler.append(f'{wo}: {ziel} steht in der Kompetenzmatrix nicht unter «Lernen»')
-        lesen = f'<span class="lpf-nachlesen">Nachlesen: {link(text, ziel, wo)}</span>'
+        lesen = f'<span class="lpf-nachlesen">Nachlesen: {link(*folie(modul.LERNEN[a["lernen"]], modul.SEITE, wo), wo)}</span>'
+    quelle = f'\n  <p class="lpf-quelle">Reibungszahl {a["quelle"]}: Richtwert, <a href="#quellen">Quelle</a></p>' if a.get('quelle') else ''
     lang = max(max(laenge(t['text']), laenge(t['resultat'])) for t in a['teile']) > 30
     teile = weg = ''
     for b, t in zip('abcdefghij', a['teile']):
-        teile += (f'\n    <div class="lpf-teil"><span class="lpf-bst">{b})</span><div class="lpf-text">{binden(t["text"])}</div>'
-                  f'<div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">{binden(t["resultat"])}</div></div></div>')
+        richtig = f' data-richtig="{t["wahl"].index(t["resultat"])}"' if 'wahl' in t else ''
+        urteil = '<span class="lpf-urteil" aria-live="polite"></span>' if 'wahl' in t else ''
+        teile += (f'\n    <div class="lpf-teil"{richtig}><span class="lpf-bst">{b})</span><div class="lpf-text">{binden(t["text"])}{wahlfeld(a, b, t)}</div>'
+                  f'<div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">{"Antwort: " + t["resultat"] + "." if "wahl" in t else binden(t["resultat"])}{urteil}</div></div></div>')
         weg += (f'\n    <div class="lpf-schritt"><span class="lpf-bst">{b})</span><div{' class="lpf-neben"' if isinstance(t.get("figur_loesung"), str) else ''}>{figuren(t.get("figur_loesung"))}'
-                f'<div class="lpf-formeln">{zeilen_binden(binden(t["loesung"]))}</div></div></div>')
+                f'<div class="lpf-formeln">{f"<p><strong>{t['resultat'].capitalize()}.</strong></p>" if 'wahl' in t else ''}{zeilen_binden(binden(t["loesung"]))}</div></div></div>')
     return f"""
 <article class="block block-aufg lpf-aufg" id="aufg-{a['id']}" aria-labelledby="t-{a['id']}">
   <div class="lpf-kopf"><span class="lpf-nr">{nr}</span><h4 id="t-{a['id']}">{a['titel']}</h4>
     <span class="lpf-marke">{stufe}</span><span class="lpf-marke">{a['kompetenz']}</span></div>
-  <p>{binden(a['auftrag'])}</p>{figuren(a.get('figur'))}
+  <p>{binden(a['auftrag'])}</p>{figuren(a.get('figur'))}{quelle}
   <div class="lpf-teile{' lpf-lang' if lang else ''}">{teile}
   </div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-{a['id']}">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-{a['id']}">Ganzer Lösungsweg</button>{lesen}</div>
@@ -181,14 +214,12 @@ def kasten(titel, gruppen):
 
 
 def matrixlinks(tgs, feld):
-    """[(Art, Linktext, Ziel)] aus der Kompetenzmatrix, jedes Ziel einmal."""
+    """{Ziel: (Linktext, Ziel)} aus der Kompetenzmatrix, jedes Ziel einmal."""
     gefunden = {}
     for tg in tgs:
         for k in tg['kompetenzen']:
-            eintraege = [(art, l) for art, _ in km.LERNEN for l in k['lernen'].get(art) or []] if feld == 'lernen' else [
-                ('', l) for l in k[feld] if isinstance(k[feld], list)]
-            for art, (text, ziel) in eintraege:
-                gefunden.setdefault(ziel, (art, text, ziel))
+            for text, ziel in k[feld] if isinstance(k[feld], list) else []:
+                gefunden.setdefault(ziel, (text, ziel))
     return gefunden
 
 
@@ -206,7 +237,7 @@ def seite(modul):
     tgs = [t for t in km.TEILGEBIETE if t['nr'] in S['matrix']]
     tg = next(t for t in tgs if t['nr'] == S['nr'])
     ids = {f"{t['nr']}-{i}" for t in tgs for i in range(1, len(t['kompetenzen']) + 1)}
-    lernen, werkzeuge, simulationen = (matrixlinks(tgs, f) for f in ('lernen', 'automatisieren', 'verknuepfen'))
+    werkzeuge, simulationen = (matrixlinks(tgs, f) for f in ('automatisieren', 'verknuepfen'))
     fertig = [x for x in modul.ABSCHNITTE if any(a['abschnitt'] == x['id'] for a in AUFG)]
     nummern, zaehler = {}, {}
     for a in AUFG:
@@ -221,35 +252,34 @@ def seite(modul):
     def stufe_html(s, name, abschnitt):
         wahl = [a for a in AUFG if a['stufe'] == s and a['abschnitt'] == abschnitt]
         n = sum(len(a['teile']) for a in wahl)
-        minuten = n * modul.MINUTEN[s]
+        zeit = sum(minuten(a['teile'], s, modul) for a in wahl)
         if not wahl:
             return '', 0, 0
         frei = ' · freiwillig' if s == 'zusatz' else ''
-        angabe = f"{zahl(len(wahl), 'Aufgaben')}, {zahl(n, 'Teilaufgaben')} · etwa {minuten} Minuten{frei}"
-        block = ''.join(aufgabe(a, nummern[a['id']], modul, lernen) for a in wahl)
+        angabe = f"{zahl(len(wahl), 'Aufgaben')}, {zahl(n, 'Teilaufgaben')} · etwa {zeit} Minuten{frei}"
+        block = ''.join(aufgabe(a, nummern[a['id']], modul) for a in wahl)
         kopf = (f'\n<h3 class="lpf-stufe" id="{s}-{abschnitt.lower()}">{name} <small>{angabe}</small></h3>' if abschnitt
                 else f'\n\n<h2 id="{s}">{name}</h2>\n<p class="lpf-angabe">{angabe}</p>')
-        return kopf + block, n, minuten
+        return kopf + block, n, zeit
 
     koerper, zeilen = '', ''
     for x in fertig:
         wo, anker = f"{datei} {x['id']}", x['id'].lower()
         teile = {s: stufe_html(s, name, x['id']) for s, name, _ in STUFEN[:2]}
-        nach_art = [(name, [(t, z) for a, t, z in auswahl(x['lernen'], lernen, 'Lernen', wo) if a == art]) for art, name in km.LERNEN]
         koerper += (f'\n\n<h2 id="{anker}">{x["id"]} {x["titel"]}</h2>\n<p>{binden(x["kurz"])}</p>'
-                    + kasten('Lernen', [f'{name}: {", ".join(link(t, z, wo) for t, z in l)}' for name, l in nach_art if l])
+                    + kasten('Lernen mit der Präsentation', [link(*folie(n, S, wo), wo) for n in x['lernen']])
                     + teile['kern'][0]
-                    + kasten('Lieber mit einem Werkzeug üben?', [link(t, z, wo) for _, t, z in auswahl(x['werkzeuge'], werkzeuge, 'Automatisieren', wo)])
+                    + kasten('Lieber mit einem Werkzeug üben?', [link(t, z, wo) for t, z in auswahl(x['werkzeuge'], werkzeuge, 'Automatisieren', wo)])
                     + teile['vertiefung'][0]
-                    + kasten('Verknüpfen', [link(t, z, wo) for _, t, z in auswahl(x['simulationen'], simulationen, 'Verknüpfen', wo)]))
+                    + kasten('Verknüpfen', [link(t, z, wo) for t, z in auswahl(x['simulationen'], simulationen, 'Verknüpfen', wo)]))
         zeilen += (f'\n    <tr><th scope="row"><a href="#{anker}">{x["id"]} {x["titel"]}</a></th>'
                    + ''.join(f'<td><a href="#{s}-{anker}">{teile[s][1]}</a><small>{teile[s][2]} min</small></td>' if teile[s][1] else '<td>–</td>'
                              for s, _, _ in STUFEN[:2]) + '</tr>')
     for s, name, _ in STUFEN[2:]:
-        inhalt, n, minuten = stufe_html(s, name, '')
+        inhalt, n, zeit = stufe_html(s, name, '')
         koerper += inhalt
         if n:
-            zeilen += f'\n    <tr><th scope="row"><a href="#{s}">{name}</a></th><td colspan="2"><a href="#{s}">{n}</a><small>{minuten} min</small></td></tr>'
+            zeilen += f'\n    <tr><th scope="row"><a href="#{s}">{name}</a></th><td colspan="2"><a href="#{s}">{n}</a><small>{zeit} min</small></td></tr>'
     n_alle = sum(len(a['teile']) for a in AUFG)
     offen = [x['id'] for x in modul.ABSCHNITTE if x not in fertig]
     pilot = ''
@@ -259,7 +289,8 @@ def seite(modul):
                  'die Anwendungs- und Zusatzaufgaben.</p>')
     pruef = ' und '.join(link(f"{tg['nr']}-{i}", f"kompetenzen.html#k-{tg['nr'].replace('.', '-')}-{i}", datei) for i in range(1, len(tg['kompetenzen']) + 1))
     vor = link(*S['vorlink'], datei)
-    lp = tg['kompetenzen'][0]['lernen']['leitprogramm'][0][1].partition('#')[0]
+    praes = link(f"Präsentation {S['titel']}", S['praesentation'], datei)
+    quellen = f'\n<h2 id="quellen">Quellen</h2>\n<p>{modul.QUELLE}</p>' if any(a.get('quelle') for a in AUFG) else ''
     return f"""<!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -296,12 +327,12 @@ MathJax = {{
 
 <h2 id="anleitung">So arbeitest du</h2>
 <div class="lpf-anleitung">{pilot}
-  <p>Löse zuerst die <strong>Kernaufgaben</strong>, in jeder Aufgabe von a) an. Zeichne zu jeder Aufgabe selbst eine Kräfteskizze, bevor du rechnest. Vergleiche mit «Resultat». Stimmt etwas nicht, suche den Fehler zuerst selbst und öffne dann «Ganzer Lösungsweg». Danach folgen die <strong>Vertiefungsaufgaben</strong>.</p>
+  <p>Löse zuerst die <strong>Kernaufgaben</strong>, in jeder Aufgabe von a) an. Zeichne selbst eine Kräfteskizze, bevor du rechnest. Vergleiche mit «Resultat»; bei Aufgaben zum Ankreuzen wählst du zuerst eine Antwort. Stimmt etwas nicht, suche den Fehler zuerst selbst und öffne dann «Ganzer Lösungsweg». Danach folgen die <strong>Vertiefungsaufgaben</strong>.</p>
   <p><strong>Kräfteskizzen im Lösungsweg:</strong> Innerhalb einer Skizze sind die Pfeile massstäblich. Pfeile mit zwei Querstrichen sind verkürzt gezeichnet, sonst wären sie zu lang. \\(F_G\\) und \\(F_N\\) sind leicht versetzt, damit man beide sieht. Die Gesamtkraft \\(F_{{\\text{{ges}}}}\\) steht getrennt vom Körper: Sie ist die Summe der Kräfte und keine zusätzliche Kraft.</p>
   <p><strong>Rechnen:</strong> \\(g = 9.81\\;\\text{{m/s}}^2\\). Gerundet wird erst am Schluss, meist auf drei signifikante Ziffern.</p>
   <p>Die Stufen ordnen die Aufgaben. Sie sind eine andere Einteilung als Verstehen, Anwenden und Übertragen in der <a href="../kompetenzen.html#tg-{tg['nr'].replace('.', '-')}">Kompetenzmatrix</a>. Die Nummer rechts im Titel nennt die Kompetenz des Lehrplans.</p>
   <p><strong>Vorwissen:</strong> {binden(S['vorwissen'])} Unsicher? {vor}</p>
-  <p><strong>Neu im Thema?</strong> Beginne mit der <a href="../{tg['seite']}">Themenseite</a> oder mit {link('dem Leitprogramm', lp, datei)}.</p>
+  <p><strong>Neu im Thema?</strong> Beginne mit der {praes}. Auch «Nachlesen» bei den Aufgaben führt dorthin, direkt auf die passende Folie.</p>
 </div>
 <table class="lpf-tafel">
   <thead><tr><th scope="col">Teilaufgaben</th><th scope="col">Kern</th><th scope="col">Vertiefung</th></tr></thead>
@@ -310,7 +341,7 @@ MathJax = {{
 </table>{koerper}
 
 <h2 id="schluss">Sitzt es?</h2>
-<p>Löse in der Kompetenzmatrix die Prüfaufgaben zu {pruef} und schätze deinen Stand neu ein.</p>
+<p>Löse in der Kompetenzmatrix die Prüfaufgaben zu {pruef} und schätze deinen Stand neu ein.</p>{quellen}
 
 </main>
 <aside class="toc-wrap"><div id="toc"></div></aside>
