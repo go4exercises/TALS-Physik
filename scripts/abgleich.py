@@ -103,7 +103,7 @@ GRUNDLINIE = {
     '.claude/tools/render-check.mjs': 0.968,
     '.claude/tools/build-bilder.mjs': 0.753,
     '.claude/settings.json': 0.509,
-    'scripts/build-lernpfade.py': 0.454,   # seit 30.12.2026; Physik gliedert nach Abschnitten statt Kompetenzen und hat Figuren
+    'scripts/build-lernpfade.py': 0.530,   # seit 30.12.2026; Physik gliedert nach Abschnitten statt Kompetenzen und hat Figuren
 }
 
 # Projektdaten in KERN-Dateien: Diese Python-Zuweisungen auf oberster Ebene
@@ -133,19 +133,10 @@ BAUSTELLE = {
 # liegt; abgearbeitet wird im jeweils anderen. Wer einen Eintrag erledigt,
 # streicht ihn hier und uebernimmt die Datei ins eigene Repo.
 OFFEN = [
-    dict(quelle='Physik', was='Lernpfade: Hilfsmittel und Satz zum Niveau (30.12.2026)',
-         wie='Entscheide des Auftraggebers. (1) Die Marke «mit/ohne Rechner» entfaellt. Dafuer steht «oHm» bei den Aufgaben, die nach RLP '
-             'auch ohne Hilfsmittel zu loesen sind: Kompetenz mit der Pille «auch ohne Hilfsmittel» (1.3-1 und 1.3-2) und rechner=False, '
-             'das sind 28 der 43 Aufgaben (17 und 11). 1.3-3 bekommt keine Marke. «oHm» in der Anleitung erklaeren. (2) Anleitung: «Die '
-             'Kern- und Vertiefungsaufgaben solltest du alle sicher können.» statt nur Kern; Kopf von lernpfad_s1_3.py (Niveau) anpassen.'),
-    dict(quelle='Physik', was='Lernpfade: Filter, Ordnung, Aufgabenblatt drucken (30.12.2026)',
-         wie='Auftrag des Auftraggebers, Vorlage scripts/build-lernpfade.py in Physik. Filter Alle | Kern | Vertiefung | ...: lpfFilter(). '
-             'Ordnen nach Teilkapitel | Kompetenz: lpfOrdne(), die Aufgaben wandern in leere Behaelter (.lpf-gruppe mit data-fach), die '
-             'Titel der ausgeblendeten Ordnung haben keine id. Mathe gliedert heute nach Kompetenz; ein Feld fuer das Teilkapitel fehlt, '
-             'naheliegend sind die Themen der Praesentation (lernen p1 bis p10, bei Vertiefung, Zusatz und Anwendung ergaenzen). '
-             'Drucken: Knopf .lpf-druck, body.lpf-blatt im @media print, zuerst die ganze Aufgabe mit allen Teilaufgaben am '
-             'Stueck (.lpf-frage), danach der Platz, Summe aus platz() (in Mathe eigene Werte, die Loesungen sind kuerzer). «So arbeitest du» '
-             'ist eingeklappt (details.lpf-anleitung). mjx-container svg g braucht im Druck stroke: none, sonst werden die Formeln fett.'),
+    dict(quelle='Mathe', was='Kompetenzmatrix: Spalte «Üben» mit dem Lernpfad fuellen (30.12.2026)',
+         wie='Erst nach der Freigabe von lernpfade/dynamik.html noetig. scripts/build-kompetenzen.py: freiwilliges Feld lernpfad je '
+             'Kompetenz (Liste von Links) ersetzt «Lernpfad folgt» und im naechsten Schritt den uebergang, zwei Stellen; Physik hat den '
+             'Text heute fest in Z. 168. Beschreibung des Felds in scripts/kompetenzen_daten.py.'),
 ]
 FACH = {
     'scripts/verify_lernpfade.py': 'Seit 30.12.2026: Physik rechnet mit Einheiten und misst Kraeftepfeile, Mathe mit Termen und '

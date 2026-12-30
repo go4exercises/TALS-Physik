@@ -134,7 +134,8 @@ STIL = '''
   .lpf-blatt .lpf-nr { background: none; color: var(--tinte); border: 1px solid var(--tinte); } .lpf-blatt .lpf-bst { color: var(--tinte); }
   .lpf-blatt .lpf-teile { display: block; margin: 2mm 0 0; }
   .lpf-blatt .lpf-teil { margin-bottom: 2.5mm; }
-  .lpf-blatt .lpf-text { overflow: visible; } .lpf-blatt .lpf-antwort { gap: 7mm; }
+  .lpf-blatt .lpf-text { overflow: visible; } .lpf-blatt .lpf-antwort { gap: 1.5mm 7mm; }
+  .lpf-blatt .lpf-figuren:not(.lpf-vier) { flex-wrap: nowrap; gap: 6mm; } .lpf-blatt .lpf-fig { min-width: 0; }
   .lpf-blatt .lpf-wahl { border: 0; background: none; color: var(--tinte); opacity: 1; padding: 0; min-height: 0; font-weight: 400; }
   .lpf-blatt .lpf-wahl::after { content: none; }
   .lpf-blatt .lpf-wahl::before { content: ''; display: inline-block; width: 3.4mm; height: 3.4mm; border: 1px solid var(--tinte); margin-right: 2mm; vertical-align: -0.5mm; }
@@ -260,8 +261,8 @@ def wahlfeld(b, t):
 def platz(t):
     """Millimeter zum Lösen auf dem gedruckten Aufgabenblatt, geschätzt aus dem Lösungsweg: Formelzeilen und Kräfteskizze."""
     if 'wahl' in t:
-        return 12 if len(t['wahl']) == 2 else 5                  # zwei Antworten: Richtig/Falsch mit Begründung
-    return min(100, max(35, 10 + 11 * len(re.findall(r'\\\[', t['loesung'])) + (35 if t.get('figur_loesung') else 0)))
+        return 10 if len(t['wahl']) == 2 else 1                  # zwei Antworten: Richtig/Falsch mit Begründung
+    return min(90, max(25, 8 + 9 * len(re.findall(r'\\\[', t['loesung'])) + (28 if t.get('figur_loesung') else 0)))
 
 
 def figuren(f):
@@ -280,7 +281,8 @@ def aufgabe(a, nr, modul):
     lesen = ''
     if a.get('lernen'):
         lesen = f'<span class="lpf-nachlesen">Nachlesen: {link(*folie(modul.LERNEN[a["lernen"]], modul.SEITE, wo), wo)}</span>'
-    quelle = f'\n  <p class="lpf-quelle">Reibungszahl {a["quelle"]}: Richtwert<span>, <a href="#quellen">Quelle</a></span></p>' if a.get('quelle') else ''
+    richt = a.get('beleg') or (a.get('quelle') and (f'Reibungszahlen {a["quelle"]}: Richtwerte' if '{H}' in str(a) else f'Reibungszahl {a["quelle"]}: Richtwert'))
+    quelle = f'\n  <p class="lpf-quelle">{binden(richt)}<span>, <a href="#quellen">Quelle</a></span></p>' if richt else ''
     lang = max(max(laenge(t['text']), laenge(t['resultat'])) for t in a['teile']) > 30
     teile = weg = ''
     for b, t in zip('abcdefghij', a['teile']):
@@ -290,7 +292,7 @@ def aufgabe(a, nr, modul):
         weg += (f'\n    <div class="lpf-schritt"><span class="lpf-bst">{b})</span><div{' class="lpf-neben"' if isinstance(t.get("figur_loesung"), str) else ''}>{figuren(t.get("figur_loesung"))}'
                 f'<div class="lpf-formeln">{zeilen_binden(binden(t["loesung"]))}{fazit}</div></div></div>')
     return f"""
-<article class="block block-aufg lpf-aufg" id="aufg-{a['id']}" data-teil="{fach(a['abschnitt'], a['stufe'])}" data-komp="{fach(haupt(a), a['stufe'])}" style="--platz:{sum(map(platz, a['teile']))}mm" aria-labelledby="t-{a['id']}">
+<article class="block block-aufg lpf-aufg" id="aufg-{a['id']}" data-teil="{fach(a['abschnitt'], a['stufe'])}" data-komp="{fach(haupt(a), a['stufe'])}" style="--platz:{min(150, sum(map(platz, a['teile'])))}mm" aria-labelledby="t-{a['id']}">
   <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">{nr}</span><h4 id="t-{a['id']}">{a['titel']}</h4>
     <span class="lpf-marke">{stufe}</span><span class="lpf-marke">{a['kompetenz']}</span></div>
   <p>{binden(a['auftrag'])}</p>{figuren(a.get('figur'))}{quelle}
@@ -328,6 +330,9 @@ def matrixlinks(tgs, feld):
 
 
 def auswahl(ziele, da, feld, wo):
+    """Ziele aus der Kompetenzmatrix; ein Paar (Linktext, Ziel) steht für Stoff, den der Lehrplan nicht nennt."""
+    da = {**da, **{z: (t, z) for t, z in (x for x in ziele if isinstance(x, tuple))}}
+    ziele = [x[1] if isinstance(x, tuple) else x for x in ziele]
     for ziel in ziele:
         if ziel not in da:
             fehler.append(f'{wo}: {ziel} steht in der Kompetenzmatrix nicht unter «{feld}»')
@@ -423,7 +428,7 @@ def seite(modul):
     pruef = ' und '.join(link(f"{tg['nr']}-{i}", f"kompetenzen.html#k-{tg['nr'].replace('.', '-')}-{i}", datei) for i in range(1, len(tg['kompetenzen']) + 1))
     vor = link(*S['vorlink'], datei)
     praes = link(f"Präsentation {S['titel']}", S['praesentation'], datei)
-    quellen = f'\n<h2 id="quellen">Quellen</h2>\n<p>{modul.QUELLE}</p>' if any(a.get('quelle') for a in AUFG) else ''
+    quellen = f'\n<h2 id="quellen">Quellen</h2>\n<p>{modul.QUELLE}</p>' if any(a.get('quelle') or a.get('beleg') for a in AUFG) else ''
     return f"""<!DOCTYPE html>
 <html lang="de-CH">
 <head>

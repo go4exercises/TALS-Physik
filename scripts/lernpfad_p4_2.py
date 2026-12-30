@@ -1,7 +1,7 @@
 r"""Lernpfad 4.2 Dynamik: nur die Aufgaben. Darstellung: scripts/build-lernpfade.py, Figuren: scripts/lernpfad_figuren.py,
 Nachrechnung: scripts/verify_lernpfade.py. Alle laufen im Pre-Flight.
 
-Massstab für das Niveau sind der RLP-BM (4.2-1, 4.2-2, 4.4-3) und die Berufsmaturitätsprüfungen: kurze Verständnisfragen mit
+Massstab für das Niveau sind der RLP-BM (4.2-1, 4.2-2, 4.4-1, 4.4-3, 4.4-4) und die Berufsmaturitätsprüfungen: kurze Verständnisfragen mit
 Auswahl (Kern) und Rechnungen über etwa drei Schritte mit eigenem Ansatz (Vertiefung).
 
 Eigene Aufgaben: Nichts aus Lehrbüchern oder Sammlungen übernehmen (öffentliches Repo) und keine Zahlen aus Themenseite,
@@ -12,18 +12,21 @@ Aufgabe   id (Abschnitt und Stufe: ck1 = Abschnitt C, Kern), abschnitt, kompeten
           anwendung, zusatz), titel (neutral, verrät keine Methode), lernen (Kürzel aus LERNEN, bei Kernaufgaben Pflicht), quelle (Materialpaar aus REIBUNG),
           auftrag, figur (Ausgangsfigur, zeigt keine Kräfte), werte, teile. Nur Anwendung: niveau.
 Teil      text, resultat, loesung (HTML mit MathJax), pruefung; freiwillig figur_loesung (Kräfteskizze oder Liste davon; fehlt,
-          wenn die Kräfte dieselben sind wie im Teil davor) und werte.
+          wenn die Kräfte dieselben sind wie im Teil davor) und werte. beleg (Aufgabe): Zeile zu Richtwerten ohne Reibungszahl.
 werte     Grössen des Lösungswegs als Python-Ausdruck mit Einheiten: dict(m='1200*kg', a='300*N/(1200*kg)'). Der Selbsttest
           setzt sie in jede Formel ein und prüft Zahl und Einheit. Schlüssel wie im LaTeX ohne Klammern: F_ges, v_0, mu_G.
           Reine Angaben (Zahl mal Einheit) müssen im Text stehen; probe nennt Grössen, die in der Aufgabe Buchstaben bleiben.
 wahl      Teil zum Antippen (Helfer w): Antworten; resultat ist die richtige. Zwei Antworten: ein Versuch, sonst mehrere. skizze=False: Aufgabe ohne Kräfteskizze im
-          Lösungsweg. kraefte_gegeben=True: Die Ausgangsfigur zeigt Kräfte, weil die Aufgabe danach fragt, was folgt.
+          Lösungsweg. kraefte_gegeben=True: Die Ausgangsfigur zeigt Kräfte, weil die Aufgabe danach fragt, was folgt;
+          'richtung', wenn die Beträge im Text fehlen.
 pruefung  Python-Ausdruck mit Einheiten, aus dem AUFTRAG gebildet und nicht aus dem Lösungsweg abgeschrieben. Mehrere Resultate:
           Tupel. True/False ist eine Bedingung, None überspringt eine Formel. bremsweg() und anfahrt() rechnen die Bewegung in
           kleinen Zeitschritten nach.
 """
-from lernpfad_figuren import (FEIN, FLAECHE, GRAU, GRUEN, HOLZ, STRICH, TINTE, boden, fachwerk, gleich, kreis, linie, mass, person, plan, rad, recht,
-                              svg, tempo, text, vt, winde, zeichen)
+import math
+
+from lernpfad_figuren import (FEIN, FLAECHE, GRAU, GRUEN, HOLZ, STRICH, TINTE, boden, fachwerk, feder, gleich, graph, kreis, linie, mass, mass_senkrecht, person,
+                              pfeil, plan, rad, recht, svg, tempo, text, vt, winde, zeichen)
 
 G = 9.81
 
@@ -36,8 +39,18 @@ SEITE = dict(
 # Die sechs Abschnitte in fester Reihenfolge; auf der Seite steht nur, was Aufgaben hat.
 # lernen: Folien der Präsentation. themenseite, werkzeuge, simulationen: Ziele aus der Kompetenzmatrix (kompetenzen_lg4.py).
 ABSCHNITTE = [
-    dict(id='A', titel='Kräfte erkennen, Trägheit, Wechselwirkung, Normalkraft'),
-    dict(id='B', titel='Federkraft, Reibung, Luftwiderstand'),
+    dict(id='A', titel='Kräfte erkennen, Trägheit, Wechselwirkung, Normalkraft',
+         kurz=r'Welche Kräfte wirken auf einen Körper, und heben sie sich auf? Hier zeichnest und benennst du Kräfte, bevor du mit ihnen rechnest. Die Gewichtskraft ist \(F_G = m \cdot g\).',
+         lernen=[3, 8, 11],
+         themenseite=['themen/p4-4-statik.html#definition', 'themen/p4-2-dynamik.html#traegheit', ('Wechselwirkung', 'themen/p4-2-dynamik.html#wechselwirkung')],
+         werkzeuge=['werkzeuge/freischneiden.html#aufgabe-freischneiden', 'werkzeuge/freischneiden.html#aufgabe-kraefteplan', 'werkzeuge/einheitentrainer.html#aufgabe-kraft'],
+         simulationen=['simulationen/mechanik-3d.html#bahn']),
+    dict(id='B', titel='Federkraft, Reibung, Luftwiderstand',
+         kurz=r'Drei Kräfte, für die es eine eigene Formel gibt. Alle Körper hier ruhen oder bewegen sich mit konstanter Geschwindigkeit, die Kräfte heben sich also immer auf.',
+         lernen=[2, 4, 5, 6, 7],
+         themenseite=[('Federkraft', 'themen/p4-2-dynamik.html#federkraft'), 'themen/p4-2-dynamik.html#reibung'],
+         werkzeuge=['werkzeuge/freischneiden.html#aufgabe-freischneiden', 'werkzeuge/formeln-umstellen.html#aufgabe-einsetzen'],
+         simulationen=[('Bungee-Sprung', 'simulationen/bungee-sprung.html')]),
     dict(id='C', titel='Grundgesetz auf gerader Bahn',
          kurz='Aus den Kräften folgt die Beschleunigung, aus der Bewegung folgt die Gesamtkraft. Danach kannst du beides berechnen und auch eine einzelne gesuchte Kraft bestimmen, bei gleitenden Körpern mit Reibung.',
          lernen=[8, 9, 10, 4, 12, 13],
@@ -51,18 +64,25 @@ ABSCHNITTE = [
 ]
 
 # Kurztitel für die Ordnung nach Kompetenzen; eine Aufgabe steht dort bei ihrer ersten Kompetenz
-KOMPETENZEN = {'4.2-1': 'Kraft, Masse und Beschleunigung', '4.2-2': 'Grundgesetz anwenden'}
+KOMPETENZEN = {'4.2-1': 'Kraft, Masse und Beschleunigung', '4.2-2': 'Grundgesetz anwenden', '4.4-1': 'Kraft und Gegenkraft',
+               '4.4-3': 'Gewichtskraft, Normalkraft, Reibung', '4.4-4': 'Alle Kräfte und ihre Summe'}
 
 # Zum Nachlesen bei der Aufgabe dienen die Folien der Präsentation (Entscheid des Auftraggebers, 30.12.2026); die Zahl ist die Foliennummer,
 # den Titel holt build-lernpfade.py aus der Präsentation.
-LERNEN = {'traegheit': 8, 'gesetz': 9, 'faktor': 10, 'tram': 12, 'lift': 13, 'reibung': 4}
+LERNEN = {'traegheit': 8, 'gesetz': 9, 'faktor': 10, 'tram': 12, 'lift': 13, 'reibung': 4,
+          'feder': 2, 'normal': 3, 'luft': 5, 'federwaage': 6, 'kiste': 7, 'wechsel': 11}
 
-# Gleitreibungszahlen (Richtwerte, trocken). Gelesen am 30.12.2026 in der deutschen Wikipedia, «Reibungskoeffizient».
+# Gleitreibungszahlen und Haftreibungszahlen (Richtwerte, trocken). Gelesen am 30.12.2026 in der deutschen Wikipedia, «Reibungskoeffizient».
 # Nur Paare aus dieser Tabelle verwenden, verify_lernpfade.py vergleicht jede Angabe damit.
 REIBUNG = {'Holz auf Holz': 0.4, 'Stahl auf Holz': 0.4, 'Stahl auf Beton': 0.20, 'Leder auf Metall': 0.4, 'Stahl auf Stahl': 0.1}
-QUELLE = ('Gleitreibungszahlen: Richtwerte für trockene Oberflächen aus Rainer Müller, Klassische Mechanik, de Gruyter 2009, S. 115, zitiert nach '
+HAFTUNG = {'Holz auf Holz': 0.5, 'Stahl auf Beton': 0.35}
+QUELLE = ('Reibungszahlen: Richtwerte für trockene Oberflächen aus Rainer Müller, Klassische Mechanik, de Gruyter 2009, S. 115, zitiert nach '
           '<a href="https://de.wikipedia.org/wiki/Reibungskoeffizient" target="_blank" rel="noopener">Wikipedia, Reibungskoeffizient</a> '
-          '(30.12.2026). Gemessene Werte können deutlich abweichen.')
+          '(30.12.2026). Gemessene Werte können deutlich abweichen.</p>\n<p>'
+          'Velo: \\(c_w = 0.69\\) für eine aufrecht sitzende Person aus '
+          '<a href="https://de.wikipedia.org/wiki/Strömungswiderstandskoeffizient" target="_blank" rel="noopener">Wikipedia, Strömungswiderstandskoeffizient</a>. Die Rollreibungskraft '
+          'passt zu den Werten für 40 mm breite Reifen auf Asphalt aus <a href="https://de.wikipedia.org/wiki/Rollwiderstand" target="_blank" rel="noopener">Wikipedia, Rollwiderstand</a> '
+          '(beide 30.12.2026). Stirnfläche und Luftdichte sind gerundete Annahmen.')
 
 # Minuten je Teilaufgabe mit Kräfteskizze (Annahme, nicht erprobt); Teile zum Ankreuzen zählen WAHL_MINUTEN
 MINUTEN = dict(kern=3, vertiefung=6, anwendung=8, zusatz=10)
@@ -81,6 +101,10 @@ def w(text, wahl, resultat, loesung, pruefung, **mehr):
 RF = ('Richtig', 'Falsch')
 TEMPO = ('wird schneller', 'bleibt gleich schnell', 'wird langsamer')
 GROSS = ('grösser', 'gleich gross', 'kleiner')
+ARTEN = ('Gewichtskraft', 'Normalkraft', 'Reibungskraft', 'Seilkraft')
+SKIZZEN = ('Skizze 1', 'Skizze 2', 'Skizze 3')
+WOHIN = ('nach vorne', 'nach hinten', 'nach links', 'nach rechts', 'gar nicht')
+REIBARTEN = ('Haftreibung', 'Gleitreibung', 'Rollreibung')
 
 
 # ── Ausgangsfiguren ───────────────────────────────────────────────────────────────────────────────
@@ -178,6 +202,129 @@ def f_kran():
     return svg(s, -14, -206, 276, 14, 'Ein Betonelement hängt am Seil eines Baukrans.')
 
 
+# ── Ausgangsfiguren zu A ──────────────────────────────────────────────────────────────────────────
+def f_werkbank():
+    s = boden(-10, 200) + linie(14, -52, 14, -1, GRAU, 6) + linie(176, -52, 176, -1, GRAU, 6) + linie(14, -16, 176, -16, GRAU, 3) + recht(0, -60, 190, 9, HOLZ)
+    s += f'<path d="M80 -92 V-104 H112 V-92" fill="none" stroke="{TINTE}" stroke-width="3.4" stroke-linejoin="round"/>' + recht(60, -92, 72, 32, '#c9543f', TINTE, 3)
+    s += linie(60, -82, 132, -82, TINTE, 1.2) + recht(90, -86, 12, 8, '#efeade', TINTE, 1, 1.1)
+    s += text(-6, -144, 'a)', 'start', mehr=' font-weight="600"') + text(142, -76, '12.0 kg', 'start', gr=13)
+    return svg(s, -14, -162, 214, 14, 'Teil a: Ein Werkzeugkoffer steht auf einer Werkbank.')
+
+
+def f_hallenkran():
+    s = boden(-10, 200) + recht(4, -126, 9, 125, GRAU, GRAU, 0) + recht(177, -126, 9, 125, GRAU, GRAU, 0) + recht(-2, -134, 194, 9, '#aab4bf')            # Säulen, Träger
+    s += recht(80, -125, 30, 8, TINTE)
+    s += f'<line x1="95" y1="-117" x2="95" y2="-71" stroke="{TINTE}" stroke-width="3.6" stroke-dasharray="6 2.4"/>'
+    s += f'<path d="M95 -72 a5 5 0 1 1 -0.1 0" fill="none" stroke="{TINTE}" stroke-width="2.4"/>'
+    s += recht(66, -61, 58, 34, '#8fa3b5') + ''.join(linie(x, -56, x, -32, GRAU, 1.4) for x in (76, 84, 92, 100, 108)) + recht(124, -48, 12, 8, '#d5dbe2')
+    s += recht(72, -27, 10, 5, GRAU) + recht(108, -27, 10, 5, GRAU)
+    s += text(-6, -144, 'b)', 'start', mehr=' font-weight="600"') + text(139, -38, '80 kg', 'start', gr=13) + text(103, -90, 'Kette', 'start', gr=13)
+    return svg(s, -14, -162, 214, 14, 'Teil b: Ein Elektromotor hängt an der Kette eines Hallenkrans.')
+
+
+def f_strohballen():
+    s = boden(-10, 252) + recht(6, -48, 92, 47, '#ead9a0') + ''.join(linie(x, -48, x, -1, '#b98f55', 1.6) for x in (28, 52, 76))
+    s += linie(98, -24, 216, -24, TINTE, 2.4) + kreis(99, -24, 3, TINTE) + winde(216, -24)
+    s += text(-6, -144, 'c)', 'start', mehr=' font-weight="600"') + text(52, -56, '250 kg', gr=13) + text(156, -32, 'Seil', gr=13) + text(216, -58, 'Winde', gr=13)
+    return svg(s, -14, -162, 256, 14, 'Teil c: Ein Strohballen wird von einer Winde an einem waagrechten Seil über den Boden gezogen.')
+
+
+def f_ball():
+    weg = lambda u: (30 + 100 * u, -(64 + 105 * u - 42 * u * u))
+    x, y = weg(0.75)
+    n = math.hypot(100, 105 - 63)
+    s = boden(-10, 200) + kreis(14, -76, 8, GRAU, GRAU)
+    st = f' stroke="{GRAU}" stroke-linecap="round" stroke-linejoin="round" fill="none"'
+    s += f'<polyline points="12,-62 12,-34 4,-4 9,-4"{st} stroke-width="7"/><polyline points="12,-34 21,-4 26,-4"{st} stroke-width="7"/><polyline points="12,-58 22,-52 30,-62"{st} stroke-width="5"/>'
+    s += '<polyline points="' + ' '.join('{:.1f},{:.1f}'.format(*weg(i / 20)) for i in range(1, 16)) + f'" fill="none" stroke="{GRAU}" stroke-width="1.6"{STRICH}/>'
+    s += pfeil(x, y, 44 * 100 / n, -44 * 42 / n, GRUEN, 2.2) + kreis(x, y, 9, '#e9b84a') + zeichen(x + 47, y - 20, 'v', farbe=GRUEN)
+    s += text(-6, -144, 'd)', 'start', mehr=' font-weight="600"') + text(x + 2, y + 27, '0.40 kg', gr=13)
+    return svg(s, -14, -162, 214, 14, 'Teil d: Ein geworfener Ball fliegt schräg nach oben.')
+
+
+def f_tram():
+    s = recht(0, -38, 262, 76, '#fff', TINTE, 12, 2.4) + linie(244, -26, 244, 26, GRAU, 2)
+    s += ''.join(recht(x, y, 17, 19, '#cfd8e2', GRAU, 4) for x in (14, 40, 66, 92, 164, 190, 216) for y in (-33, 14))
+    s += recht(124, -10, 24, 20, '#c9543f', TINTE, 3) + ''.join(kreis(x, y, 2.2, TINTE) for x in (127, 145) for y in (-12, 12))
+    s += linie(136, 14, 136, 54, GRAU, 1.2) + text(136, 68, 'Koffer') + tempo(268, 0, 46)
+    return svg(s, -6, -46, 326, 76, 'Ein Tram von oben. Es fährt nach rechts. Im Gang steht frei ein Koffer auf Rollen.')
+
+
+def f_stuehle():
+    def platz(x, r, farbe):
+        st = f' stroke-linecap="round" stroke-linejoin="round" fill="none"'
+        P = lambda *p: ' '.join(f'{x + r * a},{-b}' for a, b in p)
+        s = linie(x, -40, x, -12, TINTE, 4) + linie(x - 21, -10, x + 21, -10, TINTE, 4) + ''.join(kreis(x + d, -4.5, 4, TINTE) for d in (-19, 0, 19))
+        s += linie(x - 20, -42, x + 20, -42, TINTE, 6, ' stroke-linecap="round"') + f'<polyline points="{P((-17, 44), (-23, 58), (-22, 84))}" stroke="{TINTE}" stroke-width="5"{st}/>'
+        s += f'<polyline points="{P((-7, 51), (22, 51), (24, 22), (31, 20))}" stroke="{farbe}" stroke-width="8"{st}/>'                      # Beine, Füsse frei über dem Boden
+        s += f'<polyline points="{P((-7, 51), (-5, 86))}" stroke="{farbe}" stroke-width="11"{st}/>' + kreis(x - r * 2, -104, 10, farbe, farbe)
+        return s + f'<polyline points="{P((-4, 84), (20, 78), (48, 80))}" stroke="{farbe}" stroke-width="5"{st}/>'
+    s = boden(-10, 200) + platz(44, 1, GRAU) + platz(142, -1, '#8d8069') + text(44, -122, 'Person 1') + text(142, -122, 'Person 2')
+    return svg(s, -14, -138, 204, 14, 'Zwei Personen sitzen sich auf Bürostühlen mit Rollen gegenüber. Ihre Hände berühren sich, die Füsse sind in der Luft.')
+
+
+def f_eimer():
+    s = boden(-10, 150) + f'<path d="M44 -58 Q70 -112 96 -58" fill="none" stroke="{TINTE}" stroke-width="2"/>' + recht(62, -88, 16, 6, GRAU, TINTE, 3, 1)
+    s += f'<polygon points="42,-60 98,-60 92,-1 48,-1" fill="{FLAECHE}" stroke="{TINTE}" stroke-width="1.8" stroke-linejoin="round"/>' + recht(39, -65, 62, 7, '#aab4bf')
+    s += f'<polygon points="45.2,-46 94.8,-46 92.6,-20 47.4,-20" fill="#d9a441" stroke="{GRAU}" stroke-width="1"/>' + text(70, -28, 'Farbe', gr=13)
+    return svg(s, -14, -106, 154, 14, 'Ein Farbeimer mit Henkel steht auf dem Boden.')
+
+
+def f_harassen():
+    def harasse(y, masse, farbe):
+        s = recht(30, y - 50, 100, 49, farbe, TINTE, 3) + recht(66, y - 44, 28, 8, '#fff', TINTE, 4, 1.2)
+        s += ''.join(recht(x, y - 32, 18, 25, '#fff', GRAU, 2, 1.1) + recht(x + 5, y - 26, 8, 18, '#6f8f5f', GRAU, 2, 0.8) + recht(x + 7.2, y - 31, 3.6, 6, '#6f8f5f', GRAU, 0, 0.8) for x in (36, 59, 82, 105))
+        return s + text(140, y - 20, masse, 'start')
+    s = boden(-10, 210) + harasse(0, '18.0 kg', '#d98c5f') + harasse(-50, '12.0 kg', '#e0a57f')
+    return svg(s, -14, -108, 214, 14, 'Zwei Harassen mit Flaschen stehen übereinander auf dem Boden.')
+
+
+# ── Ausgangsfiguren zu B ──────────────────────────────────────────────────────────────────────────
+def f_ampel():
+    """4 Bildpunkte je Zentimeter Federlänge."""
+    s = recht(-4, -8, 268, 8, '#8d8069', TINTE, 0) + feder(80, 0, 96) + kreis(80, 96, 2.6, TINTE) + feder(196, 0, 128) + kreis(196, 128, 2.6, TINTE)
+    s += linie(196, 128, 172, 160, TINTE, 1.6) + linie(196, 128, 220, 160, TINTE, 1.6)
+    s += ''.join(kreis(x, y, 7.5, '#5f8a4e', '#41633a', 1) for x, y in ((178, 157), (191, 152), (204, 153), (215, 158))) + ''.join(kreis(x, y, 3, '#c9543f', '#c9543f') for x, y in ((183, 151), (199, 148), (211, 153)))
+    s += f'<path d="M167 160 H225 L217 190 H175 Z" fill="#c9824f" stroke="{TINTE}" stroke-width="1.6" stroke-linejoin="round"/>'
+    s += mass_senkrecht(56, 0, 96, '24.0 cm') + mass_senkrecht(166, 0, 128, '32.0 cm') + text(80, 116, 'unbelastet', gr=13) + text(196, 208, 'mit Blumenampel', gr=13)
+    return svg(s, -8, -14, 268, 216, 'Links hängt eine unbelastete Feder von 24.0 Zentimetern Länge. Rechts trägt dieselbe Feder eine Blumenampel und ist 32.0 Zentimeter lang.')
+
+
+def f_schrank():
+    s = boden(-10, 230) + recht(100, -138, 80, 132, '#d5dbe2', TINTE, 2, 2) + linie(140, -138, 140, -6, TINTE, 1.4) + recht(104, -6, 9, 5, TINTE, TINTE, 0) + recht(167, -6, 9, 5, TINTE, TINTE, 0)
+    s += recht(133, -80, 3, 16, TINTE, TINTE, 1) + recht(144, -80, 3, 16, TINTE, TINTE, 1)
+    s += ''.join(linie(x, y, x + 20, y, GRAU, 1.2) for x in (110, 150) for y in (-126, -121, -116)) + person(100) + text(190, -84, 'Stahlschrank', 'start', gr=13)
+    return svg(s, -14, -146, 276, 14, 'Eine Person schiebt einen Stahlschrank über einen Betonboden.')
+
+
+def f_messung():
+    s = boden(-10, 268) + recht(-10, -6, 278, 6, HOLZ, TINTE, 0, 1.2) + ''.join(linie(x, -6, x, 0, '#b98f55', 1) for x in (60, 130, 200)) + recht(8, -38, 52, 32, HOLZ)
+    s += linie(60, -26, 116, -26, TINTE, 1.8) + recht(114, -35, 48, 18, '#fff', TINTE, 4) + text(138, -21.5, 'N', gr=13) + linie(162, -26, 232, -26, TINTE, 1.8) + kreis(61, -26, 2.4, TINTE)
+    s += f'<g transform="translate(0 -6)">{winde(232, -20, 9)}</g>' + text(34, -46, 'Holzklotz', gr=13) + text(138, -43, 'Kraftmesser', gr=13) + text(232, -48, 'Winde', gr=13)
+    return svg(s, -14, -64, 272, 14, 'Eine kleine Winde zieht einen Holzklotz an einer waagrechten Schnur über ein Holzbrett. In der Schnur sitzt ein Kraftmesser.')
+
+
+def f_velo():
+    st = ' stroke-linecap="round" stroke-linejoin="round" fill="none"'
+    zug = lambda p, farbe, b: '<polyline points="' + ' '.join(f'{x},{y}' for x, y in p) + f'" stroke="{farbe}" stroke-width="{b}"{st}/>'
+    s = boden(-10, 216)
+    for x in (44, 138):
+        s += kreis(x, -27, 26, 'none', TINTE, 2.8) + ''.join(linie(x + 25 * math.cos(w), -27 + 25 * math.sin(w), x - 25 * math.cos(w), -27 - 25 * math.sin(w), FEIN, 0.8) for w in (0.3, 0.82, 1.35, 1.87, 2.4, 2.92)) + kreis(x, -27, 3, TINTE)
+    s += zug([(84, -27), (78, -46), (89, -57)], '#8d8069', 7) + zug([(89, -57), (71, -88)], '#8d8069', 8)                                          # hinteres Bein
+    s += zug([(44, -27), (84, -27), (73, -74), (44, -27)], '#b85a00', 3.2) + zug([(84, -27), (123, -72), (75, -68)], '#b85a00', 3.2)
+    s += zug([(121, -80), (124, -70), (138, -27)], '#b85a00', 3.2) + zug([(73, -74), (71, -82)], TINTE, 3) + zug([(63, -83), (80, -83)], TINTE, 5) + zug([(121, -80), (120, -89), (129, -90)], TINTE, 3)
+    s += kreis(84, -27, 7, 'none', TINTE, 2) + zug([(84, -40), (84, -27), (86, -13)], TINTE, 2.4) + zug([(81, -13), (92, -13)], TINTE, 3)
+    s += zug([(71, -90), (98, -60), (87, -17), (94, -16)], GRAU, 8) + zug([(71, -92), (95, -126)], GRAU, 12) + zug([(94, -122), (108, -104), (126, -92)], GRAU, 5) + kreis(105, -142, 9.5, GRAU, GRAU)
+    s += f'<path d="M94 -145 a11 11 0 0 1 22 -1 z" fill="#c9543f" stroke="{TINTE}" stroke-width="1.2"/>' + tempo(168, -62, 44)
+    return svg(s, -14, -166, 220, 14, 'Eine Person fährt auf einem Velo auf ebener Strasse nach rechts.')
+
+
+def f_brett():
+    s = boden(-10, 170) + recht(118, -132, 14, 131, HOLZ, TINTE, 0) + ''.join(linie(118, y, 132, y, '#b98f55', 1) for y in (-104, -76, -48, -20)) + recht(106, -96, 12, 80, '#d2ab72')
+    s += person(105) + text(140, -80, 'Holzwand', 'start', gr=13) + text(100, -104, 'Brett', 'end', gr=13)
+    return svg(s, -14, -138, 206, 14, 'Eine Person drückt ein Holzbrett waagrecht gegen eine senkrechte Holzwand. Das Brett berührt den Boden nicht.')
+
+
 # ── Kräfteskizzen: Beträge in N, daraus zeichnet plan() die Pfeile ───────────────────────────────
 KURZ = ('F_G', 'F_N')
 
@@ -198,7 +345,289 @@ def elektrowagen(nr, antrieb, reibung):
     return waagrecht(250, {'F_A': antrieb} if antrieb else {}, {'F_R': reibung}, 0.17, f'Skizze {nr}', koerper=(84, 40), boden=96, ges=False)
 
 
+def an_der_wand(m, f):
+    """Brett, das mit der Kraft f waagrecht gegen eine Wand rechts gedrückt wird; die Reibung trägt es."""
+    return plan(m, (0, 0), {'F_G': (0, -m * G), 'F': (f, 0), 'F_N': (-f, 0), 'F_R': (0, m * G)}, 1.15, koerper=(60, 96), boden=False, wand=True, druck=('F', 'F_N'), fuell=HOLZ,
+                orte={'F': (-1, 0.55), 'F_N': (1, 0.55), 'F_R': (0.87, -0.8), 'F_G': (-0.35, 0)})
+
+
 AUFGABEN = [
+
+ # ══ A Kräfte erkennen, Trägheit, Wechselwirkung, Normalkraft: Kern ════════════════════════════════
+ dict(id='ak1', abschnitt='A', kompetenz='4.4-3', stufe='kern', titel='Welche Kraft ist gemeint?', lernen='normal', skizze=False,
+  auftrag=r'Jede Beschreibung passt zu einer Kraft. Zu welcher?', teile=[
+  w(r'Sie zieht einen Ball nach unten, der gerade nach oben fliegt.', ARTEN, 'Gewichtskraft',
+    r'<p>Die Erde zieht den Ball immer nach unten, auch wenn er steigt. Sie wirkt ohne Berührung.</p>', "kraftart('')"),
+  w(r'Sie hält ein Buch, das auf einem waagrechten Regalbrett liegt.', ARTEN, 'Normalkraft',
+    r'<p>Das Brett drückt senkrecht zu seiner Oberfläche gegen das Buch, hier also nach oben.</p>', "kraftart('flaeche')"),
+  w(r'Sie bremst ein Paket, das über den Boden rutscht.', ARTEN, 'Reibungskraft',
+    r'<p>Sie wirkt an der Berührfläche, längs der Fläche und gegen die Bewegung.</p>', "kraftart('flaeche', laengs=True)"),
+  w(r'Sie trägt eine Lampe, die an einem Kabel von der Decke hängt.', ARTEN, 'Seilkraft',
+    r'<p>Kabel, Seil und Kette ziehen immer in ihrer eigenen Richtung am Körper, hier nach oben.</p>', "kraftart('seil')"),
+  w(r'Sie schiebt dich beim Losgehen nach vorne.', ARTEN, 'Reibungskraft',
+    r'<p>Dein Fuss drückt den Boden nach hinten, der Boden schiebt dich nach vorne. Das ist Haftreibung: Auf glattem Eis fehlt sie, und du kommst kaum vom Fleck.</p>', "kraftart('flaeche', laengs=True)"),
+ ]),
+
+ dict(id='ak2', abschnitt='A', kompetenz='4.4-4, 4.4-3', stufe='kern', titel='Alle Kräfte einzeichnen', lernen='normal', figur=[f_werkbank(), f_hallenkran(), f_strohballen(), f_ball()],
+  auftrag=r'Zeichne den Körper als Rechteck oder Kreis und dazu alle Kräfte, die auf ihn wirken. Benenne sie. Gleich grosse Kräfte zeichnest du gleich lang.', teile=[
+  t(r'Der Werkzeugkoffer (\(12.0\;\text{kg}\)) steht auf der Werkbank.', r'\(F_G\) nach unten, \(F_N\) nach oben, gleich gross',
+    r'<p>Der Koffer ruht, also heben sich die Kräfte auf. Beide Beträge sind</p>\[ F_N = F_G = m \cdot g \]\[ F_G = 12.0\;\text{kg} \cdot 9.81\;\text{m/s}^2 \approx 118\;\text{N} \]'
+    r'<p>Die Werkbank drückt den Koffer nach oben. Dass der Koffer auf die Werkbank drückt, gehört nicht in diese Skizze: Diese Kraft wirkt auf die Werkbank.</p>',
+    'summe_null(-12.0*kg*g, 12.0*kg*g)', werte=dict(m='12.0*kg', F_G='12*kg*g', F_N='12*kg*g'), figur_loesung=senkrecht(12, 'F_N', 0, 0.52)),
+  t(r'Der Motor (\(80\;\text{kg}\)) hängt ruhig an der Kette.', r'\(F_G\) nach unten, \(F_S\) nach oben, gleich gross',
+    r'<p>Eine Normalkraft gibt es nicht, weil der Motor auf nichts steht. Die Kette zieht ihn nach oben (Seilkraft).</p>\[ F_S = F_G = m \cdot g \]\[ F_G = 80\;\text{kg} \cdot 9.81\;\text{m/s}^2 \approx 785\;\text{N} \]'
+    r'<p>Der Motor ruht, darum ist die Gesamtkraft null.</p>',
+    'summe_null(-80*kg*g, 80*kg*g)', werte=dict(m='80*kg', F_G='80*kg*g', F_S='80*kg*g'), figur_loesung=senkrecht(80, 'F_S', 0, 0.066)),
+  t(r'Der Strohballen (\(250\;\text{kg}\)) gleitet mit konstanter Geschwindigkeit nach rechts. Das Seil zieht mit \(900\;\text{N}\).', r'\(F_G\) und \(F_N\) gleich gross, \(F_S\) nach rechts und \(F_R\) nach links gleich gross',
+    r'<p>Konstante Geschwindigkeit heisst: Die Gesamtkraft ist null. Darum ist die Reibungskraft gleich gross wie die Seilkraft.</p>\[ F_R = F_S = 900\;\text{N} \]'
+    r'<p>Senkrecht heben sich \(F_G\) und \(F_N\) auf. Eine zusätzliche Kraft «in Bewegungsrichtung» gibt es nicht.</p>',
+    'summe_null(900*N, -900*N)', werte=dict(m='250*kg', F_S='900*N', F_R='900*N'), figur_loesung=waagrecht(250, {'F_S': 900}, {'F_R': 900}, 0.075, fuell='#ead9a0')),
+  t(r'Der Ball (\(0.40\;\text{kg}\)) ist abgeworfen und fliegt schräg nach oben. Der Luftwiderstand ist vernachlässigbar.', r'nur \(F_G\) nach unten',
+    r'<p>Nach dem Abwurf berührt die Hand den Ball nicht mehr, sie kann nicht mehr schieben. Es bleibt nur die Gewichtskraft.</p>\[ F_G = m \cdot g \]\[ F_G = 0.40\;\text{kg} \cdot 9.81\;\text{m/s}^2 \approx 3.92\;\text{N} \]'
+    r'<p>Der Ball steigt weiter, weil er träge ist. Die Gewichtskraft ist hier zugleich die Gesamtkraft: Sie macht den Ball beim Steigen langsamer.</p>',
+    'not summe_null(-0.40*kg*g)', werte=dict(m='0.40*kg', F_G='0.40*kg*g', F_ges='0.40*kg*g'), figur_loesung=plan(0.40, (0, -G), {'F_G': (0, -0.40 * G)}, 11, boden=False, koerper=(30, 30), rund=True, fuell='#e9b84a')),
+ ]),
+
+ dict(id='ak3', abschnitt='A', kompetenz='4.4-4, 4.2-1', stufe='kern', titel='Gleitendes Werkstück', lernen='traegheit', skizze=False, kraefte_gegeben='richtung',
+  figur=gleich([waagrecht(8, {'F_Schub': 30}, {}, 1.4, 'Skizze 1', koerper=(84, 40), boden=50, ges=False), waagrecht(8, {}, {}, 1.4, 'Skizze 2', koerper=(84, 40), boden=50, ges=False),
+                waagrecht(8, {}, {'F_R': 30}, 1.4, 'Skizze 3', koerper=(84, 40), boden=50, ges=False)]),
+  auftrag=r'Ein Werkstück bewegt sich in allen drei Fällen waagrecht nach rechts. Welche Skizze zeigt die Kräfte auf das Werkstück?', teile=[
+  w(r'Eine Hand schiebt es an. Der Tisch ist so glatt, dass die Reibung vernachlässigbar ist.', SKIZZEN, 'Skizze 1',
+    r'<p>Die Hand berührt das Werkstück und drückt es nach rechts. Es wird schneller.</p>', 'skizze(30*N - 0*N)'),
+  w(r'Die Hand hat losgelassen. Das Werkstück gleitet auf dem glatten Tisch weiter.', SKIZZEN, 'Skizze 2',
+    r'<p>Waagrecht wirkt keine Kraft mehr. Das Werkstück gleitet trotzdem weiter, gleich schnell und geradeaus: Es ist träge. Die Schubkraft geht nicht «mit».</p>', 'skizze(0*N - 0*N)'),
+  w(r'Es gleitet vom glatten Tisch auf eine raue Fläche.', SKIZZEN, 'Skizze 3',
+    r'<p>Jetzt wirkt die Reibungskraft, und zwar gegen die Bewegung. Sie macht das Werkstück langsamer.</p>', 'skizze(0*N - 30*N)'),
+ ]),
+
+ dict(id='ak4', abschnitt='A', kompetenz='4.2-1', stufe='kern', titel='Koffer im Tram', lernen='traegheit', skizze=False, figur=f_tram(),
+  auftrag=r'Im Gang eines Trams steht frei ein Koffer auf leicht drehenden Rollen, die in alle Richtungen rollen können. Niemand hält ihn. Wohin rollt er im Tram, in Fahrtrichtung gesehen?', teile=[
+  w(r'Das Tram bremst vor der Haltestelle.', WOHIN, 'nach vorne', r'<p>Das Tram wird langsamer, der Koffer behält seine Geschwindigkeit fast bei. Er rollt im Tram nach vorne.</p>', 'koffer(vor=-1.0)'),
+  w(r'Das Tram fährt an.', WOHIN, 'nach hinten', r'<p>Der Koffer war in Ruhe und bleibt fast in Ruhe. Das Tram fährt unter ihm weg.</p>', 'koffer(vor=1.0)'),
+  w(r'Das Tram fährt mit konstant \(40\;\text{km/h}\) geradeaus.', WOHIN, 'gar nicht', r'<p>Tram und Koffer sind gleich schnell und behalten ihre Geschwindigkeit. Wie schnell das Tram fährt, spielt keine Rolle.</p>', 'koffer()'),
+  w(r'Das Tram fährt in eine Linkskurve.', WOHIN, 'nach rechts', r'<p>Der Koffer bewegt sich geradeaus weiter, während das Tram nach links abbiegt. Im Tram sieht das so aus, als würde er nach rechts gedrückt.</p>', 'koffer(links=1.0)'),
+  t(r'Ein Fahrgast sagt: «Beim Bremsen drückt eine Kraft den Koffer nach vorne.» Was antwortest du?', r'Es gibt keine solche Kraft. Der Koffer ist träge und behält seine Geschwindigkeit, während das Tram langsamer wird.',
+    r'<p>Zu jeder Kraft gehört ein Körper, der sie ausübt. Nach vorne drückt hier niemand: Der Boden trägt den Koffer nur, und die Erde zieht ihn nach unten.</p>'
+    r'<p>Vom Trottoir aus gesehen fährt der Koffer einfach gleich schnell weiter. Langsamer wird nur das Tram, weil auf das Tram eine Bremskraft wirkt.</p>', "koffer(vor=-1.0) == 'nach vorne'"),
+ ]),
+
+ dict(id='ak5', abschnitt='A', kompetenz='4.4-1', stufe='kern', titel='Kraft und Gegenkraft', lernen='wechsel', skizze=False,
+  auftrag=r'Welche Kraft ist nach dem Wechselwirkungsgesetz die Gegenkraft?', teile=[
+  w(r'Die Schwimmerin drückt das Wasser nach hinten.', ('Die Erde zieht die Schwimmerin nach unten', 'Das Wasser drückt die Schwimmerin nach vorne', 'Das Wasser drückt die Schwimmerin nach hinten'),
+    'Das Wasser drückt die Schwimmerin nach vorne', r'<p>Die beiden Körper tauschen die Rollen, und die Richtung kehrt um. Diese Kraft treibt die Schwimmerin an.</p>', "gegenkraft('Schwimmerin', 'drückt', 'Wasser', 'nach hinten')"),
+  w(r'Der Reifen schiebt beim Anfahren die Strasse nach hinten.', ('Die Strasse schiebt den Reifen nach vorne', 'Die Strasse schiebt den Reifen nach hinten', 'Der Motor schiebt den Reifen nach vorne'),
+    'Die Strasse schiebt den Reifen nach vorne', r'<p>Was ein Auto antreibt, ist die Kraft der Strasse auf die Reifen. Der Motor dreht nur die Räder.</p>', "gegenkraft('Reifen', 'schiebt', 'Strasse', 'nach hinten')"),
+  w(r'Das Buch drückt den Tisch nach unten.', ('Die Erde zieht das Buch nach unten', 'Das Buch zieht die Erde nach oben', 'Der Tisch drückt das Buch nach oben'),
+    'Der Tisch drückt das Buch nach oben', r'<p>Das ist die Normalkraft auf das Buch.</p>', "gegenkraft('Buch', 'drückt', 'Tisch', 'nach unten')"),
+  w(r'Die Erde zieht das Buch auf dem Tisch nach unten.', ('Der Tisch drückt das Buch nach oben', 'Das Buch zieht die Erde nach oben', 'Das Buch drückt den Tisch nach unten'),
+    'Das Buch zieht die Erde nach oben',
+    r'<p>Die Gegenkraft wirkt immer auf den anderen Körper, hier auf die Erde. Die Normalkraft des Tisches ist zwar gleich gross wie die Gewichtskraft, sie wirkt aber auf dasselbe Buch. Darum ist sie nicht die Gegenkraft.</p>', "gegenkraft('Erde', 'zieht', 'Buch', 'nach unten')"),
+ ]),
+
+ dict(id='ak6', abschnitt='A', kompetenz='4.4-1, 4.2-1', stufe='kern', titel='Zwei Bürostühle', lernen='wechsel', skizze=False, figur=f_stuehle(),
+  auftrag=r'Zwei Personen sitzen sich auf Bürostühlen gegenüber, die Füsse in der Luft. Mit dem Stuhl hat Person 1 eine Masse von \(90\;\text{kg}\) und Person 2 eine Masse von \(60\;\text{kg}\). '
+          r'Person 1 stösst Person 2 mit den Händen weg. Die Reibung ist vernachlässigbar.', teile=[
+  w(r'Wie gross ist die Kraft auf Person 1 im Vergleich zur Kraft auf Person 2?', GROSS, 'gleich gross',
+    r'<p>Person 1 drückt Person 2 nach rechts, und Person 2 drückt Person 1 gleich stark nach links. Das gilt, obwohl nur Person 1 aktiv stösst.</p>', 'vergleich(45*N, 45*N)',
+    figur_loesung=gleich([plan(90, (-0.5, 0), {'F_G': (0, -90 * G), 'F_N': (0, 90 * G), 'F': (-45, 0)}, 1.0, 'Person 1', koerper=(70, 46), kurz=KURZ, druck=('F',), boden=50),
+                          plan(60, (0.75, 0), {'F_G': (0, -60 * G), 'F_N': (0, 60 * G), 'F': (45, 0)}, 1.0, 'Person 2', koerper=(70, 46), kurz=KURZ, druck=('F',), boden=50)])),
+  w(r'Wer wird beim Stoss stärker beschleunigt?', ('Person 1', 'Person 2', 'beide gleich stark'), 'Person 2',
+    r'<p>Die Kräfte sind gleich gross, die Massen nicht. Person 2 hat weniger Masse, ist also weniger träge und rollt schneller weg.</p>', 'staerker(45*N, 90*kg, 60*kg)'),
+  t(r'Die beiden Kräfte sind gleich gross und entgegengesetzt. Warum bleiben trotzdem nicht beide stehen?', r'Die Kräfte wirken auf verschiedene Körper. Darum heben sie sich nicht auf.',
+    r'<p>Aufheben können sich nur Kräfte auf denselben Körper. Zeichne jede Person einzeln: Auf Person 1 wirkt waagrecht nur eine Kraft nach links, auf Person 2 nur eine Kraft nach rechts. Beide haben also eine Gesamtkraft und werden schneller.</p>',
+    'summe_null(N, -N) and not summe_null(N) and not summe_null(-N)'),
+ ]),
+
+ dict(id='ak7', abschnitt='A', kompetenz='4.4-3', stufe='kern', titel='Farbeimer', lernen='normal', figur=f_eimer(),
+  auftrag=r'Ein Farbeimer (\(8.00\;\text{kg}\)) steht auf dem Boden. Wie gross ist die Normalkraft, mit der der Boden ihn trägt?', werte=dict(m='8.00*kg', F_G='8*kg*g'), teile=[
+  t(r'Niemand berührt den Eimer.', r'\(F_N \approx 78.5\;\text{N}\)',
+    r'<p><strong>Ansatz:</strong> Der Eimer ruht, also ist die Gesamtkraft null.</p>\[ F_N - F_G = 0 \]\[ F_N = F_G = m \cdot g \]\[ F_N = 8.00\;\text{kg} \cdot 9.81\;\text{m/s}^2 \approx 78.5\;\text{N} \]'
+    r'<p>Von den vier Fällen ist nur hier die Normalkraft gleich gross wie die Gewichtskraft.</p>', '8.00*kg*g', werte=dict(F_N='8*kg*g'), figur_loesung=plan(8, (0, 0), {'F_G': (0, -8 * G), 'F_N': (0, 8 * G)}, 0.8, koerper=(80, 26))),
+  t(r'Eine Person drückt mit \(F = 40.0\;\text{N}\) senkrecht nach unten auf den Deckel.', r'\(F_N \approx 118\;\text{N}\)',
+    r'<p><strong>Ansatz:</strong> Nach oben wirkt \(F_N\), nach unten wirken \(F_G\) und \(F\).</p>\[ F_N - F_G - F = 0 \]\[ F_N = m \cdot g + F \]\[ F_N = 8.00\;\text{kg} \cdot 9.81\;\text{m/s}^2 + 40.0\;\text{N} \approx 118\;\text{N} \]'
+    r'<p>Der Boden muss jetzt den Eimer und die Kraft der Person tragen.</p>', '40.0*N + 8.00*kg*g', werte=dict(F='40.0*N', F_N='8*kg*g + 40*N'),
+    figur_loesung=plan(8, (0, 0), {'F_G': (0, -8 * G), 'F_N': (0, 8 * G + 40), 'F': (0, -40)}, 0.8, koerper=(80, 26), druck=('F',))),
+  t(r'Die Person zieht mit \(F = 30.0\;\text{N}\) am Henkel senkrecht nach oben.', r'\(F_N \approx 48.5\;\text{N}\)',
+    r'<p><strong>Ansatz:</strong> Nach oben wirken jetzt \(F_N\) und \(F\).</p>\[ F_N + F - F_G = 0 \]\[ F_N = m \cdot g - F \]\[ F_N = 8.00\;\text{kg} \cdot 9.81\;\text{m/s}^2 - 30.0\;\text{N} \approx 48.5\;\text{N} \]'
+    r'<p>Die Person trägt einen Teil des Gewichts, der Boden nur noch den Rest.</p>', '8.00*kg*g - 30.0*N', werte=dict(F='30.0*N', F_N='8*kg*g - 30*N'),
+    figur_loesung=plan(8, (0, 0), {'F_G': (0, -8 * G), 'F_N': (0, 8 * G - 30), 'F': (0, 30)}, 0.8, koerper=(80, 26))),
+  t(r'Mit welcher Kraft muss die Person nach oben ziehen, damit der Eimer den Boden gerade nicht mehr belastet?', r'\(F \approx 78.5\;\text{N}\)',
+    r'<p><strong>Ansatz:</strong> Der Boden trägt nichts mehr, also ist \(F_N = 0\). Der Eimer ruht noch.</p>\[ F - F_G = 0 \]\[ F = m \cdot g \]\[ F = 8.00\;\text{kg} \cdot 9.81\;\text{m/s}^2 \approx 78.5\;\text{N} \]'
+    r'<p>Zieht die Person noch stärker, hebt der Eimer ab. Kleiner als null kann die Normalkraft nicht werden: Der Boden kann nur drücken, nicht ziehen.</p>', '8.00*kg*g', werte=dict(F='8*kg*g', F_N='0*N'),
+    figur_loesung=plan(8, (0, 0), {'F_G': (0, -8 * G), 'F': (0, 8 * G)}, 0.8, koerper=(80, 26))),
+ ]),
+
+ # ══ A: Vertiefung ════════════════════════════════════════════════════════════════════════════════
+ dict(id='av1', abschnitt='A', kompetenz='4.4-4, 4.4-1', stufe='vertiefung', titel='Zwei Harassen', lernen='wechsel', figur=f_harassen(),
+  auftrag=r'Zwei Harassen mit Flaschen stehen übereinander auf dem Boden. Die obere hat eine Masse von \(m_1 = 12.0\;\text{kg}\), die untere eine Masse von \(m_2 = 18.0\;\text{kg}\).',
+  werte=dict(m_1='12.0*kg', m_2='18.0*kg', F_G1='12*kg*g', F_G2='18*kg*g'), teile=[
+  t(r'Zeichne alle Kräfte auf die <em>untere</em> Harasse und berechne sie.', r'\(F_G \approx 177\;\text{N}\), \(F_{\text{oben}} \approx 118\;\text{N}\), \(F_N \approx 294\;\text{N}\)',
+    r'<p><strong>Ansatz:</strong> zuerst die obere Harasse. Sie ruht, also drückt die untere sie mit \(F_{\text{unten}} = m_1 \cdot g\) nach oben. Nach dem Wechselwirkungsgesetz drückt die obere Harasse gleich stark auf die untere.</p>'
+    r'\[ F_{\text{oben}} = F_{\text{unten}} = m_1 \cdot g \]\[ F_{\text{oben}} = 12.0\;\text{kg} \cdot 9.81\;\text{m/s}^2 \approx 118\;\text{N} \]<p>Dann die untere Harasse, auch sie ruht:</p>\[ F_G = m_2 \cdot g \]\[ F_G = 18.0\;\text{kg} \cdot 9.81\;\text{m/s}^2 \approx 177\;\text{N} \]'
+    r'\[ F_N - F_G - F_{\text{oben}} = 0 \]\[ F_N = F_G + F_{\text{oben}} = (m_1 + m_2) \cdot g \]\[ F_N = (12.0\;\text{kg} + 18.0\;\text{kg}) \cdot 9.81\;\text{m/s}^2 \approx 294\;\text{N} \]'
+    r'<p>Der Boden trägt beide Harassen. Auf die untere wirkt nicht die Gewichtskraft der oberen, sondern die Kraft, mit der die obere drückt. Hier sind die beiden gleich gross, in b) nicht mehr.</p>',
+    '(18.0*kg*g, 12.0*kg*g, 18.0*kg*g + 12.0*kg*g)', werte=dict(F_G='18*kg*g', F_oben='12*kg*g', F_unten='12*kg*g', F_N='30*kg*g'),
+    figur_loesung=gleich([plan(12, (0, 0), {'F_G': (0, -12 * G), 'F_unten': (0, 12 * G)}, 0.5, 'obere Harasse', koerper=(80, 22), links=('F_unten',)), plan(18, (0, 0), {'F_G': (0, -18 * G), 'F_N': (0, 30 * G), 'F_oben': (0, -12 * G)}, 0.5, 'untere Harasse', koerper=(80, 22), druck=('F_oben',))])),
+  t(r'Eine Person zieht mit \(F = 50.0\;\text{N}\) senkrecht nach oben an der oberen Harasse. Mit welcher Kraft drückt die obere Harasse jetzt auf die untere, und wie gross ist die Normalkraft des Bodens?',
+    r'\(F_{\text{oben}} \approx 67.7\;\text{N}\), \(F_N \approx 244\;\text{N}\)',
+    r'<p><strong>Ansatz:</strong> Kräftegleichgewicht für jede Harasse einzeln. Auf die obere wirken nach oben die Person und die untere Harasse.</p>'
+    r'\[ F + F_{\text{unten}} - m_1 \cdot g = 0 \]\[ F_{\text{unten}} = m_1 \cdot g - F \]\[ F_{\text{unten}} = 12.0\;\text{kg} \cdot 9.81\;\text{m/s}^2 - 50.0\;\text{N} \approx 67.7\;\text{N} \]'
+    r'<p>Gleich stark drückt die obere auf die untere Harasse.</p>\[ F_{\text{oben}} = F_{\text{unten}} \]\[ F_N = m_2 \cdot g + F_{\text{oben}} \]\[ F_N = 18.0\;\text{kg} \cdot 9.81\;\text{m/s}^2 + 67.7\;\text{N} \approx 244\;\text{N} \]'
+    r'<p>Beide Kräfte sind um \(50\;\text{N}\) kleiner als in a). Die Person entlastet die untere Harasse und den Boden gleich stark.</p>',
+    '(12.0*kg*g - 50.0*N, (12.0*kg + 18.0*kg)*g - 50.0*N)', werte=dict(F='50.0*N', F_oben='12*kg*g - 50*N', F_unten='12*kg*g - 50*N', F_N='30*kg*g - 50*N'),
+    figur_loesung=gleich([plan(12, (0, 0), {'F_G': (0, -12 * G), 'F_unten': (0, 12 * G - 50), 'F': (0, 50)}, 0.5, 'obere Harasse', koerper=(80, 22), links=('F_unten',)),
+                          plan(18, (0, 0), {'F_G': (0, -18 * G), 'F_N': (0, 30 * G - 50), 'F_oben': (0, 50 - 12 * G)}, 0.5, 'untere Harasse', koerper=(80, 22), druck=('F_oben',))])),
+ ]),
+
+ # ══ B Federkraft, Reibung, Luftwiderstand: Kern ══════════════════════════════════════════════════
+ dict(id='bk1', abschnitt='B', kompetenz='4.4-3', stufe='kern', titel='Federn, Reibung und Luft', lernen='reibung', skizze=False, probe=['mu_H', 'mu_G'],
+  auftrag=r'Richtig oder falsch? Begründe oder nenne ein Gegenbeispiel.', teile=[
+  w(r'Hängt man die doppelte Last an eine Feder, wird die Feder doppelt so lang.', RF, 'Falsch',
+    r'<p>Die <em>Verlängerung</em> verdoppelt sich, nicht die Länge. Eine Feder, die ohne Last \(10\;\text{cm}\) und mit Last \(14\;\text{cm}\) lang ist, misst mit der doppelten Last \(18\;\text{cm}\).</p>', 'urteil(10 + 2*4 == 2*(10 + 4))'),
+  w(r'Auf einem waagrechten Boden steht eine Kiste. Niemand schiebt oder zieht. Es wirkt keine Reibungskraft auf sie.', RF, 'Richtig',
+    r'<p>Haftreibung hält nur dagegen, wenn etwas die Kiste verschieben will. \(\mu_{\text{H}} \cdot F_N\) ist der grösste mögliche Wert, nicht der Wert, der immer wirkt.</p>', 'urteil(haftkraft(0*N, 10*kg, 0.5).v == 0)',
+    werte=dict(mu_H='0.5', F_N='10*kg*g')),
+  w(r'Eine Kiste gleitet einmal auf der grossen und einmal auf der kleinen Seitenfläche, alle Seiten sind gleich rau. Auf der grossen Fläche ist die Reibungskraft grösser.', RF, 'Falsch',
+    r'<p>In \(F_R = \mu_{\text{G}} \cdot F_N\) kommt die Fläche nicht vor. Die Reibungskraft ist in beiden Fällen gleich gross.</p>', 'urteil((0.4*10*kg*g).v > (0.4*10*kg*g).v)',
+    werte=dict(mu_G='0.4', F_N='10*kg*g', F_R='0.4*10*kg*g')),
+  w(r'Um eine Kiste loszuschieben, braucht es meist mehr Kraft, als um sie danach gleichmässig weiterzuschieben.', RF, 'Richtig',
+    r'<p>Die Haftreibungszahl ist meist grösser als die Gleitreibungszahl.</p>', 'urteil((0.5*10*kg*g).v > (0.4*10*kg*g).v)'),
+  w(r'Die Reibungszahl gibt man in Newton an.', RF, 'Falsch',
+    r'<p>Sie ist das Verhältnis zweier Kräfte, Newton kürzt sich weg. Die Reibungszahl hat keine Einheit.</p>', 'urteil((40*N/(100*N)).d == N.d)'),
+  w(r'Fährt ein Auto doppelt so schnell, ist auch der Luftwiderstand doppelt so gross.', RF, 'Falsch',
+    r'<p>Er ist viermal so gross, denn er wächst mit dem Quadrat der Geschwindigkeit.</p>', 'urteil(((60*km/h)**2).v == 2*((30*km/h)**2).v)'),
+ ]),
+
+ dict(id='bk2', abschnitt='B', kompetenz='4.4-3', stufe='kern', titel='Drei Federn', lernen='feder', skizze=False,
+  auftrag=r'Die drei Aufgaben sind voneinander unabhängig. Das Federgesetz gilt auch, wenn eine Feder zusammengedrückt wird: \(s\) ist dann die Verkürzung.', teile=[
+  t(r'Die Feder in einem Kugelschreiber hat die Federkonstante \(400\;\text{N/m}\). Du drückst sie um \(5.0\;\text{mm}\) zusammen. Welche Kraft brauchst du?', r'\(F = 2.0\;\text{N}\)',
+    r'<p><strong>Ansatz:</strong> Federgesetz.</p>\[ s = 5.0\;\text{mm} = \frac{5.0\;\text{m}}{1000} = 0.0050\;\text{m} \]\[ F = D \cdot s \]\[ F = 400\;\text{N/m} \cdot 0.0050\;\text{m} = 2.0\;\text{N} \]'
+    r'<p>Das entspricht der Gewichtskraft von zwei Tafeln Schokolade. Ein Daumen schafft das leicht.</p>', '400*N/m*5.0*mm', werte=dict(D='400*N/m', s='5.0*mm', F='2.0*N')),
+  t(r'Eine Zugfeder an einem Garagentor wird mit \(270\;\text{N}\) gezogen und dabei \(30.0\;\text{cm}\) länger. Wie gross ist die Federkonstante?', r'\(D = 900\;\text{N/m}\)',
+    r'<p><strong>Ansatz:</strong> Federgesetz, nach der Federkonstante umgestellt.</p>\[ s = 30.0\;\text{cm} = \frac{30.0\;\text{m}}{100} = 0.300\;\text{m} \]\[ F = D \cdot s \]\[ D = \frac{F}{s} \]\[ D = \frac{270\;\text{N}}{0.300\;\text{m}} = 900\;\text{N/m} \]'
+    r'<p>Für jeden Zentimeter braucht es \(9\;\text{N}\) mehr.</p>', '270*N/(30.0*cm)', werte=dict(D='900*N/m', s='30.0*cm', F='270*N')),
+  t(r'Die Federgabel eines Mountainbikes hat die Federkonstante \(8.0\;\text{kN/m}\). Beim Aufsitzen wird sie mit \(400\;\text{N}\) belastet. Um wie viele Zentimeter federt sie ein?', r'\(s = 5.0\;\text{cm}\)',
+    r'<p><strong>Ansatz:</strong> Federgesetz, nach der Verkürzung umgestellt.</p>\[ D = 8.0\;\text{kN/m} = 8.0 \cdot 1000\;\text{N/m} = 8000\;\text{N/m} \]\[ F = D \cdot s \]\[ s = \frac{F}{D} \]\[ s = \frac{400\;\text{N}}{8000\;\text{N/m}} = 0.050\;\text{m} = 5.0\;\text{cm} \]'
+    r'<p>Diese Feder ist \(20\)-mal so hart wie die Feder im Kugelschreiber.</p>', '400*N/(8.0*kN/m)', werte=dict(D='8.0*kN/m', F='400*N', s='5.0*cm')),
+ ]),
+
+ dict(id='bk3', abschnitt='B', kompetenz='4.4-3', stufe='kern', titel='Blumenampel', lernen='federwaage', figur=f_ampel(),
+  auftrag=r'Eine Feder ist ohne Last \(24.0\;\text{cm}\) lang. Mit einer Blumenampel (\(1.60\;\text{kg}\)) ist sie \(32.0\;\text{cm}\) lang. Die Masse der Feder ist vernachlässigbar.', werte=dict(D='1.6*kg*g/(8.0*cm)', l_0='24.0*cm'), teile=[
+  t(r'Wie gross ist die Federkonstante?', r'\(D \approx 196\;\text{N/m}\)',
+    r'<p><strong>Ansatz:</strong> Die Ampel hängt ruhig, also ist die Federkraft gleich gross wie die Gewichtskraft. In das Federgesetz gehört die Verlängerung, nicht die Länge.</p>'
+    r'\[ s = 32.0\;\text{cm} - 24.0\;\text{cm} = 8.0\;\text{cm} = 0.080\;\text{m} \]\[ F_F = F_G \]\[ D \cdot s = m \cdot g \]\[ D = \frac{m \cdot g}{s} \]\[ D = \frac{1.60\;\text{kg} \cdot 9.81\;\text{m/s}^2}{0.080\;\text{m}} \approx 196\;\text{N/m} \]'
+    r'<p>Für jeden Zentimeter Verlängerung braucht es rund \(2\;\text{N}\).</p>', '1.60*kg*g/(32.0*cm - 24.0*cm)', werte=dict(m='1.60*kg', s='8.0*cm', F_G='1.6*kg*g', F_F='1.6*kg*g'),
+    figur_loesung=plan(1.6, (0, 0), {'F_G': (0, -1.6 * G), 'F_F': (0, 1.6 * G)}, 2.6, koerper=(66, 40), boden=False)),
+  t(r'Nach dem Giessen hat die Ampel eine Masse von \(2.30\;\text{kg}\). Wie lang ist die Feder jetzt?', r'\(l = 35.5\;\text{cm}\)',
+    r'<p>Es sind dieselben Kräfte wie bei a), nur grösser.</p><p><strong>Ansatz:</strong> Federgesetz, nach der Verlängerung umgestellt. Dazu kommt die Länge ohne Last \(l_0\).</p>'
+    r'\[ D \cdot s = m \cdot g \]\[ s = \frac{m \cdot g}{D} \]\[ s = \frac{2.30\;\text{kg} \cdot 9.81\;\text{m/s}^2}{196.2\;\text{N/m}} = 0.115\;\text{m} = 11.5\;\text{cm} \]\[ l = l_0 + s \]\[ l = 24.0\;\text{cm} + 11.5\;\text{cm} = 35.5\;\text{cm} \]'
+    r'<p>Gerechnet ist mit dem nicht gerundeten Wert der Federkonstante. Durch das Wasser wird die Feder \(3.5\;\text{cm}\) länger.</p>',
+    '24.0*cm + (32.0*cm - 24.0*cm)*(2.30*kg/(1.60*kg))', werte=dict(m='2.30*kg', s='11.5*cm', l='35.5*cm', F_G='2.3*kg*g', F_F='2.3*kg*g'),
+    figur_loesung=plan(2.3, (0, 0), {'F_G': (0, -2.3 * G), 'F_F': (0, 2.3 * G)}, 2.6, koerper=(66, 40), boden=False)),
+  t(r'Ab \(40.0\;\text{cm}\) Länge wird die Feder überdehnt. Welche Masse darf höchstens daran hängen?', r'\(m = 3.20\;\text{kg}\)',
+    r'<p>Es sind dieselben Kräfte wie bei a).</p><p><strong>Ansatz:</strong> Kräftegleichgewicht, nach der Masse umgestellt.</p>\[ s = 40.0\;\text{cm} - 24.0\;\text{cm} = 16.0\;\text{cm} = 0.160\;\text{m} \]\[ m \cdot g = D \cdot s \]\[ m = \frac{D \cdot s}{g} \]'
+    r'\[ m = \frac{196.2\;\text{N/m} \cdot 0.160\;\text{m}}{9.81\;\text{m/s}^2} = 3.20\;\text{kg} \]<p>Kontrolle ohne Rechnung: \(16.0\;\text{cm}\) sind das Doppelte von \(8.0\;\text{cm}\), also darf die Masse doppelt so gross sein wie in a).</p>',
+    '1.60*kg*(40.0*cm - 24.0*cm)/(32.0*cm - 24.0*cm)', werte=dict(m='3.2*kg', s='16.0*cm', F_G='3.2*kg*g', F_F='3.2*kg*g'),
+    figur_loesung=plan(3.2, (0, 0), {'F_G': (0, -3.2 * G), 'F_F': (0, 3.2 * G)}, 2.6, koerper=(66, 40), boden=False)),
+ ]),
+
+ dict(id='bk4', abschnitt='B', kompetenz='4.4-3', stufe='kern', titel='Reibung im Alltag', lernen='reibung', skizze=False,
+  auftrag=r'Welche Reibung ist gemeint?', teile=[
+  w(r'Ein Laptop liegt auf einem schrägen Pult. Sie verhindert, dass er rutscht.', REIBARTEN, 'Haftreibung', r'<p>Die Flächen bewegen sich nicht gegeneinander.</p>', 'reibungsart(gleitet=False)'),
+  w(r'Ein beladener Handwagen rollt auf ebenem Boden aus. Sie wirkt zwischen Rädern und Boden und macht ihn langsamer.', REIBARTEN, 'Rollreibung', r'<p>Rad und Boden verformen sich beim Rollen ein wenig. Rollreibung ist viel kleiner als Gleitreibung, darum haben schwere Dinge Räder.</p>', 'reibungsart(gleitet=False, rollt_aus=True)'),
+  w(r'Ein Auto rutscht mit blockierten Rädern über die Strasse. Sie bremst das Auto.', REIBARTEN, 'Gleitreibung', r'<p>Die Räder drehen sich nicht, der Gummi gleitet über den Asphalt.</p>', 'reibungsart(gleitet=True)'),
+  w(r'Ein Velo fährt an, ohne dass das Hinterrad durchdreht. Sie schiebt das Velo nach vorne.', REIBARTEN, 'Haftreibung',
+    r'<p>Das Rad dreht sich, aber dort, wo es die Strasse berührt, gleitet es nicht. Haftreibung kann also auch antreiben.</p>', 'reibungsart(gleitet=False)'),
+ ]),
+
+ dict(id='bk5', abschnitt='B', kompetenz='4.4-3', stufe='kern', titel='Schrank verschieben', lernen='kiste', quelle='Stahl auf Beton', figur=f_schrank(),
+  auftrag=r'Ein Stahlschrank (\(90.0\;\text{kg}\)) steht auf einem ebenen Betonboden. Eine Person schiebt ihn waagrecht. Für Stahl auf Beton gilt \(\mu_{\text{H}} = 0.35\) und \(\mu_{\text{G}} = 0.20\).',
+  werte=dict(m='90.0*kg', mu_H='0.35', mu_G='0.20', F_N='90*kg*g', F_G='90*kg*g', F_Hmax='0.35*90*kg*g'), teile=[
+  t(r'Wie gross kann die Haftreibungskraft höchstens werden?', r'\(F_{\text{H,max}} \approx 309\;\text{N}\)',
+    r'<p><strong>Ansatz:</strong> grösste Haftreibungskraft. Auf ebenem Boden ist \(F_N = F_G\), solange die Person waagrecht schiebt.</p>\[ F_{\text{H,max}} = \mu_{\text{H}} \cdot F_N = \mu_{\text{H}} \cdot m \cdot g \]\[ F_{\text{H,max}} = 0.35 \cdot 90.0\;\text{kg} \cdot 9.81\;\text{m/s}^2 \approx 309\;\text{N} \]'
+    r'<p>Schiebt die Person stärker, rutscht der Schrank los. Die Skizze zeigt die Grenze.</p>', '0.35*(90.0*kg*g)', werte=dict(F_Schub='0.35*90*kg*g', F_R='0.35*90*kg*g'),
+    figur_loesung=waagrecht(90, {'F_Schub': 0.35 * 90 * G}, {'F_R': 0.35 * 90 * G}, 0.3)),
+  t(r'Die Person schiebt mit \(250\;\text{N}\). Bewegt sich der Schrank, und wie gross ist die Reibungskraft?', r'Nein. Die Reibungskraft beträgt \(F_R = 250\;\text{N}\).',
+    r'<p><strong>Ansatz:</strong> Schubkraft mit der grössten Haftreibungskraft vergleichen.</p>\[ 250\;\text{N} \lt 309\;\text{N} \]<p>Der Schrank bleibt stehen, also heben sich die waagrechten Kräfte auf.</p>\[ F_{\text{Schub}} - F_R = 0 \]\[ F_R = F_{\text{Schub}} = 250\;\text{N} \]'
+    r'<p>Die Haftreibung hält genau so stark dagegen, wie geschoben wird. Sie beträgt nicht \(309\;\text{N}\), sonst würde der Schrank rückwärts rutschen.</p>',
+    '(haftkraft(250*N, 90.0*kg, 0.35), 250*N < 0.35*90.0*kg*g)', werte=dict(F_Schub='250*N', F_R='250*N'), figur_loesung=waagrecht(90, {'F_Schub': 250}, {'F_R': 250}, 0.3)),
+  t(r'Der Schrank gleitet jetzt. Mit welcher Kraft schiebt ihn die Person mit konstanter Geschwindigkeit weiter?', r'\(F_{\text{Schub}} \approx 177\;\text{N}\)',
+    r'<p><strong>Ansatz:</strong> Konstante Geschwindigkeit heisst, die Schubkraft ist gleich gross wie die Gleitreibungskraft.</p>\[ F_{\text{Schub}} = F_R = \mu_{\text{G}} \cdot m \cdot g \]\[ F_{\text{Schub}} = 0.20 \cdot 90.0\;\text{kg} \cdot 9.81\;\text{m/s}^2 \approx 177\;\text{N} \]'
+    r'<p>Das ist gut halb so viel wie beim Losschieben. Darum lohnt es sich, in Bewegung zu bleiben.</p>', '0.20*(90.0*kg*g)', werte=dict(F_Schub='0.20*90*kg*g', F_R='0.20*90*kg*g'), figur_loesung=waagrecht(90, {'F_Schub': 0.2 * 90 * G}, {'F_R': 0.2 * 90 * G}, 0.3)),
+  t(r'Ausgeräumt hat der Schrank noch \(60.0\;\text{kg}\). Welche Schubkraft braucht es jetzt mindestens zum Losschieben?', r'\(F_{\text{Schub}} \approx 206\;\text{N}\)',
+    r'<p><strong>Ansatz:</strong> wie bei a), mit der kleineren Masse.</p>\[ F_{\text{Schub}} = \mu_{\text{H}} \cdot m \cdot g \]\[ F_{\text{Schub}} = 0.35 \cdot 60.0\;\text{kg} \cdot 9.81\;\text{m/s}^2 \approx 206\;\text{N} \]'
+    r'<p>Ein Drittel weniger Masse, ein Drittel weniger Kraft. Jetzt reichen auch die \(250\;\text{N}\) aus b).</p>', '0.35*(90.0*kg*g)*(60.0*kg/(90.0*kg))',
+    werte=dict(m='60.0*kg', F_G='60*kg*g', F_N='60*kg*g', F_Schub='0.35*60*kg*g', F_R='0.35*60*kg*g'), figur_loesung=waagrecht(60, {'F_Schub': 0.35 * 60 * G}, {'F_R': 0.35 * 60 * G}, 0.3)),
+ ]),
+
+ dict(id='bk6', abschnitt='B', kompetenz='4.4-3', stufe='kern', titel='Messung mit dem Kraftmesser', lernen='reibung', quelle='Holz auf Holz',
+  figur=[f_messung(), graph([([(0, 0), (2, 4), (2.1, 3), (5, 3)], '#b85a00', '', (0, 0))], 5, 1, 5, 1, ('t', '', 's'), ('F', '', 'N'),
+                            'Kraft-Zeit-Diagramm: Die Kraft steigt in 2 Sekunden gleichmässig auf 4 Newton, fällt dann rasch auf 3 Newton und bleibt so.')],
+  auftrag=r'Eine kleine Winde zieht einen Holzklotz (\(0.800\;\text{kg}\)) an einer waagrechten Schnur über ein waagrechtes Holzbrett. Zuerst steht der Klotz, danach gleitet er mit konstanter Geschwindigkeit. Das Diagramm zeigt die Kraft \(F\) am Kraftmesser.',
+  werte=dict(m='0.800*kg', F_N='0.8*kg*g', F_G='0.8*kg*g', F_Hmax='4.0*N'), teile=[
+  t(r'Lies ab: Wie gross ist die grösste Haftreibungskraft, wie gross die Gleitreibungskraft?', r'\(F_{\text{H,max}} = 4.0\;\text{N}\), \(F_R = 3.0\;\text{N}\)',
+    r'<p>Bis \(2\;\text{s}\) steht der Klotz. Die Haftreibung wächst mit der Zugkraft mit, bis zum Höchstwert \(4.0\;\text{N}\). Dann rutscht er los.</p><p>Danach gleitet er gleichmässig. Die Zugkraft ist jetzt gleich gross wie die Gleitreibungskraft, also \(3.0\;\text{N}\).</p>',
+    '(4.0*N, 3.0*N)', werte=dict(F_R='3.0*N'),
+    figur_loesung=gleich([waagrecht(0.8, {'F': 4}, {'F_R': 4}, 13, 'kurz vor dem Losrutschen', fuell=HOLZ), waagrecht(0.8, {'F': 3}, {'F_R': 3}, 13, 'beim Gleiten', fuell=HOLZ)])),
+  t(r'Berechne die beiden Reibungszahlen und vergleiche sie mit den Richtwerten für Holz auf Holz.', r'\(\mu_{\text{H}} \approx 0.51\), \(\mu_{\text{G}} \approx 0.38\); beide liegen nahe bei den Richtwerten \(0.5\) und \(0.4\).',
+    r'<p>Die Kräfte sind dieselben wie bei a).</p><p><strong>Ansatz:</strong> Reibungsgesetz, nach der Reibungszahl umgestellt. Auf dem waagrechten Brett ist \(F_N = m \cdot g\).</p>'
+    r'\[ F_{\text{H,max}} = \mu_{\text{H}} \cdot F_N \]\[ \mu_{\text{H}} = \frac{F_{\text{H,max}}}{m \cdot g} \]\[ \mu_{\text{H}} = \frac{4.0\;\text{N}}{0.800\;\text{kg} \cdot 9.81\;\text{m/s}^2} \approx 0.51 \]'
+    r'\[ \mu_{\text{G}} = \frac{F_R}{m \cdot g} \]\[ \mu_{\text{G}} = \frac{3.0\;\text{N}}{0.800\;\text{kg} \cdot 9.81\;\text{m/s}^2} \approx 0.38 \]'
+    r'<p>Die Einheiten kürzen sich weg. Wie immer bei solchen Messungen hängt das Ergebnis davon ab, wie glatt das Holz ist.</p>',
+    '(4.0*N/(0.800*kg*g), 3.0*N/(0.800*kg*g), None, None)', werte=dict(F_R='3.0*N', mu_H='4*N/(0.8*kg*g)', mu_G='3*N/(0.8*kg*g)')),
+ ]),
+
+ dict(id='bk7', abschnitt='B', kompetenz='4.4-4, 4.2-2', stufe='kern', titel='Velo auf ebener Strasse', lernen='luft', figur=f_velo(),
+  beleg=r'\(c_w\) und Rollreibung: Richtwerte',
+  auftrag=r'Eine Person fährt mit konstanter Geschwindigkeit auf ebener Strasse, zusammen mit dem Velo hat sie eine Masse von \(85\;\text{kg}\). Es ist windstill. Für den Luftwiderstand gilt \(F_L = \frac{1}{2} \cdot c_w \cdot A \cdot \rho_L \cdot v^2\) mit '
+          r'\(c_w = 0.69\), der Stirnfläche \(A = 0.55\;\text{m}^2\) und der Dichte der Luft \(\rho_L = 1.2\;\text{kg/m}^3\). Die Rollreibungskraft beträgt bei jeder Geschwindigkeit \(4.5\;\text{N}\).',
+  werte=dict(m='85*kg', c_w='0.69', A='0.55*m**2', rho_L='1.2*kg/m**3', F_R='4.5*N'), teile=[
+  t(r'Wie gross ist der Luftwiderstand bei \(18\;\text{km/h}\)?', r'\(F_L \approx 5.7\;\text{N}\)',
+    r'<p><strong>Ansatz:</strong> gegebene Formel, Geschwindigkeit in \(\text{m/s}\).</p>\[ v = 18\;\text{km/h} = \frac{18 \cdot 1000\;\text{m}}{3600\;\text{s}} = 5.0\;\text{m/s} \]<p>Alles ausser der Geschwindigkeit bleibt gleich. Diese Werte sind hier zu \(k\) zusammengefasst:</p>\[ F_L = k \cdot v^2 \]\[ k = \frac{1}{2} \cdot c_w \cdot A \cdot \rho_L \]'
+    r'\[ k = \frac{1}{2} \cdot 0.69 \cdot 0.55\;\text{m}^2 \cdot 1.2\;\text{kg/m}^3 \]\[ k = 0.2277\;\text{kg/m} \]\[ F_L = 0.2277\;\text{kg/m} \cdot (5.0\;\text{m/s})^2 \approx 5.7\;\text{N} \]<p>Bei diesem Tempo sind Luftwiderstand und Rollreibung ähnlich gross.</p>',
+    '0.5*0.69*(0.55*m**2)*(1.2*kg/m**3)*(18*km/h)**2', werte=dict(k='0.2277*kg/m', v='18*km/h', F_L='0.5*0.69*0.55*1.2*25*N'),
+    figur_loesung=waagrecht(85, {'F_A': 0.5 * 0.69 * 0.55 * 1.2 * 25 + 4.5}, {'F_L': 0.5 * 0.69 * 0.55 * 1.2 * 25, 'F_R': 4.5}, 3.2)),
+  t(r'Wie gross ist er bei \(36\;\text{km/h}\)? Vergleiche mit a).', r'\(F_L \approx 23\;\text{N}\), viermal so viel wie bei a)',
+    r'<p><strong>Ansatz:</strong> wie bei a), \(k\) ist gleich geblieben.</p>\[ v = 36\;\text{km/h} = \frac{36 \cdot 1000\;\text{m}}{3600\;\text{s}} = 10\;\text{m/s} \]\[ F_L = k \cdot v^2 \]'
+    r'\[ F_L = 0.2277\;\text{kg/m} \cdot (10\;\text{m/s})^2 \approx 23\;\text{N} \]<p>Die Geschwindigkeit ist doppelt so gross, ihr Quadrat viermal.</p><p>Jetzt ist der Luftwiderstand rund fünfmal so gross wie die Rollreibung.</p>',
+    '(4*0.5*0.69*(0.55*m**2)*(1.2*kg/m**3)*(18*km/h)**2,)', werte=dict(k='0.2277*kg/m', v='36*km/h', F_L='0.5*0.69*0.55*1.2*100*N'),
+    figur_loesung=waagrecht(85, {'F_A': 0.5 * 0.69 * 0.55 * 1.2 * 100 + 4.5}, {'F_L': 0.5 * 0.69 * 0.55 * 1.2 * 100, 'F_R': 4.5}, 3.2)),
+  t(r'Welche Antriebskraft braucht es bei konstant \(36\;\text{km/h}\)?', r'\(F_A \approx 27\;\text{N}\)',
+    r'<p>Die Kräfte sind dieselben wie bei b).</p><p><strong>Ansatz:</strong> Konstante Geschwindigkeit heisst, die Gesamtkraft ist null. Der Antrieb gleicht Luftwiderstand und Rollreibung aus.</p>'
+    r'\[ F_A - F_L - F_R = 0 \]\[ F_A = F_L + F_R \]\[ F_A = 22.8\;\text{N} + 4.5\;\text{N} \approx 27\;\text{N} \]<p>Bei \(18\;\text{km/h}\) sind es nur \(10\;\text{N}\). Schnell fahren kostet vor allem wegen der Luft so viel Kraft.</p>',
+    '0.5*0.69*(0.55*m**2)*(1.2*kg/m**3)*(36*km/h)**2 + 4.5*N', werte=dict(F_L='0.5*0.69*0.55*1.2*100*N', F_A='(0.5*0.69*0.55*1.2*100 + 4.5)*N')),
+ ]),
+
+ # ══ B: Vertiefung ════════════════════════════════════════════════════════════════════════════════
+ dict(id='bv1', abschnitt='B', kompetenz='4.4-3, 4.4-4', stufe='vertiefung', titel='Brett an der Wand', lernen='reibung', quelle='Holz auf Holz', figur=f_brett(),
+  auftrag=r'Eine Person drückt ein Holzbrett (\(2.50\;\text{kg}\)) mit der Kraft \(F\) waagrecht gegen eine senkrechte Holzwand. Zwischen Brett und Wand gilt \(\mu_{\text{H}} = 0.50\) und \(\mu_{\text{G}} = 0.40\). Die Reibung an den Händen ist vernachlässigbar.',
+  werte=dict(m='2.50*kg', mu_H='0.50', mu_G='0.40', F_G='2.5*kg*g', F_R='2.5*kg*g', F_Hmax='2.5*kg*g'), teile=[
+  t(r'Wie stark muss die Person mindestens drücken, damit das Brett nicht rutscht?', r'\(F \approx 49.1\;\text{N}\)',
+    r'<p><strong>Ansatz:</strong> Das Brett ruht, waagrecht und senkrecht heben sich die Kräfte auf. Die Normalkraft kommt von der Wand und ist waagrecht.</p>\[ F_N = F \]\[ F_R = F_G = m \cdot g \]'
+    r'<p>An der Grenze ist die Haftreibung am grössten:</p>\[ F_{\text{H,max}} = \mu_{\text{H}} \cdot F_N = \mu_{\text{H}} \cdot F \]\[ \mu_{\text{H}} \cdot F = m \cdot g \]\[ F = \frac{m \cdot g}{\mu_{\text{H}}} \]\[ F = \frac{2.50\;\text{kg} \cdot 9.81\;\text{m/s}^2}{0.50} \approx 49.1\;\text{N} \]'
+    r'<p>Das ist doppelt so viel wie die Gewichtskraft. Das Brett zu tragen wäre leichter, als es an die Wand zu drücken.</p>',
+    '2.50*kg*g/0.50', werte=dict(F='5*kg*g', F_N='5*kg*g'), figur_loesung=an_der_wand(2.5, 5 * G)),
+  t(r'Das Brett ist ins Rutschen gekommen. Wie stark muss die Person drücken, damit es mit konstanter Geschwindigkeit nach unten gleitet?', r'\(F \approx 61.3\;\text{N}\)',
+    r'<p><strong>Ansatz:</strong> Konstante Geschwindigkeit heisst, die Gesamtkraft ist null. Die Reibungskraft ist wieder gleich gross wie die Gewichtskraft, jetzt aber als Gleitreibung.</p>'
+    r'\[ \mu_{\text{G}} \cdot F = m \cdot g \]\[ F = \frac{m \cdot g}{\mu_{\text{G}}} \]\[ F = \frac{2.50\;\text{kg} \cdot 9.81\;\text{m/s}^2}{0.40} \approx 61.3\;\text{N} \]'
+    r'<p>Das ist mehr als bei a): Rutscht das Brett einmal, reicht die Kraft aus a) nicht mehr, es würde immer schneller.</p>',
+    '2.50*kg*g/0.40', werte=dict(F='6.25*kg*g', F_N='6.25*kg*g'), figur_loesung=an_der_wand(2.5, 6.25 * G)),
+ ]),
+
+ dict(id='bv2', abschnitt='B', kompetenz='4.4-3', stufe='vertiefung', titel='Zwei Federn im Prüfstand', lernen='feder', skizze=False,
+  figur=graph([([(0, 0), (20, 60)], '#1f5fa8', 'A', (17.8, 43)), ([(0, 0), (12, 60)], '#b85a00', 'B', (8.6, 50))], 20, 4, 60, 10, ('s', '', 'cm'), ('F', '', 'N'),
+              'Kraft-Weg-Diagramm zweier Federn. Beide Linien sind Geraden durch den Ursprung. Feder A erreicht 60 Newton bei 20 Zentimetern, Feder B bei 12 Zentimetern.'),
+  auftrag=r'In einem Prüfstand werden zwei Zugfedern gedehnt. Das Diagramm zeigt die Zugkraft \(F\) und die Verlängerung \(s\).', teile=[
+  t(r'Bestimme die Federkonstanten der beiden Federn. Welche Feder ist härter?', r'\(D_A = 300\;\text{N/m}\), \(D_B = 500\;\text{N/m}\); Feder B ist härter.',
+    r'<p><strong>Ansatz:</strong> Die Federkonstante ist die Steigung der Geraden. Am genauesten wird es mit einem Punkt weit weg vom Ursprung.</p>\[ D = \frac{F}{s} \]'
+    r'\[ D_A = \frac{60\;\text{N}}{0.20\;\text{m}} = 300\;\text{N/m} \]\[ D_B = \frac{60\;\text{N}}{0.12\;\text{m}} = 500\;\text{N/m} \]<p>Je steiler die Gerade, desto härter die Feder.</p>',
+    '(60*N/(20*cm), 60*N/(12*cm))', werte=dict(F='60*N', s='0.20*m', D='300*N/m', D_A='300*N/m', D_B='500*N/m')),
+  t(r'Die beiden Federn werden aneinandergehängt, und am unteren Ende zieht eine Kraft von \(45\;\text{N}\). Um wie viele Zentimeter werden sie zusammen länger? Die Massen der Federn sind vernachlässigbar.', r'\(s = 24\;\text{cm}\)',
+    r'<p><strong>Ansatz:</strong> Jede Feder gibt die Kraft unverändert an die andere weiter. An beiden ziehen also \(45\;\text{N}\), und die Verlängerungen addieren sich.</p>'
+    r'\[ s_A = \frac{F}{D_A} \]\[ s_A = \frac{45\;\text{N}}{300\;\text{N/m}} = 0.15\;\text{m} \]\[ s_B = \frac{F}{D_B} \]\[ s_B = \frac{45\;\text{N}}{500\;\text{N/m}} = 0.090\;\text{m} \]\[ s = s_A + s_B \]\[ s = 0.15\;\text{m} + 0.090\;\text{m} = 0.24\;\text{m} = 24\;\text{cm} \]'
+    r'<p>Zusammen sind die Federn weicher als jede einzelne: Für dieselbe Kraft geben sie mehr nach.</p>',
+    '45*N/(60*N)*(20*cm + 12*cm)', werte=dict(F='45*N', D_A='300*N/m', D_B='500*N/m', s_A='15*cm', s_B='9*cm', s='24*cm')),
+ ]),
 
  # ══ C Grundgesetz auf gerader Bahn: Kern ══════════════════════════════════════════════════════════
  dict(id='ck8', abschnitt='C', kompetenz='4.2-1, 4.2-2', stufe='kern', titel='Kraft und Bewegung', lernen='traegheit', skizze=False,

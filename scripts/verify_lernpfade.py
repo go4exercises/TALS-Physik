@@ -9,7 +9,8 @@ r"""Selbsttest der Lernpfade (scripts/lernpfad_*.py), im Pre-Flight aufgerufen. 
      stehen im Aufgabentext.
   4. Kräfteskizzen: Die Summe der Kräfte ist m · a, F_G ist m · g, und die gezeichneten Pfeile haben Länge und Richtung im
      Massstab (gemessen an den Koordinaten im SVG). Verkürzte Pfeile heben sich auf. Die Ausgangsfigur zeigt keine Kraft.
-  5. Teile zum Ankreuzen: Die Antwort wird ausgerechnet und mit resultat verglichen. Jede Gleitreibungszahl steht in REIBUNG.
+  5. Teile zum Ankreuzen: Die Antwort wird ausgerechnet und mit resultat verglichen. Jede Gleitreibungszahl steht in REIBUNG,
+     jede Haftreibungszahl in HAFTUNG.
   6. Umfang (UMFANG), Pflichtfelder, eindeutige ids, kein ß, kein Dezimalkomma.
 Was sich nicht auswerten lässt, ist ein Fehler, sonst würde ein unlesbarer Ausdruck still als geprüft gelten.
 
@@ -24,7 +25,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 PFADE = ['p4_2']
 # (Abschnitt, Stufe): (Aufgaben, Teilaufgaben) nach dem Auftrag vom 30.12.2026; Richtwerte, im Kern dürfen es mehr sein
-UMFANG = {'p4_2': {('C', 'kern'): (7, 14), ('C', 'vertiefung'): (3, 6)}}
+UMFANG = {'p4_2': {('A', 'kern'): (6, 16), ('A', 'vertiefung'): (1, 2), ('B', 'kern'): (6, 22), ('B', 'vertiefung'): (2, 4),
+                   ('C', 'kern'): (7, 14), ('C', 'vertiefung'): (3, 6)}}
 PFLICHT = ('id', 'abschnitt', 'kompetenz', 'stufe', 'titel', 'auftrag', 'teile')
 MATHE = re.compile(r'\\\((.*?)\\\)|\\\[(.*?)\\\]', re.S)
 fehler, zahl = [], dict(resultate=0, wahl=0, gleichungen=0, terme=0, angaben=0, figuren=0, pfeile=0)
@@ -157,11 +159,57 @@ def seilkraft(v0, v1):
     return 500 * kg * g + 500 * kg * (v1 - v0) / (1 * s)
 
 
-NAMEN = dict(urteil=urteil, vergleich=vergleich, tempo=tempo, seilkraft=seilkraft, kg=kg, m=m, s=s, N=N, kN=1000 * N, km=1000 * m, h=h, g=g, bremsweg=bremsweg, anfahrt=anfahrt, reibungszahl=reibungszahl)
+def summe_null(*kraefte):
+    """Heben sich die Kräfte (mit Vorzeichen) auf?"""
+    v = [Q.von(k).v for k in kraefte]
+    return abs(sum(v)) < 1e-9 * max(map(abs, v))
+
+
+def kraftart(beruehrung, laengs=False):
+    """beruehrung: '' (wirkt ohne Berührung), 'seil' oder 'flaeche'; laengs der Fläche oder senkrecht dazu."""
+    return {'': 'Gewichtskraft', 'seil': 'Seilkraft', 'flaeche': 'Reibungskraft' if laengs else 'Normalkraft'}[beruehrung]
+
+
+def skizze(f_ges):
+    return 'Skizze 1' if f_ges.v > 0 else 'Skizze 3' if f_ges.v < 0 else 'Skizze 2'
+
+
+def koffer(vor=0, links=0):
+    """Wohin rollt ein freier Koffer im Wagen, der nach vor/links beschleunigt? Er behält seine Geschwindigkeit, also entgegengesetzt."""
+    if not vor and not links:
+        return 'gar nicht'
+    return ('nach hinten' if vor > 0 else 'nach vorne') if vor else ('nach rechts' if links > 0 else 'nach links')
+
+
+def gegenkraft(wer, was, wen, wohin):
+    """Wechselwirkungsgesetz: Die beiden Körper tauschen die Rollen, die Richtung kehrt um."""
+    wer_, wen_ = {'Schwimmerin': 'Die', 'Wasser': 'Das', 'Erde': 'Die', 'Buch': 'Das', 'Tisch': 'Der', 'Reifen': 'Der', 'Strasse': 'Die'}, {'Der': 'den', 'Die': 'die', 'Das': 'das'}
+    um = {'nach oben': 'nach unten', 'nach vorne': 'nach hinten'}
+    um.update({b: a for a, b in um.items()})
+    return f'{wer_[wen]} {wen} {was} {wen_[wer_[wer]]} {wer} {um[wohin]}'
+
+
+def haftkraft(zug, m, mu):
+    """Haftreibung hält genau so stark dagegen, wie gezogen wird, bis zum Höchstwert."""
+    return zug if zug < mu * m * g else mu * m * g
+
+
+def reibungsart(gleitet, rollt_aus=False):
+    """Gleiten die Flächen aufeinander? Wenn nicht: Wird ein freies Rad gebremst, oder haften die Flächen?"""
+    return 'Gleitreibung' if gleitet else 'Rollreibung' if rollt_aus else 'Haftreibung'
+
+
+def staerker(F, m1, m2):
+    a1, a2 = (F / m1).v, (F / m2).v
+    return 'beide gleich stark' if a1 == a2 else 'Person 1' if a1 > a2 else 'Person 2'
+
+
+NAMEN = dict(summe_null=summe_null, kraftart=kraftart, skizze=skizze, koffer=koffer, gegenkraft=gegenkraft, haftkraft=haftkraft, reibungsart=reibungsart, staerker=staerker,
+             cm=m / 100, mm=m / 1000, urteil=urteil, vergleich=vergleich, tempo=tempo, seilkraft=seilkraft, kg=kg, m=m, s=s, N=N, kN=1000 * N, km=1000 * m, h=h, g=g, bremsweg=bremsweg, anfahrt=anfahrt, reibungszahl=reibungszahl)
 
 
 # ── LaTeX lesen ───────────────────────────────────────────────────────────────────────────────────
-GROESSE = r'(?P<delta>\\Delta\s*)?(?P<buchst>\\mu(?![a-zA-Z])|[a-zA-Z])(?:_(?:\{\\text\{(?P<i1>\w+)\}\}|\{(?P<i2>\w+)\}|(?P<i3>\w)))?'
+GROESSE = r'(?P<delta>\\Delta\s*)?(?P<buchst>\\mu(?![a-zA-Z])|\\rho(?![a-zA-Z])|[a-zA-Z])(?:_(?:\{\\text\{(?P<i1>[\w,]+)\}\}|\{(?P<i2>\w+)\}|(?P<i3>\w)))?'
 TOKEN = re.compile(r'(?P<befehl>\\cdot|\\frac|\\sqrt)|\\text\{(?P<einh>[\w/]+)\}(?:\^(?P<hoch>\d))?|' + GROESSE + r'|\d+(?:\.\d+)?|[-+()^{}]')
 
 
@@ -179,7 +227,7 @@ def zerlege(tex):
         if k.group('einh'):
             tok.append(f"@{k.group('einh')}^{k.group('hoch') or 1}@")
         elif k.group('buchst'):
-            index = k.group('i1') or k.group('i2') or k.group('i3')
+            index = (k.group('i1') or '').replace(',', '') or k.group('i2') or k.group('i3')
             tok.append('#' + ('D' if k.group('delta') else '') + k.group('buchst').strip('\\') + ('_' + index if index else '') + '#')
         else:
             tok.append(k.group(0))
@@ -434,9 +482,9 @@ def teil_pruefen(a, wo, t, erster):
 
     # 3b. Die pruefung rechnet mit den Zahlen der Aufgabenstellung (abgelesene Werte stehen im Diagramm)
     # Fragen zum Ankreuzen ohne Zahlen rechnen mit Beispielwerten
-    if ('wahl' not in t or a.get('kraefte_gegeben')) and not any('data-vt' in f for f in liste(a.get('figur'))):
+    if ('wahl' not in t or a.get('kraefte_gegeben') is True) and not any('data-vt' in f or 'data-graph' in f for f in liste(a.get('figur'))):
         da = [wert(x, {}) for x in re.findall(r'\d+(?:\.\d+)?\s*\\;\s*\\text\{[\w/]+\}(?:\^\d)?', a['auftrag'] + ''.join(x['text'] for x in a['teile']))]
-        for x in re.findall(r'(?<![\w.])\d+(?:\.\d+)?\*(?:kg|kN|km/h|N|m/s\*\*2|m/s|m|s)\b', t['pruefung']):
+        for x in re.findall(r'(?<![\w.])\d+(?:\.\d+)?\*(?:kg/m\*\*3|m\*\*2|kg|kN/m|kN|km/h|N/m|N|m/s\*\*2|m/s|cm|mm|m|s)\b', t['pruefung']):
             if rechne(x).v and not any(w.d == rechne(x).d and abs(w.v - rechne(x).v) <= 1e-9 * w.v for w in da):
                 melde(f'pruefung: {x} steht nicht im Auftrag')
 
@@ -474,6 +522,9 @@ def main(argv):
             if 'ß' in alles or '$' in alles or re.search(r'\d,\d', alles):
                 fehler.append(f'{wo}: ß, $ oder Dezimalkomma')
             mu = re.findall(r'\\mu_\{\\text\{G\}\} = ([\d.]+)', a['auftrag'] + ''.join(t['text'] for t in a['teile']))
+            haft = re.findall(r'\\mu_\{\\text\{H\}\} = ([\d.]+)', a['auftrag'] + ''.join(t['text'] for t in a['teile']))
+            if any(float(x) != modul.HAFTUNG.get(a.get('quelle')) for x in haft):
+                fehler.append(f'{wo}: Haftreibungszahl {haft} ohne Beleg in HAFTUNG')
             if (mu or a.get('quelle')) and (a.get('quelle') not in modul.REIBUNG or any(float(x) != modul.REIBUNG[a['quelle']] for x in mu)
                                             or not all(x in alles for x in re.split(' auf ', a['quelle']))):
                 fehler.append(f'{wo}: Reibungszahl {mu} ohne Beleg in REIBUNG (quelle = {a.get("quelle")})')
@@ -481,7 +532,7 @@ def main(argv):
                 if a.get('kraefte_gegeben'):
                     # Die Pfeile müssen die Kräfte zeigen, die in der Aufgabe stehen
                     for k, (x, y) in figur_pruefen(f, wo).items():
-                        if x and f'{math.hypot(x, y):.0f}\\;\\text{{N}}' not in alles:
+                        if a['kraefte_gegeben'] != 'richtung' and x and f'{math.hypot(x, y):.0f}\\;\\text{{N}}' not in alles:
                             fehler.append(f'{wo}: {k} = {x} N steht nicht im Text')
                 elif 'data-kraft' in f:
                     fehler.append(f'{wo}: Die Ausgangsfigur zeigt eine Kraft')

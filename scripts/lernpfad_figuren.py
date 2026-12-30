@@ -2,7 +2,7 @@ r"""Figuren der Lernpfade als SVG, erzeugt aus Zahlenwerten.
 
   plan(...)      Kräfteskizze eines freigeschnittenen Körpers (Lösungsfigur). Die Pfeile sind massstäblich und tragen ihre
                  Werte als data-Attribute; scripts/verify_lernpfade.py misst die gezeichneten Pfeile nach.
-  vt(...)        v-t-Diagramm aus Eckpunkten.
+  vt(...)        v-t-Diagramm aus Eckpunkten. graph(...) ist die allgemeine Fassung mit freien Achsen und mehreren Linien.
   boden, rad, person, winde, mass, …   Bausteine der Ausgangsfiguren (in lernpfad_<seite>.py). Diese zeigen keine Kräfte.
 
 Farben der Kräfte wie im Trainer Freischneiden, F_ges schwarz und immer getrennt vom Körper: Sie ist die Summe, keine
@@ -21,6 +21,11 @@ KRAFT = {
     'F_Schub': ('Schub', 'Schubkraft', '#b85a00', (-1, 0.45)),
     'F_A': ('A', 'Antriebskraft', '#b85a00', 'boden'),
     'F_B': ('B', 'Bremskraft', '#b85a00', 'boden'),
+    'F_F': ('F', 'Federkraft', '#b85a00', 'rand'),
+    'F_L': ('L', 'Luftwiderstand', '#0f7480', 'seite'),
+    'F': ('', 'Kraft', '#b85a00', 'rand'),
+    'F_oben': ('oben', 'Kraft der oberen Harasse', '#b85a00', 'rand'),
+    'F_unten': ('unten', 'Kraft der unteren Harasse', '#1f5fa8', (-0.24, -1)),
 }
 
 
@@ -96,52 +101,75 @@ def richtung(fx, fy):
     return 'nach oben' if fy > 0 else 'nach unten'
 
 
-def plan(masse, a, kraefte, px, titel='', koerper=(104, 46), kurz=(), boden=True, fuell=FLAECHE, ges=True):
+def plan(masse, a, kraefte, px, titel='', koerper=(104, 46), kurz=(), boden=True, fuell=FLAECHE, ges=True,
+         druck=(), orte={}, links=('F_N',), rund=False, wand=False):
     """masse in kg, a = (ax, ay) in m/s², kraefte = {Kurzname: (Fx, Fy)} in N, px = Bildpunkte je Newton.
     kurz: Kräfte, die verkürzt gezeichnet werden (Unterbruchzeichen); sie müssen sich gegenseitig aufheben.
     boden: False oder True; eine Zahl gibt an, wie weit die Bodenlinie mindestens über den Körper hinausreicht.
-    ges=False: ohne Gesamtkraft, wenn die Aufgabe nach ihr fragt."""
+    ges=False: ohne Gesamtkraft, wenn die Aufgabe nach ihr fragt.
+    druck: Kräfte, die von aussen auf den Körper drücken; ihre Spitze liegt an der Berührstelle, damit der Pfeil nicht über
+    den Körper läuft. orte: anderer Angriffspunkt, links: Beschriftung links vom senkrechten Pfeil.
+    rund: Ball statt Quader. wand: Berührfläche ist eine Wand rechts statt der Boden."""
     b, h = koerper
     grenzen, s, teile = [(-b / 2, -h / 2), (b / 2, h / 2)], '', []
-    s += recht(-b / 2, -h / 2, b, h, fuell, GRAU, 3)
+    s += kreis(0, 0, b / 2, fuell, GRAU) if rund else recht(-b / 2, -h / 2, b, h, fuell, GRAU, 3)
+    if wand:
+        s += linie(b / 2 + 1, -h / 2 - 16, b / 2 + 1, h / 2 + 16, FEIN, 2)
+        grenzen += [(b / 2, -h / 2 - 16), (b / 2, h / 2 + 16)]
     if boden:                                                    # auf beiden Seiten gleich weit, bis unter die längste Beschriftung
         weit = b / 2 + max([26, boden] + [abs(f[0]) * px + 12 + 7 * len(KRAFT[n][0]) for n, f in kraefte.items() if KRAFT[n][3] == 'boden'])
         s += linie(-weit, h / 2 + 1, weit, h / 2 + 1, FEIN, 2)
         grenzen += [(-weit, h / 2), (weit, h / 2)]
     for name, (fx, fy) in kraefte.items():
         index, wort, farbe, ort = KRAFT[name]
+        ort = orte.get(name, ort)
         if ort == 'boden':                                       # greift an der Berührfläche an
             ort = (1 if fx > 0 else -1, -1)
         elif ort == 'rand':                                      # Seil: dort, wo es zieht
-            ort = (0, 1) if abs(fy) > abs(fx) else (1 if fx > 0 else -1, 0)
+            ort = (0, (1 if fy > 0 else -1) * (-1 if name in druck else 1)) if abs(fy) > abs(fx) else ((1 if fx > 0 else -1) * (-1 if name in druck else 1), 0)
+        elif ort == 'seite':
+            ort = (1 if fx > 0 else -1, 0.3)
         n = math.hypot(fx, fy)
         laenge = 62 if name in kurz else n * px
         x, y = ort[0] * b / 2, -ort[1] * h / 2
         if ort[1] == -1 and fx:
             y -= 4                                               # Pfeil liegt sonst genau auf der Bodenlinie
         dx, dy = fx / n * laenge, -fy / n * laenge
+        fuss = (x, y)
+        if name in druck:
+            x, y = x - dx, y - dy
         s += pfeil(x, y, dx, dy, farbe, bruch=(name in kurz) * (0.25 if name == 'F_N' else 0.62),
                    mehr=f' data-kraft="{name}" data-n="{fx:.4f};{fy:.4f}" data-px="{dx:.3f};{dy:.3f}" data-kurz="{int(name in kurz)}"')
-        s += f'<circle cx="{z(x)}" cy="{z(y)}" r="3" fill="{farbe}"/>'
+        s += f'<circle cx="{z(fuss[0])}" cy="{z(fuss[1])}" r="3" fill="{farbe}"/>' if name not in druck else ''
         breite = 14 + 7 * len(index)
         if name == 'F_Schub':                                    # der Pfeil läuft über den Körper: Beschriftung vor dem Angriffspunkt
             s += zeichen(x - 7, y + 5, 'F', index, 'end', farbe)
             grenzen += [(x - 7 - breite, y + 12)]
+        elif name in druck:                                      # Beschriftung am Anfang des Pfeils
+            if abs(dx) > abs(dy):
+                r = 1 if dx > 0 else -1
+                s += zeichen(x - 5 * r, y + 5, 'F', index, 'end' if r > 0 else 'start', farbe)
+                grenzen += [(x - r * (5 + breite), y + 10), (x, y - 12)]
+            else:
+                s += zeichen(x + 8, y + (12 if dy > 0 else 0), 'F', index, 'start', farbe)
+                grenzen += [(x + 8 + breite, y + 10), (x, y - 4)]
         elif abs(dx) > abs(dy):
             ex = x + dx + (5 if dx > 0 else -5)
             s += zeichen(ex, y + dy + (-2 if KRAFT[name][3] == 'boden' else 5), 'F', index, 'start' if dx > 0 else 'end', farbe)
             grenzen += [(ex + (breite if dx > 0 else -breite), y + 12), (ex, y - 12)]
         else:
-            links = name == 'F_N'
+            nach_links = name in links
             ey = y + dy + (6 if dy < 0 else 2)
-            s += zeichen(x + (-8 if links else 8), ey, 'F', index, 'end' if links else 'start', farbe)
-            grenzen += [(x + (-8 - breite if links else 8 + breite), ey), (x, ey + 8), (x, ey - 14)]
+            if ort[1] == -1 and 0 < -dy - h < 14:                # Spitze knapp über dem Körper: Beschriftung nicht auf die Kante
+                ey -= 5
+            s += zeichen(x + (-8 if nach_links else 8), ey, 'F', index, 'end' if nach_links else 'start', farbe)
+            grenzen += [(x + (-8 - breite if nach_links else 8 + breite), ey), (x, ey + 8), (x, ey - 14)]
         teile.append(f'{wort} {richtung(fx, fy)}')
     # Gesamtkraft getrennt vom Körper: bei waagrechten Kräften rechts darüber, bei senkrechten daneben
     gx, gy = sum(f[0] for f in kraefte.values()), sum(f[1] for f in kraefte.values())
     n, gross = math.hypot(gx, gy), max(math.hypot(*f) for f in kraefte.values())
     quer = any(abs(fx) > abs(fy) for fx, fy in kraefte.values())
-    rand, hoch = (14, -h / 2 - 16) if quer else (max(p[0] for p in grenzen) + 26, 0)
+    rand, hoch = (b / 2 + 14 if wand else 14, -h / 2 - 16) if quer else (max(p[0] for p in grenzen) + 26, 0)
     if not ges:
         pass
     elif n < 1e-6 * gross:
@@ -185,6 +213,25 @@ def vt(punkte, tmax, vmax, vschritt, alt, phasen=()):
     for mitte, name in phasen:
         s += kreis(X(mitte), -14, 9, '#fff', GRAU, 1.2) + text(X(mitte), -9.5, name, farbe=GRAU, gr=13)
     return svg(s, -36, -h - 30, b + 22, 40, alt, ' data-vt="' + ' '.join(f'{t};{v}' for t, v in punkte) + '"')
+
+
+def graph(kurven, xmax, xschritt, ymax, yschritt, xname, yname, alt):
+    """Diagramm aus Geradenstücken. kurven: [(Punkte, Farbe, Name, (x, y) des Namens in Achsenwerten)], xname und yname: (Zeichen, Index, Einheit)."""
+    b, h = 250, 140
+    X, Y = lambda x: x / xmax * b, lambda y: -y / ymax * h
+    s = ''
+    for i in range(round(xmax / xschritt) + 1):
+        s += linie(X(i * xschritt), 0, X(i * xschritt), -h, '#ddd5c6', 1) + text(X(i * xschritt), 17, z(i * xschritt), gr=13)
+    for i in range(round(ymax / yschritt) + 1):
+        s += linie(0, Y(i * yschritt), b, Y(i * yschritt), '#ddd5c6', 1) + text(-7, Y(i * yschritt) + 4.5, z(i * yschritt), 'end', gr=13)
+    s += pfeil(0, 0, b + 16, 0, TINTE, 1.6) + pfeil(0, 0, 0, -h - 16, TINTE, 1.6)
+    achse = lambda n: f'<tspan font-style="italic">{n[0]}</tspan>' + (f'<tspan dy="4" font-size="11">{n[1]}</tspan><tspan dy="-4">' if n[1] else '<tspan>') + f' [{n[2]}]</tspan>'
+    s += text(b + 16, 34, achse(xname), 'end') + text(8, -h - 12, achse(yname), 'start')
+    for punkte, farbe, name, ort in kurven:
+        s += '<polyline points="' + ' '.join(f'{z(X(x))},{z(Y(y))}' for x, y in punkte) + f'" fill="none" stroke="{farbe}" stroke-width="3" stroke-linejoin="round"/>'
+        if name:
+            s += text(X(ort[0]), Y(ort[1]), name, farbe=farbe, mehr=' font-weight="600"')
+    return svg(s, -36, -h - 30, b + 22, 40, alt, ' data-graph="1"')
 
 
 # ── Bausteine der Ausgangsfiguren ─────────────────────────────────────────────────────────────────
@@ -244,6 +291,20 @@ def mass(x1, x2, y, beschriftung):
     """Masspfeil mit Beschriftung darunter."""
     return (linie(x1, y - 7, x1, y + 7, TINTE, 1.2) + linie(x2, y - 7, x2, y + 7, TINTE, 1.2) + linie(x1 + 4, y, x2 - 4, y, TINTE, 1.2)
             + spitze(x1, y, math.pi, 8, TINTE) + spitze(x2, y, 0, 8, TINTE) + text((x1 + x2) / 2, y + 18, beschriftung))
+
+
+def feder(x, y1, y2, r=9, windungen=8, farbe=TINTE):
+    """Senkrechte Schraubenfeder von y1 bis y2, an beiden Enden mit einem geraden Stück."""
+    a, e = y1 + 7, y2 - 7
+    n = 2 * windungen
+    p = [(x, y1), (x, a)] + [(x + (r if i % 2 else -r), a + (i + 0.5) * (e - a) / n) for i in range(n)] + [(x, e), (x, y2)]
+    return '<polyline points="' + ' '.join(f'{z(u)},{z(v)}' for u, v in p) + f'" fill="none" stroke="{farbe}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>'
+
+
+def mass_senkrecht(x, y1, y2, beschriftung):
+    """Senkrechter Masspfeil, Beschriftung links davon."""
+    return (linie(x - 7, y1, x + 7, y1, TINTE, 1.2) + linie(x - 7, y2, x + 7, y2, TINTE, 1.2) + linie(x, y1 + 4, x, y2 - 4, TINTE, 1.2)
+            + spitze(x, y1, -math.pi / 2, 8, TINTE) + spitze(x, y2, math.pi / 2, 8, TINTE) + text(x - 9, (y1 + y2) / 2 + 5, beschriftung, 'end'))
 
 
 STRICH = ' stroke-dasharray="5 4"'
