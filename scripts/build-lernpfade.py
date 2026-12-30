@@ -35,7 +35,13 @@ fehler = km.fehler
 
 STIL = '''
 .lpf-anleitung { background: var(--weiss); border: 1px solid var(--linie); border-radius: 10px; padding: 14px 18px; margin: 16px 0; }
-.lpf-anleitung p:last-child { margin-bottom: 0; }
+.lpf-anleitung > :last-child { margin-bottom: 0; }
+.lpf-anleitung > summary { display: flex; align-items: center; cursor: pointer; list-style: none; }
+.lpf-anleitung > summary::-webkit-details-marker { display: none; }
+.lpf-anleitung > summary::after { content: '▸'; margin-left: auto; color: var(--bernstein); transition: transform 0.15s ease; }
+.lpf-anleitung[open] > summary::after { transform: rotate(90deg); }
+.lpf-anleitung > summary:focus-visible { outline: 3px solid var(--blau-rand); outline-offset: 4px; }
+.content .lpf-anleitung h2 { margin: 0; padding: 0; border: 0; font-size: 1.15rem; } .lpf-anleitung[open] > summary { margin-bottom: 10px; }
 .lpf-tafel { display: table !important; width: 100%; border-collapse: collapse; background: var(--weiss); border: 1px solid var(--linie); margin: 16px 0 6px; font-size: 0.9rem; }
 .lpf-tafel th, .lpf-tafel td { padding: 8px 10px; border-bottom: 1px solid var(--linie); text-align: center; vertical-align: top; }
 .lpf-tafel thead th { background: var(--bernstein-hell); color: var(--bernstein); font-weight: 700; }
@@ -76,6 +82,7 @@ STIL = '''
 .lpf-schritt p { margin: 6px 0; }
 .lpf-nb { white-space: nowrap; }
 .lpf-figuren { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 34px; margin: 10px 0 14px; }
+@media (min-width: 700px) { .lpf-vier { display: grid; grid-template-columns: repeat(2, max-content); } }
 .lpf-fig { display: block; max-width: 100%; height: auto; font-family: var(--sans); }
 .lpf-weg .lpf-figuren { background: var(--weiss); border-radius: 8px; padding: 10px 14px; margin: 4px 0 10px; }
 @media (min-width: 760px) { .lpf-neben { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 22px; align-items: start; } }
@@ -110,20 +117,23 @@ STIL = '''
   #nav-root, .lpf-knoepfe, .lpf-leiste, .toc-wrap { display: none !important; }
   .lpf-aufg.block { box-shadow: none; } mjx-container svg g { stroke: none; }   /* sonst druckt der Rand der Breite 0 die Formeln fett */
   .lpf-figuren { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  /* Aufgabenblatt (Knopf «Aufgabenblatt drucken»): gewählte Ansicht ohne Lösungen, unter jeder Teilaufgabe Platz (--platz) */
+  /* Aufgabenblatt (Knopf «Aufgabenblatt drucken»): gewählte Ansicht ohne Lösungen, unter jeder Aufgabe Platz (--platz) */
   body.lpf-blatt { background: #fff; font-size: 10.5pt; }
   .lpf-blatt .site-footer, .lpf-blatt .content > :not(.lpf-abschnitt):not(.lpf-druckkopf), .lpf-blatt .lpf-leer,
   .lpf-blatt .lpf-abschnitt > p, .lpf-blatt .lpf-links, .lpf-blatt .lpf-stufe small, .lpf-blatt .lpf-res, .lpf-blatt .lpf-weg,
   .lpf-blatt .lpf-stand, .lpf-blatt .lpf-quelle span { display: none !important; }
   .lpf-blatt .page-wrap, .lpf-blatt .content { display: block; max-width: none; width: auto; margin: 0; padding: 0; }
   .lpf-blatt .lpf-druckkopf { display: flex !important; flex-wrap: wrap; justify-content: space-between; gap: 2mm 8mm; border-bottom: 1.5px solid var(--tinte); padding-bottom: 3mm; }
-  .lpf-druckkopf strong { font: 700 17pt var(--serif); } .lpf-druckkopf div { flex-basis: 100%; font-size: 9pt; }
+  .lpf-druckkopf strong { font: 700 17pt var(--serif); } .lpf-druckkopf div { flex-basis: 100%; font-size: 8.3pt; }
   .lpf-blatt .content h2 { font-size: 14pt; margin: 7mm 0 2mm; } .lpf-blatt .content h3.lpf-stufe { font-size: 12pt; margin: 4mm 0 2mm; }
-  .lpf-blatt h2, .lpf-blatt h3, .lpf-blatt .lpf-kopf, .lpf-blatt .lpf-aufg > p, .lpf-blatt .lpf-aufg > .lpf-figuren { break-after: avoid; break-inside: avoid; }
+  .lpf-blatt h2, .lpf-blatt h3 { break-after: avoid; }
+  /* Die ganze Aufgabe am Stück, danach der Platz: die ersten 45 mm bleiben bei der Aufgabe, der Rest darf auf die nächste Seite laufen */
+  .lpf-blatt .lpf-frage { break-inside: avoid; padding-bottom: min(var(--platz), 45mm); }
+  .lpf-blatt .lpf-aufg::after { content: ''; display: block; height: max(0mm, var(--platz) - 45mm); }
   .lpf-blatt .lpf-aufg.block { border: 0; border-top: 1px solid var(--linie); border-radius: 0; margin: 0; padding: 4mm 0 0; font-size: 10.5pt; }
   .lpf-blatt .lpf-nr { background: none; color: var(--tinte); border: 1px solid var(--tinte); } .lpf-blatt .lpf-bst { color: var(--tinte); }
   .lpf-blatt .lpf-teile { display: block; margin: 2mm 0 0; }
-  .lpf-blatt .lpf-teil { break-inside: avoid; padding-bottom: var(--platz); }
+  .lpf-blatt .lpf-teil { margin-bottom: 2.5mm; }
   .lpf-blatt .lpf-text { overflow: visible; } .lpf-blatt .lpf-antwort { gap: 7mm; }
   .lpf-blatt .lpf-wahl { border: 0; background: none; color: var(--tinte); opacity: 1; padding: 0; min-height: 0; font-weight: 400; }
   .lpf-blatt .lpf-wahl::after { content: none; }
@@ -165,7 +175,8 @@ function lpfOrdne(sicht) {
 function lpfZeige(id) {
   const ziel = id && (document.getElementById(id) || document.querySelector('[data-anker="' + CSS.escape(id) + '"]'));
   if (!ziel) return null;
-  const zu = ziel.closest('.lpf-abschnitt[hidden]');
+  const anleitung = ziel.closest('details'), zu = ziel.closest('.lpf-abschnitt[hidden]');
+  if (anleitung) anleitung.open = true;
   if (zu) lpfOrdne(zu.dataset.sicht);
   if (ziel.closest('.lpf-gruppe[hidden], .lpf-leer')) lpfFilter('alle');
   return ziel;
@@ -246,16 +257,17 @@ def wahlfeld(b, t):
             f'{knoepfe}<span class="lpf-stand" role="status"></span></div>')
 
 
-def platz(a, t):
+def platz(t):
     """Millimeter zum Lösen auf dem gedruckten Aufgabenblatt, geschätzt aus dem Lösungsweg: Formelzeilen und Kräfteskizze."""
     if 'wahl' in t:
-        return 16 if len(t['wahl']) == 2 else 5                  # zwei Antworten: Richtig/Falsch mit Begründung
+        return 12 if len(t['wahl']) == 2 else 5                  # zwei Antworten: Richtig/Falsch mit Begründung
     return min(100, max(35, 10 + 11 * len(re.findall(r'\\\[', t['loesung'])) + (35 if t.get('figur_loesung') else 0)))
 
 
 def figuren(f):
     """Eine Figur oder eine Liste davon."""
-    return f'\n<div class="lpf-figuren">{"".join(f if isinstance(f, list) else [f])}</div>' if f else ''
+    vier = ' lpf-vier' if isinstance(f, list) and len(f) == 4 else ''
+    return f'\n<div class="lpf-figuren{vier}">{"".join(f if isinstance(f, list) else [f])}</div>' if f else ''
 
 
 def aufgabe(a, nr, modul):
@@ -273,17 +285,17 @@ def aufgabe(a, nr, modul):
     teile = weg = ''
     for b, t in zip('abcdefghij', a['teile']):
         fazit = f'<p class="lpf-fazit">Resultat: {t["resultat"]}</p>' if 'wahl' in t else ''
-        teile += (f'\n    <div class="lpf-teil" style="--platz:{platz(a, t)}mm"><span class="lpf-bst">{b})</span><div class="lpf-text">{binden(t["text"])}{wahlfeld(b, t)}</div>'
+        teile += (f'\n    <div class="lpf-teil"><span class="lpf-bst">{b})</span><div class="lpf-text">{binden(t["text"])}{wahlfeld(b, t)}</div>'
                   f'<div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">{binden(t["resultat"])}</div></div></div>')
         weg += (f'\n    <div class="lpf-schritt"><span class="lpf-bst">{b})</span><div{' class="lpf-neben"' if isinstance(t.get("figur_loesung"), str) else ''}>{figuren(t.get("figur_loesung"))}'
                 f'<div class="lpf-formeln">{zeilen_binden(binden(t["loesung"]))}{fazit}</div></div></div>')
     return f"""
-<article class="block block-aufg lpf-aufg" id="aufg-{a['id']}" data-teil="{fach(a['abschnitt'], a['stufe'])}" data-komp="{fach(haupt(a), a['stufe'])}" aria-labelledby="t-{a['id']}">
-  <div class="lpf-kopf"><span class="lpf-nr">{nr}</span><h4 id="t-{a['id']}">{a['titel']}</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-{a['id']}" data-teil="{fach(a['abschnitt'], a['stufe'])}" data-komp="{fach(haupt(a), a['stufe'])}" style="--platz:{sum(map(platz, a['teile']))}mm" aria-labelledby="t-{a['id']}">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">{nr}</span><h4 id="t-{a['id']}">{a['titel']}</h4>
     <span class="lpf-marke">{stufe}</span><span class="lpf-marke">{a['kompetenz']}</span></div>
   <p>{binden(a['auftrag'])}</p>{figuren(a.get('figur'))}{quelle}
   <div class="lpf-teile{' lpf-lang' if lang else ''}">{teile}
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-{a['id']}">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-{a['id']}">Ganzer Lösungsweg</button>{lesen}</div>
   <div class="lpf-weg lpf-zu" hidden>{weg}
   </div>
@@ -447,8 +459,9 @@ MathJax = {{
 
 <p class="lead">{zahl(len(AUFG), 'Aufgaben')} mit {n_alle} Teilaufgaben. Zu jeder Aufgabe gibt es das Resultat und den ganzen Lösungsweg.</p>
 
-<h2 id="anleitung">So arbeitest du</h2>
-<div class="lpf-anleitung">{pilot}
+{pilot}
+<details class="lpf-anleitung">
+  <summary><h2 id="anleitung">So arbeitest du</h2></summary>
   <p>Löse zuerst die <strong>Kernaufgaben</strong>, in jeder Aufgabe von a) an. Zeichne selbst eine Kräfteskizze, bevor du rechnest. Vergleiche mit «Resultat». Stimmt etwas nicht, suche den Fehler zuerst selbst und öffne dann «Ganzer Lösungsweg». Gibt es Antworten zur Auswahl, tippst du eine an und siehst sofort, ob sie stimmt.</p>
   <p>Danach folgt die <strong>Vertiefung</strong>. Die Kern- und Vertiefungsaufgaben solltest du alle sicher können. Unter der Übersicht wählst du, welche Aufgaben du siehst und wie sie geordnet sind. Diese Auswahl kannst du auch als Aufgabenblatt drucken.</p>
   <p><strong>Kräfteskizzen im Lösungsweg:</strong> Innerhalb einer Skizze sind die Pfeile massstäblich. Pfeile mit zwei Querstrichen sind verkürzt gezeichnet, sonst wären sie zu lang. \\(F_G\\) und \\(F_N\\) sind leicht versetzt, damit man beide sieht. Die Gesamtkraft \\(F_{{\\text{{ges}}}}\\) steht getrennt vom Körper: Sie ist die Summe der Kräfte und keine zusätzliche Kraft.</p>
@@ -456,7 +469,7 @@ MathJax = {{
   <p>Die Niveaus ordnen die Aufgaben. Sie sind eine andere Einteilung als Verstehen, Anwenden und Übertragen in der <a href="../kompetenzen.html#tg-{tg['nr'].replace('.', '-')}">Kompetenzmatrix</a>. Die Nummer rechts im Titel nennt die Kompetenz des Lehrplans. Stehen dort zwei, zählt beim Ordnen die erste.</p>
   <p><strong>Vorwissen:</strong> {binden(S['vorwissen'])} Unsicher? {vor}</p>
   <p><strong>Neu im Thema?</strong> Beginne mit der {praes}. Auch «Nachlesen» bei den Aufgaben führt dorthin, direkt auf die passende Folie. Die Präsentation braucht einen grossen Bildschirm, am Handy hilft die <a href="../{tg['seite']}">Themenseite</a>.</p>
-</div>
+</details>
 <table class="lpf-tafel" data-sicht="teil">
   <thead><tr><th scope="col">Teilaufgaben</th><th scope="col">Kern</th><th scope="col">Vertiefung</th></tr></thead>
   <tbody>{zeilen}

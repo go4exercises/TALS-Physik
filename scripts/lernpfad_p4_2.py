@@ -22,8 +22,8 @@ pruefung  Python-Ausdruck mit Einheiten, aus dem AUFTRAG gebildet und nicht aus 
           Tupel. True/False ist eine Bedingung, None überspringt eine Formel. bremsweg() und anfahrt() rechnen die Bewegung in
           kleinen Zeitschritten nach.
 """
-from lernpfad_figuren import (FEIN, FLAECHE, GRAU, GRUEN, HOLZ, STRICH, TINTE, boden, kreis, linie, mass, person, plan, rad, recht,
-                              svg, tempo, text, vt, zeichen)
+from lernpfad_figuren import (FEIN, FLAECHE, GRAU, GRUEN, HOLZ, STRICH, TINTE, boden, fachwerk, gleich, kreis, linie, mass, person, plan, rad, recht,
+                              svg, tempo, text, vt, winde, zeichen)
 
 G = 9.81
 
@@ -85,29 +85,36 @@ GROSS = ('grösser', 'gleich gross', 'kleiner')
 
 # ── Ausgangsfiguren ───────────────────────────────────────────────────────────────────────────────
 def f_luftkissen():
-    s = boden(-20, 300)
+    s = boden(-10, 340)
     s += recht(100, -14, 150, 6, GRAU) + ''.join(recht(x, -8, 26, 7, FEIN, GRAU, 3) for x in (106, 162, 218))
     s += recht(108, -84, 134, 70) + recht(122, -72, 48, 34, '#fff', GRAU) + kreis(196, -55, 13, '#fff', GRAU) + recht(222, -72, 10, 44, '#fff', GRAU)
-    s += person(100) + text(175, -92, 'Maschine') + text(262, -14, 'Luftkissen', 'start', GRAU, 13)
-    return svg(s, -24, -108, 330, 14, 'Eine Person schiebt eine Maschine, die auf Luftkissen über dem ebenen Boden schwebt.')
+    s += person(108) + text(175, -92, 'Maschine') + linie(240, -4.5, 264, -20, GRAU, 1.2) + text(268, -20, 'Luftkissen', 'start', gr=13)
+    return svg(s, -14, -108, 344, 14, 'Eine Person schiebt eine Maschine, die auf Luftkissen über dem ebenen Boden schwebt.')
 
 
 def f_stapler():
     def stapler(x, blass=False):
         o = ' opacity="0.35"' if blass else ''
-        s = f'<g{o}>' + recht(x, -40, 58, 28, '#d9a441') + recht(x + 12, -78, 34, 38, 'none', GRAU, 3, 3) + rad(x + 12, 10) + rad(x + 48, 9)
-        s += recht(x + 60, -86, 5, 82, GRAU, GRAU, 1) + linie(x + 62, -7, x + 98, -7, TINTE, 3) + recht(x + 67, -46, 32, 38, HOLZ)
-        return s + '</g>'
-    s = boden(-10, 320) + stapler(0) + stapler(196, True) + tempo(108, -58, 46, '0')
-    s += text(252, -94, 'Stillstand', farbe=GRAU, gr=13) + mass(99, 295, 26, '2.50 m')
-    return svg(s, -14, -112, 324, 54, 'Ein Gabelstapler mit Ladung fährt nach rechts und steht nach 2.50 Metern still.')
+        dick = f' stroke="{GRAU}" stroke-linecap="round" stroke-linejoin="round" fill="none"'
+        s = f'<g{o} transform="translate({x} 0)">' + linie(20, -58, 20, -38, GRAU, 4)                                     # Rückenlehne
+        s += f'<polyline points="27,-54 27,-37 38,-37"{dick} stroke-width="7"/><polyline points="28,-51 34,-45 41,-47"{dick} stroke-width="4"/>'
+        s += kreis(27, -65, 6, GRAU, GRAU) + linie(40, -51, 45, -38, TINTE, 2)                                              # Kopf, Lenkrad
+        s += recht(0, -36, 58, 27, '#d9a441', TINTE, 5) + linie(9, -36, 13, -80, GRAU, 3) + linie(53, -36, 47, -80, GRAU, 3) + linie(8, -80, 52, -80, GRAU, 4)
+        s += recht(60, -90, 5, 86, GRAU, GRAU, 1) + linie(67.5, -34, 67.5, -5, TINTE, 3) + linie(66, -5.5, 102, -5.5, TINTE, 3)  # Mast, Gabel
+        return s + recht(70, -47, 32, 39.5, HOLZ) + rad(12, 8.5) + rad(46, 11) + '</g>'
+    s = boden(-10, 316) + stapler(0) + stapler(196, True) + tempo(114, -56, 46, '0')
+    s += text(254, -98, 'Stillstand', farbe=GRAU, gr=13) + mass(102, 298, 26, '2.50 m')
+    return svg(s, -14, -114, 320, 54, 'Ein Gabelstapler mit Ladung fährt nach rechts und steht nach 2.50 Metern still.')
 
 
 def f_lift():
-    s = linie(0, -170, 0, 6, GRAU, 3) + linie(130, -170, 130, 6, GRAU, 3) + linie(65, -170, 65, -138, TINTE, 2)
-    s += recht(10, -138, 110, 120, '#fff', TINTE, 2, 2.4) + recht(28, -30, 74, 9, '#cfd8e2', TINTE) + recht(36, -80, 58, 50, HOLZ)
-    s += linie(65, -80, 65, -30, GRAU, 1.2) + text(140, -52, 'Kiste', 'start') + text(140, -21, 'Waage', 'start') + text(140, -118, 'Lift', 'start')
-    return svg(s, -60, -174, 200, 10, 'Eine Kiste steht im Warenlift auf einer Waage.')
+    s = linie(0, -186, 0, 8, GRAU, 3) + linie(130, -186, 130, 8, GRAU, 3) + boden(-12, 142, 8)                             # Schacht mit Führungsschienen
+    s += recht(-12, -192, 154, 7, GRAU) + kreis(76, -209, 11, FLAECHE) + kreis(76, -209, 7, 'none', FEIN, 1.4)               # Decke, Trommel
+    s += linie(65, -209, 65, -140, TINTE, 2.2) + linie(62, -192, 76, -209, GRAU, 4) + linie(90, -192, 76, -209, GRAU, 4) + kreis(76, -209, 3, TINTE)
+    s += ''.join(recht(x, y, 9, 9, GRAU, GRAU, 1) for x in (1, 120) for y in (-134, -22)) + recht(10, -138, 110, 126, '#fff', TINTE, 2, 2.4)
+    s += recht(58, -144, 14, 6, GRAU, GRAU, 1) + recht(26, -25, 78, 12, '#cfd8e2') + recht(36, -83, 58, 58, HOLZ) + linie(65, -83, 65, -68, GRAU, 1.2)
+    s += text(65, -46, 'Kiste') + text(65, -114, 'Lift') + linie(98, -19, 146, -19, GRAU, 1.2) + kreis(98, -19, 2, GRAU, GRAU) + text(150, -14, 'Waage', 'start')
+    return svg(s, -18, -226, 200, 22, 'Eine Kiste steht im Warenlift auf einer Waage. Der Lift hängt an einem Seil.')
 
 
 def f_rollcontainer():
@@ -117,45 +124,58 @@ def f_rollcontainer():
 
 
 def f_balken():
-    s = boden(-10, 300) + recht(6, -30, 180, 29, HOLZ) + linie(6, -20, 186, -20, '#b98f55', 1) + linie(6, -10, 186, -10, '#b98f55', 1)
-    s += linie(186, -15, 290, -15, TINTE, 2.4) + kreis(186, -15, 3, TINTE) + text(240, -24, 'Seil') + text(96, -40, 'Balken')
-    return svg(s, -14, -62, 304, 14, 'Ein Holzbalken liegt auf dem Holzboden. Rechts ist ein waagrechtes Seil befestigt.')
+    s = boden(-10, 312) + recht(6, -30, 180, 29, HOLZ) + linie(6, -20, 186, -20, '#b98f55', 1) + linie(6, -10, 186, -10, '#b98f55', 1)
+    s += linie(186, -15, 278, -15, TINTE, 2.4) + kreis(187, -15, 3, TINTE) + winde(278, -15) + text(224, -23, 'Seil') + text(96, -40, 'Balken') + text(278, -50, 'Winde')
+    return svg(s, -14, -66, 316, 14, 'Ein Holzbalken liegt auf dem Holzboden. Ein waagrechtes Seil führt nach rechts zu einer Winde.')
 
 
 def f_foerderband():
-    s = linie(0, 0, 96, 0, TINTE, 3) + linie(0, 20, 96, 20, TINTE, 3) + ''.join(kreis(x, 10, 9, FLAECHE, GRAU) for x in (8, 34, 60, 88))
-    s += recht(102, 0, 210, 8, '#cfd8e2') + linie(118, 8, 118, 62, GRAU, 5) + linie(296, 8, 296, 62, GRAU, 5) + recht(106, -39, 42, 38, HOLZ)
-    s += linie(127, -39, 127, -1, GRAU, 1.2) + tempo(156, -20, 48, '0') + text(40, 40, 'Förderband', gr=13) + text(207, 26, 'Stahltisch', gr=13) + mass(148, 312, -58, '')
+    s = boden(-10, 324, 62) + linie(14, 16, 14, 61, GRAU, 5) + linie(82, 16, 82, 61, GRAU, 5) + recht(0, 0, 96, 20, '#fff', TINTE, 10, 3)
+    s += ''.join(kreis(x, 10, 6.5, FLAECHE, GRAU) for x in (11, 29.5, 48, 66.5, 85))
+    s += linie(118, 8, 118, 61, GRAU, 5) + linie(296, 8, 296, 61, GRAU, 5) + recht(102, 0, 210, 8, '#cfd8e2') + recht(106, -39, 42, 38, HOLZ)
+    s += linie(127, -39, 127, -28, GRAU, 1.2) + tempo(156, -20, 48, '0') + text(46, -10, 'Förderband', gr=13) + text(207, 26, 'Stahltisch', gr=13) + mass(148, 312, -58, '')
     s += text(230, -66, '1.00 m')
-    return svg(s, -8, -86, 320, 66, 'Eine Holzkiste liegt am Anfang eines waagrechten Stahltischs und rutscht nach rechts. Links davon endet das Förderband. Von der Vorderseite der Kiste bis zur Tischkante sind es 1.00 Meter.')
+    return svg(s, -14, -86, 328, 76, 'Eine Holzkiste liegt am Anfang eines waagrechten Stahltischs und rutscht nach rechts. Links davon endet das Förderband. Von der Vorderseite der Kiste bis zur Tischkante sind es 1.00 Meter.')
 
 
 def f_hubplattform():
-    s = linie(20, -150, 20, 6, GRAU, 6) + linie(60, -132, 60, -84, TINTE, 2) + kreis(60, -140, 9, FLAECHE)
-    s += linie(20, -148, 60, -148, GRAU, 5) + recht(14, -84, 82, 12, GRAU) + recht(36, -120, 48, 30, HOLZ) + recht(34, -90, 52, 6, '#b98f55')
-    s += boden(0, 120, 6) + text(70, -56, 'Hubplattform', gr=13) + text(74, -138, 'Seil', 'start', gr=13)
-    return svg(s, -6, -160, 126, 20, 'Eine Hubplattform mit Palette hängt an einem Seil und fährt an einem Mast senkrecht nach oben.')
+    s = boden(-24, 124) + recht(24, -178, 8, 177, GRAU, GRAU, 0) + recht(-12, -186, 98, 7, GRAU)                              # Mast, Ausleger
+    for x in (4, 64):
+        s += linie(x, -180, x, -165, GRAU, 4) + kreis(x, -165, 9, FLAECHE)
+    s += kreis(4, -17, 9, FLAECHE) + linie(-9, -5, 4, -17, GRAU, 4) + linie(17, -5, 4, -17, GRAU, 4) + recht(-14, -6, 36, 5, GRAU)
+    s += f'<path d="M73 -124 V-165 A9 9 0 0 0 64 -174 H4 A9 9 0 0 0 -5 -165 V-17" fill="none" stroke="{TINTE}" stroke-width="2.2"/>'
+    s += ''.join(kreis(x, y, 2.6, TINTE) for x, y in ((4, -165), (64, -165), (4, -17)))
+    s += recht(38, -124, 70, 66, 'none', GRAU, 2, 4) + recht(67, -130, 12, 7, GRAU) + recht(50, -66, 46, 6, '#b98f55') + recht(53, -102, 40, 36, HOLZ)
+    s += recht(34, -60, 78, 9, GRAU) + recht(19, -76, 18, 27, '#8d8069') + text(74, -34, 'Hubplattform', gr=13) + text(80, -142, 'Seil', 'start', gr=13)
+    return svg(s, -28, -192, 128, 14, 'Ein Seil läuft von einer Winde am Boden über zwei Rollen zu einer Hubplattform mit Palette. Die Plattform fährt an einem Mast senkrecht nach oben.')
 
 
 def f_pruefkoerper():
-    s = boden(-10, 300) + recht(-10, -5, 310, 5, '#cfd8e2') + recht(6, -39, 46, 34) + text(29, -17, 'm', mehr=' font-style="italic" font-family="var(--serif)"')
-    s += recht(236, -39, 46, 34, 'none', GRAU, 2, 1.4, STRICH) + tempo(60, -24, 52, '0') + text(259, -46, 'Stillstand', farbe=GRAU, gr=13)
-    s += linie(29, 18, 29, 32, TINTE, 1.2) + mass(29, 259, 25, '') + zeichen(144, 44, 's', anker='middle')
+    s = boden(-10, 300) + recht(-10, -6, 310, 6, HOLZ, TINTE, 0, 1.2) + ''.join(linie(x, -6, x, 0, '#b98f55', 1) for x in (68, 146, 224))
+    s += recht(6, -40, 46, 34, HOLZ) + text(29, -18, 'm', mehr=' font-style="italic" font-family="var(--serif)"')
+    s += recht(236, -40, 46, 34, 'none', GRAU, 2, 1.4, STRICH) + tempo(60, -24, 52, '0') + text(259, -47, 'Stillstand', farbe=GRAU, gr=13)
+    s += mass(29, 259, 25, '') + zeichen(144, 44, 's', anker='middle')
     return svg(s, -14, -64, 304, 52, 'Ein Prüfkörper der Masse m gleitet mit der Anfangsgeschwindigkeit v0 nach rechts und steht nach der Strecke s still.')
 
 
 def f_traeger():
-    s = boden(-10, 310) + recht(4, -40, 176, 39, '#d5dbe2') + recht(4, -40, 176, 6, '#aab4bf', TINTE, 1) + recht(4, -7, 176, 6, '#aab4bf', TINTE, 1)
-    s += linie(180, -19, 262, -19, TINTE, 2.2) + kreis(180, -19, 3, TINTE) + recht(250, -44, 44, 43, FLAECHE) + kreis(272, -26, 14, '#fff', GRAU, 3) + kreis(272, -26, 4, GRAU, GRAU)
-    s += text(92, -48, 'Stahlträger') + text(272, -52, 'Seilwinde')
-    return svg(s, -14, -70, 316, 14, 'Ein Stahlträger liegt auf dem Betonboden. Ein waagrechtes Seil führt zu einer Seilwinde rechts.')
+    s = boden(-10, 320) + recht(4, -40, 176, 39, '#d5dbe2') + recht(4, -40, 176, 6, '#aab4bf', TINTE, 1) + recht(4, -7, 176, 6, '#aab4bf', TINTE, 1)
+    s += linie(180, -20, 282, -20, TINTE, 2.4) + kreis(181, -20, 3, TINTE) + winde(282, -20, 14)
+    s += text(92, -48, 'Stahlträger') + text(222, -28, 'Seil') + text(282, -58, 'Seilwinde')
+    return svg(s, -14, -74, 326, 14, 'Ein Stahlträger liegt auf dem Betonboden. Ein waagrechtes Seil führt nach rechts zu einer Seilwinde.')
 
 
 def f_kran():
-    s = linie(24, -170, 24, 0, GRAU, 7) + linie(0, -160, 170, -160, GRAU, 6) + linie(24, -178, 150, -160, GRAU, 2) + recht(-4, -158, 20, 16, GRAU)
-    s += linie(130, -157, 130, -70, TINTE, 2) + linie(130, -84, 104, -62, TINTE, 1.5) + linie(130, -84, 156, -62, TINTE, 1.5) + recht(96, -62, 68, 26, '#cfd3d6') + boden(-10, 200)
-    s += text(140, -112, 'Seil', 'start') + text(172, -44, 'Betonelement', 'start')
-    return svg(s, -14, -184, 266, 14, 'Ein Betonelement hängt am Seil eines Baukrans.')
+    s = boden(-10, 222) + recht(24, -7, 32, 6, GRAU) + fachwerk(40, -7, 40, -152, 14, 10)                                    # Turm
+    s += linie(33, -164, 40, -198, GRAU, 2.6) + linie(47, -164, 40, -198, GRAU, 2.6)                                         # Turmspitze
+    s += linie(40, -198, 158, -166, GRAU, 1.8) + linie(40, -198, 2, -164, GRAU, 1.8) + kreis(40, -198, 2.4, GRAU, GRAU)      # Abspannung
+    s += fachwerk(47, -159, 206, -159, 11, 18) + fachwerk(33, -159, -6, -159, 11, 4) + recht(31, -166, 18, 14, GRAU)         # Ausleger, Gegenausleger
+    s += recht(-6, -153, 20, 22, '#aab4bf') + recht(49, -152, 17, 17, '#fff', GRAU, 2, 2.4) + recht(53, -149, 10, 7, '#cfd8e2', GRAU, 1, 1)
+    s += recht(131, -153, 18, 5, TINTE) + linie(140, -148, 140, -92, TINTE, 2.2) + recht(135, -93, 10, 9, GRAU)              # Laufkatze, Seil, Haken
+    s += linie(140, -84, 113, -60, TINTE, 1.6) + linie(140, -84, 167, -60, TINTE, 1.6) + kreis(140, -84, 2.4, TINTE)
+    s += recht(106, -60, 68, 26, '#cfd3d6') + kreis(113, -60, 2, TINTE) + kreis(167, -60, 2, TINTE)
+    s += text(148, -116, 'Seil', 'start') + text(181, -42, 'Betonelement', 'start')
+    return svg(s, -14, -206, 276, 14, 'Ein Betonelement hängt am Seil eines Baukrans.')
 
 
 # ── Kräfteskizzen: Beträge in N, daraus zeichnet plan() die Pfeile ───────────────────────────────
@@ -175,7 +195,7 @@ def senkrecht(m, name, a, px, titel=''):
 
 
 def elektrowagen(nr, antrieb, reibung):
-    return waagrecht(250, {'F_A': antrieb} if antrieb else {}, {'F_R': reibung}, 0.17, f'Skizze {nr}', koerper=(84, 40), ges=False)
+    return waagrecht(250, {'F_A': antrieb} if antrieb else {}, {'F_R': reibung}, 0.17, f'Skizze {nr}', koerper=(84, 40), boden=96, ges=False)
 
 
 AUFGABEN = [
@@ -238,7 +258,7 @@ AUFGABEN = [
  ]),
 
  dict(id='ck9', abschnitt='C', kompetenz='4.2-2', stufe='kern', titel='Vier Kräfteskizzen', lernen='gesetz', kraefte_gegeben=True, skizze=False,
-  figur=[elektrowagen(1, 100, 300), elektrowagen(2, 250, 250), elektrowagen(3, 450, 200), elektrowagen(4, 0, 200)],
+  figur=gleich([elektrowagen(1, 100, 300), elektrowagen(2, 250, 250), elektrowagen(3, 450, 200), elektrowagen(4, 0, 200)]),
   auftrag=r'Ein Elektrowagen (\(250\;\text{kg}\)) fährt in allen vier Fällen nach rechts. Ordne jeder Skizze die passende Bewegung zu.', teile=[
   w(r'Skizze 1: \(F_A = 100\;\text{N}\), \(F_R = 300\;\text{N}\)', TEMPO, 'wird langsamer',
     r'<p>Die Gesamtkraft beträgt \(200\;\text{N}\) und zeigt nach links, gegen die Bewegung. Der Wagen wird langsamer, obwohl der Antrieb nach rechts wirkt.</p>',
@@ -321,7 +341,7 @@ AUFGABEN = [
  ]),
 
  dict(id='ck6', abschnitt='C', kompetenz='4.2-2, 4.4-3', stufe='kern', titel='Balken auf dem Holzboden', lernen='reibung', quelle='Holz auf Holz', figur=f_balken(),
-  auftrag=r'In einer Zimmerei gleitet ein Holzbalken (\(24.0\;\text{kg}\)) über den ebenen Holzboden. Ein waagrechtes Seil zieht mit \(130\;\text{N}\). '
+  auftrag=r'In einer Zimmerei gleitet ein Holzbalken (\(24.0\;\text{kg}\)) über den ebenen Holzboden. Das waagrechte Seil einer Winde zieht mit \(130\;\text{N}\). '
           r'Die Gleitreibungszahl von Holz auf Holz beträgt \(\mu_{\text{G}} = 0.40\).',
   werte=dict(m='24.0*kg', F_S='130*N', mu_G='0.40', F_N='24*kg*g', F_G='24*kg*g', F_R='0.4*24*kg*g', a='(130*N - 0.4*24*kg*g)/(24*kg)'), teile=[
   t(r'Wie gross ist die Reibungskraft?', r'\(F_R \approx 94.2\;\text{N}\)',
@@ -367,7 +387,7 @@ AUFGABEN = [
     r'<p>Die Plattform fährt immer nach oben, auch in Phase 3. Trotzdem ist die Seilkraft dort kleiner als die Gewichtskraft: Nur so wird die Plattform langsamer.</p>',
     '(600*kg*(g + 2.0*m/s/(2*s)), 600*kg*g, 600*kg*(g - 2.0*m/s/(1*s)))',
     werte=dict(F_G='600*kg*g', a='1*m/s**2', F_S='600*kg*(g + 1*m/s**2)', a_1='1*m/s**2', a_2='0*m/s**2', a_3='-2*m/s**2', F_1='600*kg*(g + 1*m/s**2)', F_2='600*kg*g', F_3='600*kg*(g - 2*m/s**2)'),
-    figur_loesung=[senkrecht(600, 'F_S', 1, 0.0185, 'Phase 1'), senkrecht(600, 'F_S', 0, 0.0185, 'Phase 2'), senkrecht(600, 'F_S', -2, 0.0185, 'Phase 3')]),
+    figur_loesung=gleich([senkrecht(600, 'F_S', 1, 0.0185, 'Phase 1'), senkrecht(600, 'F_S', 0, 0.0185, 'Phase 2'), senkrecht(600, 'F_S', -2, 0.0185, 'Phase 3')])),
   t(r'Das Seil darf mit höchstens \(7.50\;\text{kN}\) belastet werden. Wie lange dauert es mindestens, bis die Plattform aus der Ruhe \(2.0\;\text{m/s}\) erreicht?', r'\(t \approx 0.743\;\text{s}\)',
     r'<p><strong>Ansatz:</strong> Die grösste erlaubte Seilkraft gibt die grösste Beschleunigung. Daraus folgt die kürzeste Zeit.</p>'
     r'\[ F_S - m \cdot g = m \cdot a \]\[ a = \frac{F_S}{m} - g \]\[ a = \frac{7500\;\text{N}}{600\;\text{kg}} - 9.81\;\text{m/s}^2 = 2.69\;\text{m/s}^2 \]\[ v = a \cdot t \]\[ t = \frac{v}{a} \]\[ t = \frac{2.0\;\text{m/s}}{2.69\;\text{m/s}^2} \approx 0.743\;\text{s} \]'

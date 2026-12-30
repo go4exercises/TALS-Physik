@@ -3,12 +3,13 @@ r"""Figuren der Lernpfade als SVG, erzeugt aus Zahlenwerten.
   plan(...)      Kräfteskizze eines freigeschnittenen Körpers (Lösungsfigur). Die Pfeile sind massstäblich und tragen ihre
                  Werte als data-Attribute; scripts/verify_lernpfade.py misst die gezeichneten Pfeile nach.
   vt(...)        v-t-Diagramm aus Eckpunkten.
-  boden, rad, person, mass, …   Bausteine der Ausgangsfiguren (in lernpfad_<seite>.py). Diese zeigen keine Kräfte.
+  boden, rad, person, winde, mass, …   Bausteine der Ausgangsfiguren (in lernpfad_<seite>.py). Diese zeigen keine Kräfte.
 
 Farben der Kräfte wie im Trainer Freischneiden, F_ges schwarz und immer getrennt vom Körper: Sie ist die Summe, keine
 zusätzliche Kraft. Geschwindigkeit grün (STYLEGUIDE §5.2). Schrift 14 px im viewBox, damit sie bei 360 px lesbar bleibt.
 """
 import math
+import re
 
 TINTE, GRAU, FEIN, FLAECHE, HOLZ, GRUEN = '#1c1a17', '#5a5040', '#b9ae9c', '#efeade', '#e3c79a', '#1f6b3a'
 # Kurzname: (Index, Name im Text, Farbe, Angriffspunkt am Körper von -1 bis 1, x nach rechts, y nach oben)
@@ -58,8 +59,8 @@ def spitze(x, y, w, laenge, farbe):
             f'{z(x - laenge * c - h * s)},{z(y - laenge * s + h * c)}" fill="{farbe}"/>')
 
 
-def pfeil(x, y, dx, dy, farbe, b=2.6, bruch=False, mehr=''):
-    """Pfeil von (x, y) um (dx, dy) in Bildpunkten; bruch = mit Unterbruchzeichen (verkürzt gezeichnet)."""
+def pfeil(x, y, dx, dy, farbe, b=2.6, bruch=0, mehr=''):
+    """Pfeil von (x, y) um (dx, dy) in Bildpunkten; bruch: Stelle des Unterbruchzeichens, 0 bis 1 (verkürzt gezeichnet)."""
     n = math.hypot(dx, dy)
     w, kopf = math.atan2(dy, dx), min(10, 0.7 * n)
     ex, ey = dx / n, dy / n
@@ -67,7 +68,7 @@ def pfeil(x, y, dx, dy, farbe, b=2.6, bruch=False, mehr=''):
     # Schaft endet in der Spitze, die Datenlinie reicht bis ganz vorne (daran misst der Selbsttest)
     schaft = [(0, n - kopf * 0.8)]
     if bruch:
-        m = n * 0.62
+        m = n * bruch
         schaft = [(0, m - 3), (m + 3, n - kopf * 0.8)]
         for k in (m - 3, m + 3):
             px, py = x + ex * k, y + ey * k
@@ -98,16 +99,15 @@ def richtung(fx, fy):
 def plan(masse, a, kraefte, px, titel='', koerper=(104, 46), kurz=(), boden=True, fuell=FLAECHE, ges=True):
     """masse in kg, a = (ax, ay) in m/s², kraefte = {Kurzname: (Fx, Fy)} in N, px = Bildpunkte je Newton.
     kurz: Kräfte, die verkürzt gezeichnet werden (Unterbruchzeichen); sie müssen sich gegenseitig aufheben.
+    boden: False oder True; eine Zahl gibt an, wie weit die Bodenlinie mindestens über den Körper hinausreicht.
     ges=False: ohne Gesamtkraft, wenn die Aufgabe nach ihr fragt."""
     b, h = koerper
     grenzen, s, teile = [(-b / 2, -h / 2), (b / 2, h / 2)], '', []
     s += recht(-b / 2, -h / 2, b, h, fuell, GRAU, 3)
-    if boden:
-        # Die Bodenlinie endet am Körper, wo daneben eine Kraft beschriftet wird
-        rechts_x = b / 2 + (4 if any(KRAFT[n][3] == 'boden' and f[0] > 0 for n, f in kraefte.items()) else 26)
-        links_x = -b / 2 - (4 if any(KRAFT[n][3] == 'boden' and f[0] < 0 for n, f in kraefte.items()) else 26)
-        s += linie(links_x, h / 2 + 1, rechts_x, h / 2 + 1, FEIN, 2)
-        grenzen += [(-b / 2 - 26, h / 2), (b / 2 + 26, h / 2)]
+    if boden:                                                    # auf beiden Seiten gleich weit, bis unter die längste Beschriftung
+        weit = b / 2 + max([26, boden] + [abs(f[0]) * px + 12 + 7 * len(KRAFT[n][0]) for n, f in kraefte.items() if KRAFT[n][3] == 'boden'])
+        s += linie(-weit, h / 2 + 1, weit, h / 2 + 1, FEIN, 2)
+        grenzen += [(-weit, h / 2), (weit, h / 2)]
     for name, (fx, fy) in kraefte.items():
         index, wort, farbe, ort = KRAFT[name]
         if ort == 'boden':                                       # greift an der Berührfläche an
@@ -120,7 +120,7 @@ def plan(masse, a, kraefte, px, titel='', koerper=(104, 46), kurz=(), boden=True
         if ort[1] == -1 and fx:
             y -= 4                                               # Pfeil liegt sonst genau auf der Bodenlinie
         dx, dy = fx / n * laenge, -fy / n * laenge
-        s += pfeil(x, y, dx, dy, farbe, bruch=name in kurz,
+        s += pfeil(x, y, dx, dy, farbe, bruch=(name in kurz) * (0.25 if name == 'F_N' else 0.62),
                    mehr=f' data-kraft="{name}" data-n="{fx:.4f};{fy:.4f}" data-px="{dx:.3f};{dy:.3f}" data-kurz="{int(name in kurz)}"')
         s += f'<circle cx="{z(x)}" cy="{z(y)}" r="3" fill="{farbe}"/>'
         breite = 14 + 7 * len(index)
@@ -129,7 +129,7 @@ def plan(masse, a, kraefte, px, titel='', koerper=(104, 46), kurz=(), boden=True
             grenzen += [(x - 7 - breite, y + 12)]
         elif abs(dx) > abs(dy):
             ex = x + dx + (5 if dx > 0 else -5)
-            s += zeichen(ex, y + dy + 5, 'F', index, 'start' if dx > 0 else 'end', farbe)
+            s += zeichen(ex, y + dy + (-2 if KRAFT[name][3] == 'boden' else 5), 'F', index, 'start' if dx > 0 else 'end', farbe)
             grenzen += [(ex + (breite if dx > 0 else -breite), y + 12), (ex, y - 12)]
         else:
             links = name == 'F_N'
@@ -191,7 +191,7 @@ def vt(punkte, tmax, vmax, vschritt, alt, phasen=()):
 def boden(x0, x1, y=0):
     s = linie(x0, y, x1, y, GRAU, 2)
     x = x0 + 4
-    while x < x1 - 2:
+    while x < x1 - 6:
         s += linie(x, y + 8, x + 7, y + 1, FEIN, 1.2)
         x += 11
     return s
@@ -202,12 +202,42 @@ def rad(x, r, y=0):
 
 
 def person(x, y=0, richtung=1):
-    """Schiebende Person, Hände bei (x, y - 46), Füsse dahinter."""
+    """Schiebende Person, Hände bei (x, y - 50), Füsse dahinter."""
     r = richtung
     st = f' stroke="{GRAU}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"'
     P = lambda *p: ' '.join(f'{z(x + r * a)},{z(y - b)}' for a, b in p)
-    return (f'<polyline points="{P((-20, 58), (-36, 34), (-26, 18), (-34, 4))}"{st}/><polyline points="{P((-36, 34), (-48, 20), (-60, 4))}"{st}/>'
-            f'<polyline points="{P((-20, 58), (-10, 46), (-2, 46))}"{st.replace("7", "5", 1)}/>' + kreis(x - r * 12, y - 72, 9, GRAU, GRAU))
+    return (f'<polyline points="{P((-28, 57), (-45, 34), (-34, 19), (-42, 4), (-36, 4))}"{st}/><polyline points="{P((-45, 34), (-56, 19), (-70, 4), (-64, 4))}"{st}/>'
+            f'<polyline points="{P((-28, 57), (-16, 48), (-3, 50))}"{st.replace("7", "5", 1)}/>' + kreis(x - r * 20, y - 72, 9, GRAU, GRAU))
+
+
+def winde(x, seil, r=13):
+    """Seilwinde auf dem Boden: Das Seil kommt auf der Höhe seil von links und läuft unten auf die Trommel."""
+    s = kreis(x, seil - r, r, FLAECHE) + kreis(x, seil - r, r - 4, 'none', FEIN, 1.4) + kreis(x, seil - r, r - 7, 'none', FEIN, 1.4)
+    s += linie(x - 17, -5, x, seil - r, GRAU, 4.5) + linie(x + 17, -5, x, seil - r, GRAU, 4.5) + kreis(x, seil - r, 3.4, TINTE)
+    return s + recht(x - 24, -6, 48, 5, GRAU)
+
+
+def fachwerk(x1, y1, x2, y2, breite, schritte):
+    """Gitterträger zwischen zwei Punkten (waagrecht oder senkrecht)."""
+    senk = x1 == x2
+    q = lambda t, seite: ((x1 + seite * breite / 2, y1 + t * (y2 - y1)) if senk else (x1 + t * (x2 - x1), y1 + seite * breite / 2))
+    zug = ' '.join('{},{}'.format(*map(z, q(i / schritte, 1 if i % 2 else -1))) for i in range(schritte + 1))
+    s = f'<polyline points="{zug}" fill="none" stroke="{GRAU}" stroke-width="1.3"/>'
+    for seite in (-1, 1):
+        s += linie(*q(0, seite), *q(1, seite), GRAU, 2.6)
+    return s + linie(*q(0, -1), *q(0, 1), GRAU, 2) + linie(*q(1, -1), *q(1, 1), GRAU, 2)
+
+
+def gleich(figuren):
+    """Gibt mehreren Kräfteskizzen denselben Rahmen, damit die Körper auf gleicher Höhe und die Titel bündig stehen."""
+    r = [[float(x) for x in re.search(r'viewBox="([^"]+)"', f).group(1).split()] for f in figuren]
+    x0, y0 = min(a[0] for a in r), min(a[1] for a in r)
+    b, h = max(a[0] + a[2] for a in r) - x0, max(a[1] + a[3] for a in r) - y0
+    aus = []
+    for f in figuren:
+        f = re.sub(r'viewBox="[^"]+" style="[^"]+"', f'viewBox="{z(x0)} {z(y0)} {z(b)} {z(h)}" style="width:{z(b * 1.12)}px"', f)
+        aus.append(re.sub(r'<text x="[^"]+" y="[^"]+"( text-anchor="start" font-size="14" fill="[^"]+" font-weight="600")', rf'<text x="{z(x0 + 4)}" y="{z(y0 + 15)}"\1', f))
+    return aus
 
 
 def mass(x1, x2, y, beschriftung):

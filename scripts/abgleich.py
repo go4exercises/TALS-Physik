@@ -103,7 +103,7 @@ GRUNDLINIE = {
     '.claude/tools/render-check.mjs': 0.968,
     '.claude/tools/build-bilder.mjs': 0.753,
     '.claude/settings.json': 0.509,
-    'scripts/build-lernpfade.py': 0.477,   # seit 30.12.2026; Physik gliedert nach Abschnitten statt Kompetenzen und hat Figuren
+    'scripts/build-lernpfade.py': 0.454,   # seit 30.12.2026; Physik gliedert nach Abschnitten statt Kompetenzen und hat Figuren
 }
 
 # Projektdaten in KERN-Dateien: Diese Python-Zuweisungen auf oberster Ebene
@@ -143,8 +143,9 @@ OFFEN = [
              'Ordnen nach Teilkapitel | Kompetenz: lpfOrdne(), die Aufgaben wandern in leere Behaelter (.lpf-gruppe mit data-fach), die '
              'Titel der ausgeblendeten Ordnung haben keine id. Mathe gliedert heute nach Kompetenz; ein Feld fuer das Teilkapitel fehlt, '
              'naheliegend sind die Themen der Praesentation (lernen p1 bis p10, bei Vertiefung, Zusatz und Anwendung ergaenzen). '
-             'Drucken: Knopf .lpf-druck, body.lpf-blatt im @media print, Platz je Teilaufgabe aus platz() (in Mathe eigene Werte, die '
-             'Loesungen sind kuerzer). mjx-container svg g braucht im Druck stroke: none, sonst werden die Formeln fett.'),
+             'Drucken: Knopf .lpf-druck, body.lpf-blatt im @media print, zuerst die ganze Aufgabe mit allen Teilaufgaben am '
+             'Stueck (.lpf-frage), danach der Platz, Summe aus platz() (in Mathe eigene Werte, die Loesungen sind kuerzer). «So arbeitest du» '
+             'ist eingeklappt (details.lpf-anleitung). mjx-container svg g braucht im Druck stroke: none, sonst werden die Formeln fett.'),
 ]
 FACH = {
     'scripts/verify_lernpfade.py': 'Seit 30.12.2026: Physik rechnet mit Einheiten und misst Kraeftepfeile, Mathe mit Termen und '
