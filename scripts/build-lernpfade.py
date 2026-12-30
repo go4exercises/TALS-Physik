@@ -1,0 +1,362 @@
+#!/usr/bin/env python3
+r"""Baut die Lernpfade (lernpfade/*.html): Übungsaufgaben zu einem Teilgebiet in vier Stufen, mit Resultat und Lösungsweg.
+
+Gepflegt werden die Datendateien scripts/lernpfad_<seite>.py (Felder: Kopf von lernpfad_p4_2.py) und die Figuren
+(lernpfad_figuren.py). Die Seite ist ganz generiert; nur die Blöcke SEO und FUSS schreibt build-seo.py, sie werden übernommen.
+Der Text der Links «Lernen», «Werkzeuge» und «Verknüpfen» kommt aus der Kompetenzmatrix (kompetenzen_lg*.py).
+Aus tals-mathe übernommen (30.12.2026). In Physik gliedern Abschnitte (ABSCHNITTE) statt Kompetenzen, dazu kommen Figuren.
+Mit SEITE['pilot'] steht auf der Seite, welche Abschnitte fertig sind.
+
+  python3 scripts/build-lernpfade.py            schreiben (danach build-seo.py)
+  python3 scripts/build-lernpfade.py --check    nur prüfen (so ruft der Pre-Flight es auf)
+Exit 0 = aktuell, 1 = veraltet, 2 = Fehler (toter Link, Aufgabe ohne Kompetenz, …). Rechnen: scripts/verify_lernpfade.py
+"""
+import html
+import importlib
+import importlib.util
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+_spec = importlib.util.spec_from_file_location('build_kompetenzen', os.path.join(ROOT, 'scripts', 'build-kompetenzen.py'))
+km = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(km)                                     # Links prüfen, Wortlaut lesen, Formeln binden: derselbe Code
+
+PFADE = ['p4_2']
+STUFEN = [('kern', 'Kernaufgaben', 'Kern'), ('vertiefung', 'Vertiefungsaufgaben', 'Vertiefung'),
+          ('anwendung', 'Anwendungsaufgaben', 'Anwendung'), ('zusatz', 'Zusatzaufgaben', 'Zusatz')]
+NIVEAU = ['einfach', 'mittel', 'anspruchsvoll']
+SEO = ('<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->', '<!-- SEO:ENDE -->')
+FUSS = ('<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->', '<!-- FUSS:ENDE -->')
+fehler = km.fehler
+
+STIL = '''
+.lpf-anleitung { background: var(--weiss); border: 1px solid var(--linie); border-radius: 10px; padding: 14px 18px; margin: 16px 0; }
+.lpf-anleitung p:last-child { margin-bottom: 0; }
+.lpf-tafel { width: 100%; border-collapse: collapse; background: var(--weiss); border: 1px solid var(--linie); margin: 16px 0 6px; font-size: 0.9rem; }
+.lpf-tafel th, .lpf-tafel td { padding: 8px 10px; border-bottom: 1px solid var(--linie); text-align: center; vertical-align: top; }
+.lpf-tafel thead th { background: var(--bernstein-hell); color: var(--bernstein); font-weight: 700; }
+.lpf-tafel th:first-child { text-align: left; font-weight: 600; }
+.lpf-tafel small { display: block; color: var(--tinte-2); font-weight: 400; }
+.lpf-angabe { color: var(--tinte-2); font-size: 0.95rem; }
+.lpf-links { background: var(--weiss); border-left: 4px solid var(--blau-rand); border-radius: 6px; padding: 8px 14px; margin: 10px 0 16px; font-size: 0.92rem; }
+.lpf-links b { color: var(--blau); margin-right: 4px; }
+.content h3.lpf-stufe { margin-top: 30px; }
+.lpf-stufe small { font-family: var(--sans); font-weight: 400; font-size: 0.85rem; color: var(--tinte-2); margin-left: 6px; }
+.lpf-aufg.block { background: var(--weiss); box-shadow: var(--s); scroll-margin-top: 66px; font-size: 1rem; }
+.lpf-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 8px; }
+.lpf-kopf h4 { margin: 0; font-size: 1.05rem; flex: 1 1 200px; color: var(--tinte); }
+.lpf-nr { font-family: var(--mono); font-size: 0.82rem; font-weight: 700; background: var(--orange); color: #fff; border-radius: 5px; padding: 2px 8px; }
+.lpf-marke { font-size: 0.78rem; border: 1px solid var(--linie); border-radius: 12px; padding: 1px 9px; color: var(--tinte-2); white-space: nowrap; }
+.lpf-teile { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px 22px; margin: 10px 0 14px; padding: 0; }
+.lpf-teile.lpf-lang { grid-template-columns: minmax(0, 1fr); }
+.lpf-teil { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: baseline; min-width: 0; }
+.lpf-bst { font-weight: 700; color: var(--orange); }
+.lpf-text, .lpf-res { min-width: 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.lpf-res { grid-column: 2; color: var(--gruen); font-weight: 600; }
+.lpf-res[hidden], .lpf-weg[hidden] { display: none; }
+.lpf-knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.lpf-knopf { font: 600 0.9rem var(--sans); min-height: 40px; padding: 6px 15px; border-radius: 8px; border: 1.5px solid var(--gruen); background: var(--weiss); color: var(--gruen); cursor: pointer; }
+.lpf-knopf:hover { background: var(--gruen-hell); }
+.lpf-knopf[aria-expanded="true"] { background: var(--gruen); color: #fff; }
+.lpf-knopf:focus-visible { outline: 3px solid var(--blau-rand); outline-offset: 2px; }
+.lpf-nachlesen { font-size: 0.86rem; color: var(--tinte-2); margin-left: auto; }
+.lpf-weg { background: var(--gruen-hell); border-radius: 8px; padding: 6px 14px; margin-top: 12px; }
+.lpf-schritt { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: start; padding: 8px 0; border-bottom: 1px solid var(--gruen-rand); }
+.lpf-schritt:last-child { border-bottom: none; }
+.lpf-schritt > div, .lpf-schritt .lpf-formeln { min-width: 0; }
+.lpf-schritt .lpf-bst { padding-top: 6px; }
+.lpf-schritt .lpf-bst { color: var(--gruen); }
+.lpf-zeile { margin: 5px 0; overflow-x: auto; overflow-y: hidden; }
+.lpf-zeile mjx-container { display: inline-block; margin: 3px 0; }
+.lpf-fazit { font-weight: 600; color: var(--gruen); }
+.lpf-schritt p { margin: 6px 0; }
+.lpf-nb { white-space: nowrap; }
+.lpf-figuren { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 34px; margin: 10px 0 14px; }
+.lpf-fig { display: block; max-width: 100%; height: auto; font-family: var(--sans); }
+.lpf-weg .lpf-figuren { background: var(--weiss); border-radius: 8px; padding: 10px 14px; margin: 4px 0 10px; }
+@media (min-width: 760px) { .lpf-neben { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 22px; align-items: start; } }
+.lpf-pilot { border-left: 4px solid var(--bernstein); padding-left: 12px; }
+@media (max-width: 600px) {
+  .lpf-tafel { font-size: 0.8rem; } .lpf-tafel th, .lpf-tafel td { padding: 6px 4px; }
+  .lpf-nachlesen { margin-left: 0; flex-basis: 100%; }
+  .lpf-aufg.block { padding: 12px 12px 12px 11px; } .lpf-weg { padding: 4px 10px; } .lpf-schritt { grid-template-columns: minmax(0, 1fr); }
+  .lpf-weg .lpf-figuren { padding: 8px 6px; } .lpf-zeile { font-size: 0.86em; }
+}
+@media print { .lpf-knoepfe, .toc-wrap { display: none; } .lpf-aufg { break-inside: avoid; box-shadow: none; } .lpf-figuren { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+'''
+
+SKRIPT = '''
+// Resultat und Lösungsweg getrennt; Formeln werden erst beim ersten Öffnen gesetzt
+document.querySelectorAll('.lpf-knopf').forEach(k => k.addEventListener('click', () => {
+  const aufgabe = k.closest('.lpf-aufg'), auf = k.getAttribute('aria-expanded') !== 'true';
+  const felder = [...aufgabe.querySelectorAll(k.dataset.zeigt)];
+  k.setAttribute('aria-expanded', auf);
+  felder.forEach(f => { f.hidden = !auf; });
+  if (!auf || k.dataset.gesetzt) return;
+  k.dataset.gesetzt = '1';
+  const setzen = () => MathJax.typesetPromise(felder.flatMap(f => [...f.querySelectorAll('.lpf-formeln')]));
+  if (window.MathJax && MathJax.startup && MathJax.startup.promise) MathJax.startup.promise.then(setzen);
+}));
+'''
+
+
+def link(text, ziel, wo):
+    """Wie in der Kompetenzmatrix, aber aus dem Unterordner heraus."""
+    return km.link(text, ziel, wo).replace('href="', 'href="../', 1)
+
+
+def binden(t):
+    return km.binden(t).replace('class="km-nb"', 'class="lpf-nb"')
+
+
+def zahl(n, wort):
+    return f'{n} {wort if n != 1 else wort[:-1]}'                # Aufgaben/Aufgabe, Teilaufgaben/Teilaufgabe
+
+
+def laenge(tex):
+    """Grobe Breite in Zeichen: Befehle zählen wie ein Zeichen, Klammern der Schreibweise gar nicht."""
+    s = re.sub(r'\\(?:left|right|[,;!()\[\]])', '', tex)
+    return len(re.sub(r'[{}^_]', '', re.sub(r'\\[a-zA-Z]+', 'x', s)))
+
+
+def steht_da(t):
+    """Endet der Lösungsweg schon sichtbar beim Resultat? Sonst hängt aufgabe() es an, der Weg soll für sich stehen."""
+    glied = lambda f: [x.strip() for x in re.split(r'=|\\approx|\\iff', f)]
+    soll = [glied(f)[-1] for f in re.findall(r'\\\((.*?)\\\)', t['resultat'])]
+    ist = {x for a, b in re.findall(r'\\\((.*?)\\\)|\\\[(.*?)\\\]', t['loesung'], re.S) for x in glied(a or b)}
+    return bool(soll) and all(x in ist for x in soll)
+
+
+def zeilen_binden(t):
+    """Abgesetzte Formelzeile: am Bildschirmrand bricht sie vor einem Gleichheitszeichen um (STYLEGUIDE §2.8)."""
+    def zeile(m):
+        g = re.split(r'(?=\\approx|=)', m.group(1).strip())
+        return '<div class="lpf-zeile">' + ' '.join('\\(\\displaystyle ' + ('{}' if i else '') + x.strip() + '\\)' for i, x in enumerate(g)) + '</div>'
+    return re.sub(r'\\\[(.*?)\\\]', zeile, t)
+
+
+def figuren(f):
+    """Eine Figur oder eine Liste davon."""
+    return f'\n<div class="lpf-figuren">{"".join(f if isinstance(f, list) else [f])}</div>' if f else ''
+
+
+def aufgabe(a, nr, modul, ziele):
+    wo = f"{modul.SEITE['datei']} {a['id']}"
+    stufe = dict((s, k) for s, _, k in STUFEN)[a['stufe']]
+    if 'niveau' in a:
+        if a['niveau'] not in NIVEAU:
+            fehler.append(f'{wo}: niveau «{a["niveau"]}»')
+        stufe += ' · ' + a['niveau']
+    lesen = ''
+    if a.get('lernen'):
+        text, ziel = modul.LERNEN[a['lernen']]
+        if ziel not in ziele:
+            fehler.append(f'{wo}: {ziel} steht in der Kompetenzmatrix nicht unter «Lernen»')
+        lesen = f'<span class="lpf-nachlesen">Nachlesen: {link(text, ziel, wo)}</span>'
+    lang = max(max(laenge(t['text']), laenge(t['resultat'])) for t in a['teile']) > 30
+    teile = weg = ''
+    for b, t in zip('abcdefghij', a['teile']):
+        teile += (f'\n    <div class="lpf-teil"><span class="lpf-bst">{b})</span><div class="lpf-text">{binden(t["text"])}</div>'
+                  f'<div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">{binden(t["resultat"])}</div></div></div>')
+        weg += (f'\n    <div class="lpf-schritt"><span class="lpf-bst">{b})</span><div{' class="lpf-neben"' if isinstance(t.get("figur_loesung"), str) else ''}>{figuren(t.get("figur_loesung"))}'
+                f'<div class="lpf-formeln">{zeilen_binden(binden(t["loesung"]))}</div></div></div>')
+    return f"""
+<article class="block block-aufg lpf-aufg" id="aufg-{a['id']}" aria-labelledby="t-{a['id']}">
+  <div class="lpf-kopf"><span class="lpf-nr">{nr}</span><h4 id="t-{a['id']}">{a['titel']}</h4>
+    <span class="lpf-marke">{stufe}</span><span class="lpf-marke">{a['kompetenz']}</span></div>
+  <p>{binden(a['auftrag'])}</p>{figuren(a.get('figur'))}
+  <div class="lpf-teile{' lpf-lang' if lang else ''}">{teile}
+  </div>
+  <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-{a['id']}">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-{a['id']}">Ganzer Lösungsweg</button>{lesen}</div>
+  <div class="lpf-weg lpf-zu" hidden>{weg}
+  </div>
+</article>"""
+
+
+def kasten(titel, gruppen):
+    return f'\n<div class="lpf-links"><b>{titel}</b> {" · ".join(gruppen)}</div>' if gruppen else ''
+
+
+def matrixlinks(tgs, feld):
+    """[(Art, Linktext, Ziel)] aus der Kompetenzmatrix, jedes Ziel einmal."""
+    gefunden = {}
+    for tg in tgs:
+        for k in tg['kompetenzen']:
+            eintraege = [(art, l) for art, _ in km.LERNEN for l in k['lernen'].get(art) or []] if feld == 'lernen' else [
+                ('', l) for l in k[feld] if isinstance(k[feld], list)]
+            for art, (text, ziel) in eintraege:
+                gefunden.setdefault(ziel, (art, text, ziel))
+    return gefunden
+
+
+def auswahl(ziele, da, feld, wo):
+    for ziel in ziele:
+        if ziel not in da:
+            fehler.append(f'{wo}: {ziel} steht in der Kompetenzmatrix nicht unter «{feld}»')
+    return [da[z] for z in ziele if z in da]
+
+
+def seite(modul):
+    """(Dateiname, Inhalt ohne SEO- und FUSS-Block)"""
+    S, AUFG = modul.SEITE, modul.AUFGABEN
+    datei = S['datei']
+    tgs = [t for t in km.TEILGEBIETE if t['nr'] in S['matrix']]
+    tg = next(t for t in tgs if t['nr'] == S['nr'])
+    ids = {f"{t['nr']}-{i}" for t in tgs for i in range(1, len(t['kompetenzen']) + 1)}
+    lernen, werkzeuge, simulationen = (matrixlinks(tgs, f) for f in ('lernen', 'automatisieren', 'verknuepfen'))
+    fertig = [x for x in modul.ABSCHNITTE if any(a['abschnitt'] == x['id'] for a in AUFG)]
+    nummern, zaehler = {}, {}
+    for a in AUFG:
+        for k in a['kompetenz'].split(', '):
+            if k not in ids:
+                fehler.append(f"{datei} {a['id']}: Kompetenz «{a['kompetenz']}»")
+        if a['abschnitt'] not in {x['id'] for x in modul.ABSCHNITTE} | {''}:
+            fehler.append(f"{datei} {a['id']}: Abschnitt «{a['abschnitt']}»")
+        zaehler[a['stufe']] = zaehler.get(a['stufe'], 0) + 1
+        nummern[a['id']] = a['stufe'][0].upper() + str(zaehler[a['stufe']])
+
+    def stufe_html(s, name, abschnitt):
+        wahl = [a for a in AUFG if a['stufe'] == s and a['abschnitt'] == abschnitt]
+        n = sum(len(a['teile']) for a in wahl)
+        minuten = n * modul.MINUTEN[s]
+        if not wahl:
+            return '', 0, 0
+        frei = ' · freiwillig' if s == 'zusatz' else ''
+        angabe = f"{zahl(len(wahl), 'Aufgaben')}, {zahl(n, 'Teilaufgaben')} · etwa {minuten} Minuten{frei}"
+        block = ''.join(aufgabe(a, nummern[a['id']], modul, lernen) for a in wahl)
+        kopf = (f'\n<h3 class="lpf-stufe" id="{s}-{abschnitt.lower()}">{name} <small>{angabe}</small></h3>' if abschnitt
+                else f'\n\n<h2 id="{s}">{name}</h2>\n<p class="lpf-angabe">{angabe}</p>')
+        return kopf + block, n, minuten
+
+    koerper, zeilen = '', ''
+    for x in fertig:
+        wo, anker = f"{datei} {x['id']}", x['id'].lower()
+        teile = {s: stufe_html(s, name, x['id']) for s, name, _ in STUFEN[:2]}
+        nach_art = [(name, [(t, z) for a, t, z in auswahl(x['lernen'], lernen, 'Lernen', wo) if a == art]) for art, name in km.LERNEN]
+        koerper += (f'\n\n<h2 id="{anker}">{x["id"]} {x["titel"]}</h2>\n<p>{binden(x["kurz"])}</p>'
+                    + kasten('Lernen', [f'{name}: {", ".join(link(t, z, wo) for t, z in l)}' for name, l in nach_art if l])
+                    + teile['kern'][0]
+                    + kasten('Lieber mit einem Werkzeug üben?', [link(t, z, wo) for _, t, z in auswahl(x['werkzeuge'], werkzeuge, 'Automatisieren', wo)])
+                    + teile['vertiefung'][0]
+                    + kasten('Verknüpfen', [link(t, z, wo) for _, t, z in auswahl(x['simulationen'], simulationen, 'Verknüpfen', wo)]))
+        zeilen += (f'\n    <tr><th scope="row"><a href="#{anker}">{x["id"]} {x["titel"]}</a></th>'
+                   + ''.join(f'<td><a href="#{s}-{anker}">{teile[s][1]}</a><small>{teile[s][2]} min</small></td>' if teile[s][1] else '<td>–</td>'
+                             for s, _, _ in STUFEN[:2]) + '</tr>')
+    for s, name, _ in STUFEN[2:]:
+        inhalt, n, minuten = stufe_html(s, name, '')
+        koerper += inhalt
+        if n:
+            zeilen += f'\n    <tr><th scope="row"><a href="#{s}">{name}</a></th><td colspan="2"><a href="#{s}">{n}</a><small>{minuten} min</small></td></tr>'
+    n_alle = sum(len(a['teile']) for a in AUFG)
+    offen = [x['id'] for x in modul.ABSCHNITTE if x not in fertig]
+    pilot = ''
+    if S.get('pilot'):
+        pilot = (f'\n  <p class="lpf-pilot"><strong>Pilot:</strong> Fertig {"ist bisher Abschnitt" if len(fertig) == 1 else "sind bisher die Abschnitte"} '
+                 f'{", ".join(x["id"] for x in fertig)}. {"Es folgen die Abschnitte " + ", ".join(offen[:-1]) + " und " + offen[-1] + " sowie " if len(offen) > 1 else "Es folgen "}'
+                 'die Anwendungs- und Zusatzaufgaben.</p>')
+    pruef = ' und '.join(link(f"{tg['nr']}-{i}", f"kompetenzen.html#k-{tg['nr'].replace('.', '-')}-{i}", datei) for i in range(1, len(tg['kompetenzen']) + 1))
+    vor = link(*S['vorlink'], datei)
+    lp = tg['kompetenzen'][0]['lernen']['leitprogramm'][0][1].partition('#')[0]
+    return f"""<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lernpfad {S['titel']} — Physik begreifbar</title>
+{SEO[0]}
+{SEO[1]}
+<link rel="stylesheet" href="../schriften.css">
+<link rel="stylesheet" href="../style.css">
+<!-- Diese Seite ist generiert: scripts/build-lernpfade.py aus scripts/{modul.__name__}.py. Nicht von Hand ändern. -->
+<script>
+MathJax = {{
+  tex: {{ inlineMath:[['\\\\(','\\\\)']], displayMath:[['\\\\[','\\\\]']], packages:{{'[+]':['boldsymbol']}} }},
+  svg: {{ fontCache:'global', scale:1.05 }},
+  loader: {{ load:['[tex]/boldsymbol'] }},
+  // Resultate und Lösungswege setzt das Seitenskript beim ersten Öffnen
+  options: {{ skipHtmlTags:['script','noscript','style','textarea','code'], ignoreHtmlClass:'lpf-zu' }}
+}};
+</script>
+<script src="../vendor/mathjax/tex-svg.js"></script>
+<style>{STIL}</style>
+</head>
+<body>
+<div id="nav-root"></div>
+<div class="page-wrap">
+<main class="content">
+
+<div class="page-titel">
+  <div class="pt-bereich">Physik · {S['nr']} {S['titel']} · Üben</div>
+  <h1 class="pt-h1">Lernpfad {S['titel']}</h1>
+  <p class="pt-untertitel">{zahl(len(AUFG), 'Aufgaben')} mit {n_alle} Teilaufgaben, je mit Resultat und ganzem Lösungsweg.</p>
+</div>
+
+<h2 id="anleitung">So arbeitest du</h2>
+<div class="lpf-anleitung">{pilot}
+  <p>Löse zuerst die <strong>Kernaufgaben</strong>, in jeder Aufgabe von a) an. Zeichne zu jeder Aufgabe selbst eine Kräfteskizze, bevor du rechnest. Vergleiche mit «Resultat». Stimmt etwas nicht, suche den Fehler zuerst selbst und öffne dann «Ganzer Lösungsweg». Danach folgen die <strong>Vertiefungsaufgaben</strong>.</p>
+  <p><strong>Kräfteskizzen im Lösungsweg:</strong> Die Pfeile sind massstäblich. Pfeile mit zwei Querstrichen sind verkürzt gezeichnet, sonst wären sie zu lang. Die Gesamtkraft \\(F_{{\\text{{ges}}}}\\) steht getrennt vom Körper: Sie ist die Summe der Kräfte und keine zusätzliche Kraft.</p>
+  <p><strong>Rechnen:</strong> \\(g = 9.81\\;\\text{{m/s}}^2\\). Gerundet wird erst am Schluss, meist auf drei signifikante Ziffern.</p>
+  <p>Die Stufen ordnen die Aufgaben. Sie sind eine andere Einteilung als Verstehen, Anwenden und Übertragen in der <a href="../kompetenzen.html#tg-{tg['nr'].replace('.', '-')}">Kompetenzmatrix</a>. Die Nummer rechts im Titel nennt die Kompetenz des Lehrplans.</p>
+  <p><strong>Vorwissen:</strong> {binden(S['vorwissen'])} Unsicher? {vor}</p>
+  <p><strong>Neu im Thema?</strong> Beginne mit der <a href="../{tg['seite']}">Themenseite</a> oder mit {link('dem Leitprogramm', lp, datei)}.</p>
+</div>
+<table class="lpf-tafel">
+  <thead><tr><th scope="col">Teilaufgaben</th><th scope="col">Kern</th><th scope="col">Vertiefung</th></tr></thead>
+  <tbody>{zeilen}
+  </tbody>
+</table>{koerper}
+
+<h2 id="schluss">Sitzt es?</h2>
+<p>Löse in der Kompetenzmatrix die Prüfaufgaben zu {pruef} und schätze deinen Stand neu ein.</p>
+
+</main>
+<aside class="toc-wrap"><div id="toc"></div></aside>
+</div>
+{FUSS[0]}
+{FUSS[1]}
+<script src="../nav.js"></script>
+<script src="../suche.js"></script>
+<script>
+buildNav({{ id:'p{S['nr'].replace('.', '-')}', kapitelNr:'{S['nr']}', kapitelTitel:'{S['titel']}' }});
+{SKRIPT}</script>
+</body>
+</html>
+"""
+
+
+def zwischen(s, marken):
+    m = re.search(re.escape(marken[0]) + r'.*?' + re.escape(marken[1]), s, re.S)
+    return m.group(0) if m else None
+
+
+def main(argv):
+    veraltet = False
+    for pfad in PFADE:
+        modul = importlib.import_module('lernpfad_' + pfad)
+        ziel = os.path.join(ROOT, modul.SEITE['datei'])
+        neu = seite(modul)
+        if fehler:
+            print('FEHLER in den Lernpfaden:', *dict.fromkeys(fehler), sep='\n  ')
+            return 2
+        alt = open(ziel, encoding='utf-8').read() if os.path.isfile(ziel) else ''
+        for marken in (SEO, FUSS):                               # gehören build-seo.py
+            behalten = zwischen(alt, marken)
+            if behalten:
+                neu = neu.replace(zwischen(neu, marken), behalten)
+        if neu == alt:
+            print(f"{modul.SEITE['datei']} aktuell.")
+        elif '--check' in argv:
+            veraltet = True
+            print(f"{modul.SEITE['datei']} VERALTET — python3 scripts/build-lernpfade.py")
+        else:
+            os.makedirs(os.path.dirname(ziel), exist_ok=True)
+            open(ziel, 'w', encoding='utf-8').write(neu)
+            print(f"{modul.SEITE['datei']} geschrieben.")
+    return 1 if veraltet else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

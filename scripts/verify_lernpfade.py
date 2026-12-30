@@ -1,0 +1,468 @@
+#!/usr/bin/env python3
+r"""Selbsttest der Lernpfade (scripts/lernpfad_*.py), im Pre-Flight aufgerufen. Gegenstück zu Mathe, hier mit Einheiten.
+
+  1. pruefung (Python mit Einheiten, aus dem Auftrag gebildet) gegen das Resultat, das hier aus seinem LaTeX gelesen wird:
+     Zahl, Rundung und Einheit.
+  2. Jede Gleichung im Lösungsweg wird aus dem LaTeX nachgerechnet. Formelzeichen bekommen ihren Wert aus werte. Beide Seiten
+     müssen in Zahl und Einheit übereinstimmen, gerundete Werte auf die gezeigten Stellen.
+  3. Reine Angaben in werte (Zahl mal Einheit) stehen im Aufgabentext oder werden im Lösungsweg berechnet, jene in pruefung
+     stehen im Aufgabentext.
+  4. Kräfteskizzen: Die Summe der Kräfte ist m · a, F_G ist m · g, und die gezeichneten Pfeile haben Länge und Richtung im
+     Massstab (gemessen an den Koordinaten im SVG). Verkürzte Pfeile heben sich auf. Die Ausgangsfigur zeigt keine Kraft.
+  5. Umfang (UMFANG), Pflichtfelder, eindeutige ids, kein ß, kein Dezimalkomma.
+Was sich nicht auswerten lässt, ist ein Fehler, sonst würde ein unlesbarer Ausdruck still als geprüft gelten.
+
+  python3 scripts/verify_lernpfade.py [--check]
+"""
+import importlib
+import math
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+PFADE = ['p4_2']
+# (Abschnitt, Stufe): (Aufgaben, Teilaufgaben) nach dem Auftrag vom 30.12.2026; im Kern sind es Mindestwerte
+UMFANG = {'p4_2': {('C', 'kern'): (7, 14), ('C', 'vertiefung'): (3, 6)}}
+PFLICHT = ('id', 'abschnitt', 'kompetenz', 'stufe', 'titel', 'auftrag', 'teile')
+MATHE = re.compile(r'\\\((.*?)\\\)|\\\[(.*?)\\\]', re.S)
+fehler, zahl = [], dict(resultate=0, gleichungen=0, terme=0, angaben=0, figuren=0, pfeile=0)
+
+
+# ── Grössen mit Einheit: Dimension (kg, m, s) ─────────────────────────────────────────────────────
+class Q:
+    def __init__(self, v, d=(0, 0, 0)):
+        self.v, self.d = float(v), tuple(d)
+
+    @staticmethod
+    def von(x):
+        return x if isinstance(x, Q) else Q(x)
+
+    def _gleich(self, o, was):
+        o = Q.von(o)
+        if self.d != o.d and 0 not in (self.v, o.v):             # 0 darf ohne Einheit stehen
+            raise Einheit(f'{was}: {self} und {o} haben verschiedene Einheiten')
+        return o, self.d if self.v else o.d
+
+    def __add__(self, o):
+        o, d = self._gleich(o, 'Summe')
+        return Q(self.v + o.v, d)
+
+    def __sub__(self, o):
+        o, d = self._gleich(o, 'Differenz')
+        return Q(self.v - o.v, d)
+
+    def __mul__(self, o):
+        o = Q.von(o)
+        return Q(self.v * o.v, (a + b for a, b in zip(self.d, o.d)))
+
+    def __truediv__(self, o):
+        o = Q.von(o)
+        return Q(self.v / o.v, (a - b for a, b in zip(self.d, o.d)))
+
+    def __pow__(self, n):
+        n = n.v if isinstance(n, Q) else n
+        return Q(self.v ** n, (a * n for a in self.d))
+
+    def __neg__(self):
+        return Q(-self.v, self.d)
+
+    def __radd__(self, o):
+        return Q.von(o) + self
+
+    def __rsub__(self, o):
+        return Q.von(o) - self
+
+    def __rtruediv__(self, o):
+        return Q.von(o) / self
+
+    def __lt__(self, o):
+        return self.v < self._gleich(o, 'Vergleich')[0].v
+
+    def __gt__(self, o):
+        return self.v > self._gleich(o, 'Vergleich')[0].v
+
+    __rmul__ = __mul__
+
+    def __repr__(self):
+        return f'{self.v:.6g} {self.d}'
+
+
+class Unlesbar(Exception):
+    pass
+
+
+class Einheit(Exception):
+    pass
+
+
+kg, m, s = Q(1, (1, 0, 0)), Q(1, (0, 1, 0)), Q(1, (0, 0, 1))
+N, h = kg * m / s ** 2, 3600 * s
+EINHEIT = dict(kg=kg, t=1000 * kg, m=m, cm=m / 100, mm=m / 1000, km=1000 * m, s=s, min=60 * s, h=h, N=N, kN=1000 * N)
+g = 9.81 * m / s ** 2
+
+
+def einheit(t):
+    zaehler, _, nenner = t.partition('/')
+    if zaehler not in EINHEIT or (nenner and nenner not in EINHEIT):
+        raise Unlesbar(f'Einheit «{t}»')
+    return EINHEIT[zaehler] / EINHEIT[nenner] if nenner else EINHEIT[zaehler]
+
+
+# ── Bewegung in kleinen Zeitschritten, unabhängig von den Formeln des Lösungswegs ─────────────────
+def bremsweg(F, m, v):
+    a, dt = (F / m), Q(1e-4, (0, 0, 1))
+    weg = Q(0, (0, 1, 0))
+    while v.v > 0:
+        neu = v - a * dt
+        weg, v = weg + (v + neu) * dt / 2, neu
+    return weg
+
+
+def anfahrt(F, m, t):
+    v, dt = Q(0, (0, 1, -1)), t / 10000
+    for _ in range(10000):
+        v = v + F / m * dt
+    return v
+
+
+def reibungszahl(v, s):
+    """Halbierungssuche: Bei welcher Gleitreibungszahl ist der Bremsweg s?"""
+    a, b = 0.01, 2.0
+    for _ in range(18):
+        mu = (a + b) / 2
+        a, b = (mu, b) if bremsweg(mu * 7 * kg * g, 7 * kg, v) > s else (a, mu)
+    return Q(mu)
+
+
+NAMEN = dict(kg=kg, m=m, s=s, N=N, kN=1000 * N, km=1000 * m, h=h, g=g, bremsweg=bremsweg, anfahrt=anfahrt, reibungszahl=reibungszahl)
+
+
+# ── LaTeX lesen ───────────────────────────────────────────────────────────────────────────────────
+GROESSE = r'(?P<delta>\\Delta\s*)?(?P<buchst>\\mu(?![a-zA-Z])|[a-zA-Z])(?:_(?:\{\\text\{(?P<i1>\w+)\}\}|\{(?P<i2>\w+)\}|(?P<i3>\w)))?'
+TOKEN = re.compile(r'(?P<befehl>\\cdot|\\frac|\\sqrt)|\\text\{(?P<einh>[\w/]+)\}(?:\^(?P<hoch>\d))?|' + GROESSE + r'|\d+(?:\.\d+)?|[-+()^{}]')
+
+
+def zerlege(tex):
+    r"""Tokens; @m/s^2@ ist eine Einheit (\text{m/s}^2 meint m/s²: der Exponent gehört zur letzten Einheit), #F_G# eine Grösse."""
+    x = re.sub(r'\\left|\\right|\\[,;!]', ' ', tex)
+    tok, i = [], 0
+    while i < len(x):
+        if x[i].isspace():
+            i += 1
+            continue
+        k = TOKEN.match(x, i)
+        if not k:
+            raise Unlesbar(x[i:i + 16])
+        if k.group('einh'):
+            tok.append(f"@{k.group('einh')}^{k.group('hoch') or 1}@")
+        elif k.group('buchst'):
+            index = k.group('i1') or k.group('i2') or k.group('i3')
+            tok.append('#' + ('D' if k.group('delta') else '') + k.group('buchst').strip('\\') + ('_' + index if index else '') + '#')
+        else:
+            tok.append(k.group(0))
+        i = k.end()
+    return tok
+
+
+class Leser:
+    def __init__(self, tok, env):
+        self.t, self.i, self.env = tok, 0, env
+
+    def da(self):
+        return self.t[self.i] if self.i < len(self.t) else None
+
+    def nimm(self, was=None):
+        x = self.da()
+        if x is None or (was and x != was):
+            raise Unlesbar(f'{was or "Ausdruck"} erwartet, da ist {x}')
+        self.i += 1
+        return x
+
+    def summe(self):
+        v = -self.produkt() if self.da() == '-' and self.nimm() else self.produkt()
+        while self.da() in ('+', '-'):
+            v = v + self.produkt() if self.nimm() == '+' else v - self.produkt()
+        return v
+
+    def produkt(self):
+        v = self.potenz()
+        while True:
+            x = self.da()
+            if x == '\\cdot':
+                self.nimm()
+                v = v * self.potenz()
+            elif x and x[0] == '@':                              # nur Zahl mal Einheit steht ohne Malpunkt
+                v = v * self.potenz()
+            elif x and (x in ('(', '\\frac') or x[0] in '#0123456789'):
+                raise Unlesbar(f'Malpunkt fehlt vor {x}')
+            else:
+                return v
+
+    def potenz(self):
+        v = self.grund()
+        if self.da() == '^':
+            self.nimm()
+            v = v ** self.gruppe()
+        return v
+
+    def gruppe(self):
+        if self.da() != '{':
+            return Q(float(self.nimm()))
+        self.nimm()
+        v = self.summe()
+        self.nimm('}')
+        return v
+
+    def grund(self):
+        x = self.nimm()
+        if x[0].isdigit():
+            return Q(float(x))
+        if x[0] == '@':
+            name, _, n = x.strip('@').partition('^')
+            a, _, b = name.partition('/')
+            return einheit(a) / einheit(b) ** int(n) if b else einheit(a) ** int(n)
+        if x[0] == '#':
+            if x.strip('#') not in self.env:
+                raise Unlesbar(f'Grösse {x.strip("#")} fehlt in werte')
+            return self.env[x.strip('#')]
+        if x == '(':
+            v = self.summe()
+            self.nimm(')')
+            return v
+        if x == '\\frac':
+            z = self.gruppe()
+            return z / self.gruppe()
+        if x == '\\sqrt':
+            return self.gruppe() ** 0.5
+        raise Unlesbar(x)
+
+
+def wert(tex, env):
+    leser = Leser(zerlege(tex), env)
+    v = leser.summe()
+    if leser.da() is not None:
+        raise Unlesbar(f'Rest ab {leser.da()}')
+    return v
+
+
+# ── Vergleichen ───────────────────────────────────────────────────────────────────────────────────
+REL = re.compile(r'(\\approx|\\lt(?![a-z])|\\gt(?![a-z])|=)')
+
+
+def rundung(tex):
+    """Halbe Einheit der letzten gezeigten Stelle in SI, None bei einem Term."""
+    k = re.fullmatch(r'\s*-?(\d+(?:\.(\d+))?)\s*(?:\\;)?\s*(\\text\{[\w/]+\}(?:\^\d)?)?\s*', tex)
+    if not k:
+        return None
+    return 0.5000001 * 10 ** -len(k.group(2) or '') * (wert('1' + k.group(3), {}).v if k.group(3) else 1)
+
+
+def kette(tex, env):
+    """a = b \\approx c: jedes Glied gegen das erste; gibt die Zahl der Vergleiche zurück oder wirft."""
+    teile = REL.split(tex)
+    glieder, zeichen = teile[0::2], teile[1::2]
+    werte = [wert(x, env) for x in glieder]
+    for z, tex_i, v in zip(zeichen, glieder[1:], werte[1:]):
+        erst = werte[0]
+        erst._gleich(v, tex.strip())
+        # Ein eingesetzter gerundeter Zwischenwert verschiebt das Ergebnis um höchstens 0.15 %
+        tol = 1.5e-3 * max(abs(erst.v), abs(v.v)) if re.search(r'\d', tex_i) else 1e-9 * max(abs(erst.v), abs(v.v))
+        if z == '\\approx':
+            r = rundung(tex_i)
+            if r is None:
+                raise Unlesbar('nach \\approx steht kein Zahlenwert')
+            tol = r
+        if z == '\\lt' and not erst < v or z == '\\gt' and not erst > v or z in ('=', '\\approx') and abs(erst.v - v.v) > tol + 1e-12:
+            raise ValueError(f'{tex.strip()} stimmt nicht: {erst} gegen {v}')
+    return len(zeichen)
+
+
+def formeln(t):
+    return [a or b for a, b in MATHE.findall(t)]
+
+
+def rechne(ausdruck):
+    return eval(ausdruck, dict(NAMEN))
+
+
+# ── Figuren ───────────────────────────────────────────────────────────────────────────────────────
+PFEIL = re.compile(r'<g data-kraft="(\w+)" data-n="([^"]+)" data-px="[^"]+" data-kurz="(\d)">(.*?)</g>', re.S)
+
+
+def figur_pruefen(f, wo):
+    melde = lambda t: fehler.append(f'{wo} Kräfteskizze: {t}')
+    zahl['figuren'] += 1
+    masse = float(re.search(r'data-masse="([^"]+)"', f).group(1))
+    ax, ay = map(float, re.search(r'data-a="([^"]+)"', f).group(1).split(';'))
+    pxn = float(re.search(r'data-pxn="([^"]+)"', f).group(1))
+    x0, y0, breite, hoehe = map(float, re.search(r'viewBox="([^"]+)"', f).group(1).split())
+    summe, bild, kurz, kraefte = [0, 0], [0, 0], [0, 0], {}
+    for name, n, ist_kurz, innen in PFEIL.findall(f):
+        zahl['pfeile'] += 1
+        fx, fy = map(float, n.split(';'))
+        kraefte[name] = (fx, fy)
+        # Vom Fusspunkt der ersten Schaftlinie bis zur Spitze des Dreiecks, so wie es gezeichnet ist
+        schaft = [tuple(map(float, l)) for l in re.findall(r'<line x1="([^"]+)" y1="([^"]+)" x2="([^"]+)" y2="([^"]+)" stroke="[^"]+" stroke-width="(?:2\.6|4)"', innen)]
+        sx, sy = map(float, re.search(r'points="([^ ]+) ', innen).group(1).split(','))
+        dx, dy = sx - schaft[0][0], sy - schaft[0][1]
+        if not (x0 <= sx <= x0 + breite and y0 <= sy <= y0 + hoehe):
+            melde(f'{name} ragt aus dem Bild')
+        if abs(fx * dy + fy * dx) > 0.02 * math.hypot(fx, fy) * math.hypot(dx, dy) or fx * dx - fy * dy <= 0:
+            melde(f'{name} zeigt in die falsche Richtung')
+        if ist_kurz == '1':
+            kurz[0] += fx
+            kurz[1] += fy
+        elif abs(math.hypot(dx, dy) - math.hypot(fx, fy) * pxn) > 0.2:
+            melde(f'{name}: {math.hypot(dx, dy):.1f} statt {math.hypot(fx, fy) * pxn:.1f} Bildpunkte')
+        if math.hypot(dx, dy) < 7:
+            melde(f'{name} ist mit {math.hypot(dx, dy):.1f} Bildpunkten kaum sichtbar')
+        if name == 'F_ges':
+            ges = (dx, -dy)
+        else:
+            summe[0] += fx
+            summe[1] += fy
+            if ist_kurz == '0':
+                bild[0] += dx
+                bild[1] -= dy
+    gross = max(math.hypot(*k) for k in kraefte.values())
+    if math.hypot(summe[0] - masse * ax, summe[1] - masse * ay) > 1e-3 * gross:
+        melde(f'Summe {summe} ist nicht m · a = {(masse * ax, masse * ay)}')
+    if abs(kraefte['F_G'][1] + masse * 9.81) > 1e-3 * gross or kraefte['F_G'][0]:
+        melde('F_G ist nicht m · g nach unten')
+    if math.hypot(*kurz) > 1e-6 * gross:
+        melde('verkürzt gezeichnete Kräfte heben sich nicht auf')
+    if ('F_ges' in kraefte) != (math.hypot(ax, ay) > 1e-9):
+        melde('F_ges gehört genau dann ins Bild, wenn der Körper beschleunigt')
+    if 'F_ges' in kraefte and math.hypot(ges[0] - bild[0], ges[1] - bild[1]) > 0.4:
+        melde('der Pfeil F_ges ist nicht die Summe der gezeichneten Pfeile')
+    return kraefte
+
+
+def liste(f):
+    return f if isinstance(f, list) else [f] if f else []
+
+
+# ── Eine Teilaufgabe ──────────────────────────────────────────────────────────────────────────────
+def teil_pruefen(a, wo, t, erster):
+    melde = lambda x: fehler.append(f'{wo}: {x}')
+    quelle = {**a.get('werte', {}), **t.get('werte', {})}
+    env = {k: Q.von(rechne(v)) for k, v in quelle.items()}
+    env['g'] = g
+
+    # 1. Resultat
+    zahl['resultate'] += 1
+    soll = rechne(t['pruefung'])
+    res = formeln(t['resultat'])
+    i = 0
+    for x in soll if isinstance(soll, tuple) else (soll,):
+        if isinstance(x, bool):
+            if not x:
+                melde('Bedingung in pruefung nicht erfüllt')
+            continue
+        if i >= len(res):
+            melde(f'pruefung verlangt {i + 1} Zahlen, das Resultat hat {len(res)} Formeln')
+            break
+        letzt = REL.split(res[i])[-1]
+        i += 1
+        if x is None:
+            continue
+        x, v = Q.von(x), wert(letzt, env)
+        x._gleich(v, 'Resultat')
+        if abs(v.v - x.v) > (rundung(letzt) or 1e-3 * abs(x.v)):
+            melde(f'Resultat {letzt.strip()} = {v}, pruefung = {x}')
+        ziffern = re.match(r'\s*-?0*\.?0*(\d[\d.]*)', letzt)
+        if rundung(letzt) and ziffern and len(ziffern.group(1).replace('.', '')) not in (2, 3) and not re.search(r'\d000', letzt):
+            melde(f'Resultat {letzt.strip()} hat nicht 2 oder 3 signifikante Ziffern')
+
+    # 2. alle Gleichungen, dazu einzelne Zahlen und Terme (sie müssen lesbar sein)
+    for name, q in (('Resultat', t['resultat']), ('Lösung', t['loesung'])):
+        for f in formeln(q):
+            n = kette(f, env) if REL.search(f) else 0
+            if not n and not re.fullmatch(GROESSE, f.strip()):            # ein Formelzeichen allein ist nichts zum Rechnen
+                wert(f, env)
+                zahl['terme'] += 1
+            zahl['gleichungen'] += n
+
+    # 3. Angaben
+    text = a['auftrag'] + t['text']
+    for k, v in quelle.items():
+        if re.fullmatch(r'-?[\d.]+(?:\*[\w/*]+)?', v) and not v.startswith('0*') and not v.endswith('*g'):
+            z = v.split('*')[0].lstrip('-')
+            soll_v = Q.von(rechne(v))
+            zahl['angaben'] += 1
+            ganz = text + t['loesung']
+            zahlen = re.findall(r'\d+(?:\.\d+)?(?:\s*\\;\s*\\text\{[\w/]+\}(?:\^\d)?)?', ganz)
+            glieder = [x for f in formeln(ganz) for x in REL.split(f)[0::2]]
+            gefunden = False
+            for x in zahlen + glieder:
+                try:
+                    w = wert(x, {})
+                except (Unlesbar, Einheit):
+                    continue
+                gefunden |= w.d == soll_v.d and abs(abs(w.v) - abs(soll_v.v)) <= 1e-6 * abs(soll_v.v)
+            if not gefunden and k not in a.get('probe', ()):
+                melde(f'{k} = {z}: steht weder im Auftrag noch im Lösungsweg')
+
+    # 3b. Die pruefung rechnet mit den Zahlen der Aufgabenstellung (abgelesene Werte stehen im Diagramm)
+    if not any('data-vt' in f for f in liste(a.get('figur'))):
+        da = [wert(x, {}) for x in re.findall(r'\d+(?:\.\d+)?\s*\\;\s*\\text\{[\w/]+\}(?:\^\d)?', a['auftrag'] + ''.join(x['text'] for x in a['teile']))]
+        for x in re.findall(r'(?<![\w.])\d+(?:\.\d+)?\*(?:kg|kN|km/h|N|m/s\*\*2|m/s|m|s)\b', t['pruefung']):
+            if not any(w.d == rechne(x).d and abs(w.v - rechne(x).v) <= 1e-9 * w.v for w in da):
+                melde(f'pruefung: {x} steht nicht im Auftrag')
+
+    # 4. Figuren
+    if erster and not t.get('figur_loesung'):
+        melde('der erste Teil braucht eine Kräfteskizze')
+    if not t.get('figur_loesung') and not re.search(r'Kräfte(skizze)? (sind|sieht|dieselben)', t['loesung']):
+        melde('ohne Kräfteskizze muss stehen, dass die Kräfte dieselben sind')
+    for f in liste(t.get('figur_loesung')):
+        kraefte = figur_pruefen(f, wo)
+        if len(liste(t['figur_loesung'])) == 1:
+            for name, k in kraefte.items():
+                if name in env and abs(math.hypot(*k) - abs(env[name].v)) > 1e-3 * math.hypot(*k):
+                    melde(f'{name}: Skizze {math.hypot(*k):.1f} N, Rechnung {env[name]}')
+
+
+def main(argv):
+    for pfad in PFADE:
+        aufgaben = importlib.import_module('lernpfad_' + pfad).AUFGABEN
+        ids, ist = [a['id'] for a in aufgaben], {}
+        if len(ids) != len(set(ids)):
+            fehler.append(f'{pfad}: doppelte id')
+        for a in aufgaben:
+            wo = f"{pfad} {a['id']}"
+            fehler.extend(f'{wo}: Feld {feld} fehlt' for feld in PFLICHT if feld not in a)
+            if a['stufe'] == 'kern' and not a.get('lernen'):
+                fehler.append(f'{wo}: Kernaufgabe ohne lernen')
+            if (a['stufe'] == 'anwendung') != ('niveau' in a):
+                fehler.append(f'{wo}: niveau gehört zu Anwendungsaufgaben und nur dorthin')
+            n = ist.setdefault((a['abschnitt'], a['stufe']), [0, 0])
+            n[0] += 1
+            n[1] += len(a['teile'])
+            alles = a['titel'] + a['auftrag'] + ''.join(t['text'] + t['resultat'] + t['loesung'] for t in a['teile'])
+            if 'ß' in alles or '$' in alles or re.search(r'\d,\d', alles):
+                fehler.append(f'{wo}: ß, $ oder Dezimalkomma')
+            if any('data-kraft' in f for f in liste(a.get('figur'))):
+                fehler.append(f'{wo}: Die Ausgangsfigur zeigt eine Kraft')
+            for i, t in enumerate(a['teile']):
+                teil = f"{wo}{'abcdefghij'[i]}"
+                try:
+                    teil_pruefen(a, teil, t, i == 0)
+                except Exception as ex:                          # ein kaputter Ausdruck soll die übrigen nicht verdecken
+                    fehler.append(f'{teil}: {type(ex).__name__} {ex}')
+        for k, soll in UMFANG[pfad].items():
+            n = ist.get(k, (0, 0))
+            if any(x < y for x, y in zip(n, soll)) if k[1] == 'kern' else any(abs(x - y) > max(1, 0.1 * y) for x, y in zip(n, soll)):
+                fehler.append(f'{pfad}: {" ".join(k)} hat {n}, verlangt sind {soll}')
+        print(f"Lernpfad {pfad}: {len(aufgaben)} Aufgaben, {sum(n[1] for n in ist.values())} Teilaufgaben; geprüft: "
+              + ', '.join(f'{v} {k}' for k, v in zahl.items()))
+    if fehler:
+        print('FEHLER:', *dict.fromkeys(fehler), sep='\n  ')
+        return 1
+    print('Alle Resultate, Lösungswege, Einheiten und Kräfteskizzen stimmen.')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

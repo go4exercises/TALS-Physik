@@ -229,6 +229,12 @@ SEITEN = {
                 'Kontrollfragen im Clip, Übungen mit Rückmeldung und Gesamttest als PDF.',
    themen=['Physik', 'Kinematik', 'Geschwindigkeit', 'Beschleunigung', 'freier Fall',
            'Wurf', 'Relativbewegung', 'Kreisbewegung', 'Leitprogramm']),
+ 'lernpfade/dynamik.html': dict(
+   ort='Lernpfad · Dynamik',
+   typ='article', lrt='Aufgabensammlung', noindex=True,  # Pilot: nur Abschnitt C, noch nirgends verlinkt
+   titel='Lernpfad Dynamik (4.2): Aufgaben mit Lösungsweg',
+   beschreibung='Aufgaben zur Dynamik mit Resultat, Kräfteskizze und ganzem Lösungsweg: Grundgesetz auf gerader Bahn mit Kernaufgaben und Vertiefung, Berufsmaturität TALS.',
+   themen=['Dynamik', 'Grundgesetz der Mechanik', 'Kräfteskizze', 'Reibung', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'leitprogramme/leitprogramm-dynamik.html': dict(
    ort='Leitprogramm · Dynamik',
    # Freigeschaltet am 06.10.2026 (nach /lp-pruefung).

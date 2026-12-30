@@ -381,6 +381,13 @@ def run_deep(file_args, rep):
         if r.returncode != 0:
             rep.err("kompetenzen", ((r.stdout or "") + (r.stderr or "")).strip())
 
+    for name in ("build-lernpfade.py", "verify_lernpfade.py"):   # Lernpfade: aktuell gebaut, jede Teilaufgabe nachgerechnet
+        lpf = scripts / name
+        if lpf.is_file():
+            r = subprocess.run(["python3", str(lpf), "--check"], capture_output=True, text=True)
+            if r.returncode != 0:
+                rep.err("lernpfade", ((r.stdout or "") + (r.stderr or "")).strip())
+
     seo = scripts / "build-seo.py"
     if seo.is_file():
         r = subprocess.run(["python3", str(seo), "--check"], capture_output=True, text=True)
