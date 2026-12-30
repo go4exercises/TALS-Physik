@@ -4,11 +4,11 @@
 //   node .claude/tools/pruef-lernpfad.mjs http://localhost:8898/lernpfade/dynamik.html /pfad/fuer/bilder
 //
 // Prüft: Filter und beide Ordnungen (die Zahlen im Titel stimmen), jede Antwort zum Antippen, alle Knöpfe «Resultat» und
-// «Ganzer Lösungsweg», Formelsatz, Überlauf, die Leiste in einer Zeile. Legt je Aufgabe ein Bild und drei Aufgabenblätter
+// «Ganzer Lösungsweg», Formelsatz, Überlauf, die Leiste in einer Zeile. Legt je Aufgabe ein Bild und je Niveau ein Aufgabenblatt
 // als PDF ab: ANSEHEN, der Prüfer beurteilt keine Gestaltung und keine Zeichnung.
 import { chromium } from 'playwright';
-const [url, ziel] = process.argv.slice(2);
-if (!url || !ziel) { console.log('Aufruf: pruef-lernpfad.mjs <url> <vorhandener Ordner für Bilder und PDF, nicht im Repo>'); process.exit(2); }
+const [url, ziel, nur = ''] = process.argv.slice(2), beginn = Date.now();
+if (!url || !ziel) { console.log('Aufruf: pruef-lernpfad.mjs <url> <vorhandener Ordner für Bilder und PDF, nicht im Repo> [1280|360|blatt]'); process.exit(2); }
 const b = await chromium.launch();
 let fehler = 0;
 const melde = (wo, was, ok, mehr = '') => { if (!ok) fehler++; console.log(ok ? 'ok    ' : 'FEHLER', wo, was, mehr); };
@@ -20,6 +20,7 @@ async function seite(w) {
   p.on('response', r => { if (r.status() >= 400) p.err.push(r.status() + ' ' + r.url()); });
   await p.goto(url);
   await p.evaluate(() => MathJax.startup.promise);
+  await p.addStyleTag({ content: '*, html { scroll-behavior: auto !important; transition: none !important; animation: none !important; }' });   // sonst wartet jeder Klick auf das sanfte Scrollen
   await p.waitForTimeout(400);
   return p;
 }
@@ -40,9 +41,9 @@ async function durchspielen(w) {
   for (const sicht of ['komp', 'teil']) {
     await p.selectOption('#lpf-ordnung', sicht);
     const verirrt = await p.evaluate(s => [...document.querySelectorAll(`.lpf-abschnitt[data-sicht=${s}] .lpf-gruppe`)].filter(g => {
-      const a = [...g.querySelectorAll('.lpf-aufg')], m = g.querySelector('h3 small').textContent.match(/\d+/g);
+      const a = [...g.querySelectorAll('.lpf-aufg')], m = (g.querySelector('h3 small') || g.closest('.lpf-abschnitt').querySelector(':scope > .lpf-angabe')).textContent.match(/\d+/g);   // Anwendung und Zusatz: Angabe unter dem Titel
       return !a.length || a.length !== +m[0] || a.reduce((n, x) => n + x.querySelectorAll('.lpf-teil').length, 0) !== +m[1]
-        || a.some(x => x.dataset[s] !== g.dataset.fach || !g.dataset.fach.endsWith('-' + g.dataset.niveau));
+        || a.some(x => x.dataset[s] !== g.dataset.fach || !('-' + g.dataset.fach).endsWith('-' + g.dataset.niveau));
     }).map(g => g.dataset.fach), sicht);
     melde(w, 'Ordnung ' + sicht, !verirrt.length, verirrt.join(' '));
   }
@@ -71,9 +72,15 @@ async function durchspielen(w) {
     return ok && gut.classList.contains('lpf-ja') && stand.textContent === 'Stimmt.';
   }));
   melde(w, 'Antippen', an.every(Boolean), an.length);
+  melde(w, 'Laufzeit und Netz', !p.err.length, p.err.join(' | '));
+}
 
-  // Knöpfe
-  const knoepfe = await p.$$('.lpf-knopf');
+// Knöpfe, Formelsatz, Breite und Bilder: vier Seiten nebeneinander, jede mit jeder vierten Aufgabe, sonst dauert es Minuten
+const SEITEN = 4;
+async function loesungen(w, nr) {
+  const p = await seite(w), wo = `${w} (${nr + 1}/${SEITEN})`;
+  const aufg = (await p.$$('.lpf-aufg')).filter((_, i) => i % SEITEN === nr);
+  const knoepfe = (await Promise.all(aufg.map(a => a.$$('.lpf-knopf')))).flat();
   let falsch = 0;
   for (const k of knoepfe) {
     await k.click();
@@ -83,11 +90,12 @@ async function durchspielen(w) {
     });
     if (!offen) falsch++;
   }
-  melde(w, 'Resultat und Lösungsweg', falsch === 0, knoepfe.length);
-  await p.waitForFunction(() => ![...document.querySelectorAll('.lpf-formeln')].some(e => /\\\(|\\\[/.test(e.textContent)), null, { timeout: 20000 }).catch(() => {});
+  melde(wo, 'Resultat und Lösungsweg', falsch === 0 && knoepfe.length === 2 * aufg.length, `${aufg.length} Aufgaben, ${knoepfe.length} Knöpfe`);
+  await p.waitForFunction(() => ![...document.querySelectorAll('.lpf-formeln')].some(e => !e.closest('[hidden]') && /\\\(|\\\[/.test(e.textContent)), null, { timeout: 20000 }).catch(() => {});
   const r = await p.evaluate(() => {
     const roh = [], tw = document.createTreeWalker(document.querySelector('main'), 4);
     while (tw.nextNode()) {
+      if (tw.currentNode.parentElement.closest('[hidden]')) continue;   // gehört einer anderen Seite
       const s = tw.currentNode.data;
       if (s.includes('\\(') || s.includes('\\[')) roh.push(s.slice(0, 60));
     }
@@ -96,10 +104,10 @@ async function durchspielen(w) {
       .map(e => (e.closest('.lpf-aufg')?.id || '') + ' ' + e.scrollWidth + ' statt ' + e.clientWidth);
     return { roh, eng, merr: document.querySelectorAll('mjx-merror,[data-mml-node=merror]').length, breit: document.documentElement.scrollWidth };
   });
-  melde(w, 'Formelsatz', !r.roh.length && !r.merr, r.roh.join(' | '));
-  melde(w, 'Breite', !r.eng.length && r.breit <= w, r.eng.join(' | '));
-  melde(w, 'Laufzeit und Netz', !p.err.length, p.err.join(' | '));
-  for (const a of await p.$$('.lpf-aufg')) await a.screenshot({ path: `${ziel}/${await a.getAttribute('id')}-${w}.png` });
+  melde(wo, 'Formelsatz', !r.roh.length && !r.merr, r.roh.join(' | '));
+  melde(wo, 'Breite', !r.eng.length && r.breit <= w, r.eng.join(' | '));
+  melde(wo, 'Laufzeit und Netz', !p.err.length, p.err.join(' | '));
+  for (const a of aufg) await a.screenshot({ path: `${ziel}/${await a.getAttribute('id')}-${w}.png` });
 }
 
 async function blatt(niveau, ordnung) {
@@ -119,7 +127,19 @@ async function blatt(niveau, ordnung) {
   melde('Blatt', kopf, zurueck && !loesung, `${ziel}/blatt-${niveau}.pdf`);
 }
 
-await Promise.all([durchspielen(1280), durchspielen(360), blatt('alle', 'komp'), blatt('kern', 'teil'), blatt('vertiefung', 'teil')]);
+async function niveaus() {
+  const p = await seite(1280);
+  return p.$$eval('#lpf-niveau option', o => o.map(x => x.value).filter(x => x !== 'alle'));
+}
+
+const geteilt = w => Array.from({ length: SEITEN }, (_, i) => loesungen(w, i));
+const teile = {
+  1280: () => [durchspielen(1280), ...geteilt(1280)],
+  360: () => [durchspielen(360), ...geteilt(360)],
+  blatt: async () => [blatt('alle', 'komp'), ...(await niveaus()).map(n => blatt(n, 'teil'))],
+};
+for (const x of await Promise.all((nur ? [nur] : Object.keys(teile)).map(k => teile[k]()))) await Promise.all(x);
+console.log(Math.round((Date.now() - beginn) / 1000) + ' s');
 await b.close();
 console.log(fehler ? `${fehler} FEHLER` : 'Lernpfad durchgespielt, keine Fehler. Bilder und PDF ansehen.');
 process.exit(fehler ? 1 : 0);

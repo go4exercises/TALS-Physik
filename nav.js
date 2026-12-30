@@ -142,13 +142,14 @@ function buildNav(cfg) {
       <li>Kapitel 0 Vorwissen (5 Seiten: Alltagstour, Rechnen, Grössen, Messen, SI-Basiseinheiten)</li>
       <li>Je Teilgebiet: interaktive Animationen, Aufgaben, Zusammenfassung, Druckseiten, Anki-Deck und externe Ressourcen</li>
       <li>Zu jedem Lerngebiet: Präsentationen, Leitprogramme, Clips, Werkzeuge und Simulationen</li>
+      <li><a href="${prefix}lernpfade/dynamik.html" class="meta-link">Lernpfad Dynamik</a>: Übungsaufgaben in vier Stufen mit Lösungsweg und Aufgabenblatt</li>
       <li>Kompetenzmatrix zu allen 44 Kompetenzen des RLP, mit Prüfaufgaben und Selbsteinschätzung</li>
       <li>Nachschlagen: Glossar und Formelsammlung, auch illustriert als PDF</li>
       <li>Schwesterprojekt: <a href="https://mathe.begreifbar.ch/" target="_blank" rel="noopener" class="meta-link">Mathe begreifbar</a> — gleicher Aufbau für das Fach Mathematik</li>
     </ul>
     <div class="meta-sub">Ideen für den Ausbau</div>
     <ul>
-      <li>Lernpfad zum Üben mit einer neuen Aufgabensammlung</li>
+      <li>Lernpfade zu den übrigen Teilgebieten</li>
       <li>Erweiterungen über die RLP-Grundlagen hinaus (z.B. Magnetismus / Elektromagnetismus, Schwingungen)</li>
       <li>Weitere Lehrerdemos und Schülerexperimente als Animation, wie bei den Wellenexperimenten</li>
       <li>Übersetzung in Englisch</li>

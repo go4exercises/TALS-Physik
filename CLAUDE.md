@@ -156,7 +156,7 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
   veraltete Programme, Freischaltung mit `/lp-pruefung`): `scripts/lp/CLAUDE.md`.
 - `kompetenzen.html` — **Kompetenzmatrix** (seit 26.12.2026, alle 44 Kompetenzen von 4.1 bis 6.2; Menü «Nachschlagen» unter dem Glossar,
   Startseite neben dem Titel). Je RLP-Kompetenz eine Zeile mit den vier Spalten **Lernen** (Präsentation, Leitprogramm,
-  Clips, Themenseite), **Üben** («Lernpfad folgt», bis `lernpfade/dynamik.html` freigegeben ist), **Automatisieren** (Werkzeuge),
+  Clips, Themenseite), **Üben** (Feld `lernpfad`, sonst «Lernpfad folgt»), **Automatisieren** (Werkzeuge),
   **Verknüpfen** (Simulationen), dazu drei Stufen mit Prüfaufgaben (Einteilung dieses Lehrmittels, nicht des Lehrplans; STYLEGUIDE §4.1) und die Selbsteinschätzung (nur `localStorage`,
   Key `tals-physik-kompetenzen-v1`). Dieselben vier Gruppen gliedern die Wege auf `index.html` (zwei Zeilen: Lernen, darunter die drei übrigen). **Generiert** zwischen den
   MATRIX- und den AUSWAHL-Marken: gepflegt werden `scripts/kompetenzen_lg4.py`, `_lg5.py`, `_lg6.py` (Regeln in
@@ -167,12 +167,13 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
   `#tg-4-3` zeigt nur dieses Teilgebiet (Verweis «Meinen Stand einschätzen» auf Themenseite und im Leitprogramm). Die
   Formeln der Prüfaufgaben setzt MathJax erst beim Öffnen der Zeile. Verweise auf den Einheitentrainer tragen eine
   Vorauswahl (`werkzeuge/CLAUDE.md`).
-- `lernpfade/` — **Lernpfade** (Aufgabensammlung je Teilgebiet, seit 30.12.2026; wie in Mathe). **Anleitung: `HOWTO-lernpfade.md`.** Pilot `dynamik.html`: bisher
-  die Abschnitte A bis F (Anwendungs- und Zusatzaufgaben fehlen), noch nirgends verlinkt und `noindex`, bis der Auftraggeber Niveau und Stil freigibt. **Generiert** mit
+- `lernpfade/` — **Lernpfade** (Aufgabensammlung je Teilgebiet, seit 30.12.2026; wie in Mathe). **Anleitung: `HOWTO-lernpfade.md`.** Fertig ist `dynamik.html`
+  (4.2, freigegeben und verlinkt am 31.12.2026: Abschnitte A bis F, Anwendungs- und Zusatzaufgaben). **Generiert** mit
   `python3 scripts/build-lernpfade.py` (danach `build-seo.py`) aus `scripts/lernpfad_p4_2.py` (Aufgaben, Regeln im Dateikopf) und
   `scripts/lernpfad_figuren.py` (Kräfteskizzen aus Beträgen in N, `hang()` für die schiefe Ebene, `von_oben()` für Kreisbahnen). `scripts/verify_lernpfade.py` rechnet jede Gleichung mit
   Einheiten nach und misst die Pfeile; beide laufen im Pre-Flight. Im Browser spielt `.claude/tools/pruef-lernpfad.mjs` die Seite durch. Nur eigene Aufgaben, nichts aus Lehrbüchern, Sammlungen
-  oder Prüfungen. Entscheide vom 30.12.2026: Niveau nach RLP-BM und Berufsmaturitätsprüfungen; zum Lernen auf
+  oder Prüfungen. Entscheide vom 30. und 31.12.2026: Niveau nach RLP-BM und Berufsmaturitätsprüfungen, deren Aufgabentypen gehören in den Kern; 4.4 bekommt einen eigenen, kürzeren Lernpfad
+  (Drehmoment, Auflagerkräfte); beschreibende Kompetenzen kommen mit Antippen, Zuordnen und kurzen Begründungen vor, ohne eigene Rechenaufgaben; zum Lernen auf
   Folien der Präsentation und auf die Themenseite verweisen (bei der Aufgabe nur auf die Folie), nicht auf Leitprogramm und Clips;
   Reibungszahlen nur mit Quelle (`REIBUNG` Gleiten, `HAFTUNG` Haften), andere Richtwerte mit `beleg`; im Kern auch einfache Aufgaben und solche zum Antippen mit sofortiger Rückmeldung;
   Kern und Vertiefung sollen alle sicher können; über den Aufgaben in einer Zeile Auswahllisten für Niveau und Ordnung (nach

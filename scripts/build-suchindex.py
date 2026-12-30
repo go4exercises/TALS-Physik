@@ -331,9 +331,10 @@ def seiten_aus_navjs(root):
     # Bibliotheksseite nur die Karten. Wer «Gay-Lussac» sucht, soll im
     # Leitprogramm landen und nicht bloss in der Uebersicht. Ebenso die
     # Simulationen und Werkzeuge (eigene Ordner seit 10.10.2026), dazu die
-    # Praesentationen (seit 30.11.2026; Ordner fehlt bis zur ersten).
+    # Praesentationen (seit 30.11.2026; Ordner fehlt bis zur ersten) und die
+    # Lernpfade (seit 31.12.2026).
     for ordner, nr in (('leitprogramme', 'LP'), ('simulationen', 'SIM'), ('werkzeuge', 'WZ'),
-                       ('praesentationen', 'PRÄ')):
+                       ('praesentationen', 'PRÄ'), ('lernpfade', 'ÜB')):
         lp = os.path.join(root, ordner)
         if not os.path.isdir(lp):
             continue

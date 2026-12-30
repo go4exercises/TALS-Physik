@@ -30,8 +30,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 PFADE = ['p4_2']
 # (Abschnitt, Stufe): (Aufgaben, Teilaufgaben) nach dem Auftrag vom 30.12.2026; Richtwerte, im Kern dürfen es mehr sein
 UMFANG = {'p4_2': {('A', 'kern'): (6, 16), ('A', 'vertiefung'): (1, 2), ('B', 'kern'): (6, 22), ('B', 'vertiefung'): (2, 4),
-                   ('C', 'kern'): (7, 14), ('C', 'vertiefung'): (3, 6), ('D', 'kern'): (4, 8), ('D', 'vertiefung'): (2, 4),
-                   ('E', 'vertiefung'): (2, 4), ('F', 'kern'): (4, 8), ('F', 'vertiefung'): (2, 4)}}
+                   ('C', 'kern'): (7, 14), ('C', 'vertiefung'): (3, 6), ('D', 'kern'): (4, 8), ('D', 'vertiefung'): (3, 6),
+                   ('E', 'vertiefung'): (4, 10), ('F', 'kern'): (4, 8), ('F', 'vertiefung'): (2, 4),
+                   ('', 'anwendung'): (8, 20), ('', 'zusatz'): (5, 10)}}
 PFLICHT = ('id', 'abschnitt', 'kompetenz', 'stufe', 'titel', 'auftrag', 'teile')
 MATHE = re.compile(r'\\\((.*?)\\\)|\\\[(.*?)\\\]', re.S)
 fehler, zahl = [], dict(resultate=0, wahl=0, gleichungen=0, terme=0, angaben=0, figuren=0, pfeile=0)
@@ -167,6 +168,50 @@ def steigung(F, m):
     return Q(hoehe / (1 - hoehe ** 2) ** 0.5)
 
 
+def grenztempo(F, k, m):
+    """Tempo, bei dem der Luftwiderstand k · v² die Kraft F aufwiegt: Der Körper wird aus der Ruhe schneller, bis nichts mehr übrig ist."""
+    F, k, m, v, dt = F.v, k.v, m.v, 0, 0.02
+    while F - k * v * v > 1e-7 * F:
+        v += (F - k * v * v) / m * dt
+    return Q(v, (0, 1, -1))
+
+
+def resttempo(F, m, v, s):
+    """Tempo nach der Strecke s, wenn die Kraft F den Körper aus dem Tempo v bremst."""
+    a, dt, v, weg = (F / m).v, 1e-5, v.v, 0
+    while weg < s.v:
+        weg, v = weg + (v - a * dt / 2) * dt, v - a * dt
+    return Q(v, (0, 1, -1))
+
+
+def bremsstrecke(F, m, v0, v1):
+    """Strecke, auf der die Kraft F den Körper vom Tempo v0 auf v1 bremst."""
+    a, dt, v, weg = (F / m).v, 1e-5, v0.v, 0
+    while v > v1.v:
+        weg, v = weg + (v - a * dt / 2) * dt, v - a * dt
+    return Q(weg, (0, 1, 0))
+
+
+def grenzlast(haftend, steigung, rollt):
+    """Halbierungssuche: Welche Gesamtmasse hält die Haftreibung auf der Steigung gerade noch? haftend = Haftreibungszahl mal Masse auf den Antriebsrädern."""
+    w, a, b = math.atan(steigung), 0, 1e6
+    for _ in range(60):
+        x = (a + b) / 2
+        a, b = (x, b) if x * math.sin(w) + rollt * x * math.cos(w) < haftend.v * math.cos(w) else (a, x)
+    return Q(a, (1, 0, 0))
+
+
+def fahrzeit(weg, a, vmax):
+    """Kürzeste Zeit von Halt zu Halt: Gebremst wird, sobald der Rest gerade noch zum Anhalten reicht."""
+    s, v, t, dt = weg.v, 0, 0, 1e-4
+    while s > 1e-6 and (v > 0 or t < 1):
+        v = max(1e-9, v - a.v * dt) if v * v / (2 * a.v) >= s else min(vmax.v, v + a.v * dt)
+        if v <= 1e-9:
+            break
+        s, t = s - v * dt, t + dt
+    return Q(t, (0, 0, 1))
+
+
 def anfahrt(F, m, t):
     v, dt = Q(0, (0, 1, -1)), t / 10000
     for _ in range(10000):
@@ -202,6 +247,20 @@ def tempo(f_ges):
 def seilkraft(v0, v1):
     """Seilkraft auf 500 kg, wenn sich die Geschwindigkeit (positiv nach oben) in 1 s von v0 auf v1 ändert."""
     return 500 * kg * g + 500 * kg * (v1 - v0) / (1 * s)
+
+
+def anzeige(kraft):
+    return f'{kraft.v:.0f} N'
+
+
+def hang_gegen():
+    """Hangabtrieb und Reibung auf 900 kg bei 14°, Beispielwerte für eine Frage ohne Zahlen."""
+    return 900 * kg * g * sin(14 * grad) + 600 * N
+
+
+def seil_hang(a):
+    """Seilkraft, wenn der Körper die Rampe mit a (in m/s²) hinauf beschleunigt wird."""
+    return hang_gegen() + 900 * kg * a * m / s ** 2
 
 
 def summe_null(*kraefte):
@@ -283,6 +342,7 @@ def staerker(F, m1, m2):
 
 
 NAMEN = dict(sin=sin, cos=cos, tan=tan, arcsin=arcsin, arctan=arctan, pi=math.pi, grad=grad, gramm=kg / 1000, endtempo=endtempo, grenzwinkel=grenzwinkel, steigung=steigung,
+             grenztempo=grenztempo, resttempo=resttempo, bremsstrecke=bremsstrecke, grenzlast=grenzlast, fahrzeit=fahrzeit, anzeige=anzeige, seil_hang=seil_hang, hang_gegen=hang_gegen, t=1000 * kg,
              skizze_hang=skizze_hang, pro_minute=pro_minute, zentri=zentri, faktor=faktor, kreispfeil=kreispfeil, zentripetal=zentripetal, summe_null=summe_null, kraftart=kraftart, skizze=skizze, koffer=koffer, gegenkraft=gegenkraft, haftkraft=haftkraft, reibungsart=reibungsart, staerker=staerker,
              cm=m / 100, mm=m / 1000, urteil=urteil, vergleich=vergleich, tempo=tempo, seilkraft=seilkraft, kg=kg, m=m, s=s, N=N, kN=1000 * N, km=1000 * m, h=h, g=g, bremsweg=bremsweg, anfahrt=anfahrt, reibungszahl=reibungszahl)
 
@@ -502,6 +562,9 @@ def figur_pruefen(f, wo):
         komp[name] = tuple(map(float, n.split(';')))
         sx, sy = map(float, re.search(r'points="([^ ]+) ', innen).group(1).split(','))
         q = math.hypot(sx, sy) / math.hypot(*komp[name]) if kurz_ == '1' else pxn
+        if name == 'F_H' and 'F_G' not in kraefte:               # verkürzte Skizze: F_H steht statt F_G im Bild und gehört zur Summe
+            bild[0] += sx
+            bild[1] -= sy
         if math.hypot(sx - komp[name][0] * q, sy + komp[name][1] * q) > 0.2:
             melde(f'Komponente {name} ist falsch gezeichnet')
     if komp:
@@ -593,7 +656,8 @@ def teil_pruefen(a, wo, t, erster):
     # Fragen zum Ankreuzen ohne Zahlen rechnen mit Beispielwerten
     if ('wahl' not in t or a.get('kraefte_gegeben') is True) and not any('data-vt' in f or 'data-graph' in f for f in liste(a.get('figur'))):
         da = [wert(x, {}) for x in re.findall(r'\d+(?:\.\d+)?\s*\\;\s*\\text\{[\w/]+\}(?:\^\d)?', a['auftrag'] + ''.join(x['text'] for x in a['teile']))]
-        for x in re.findall(r'(?<![\w.])\d+(?:\.\d+)?\*(?:kg/m\*\*3|m\*\*2|kg|grad|gramm|kN/m|kN|km/h|N/m|N|m/s\*\*2|m/s|cm|mm|m|s)\b', t['pruefung']):
+        da += [Q.von(rechne(quelle[k])) for k in a.get('probe', ()) if k in quelle]      # Buchstaben der Aufgabe: Beispielwerte
+        for x in re.findall(r'(?<![\w.])\d+(?:\.\d+)?\*(?:kg/m\*\*3|m\*\*2|kg|grad|gramm|kN/m|kN|km/h|N/m|N|m/s\*\*2|m/s|cm|mm|m|s|t)\b', t['pruefung']):
             q = Q.von(rechne(x))
             if q.v and not (x.endswith('*kg') and 'm' in a.get('probe', ())) and not any(w.d == q.d and abs(w.v - q.v) <= 1e-9 * w.v for w in da):
                 melde(f'pruefung: {x} steht nicht im Auftrag')

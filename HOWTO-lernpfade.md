@@ -1,8 +1,7 @@
 # HOWTO — Lernpfade
 
-**Stand 30.12.2026.** Wie ein Lernpfad entsteht, geprüft und verlinkt wird. **Vorbild:** `lernpfade/dynamik.html` (4.2) mit
-`scripts/lernpfad_p4_2.py`; der Pilot ist noch nicht freigegeben. In Mathe ist das Verfahren freigegeben (dort `lernpfade/logarithmen.html`,
-eigene Fassung dieser Anleitung). Bei Widerspruch gilt `STYLEGUIDE.md`.
+**Stand 31.12.2026.** Wie ein Lernpfad entsteht, geprüft und verlinkt wird. **Vorbild:** `lernpfade/dynamik.html` (4.2) mit
+`scripts/lernpfad_p4_2.py`, freigegeben am 31.12.2026. Mathe hat eine eigene Fassung dieser Anleitung. Bei Widerspruch gilt `STYLEGUIDE.md`.
 
 ---
 
@@ -21,16 +20,18 @@ Kräfteskizze und ganzem Lösungsweg. Wer nur damit arbeitet, übt den ganzen St
 
 ## 2 · Niveau und Umfang
 
-| Stufe | Massstab | Pilot 4.2 |
+| Stufe | Massstab | Dynamik 4.2 |
 |---|---|---|
-| **Kern** | Niveau von RLP-BM und Berufsmaturitätsprüfung, auch einfache Aufgaben und solche zum Antippen | 38 Aufgaben, 130 Teile |
-| **Vertiefung** | geht über den Kern hinaus | 12 / 25 |
-| **Zusatz**, **Anwendung** | freiwillig bzw. Sachkontext mit mehreren Kompetenzen | fehlen noch |
+| **Kern** | Niveau von RLP-BM und Berufsmaturitätsprüfung, auch einfache Aufgaben und solche zum Antippen; alle Typen der Abschlussprüfungen | 42 Aufgaben, 143 Teile |
+| **Vertiefung** | geht über den Kern hinaus | 15 / 32 |
+| **Anwendung** | Sachkontext mit mehreren Kompetenzen, Feld `niveau`: einfach, mittel, anspruchsvoll | 8 / 22 |
+| **Zusatz** | freiwillig: allgemeine Formeln, Grenzfälle | 5 / 10 |
 
 - **Kern und Vertiefung sollen alle sicher können.** So steht es auch auf der Seite.
 - **Mengen sind Richtwerte.** Jeder Aufgabentyp des Teilgebiets kommt vor; mit einfachen Aufgaben beginnen.
 - **Taschenrechner und Formelsammlung sind in Physik immer erlaubt.** Die Marke «oHm» gibt es nur in Mathe.
 - Der Massstab ist der Lehrplan, nicht eine einzelne Klasse.
+- **Beschreibende Kompetenzen** kommen mit Antippen, Zuordnen und kurzen Begründungen vor, ohne eigene Rechenaufgaben.
 
 ## 3 · Aufgaben schreiben
 
@@ -58,7 +59,7 @@ die Angaben ändern, nicht die Grenze im Test.
 
 ## 4 · Bauen
 
-1. `scripts/lernpfad_p<lg>_<nr>.py` anlegen (Kopie des Piloten, Inhalt ersetzen); Kürzel in `PFADE` von `build-lernpfade.py` **und**
+1. `scripts/lernpfad_p<lg>_<nr>.py` anlegen (Kopie von 4.2, Inhalt ersetzen); Kürzel in `PFADE` von `build-lernpfade.py` **und**
    `verify_lernpfade.py`, dort auch `UMFANG`.
 2. `python3 scripts/verify_lernpfade.py` rechnet alles nach. Was er nicht lesen kann, meldet er als Fehler.
 3. `python3 scripts/build-lernpfade.py`, danach `build-seo.py`. Die HTML-Datei ist ganz generiert, nie von Hand ändern.
@@ -69,24 +70,25 @@ die Angaben ändern, nicht die Grenze im Test.
 | Was | Womit |
 |---|---|
 | Resultate, Lösungswege, Einheiten, Kräftepfeile | `verify_lernpfade.py` (im Pre-Flight) |
-| Merkt der Test Fehler überhaupt? | `verify_lernpfade.py --gegenprobe` (rund 10 s): verfälscht jede Ziffer einzeln |
-| Knöpfe, Antippen, Filter, Ordnung, Breite, Druck | `node .claude/tools/pruef-lernpfad.mjs <url> <ordner>` |
+| Merkt der Test Fehler überhaupt? | `verify_lernpfade.py --gegenprobe` (rund 15 s): verfälscht jede Ziffer einzeln |
+| Knöpfe, Antippen, Filter, Ordnung, Breite, Druck | `node .claude/tools/pruef-lernpfad.mjs <url> <ordner>` (rund 45 s; Zusatz `1280`, `360` oder `blatt` prüft nur diesen Teil) |
 | Aussehen | die Bilder und die Seiten des Aufgabenblatts ansehen |
 | Fachlich und didaktisch | Skill `check-quali` |
 
 **Was der Selbsttest nicht sieht:** Zahlen, die allein im Satz stehen («das sind gut 11 km/h»), und die letzte Stelle, wenn sie in der
-Rundung verschwindet. Beim Piloten sind das 314 von 1782 Ziffern in den Lösungswegen; die Gegenprobe listet sie auf, die Satzzahlen
+Rundung verschwindet. Bei der Dynamik sind das 528 von 3167 Ziffern in den Lösungswegen; die Gegenprobe listet sie auf, die Satzzahlen
 rechnet man von Hand nach. Ebenso wenig sieht er unklare Aufträge, Doppelungen und ein falsches Niveau.
 
 Beim lokalen Server einen freien Port wählen: Auf 8899 läuft oft jener einer Mathe-Sitzung.
 
 ## 6 · Einbinden (nach der Freigabe)
 
-1. **Kompetenzmatrix:** Spalte «Üben». `build-kompetenzen.py` schreibt heute fest «Lernpfad folgt»; das Feld `lernpfad` je Kompetenz steht
-   in der Warteschlange `OFFEN` von `scripts/abgleich.py`, Vorlage in Mathe.
-2. **Themenseite:** Kasten «✏️ Aufgaben zum Üben» oben beim Verweis auf das Leitprogramm.
-3. **Startseite:** Kachel «Lernpfad» unter «Üben» (heute «folgt»).
-4. **`build-seo.py`:** `noindex` in `SEITEN` entfernen; **`build-suchindex.py`** laufen lassen.
+1. **Kompetenzmatrix:** Feld `lernpfad` je Kompetenz in `scripts/kompetenzen_lg*.py`, Ziel `lernpfade/<name>.html#k-4-2-2`. Damit öffnet
+   sich der Lernpfad nach Kompetenz geordnet an dieser Stelle. Ohne das Feld steht dort «Lernpfad folgt».
+2. **Themenseite:** Kasten «✏️ Aufgaben zum Üben» oben beim Verweis auf das Leitprogramm; im **Leitprogramm** eine
+   Zeile nach dem Gesamttest (`scripts/lp/<name>/seite.py`).
+3. **Startseite:** Kachel unter «Üben». Sie zeigt auf den einzigen Lernpfad; ab dem zweiten auf eine Übersicht wie in Mathe.
+4. **`build-seo.py`:** Eintrag in `SEITEN`, `noindex` nur bis zur Freigabe; **`build-suchindex.py`** laufen lassen.
 5. **`nav.js`** (Panel «Ausblick»), `README.md`, `CLAUDE.md`.
 
 ## 7 · Die Seite

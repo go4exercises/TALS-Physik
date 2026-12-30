@@ -9,8 +9,8 @@ Links sind (Text, Ziel). Ziele relativ zum Root, mit Anker; jeder Anker wird gep
 Spalten:  lernen         dict mit praesentation, leitprogramm, clips, themenseite
           automatisieren Liste von Links, oder ein Text, warum es nichts gibt
           verknuepfen    Liste von Links, oder (Text, Links) mit Begruendung
-Die Spalte «Ueben» (Lernpfad) folgt mit der neuen Aufgabensammlung.
-`uebergang` ist, was bis dahin zum Ueben dient.
+`uebergang` ist, was zum Ueben dient, bis es den Lernpfad gibt.
+`lernpfad` (freiwillig): Liste von Links in die Spalte «Ueben», ersetzt dort «Lernpfad folgt» und den uebergang.
 Stufen: (Ich kann …, Aufgabe, Loesung) fuer 1 Verstehen, 2 Anwenden, 3 Uebertragen.
 Der Lehrplan kennt keine Stufen: keine Aufgabe heisst «Ziel des Lehrplans» oder «weiterfuehrend».
 `verbindet` (freiwillig): weitere Kompetenz, die Stufe 3 braucht und die nicht im Wortlaut der eigenen steht,

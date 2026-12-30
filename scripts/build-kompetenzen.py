@@ -82,6 +82,8 @@ def pruefen(ziel, wo):
     elif anker and rel.endswith('-3d.html'):          # Modellwahl ueber die Adresse, kein id im HTML
         if not re.search(rf'["\']{re.escape(anker)}["\']', t):
             fehler.append(f'{wo}: {rel} kennt kein Modell «{anker}»')
+    elif anker and rel.startswith('lernpfade/') and f'data-anker="{anker}"' in t:
+        pass                                          # Ordnung nach Kompetenz: die Seite stellt sich beim Oeffnen darauf ein
     elif anker and f'id="{anker}"' not in t:
         fehler.append(f'{wo}: {ziel} — Anker gibt es nicht')
 
@@ -125,7 +127,7 @@ def schritte(k, wo):
     return [
         'Lernen: ' + link('Leitprogramm, ' + lernen['leitprogramm'][0][0], lernen['leitprogramm'][0][1], wo)
         + ' oder ' + link('Clip «' + lernen['clips'][0][0] + '»', lernen['clips'][0][1], wo),
-        'Üben: ' + liste(k['uebergang'], wo) + ', danach die Prüfaufgabe der Stufe 2',
+        'Üben: ' + liste(k.get('lernpfad') or k['uebergang'], wo) + ', danach die Prüfaufgabe der Stufe 2',
         ('Automatisieren: ' + liste(auto, wo)) if isinstance(auto, list)
         else 'Prüfaufgabe der Stufe 2 ohne Hilfe lösen',
         'Verknüpfen: ' + liste(ver, wo) + ', dazu die Prüfaufgabe der Stufe 3']
@@ -144,6 +146,8 @@ def zeile(tg, i, text, k):
     auto = k['automatisieren']
     auto = (''.join(f'<div class="km-art">{link(t, z, nr)}</div>' for t, z in auto) if isinstance(auto, list)
             else f'<div class="km-art km-leer">{html.escape(auto)}</div>')
+    ueben = (''.join(f'<div class="km-art">{link(t, z, nr)}</div>' for t, z in k['lernpfad']) if k.get('lernpfad')
+             else '<div class="km-art km-leer">Lernpfad folgt</div>')
     if not k['verknuepfen']:
         fehler.append(f'{nr}: kein Material unter «Verknüpfen»')
     ver = ''.join(f'<div class="km-art">{link(t, z, nr)}</div>' for t, z in k['verknuepfen'])
@@ -165,7 +169,7 @@ def zeile(tg, i, text, k):
     <tr class="km-matrix">
       <th scope="row" data-spalte="Kompetenz"><span class="km-nr">{nr}</span> {text}</th>
       <td data-spalte="Lernen">{''.join(zellen)}</td>
-      <td data-spalte="Üben"><div class="km-art km-leer">Lernpfad folgt</div></td>
+      <td data-spalte="Üben">{ueben}</td>
       <td data-spalte="Automatisieren">{auto}</td>
       <td data-spalte="Verknüpfen">{ver}</td>
       <td data-spalte="Mein Stand"><fieldset class="km-stand"><legend class="km-sr">Mein Stand bei {nr}</legend>{stand}</fieldset></td>

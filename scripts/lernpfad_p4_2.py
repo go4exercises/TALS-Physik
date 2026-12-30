@@ -26,12 +26,12 @@ pruefung  Python-Ausdruck mit Einheiten, aus dem AUFTRAG gebildet und nicht aus 
 import math
 
 from lernpfad_figuren import (FEIN, FLAECHE, GRAU, GRUEN, HOLZ, STRICH, TINTE, boden, fachwerk, feder, gedreht, gleich, graph, hang, kreis, linie, mass, mass_senkrecht,
-                              person, pfeil, plan, rad, recht, spitze, svg, tempo, text, von_oben, vt, winde, winkelbogen, zeichen)
+                              person, pfeil, plan, rad, recht, spitze, svg, tempo, text, von_oben, vt, winde, winkelbogen, z, zeichen)
 
 G = 9.81
 
 SEITE = dict(
-    datei='lernpfade/dynamik.html', nr='4.2', titel='Dynamik', matrix=['4.2', '4.4'], pilot=True,
+    datei='lernpfade/dynamik.html', nr='4.2', titel='Dynamik', matrix=['4.2', '4.4'],
     vorwissen=r'gleichmässig beschleunigte Bewegung mit \(a = \frac{\Delta v}{\Delta t}\), auch als Steigung im \(v\)-\(t\)-Diagramm. Aus der Ruhe gilt \(v = a \cdot t\), beim Bremsen bis zum Stillstand \(v_0^2 = 2 \cdot a \cdot s\).',
     praesentation='praesentationen/dynamik.html', vorlink=('Präsentation Kinematik', 'praesentationen/kinematik.html'),
 )
@@ -86,16 +86,21 @@ LERNEN = {'traegheit': 8, 'gesetz': 9, 'faktor': 10, 'tram': 12, 'lift': 13, 're
 
 # Gleitreibungszahlen und Haftreibungszahlen (Richtwerte, trocken). Gelesen am 30.12.2026 in der deutschen Wikipedia, «Reibungskoeffizient».
 # Nur Paare aus dieser Tabelle verwenden, verify_lernpfade.py vergleicht jede Angabe damit.
-REIBUNG = {'Holz auf Holz': 0.4, 'Stahl auf Holz': 0.4, 'Stahl auf Beton': 0.20, 'Leder auf Metall': 0.4, 'Stahl auf Stahl': 0.1}
-# Reifen: ebenda, «max. Kraftschlussbeiwerte» nach Kuchling, trocken und nass (sauber).
-HAFTUNG = {'Holz auf Holz': (0.5,), 'Stahl auf Beton': (0.35,), 'Reifen auf Kopfsteinpflaster': (0.6, 0.4)}
+REIBUNG = {'Holz auf Holz': 0.4, 'Stahl auf Holz': 0.4, 'Stahl auf Beton': 0.20, 'Leder auf Metall': 0.4, 'Stahl auf Stahl': 0.1,
+           'blockierte Räder auf nassem Pflaster': 0.2}
+# Reifen: ebenda, «max. Kraftschlussbeiwerte» nach Kuchling, trocken und nass (sauber); blockiertes Autorad: Tabelle der Gleitreibungszahlen, mit Wasser.
+HAFTUNG = {'Holz auf Holz': (0.5,), 'Stahl auf Holz': (0.5,), 'Stahl auf Beton': (0.35,), 'Reifen auf Kopfsteinpflaster': (0.6, 0.4),
+           'Reifen auf Kleinpflaster': (0.55, 0.3), 'Reifen auf gewalztem Schotter': (0.7, 0.5)}
 QUELLE = ('Reibungszahlen: Richtwerte für trockene Oberflächen aus Rainer Müller, Klassische Mechanik, de Gruyter 2009, S. 115, zitiert nach '
           '<a href="https://de.wikipedia.org/wiki/Reibungskoeffizient" target="_blank" rel="noopener">Wikipedia, Reibungskoeffizient</a> '
-          '(30.12.2026). Reifen auf Kopfsteinpflaster (sauber): ebenda nach Horst Kuchling, Taschenbuch der Physik, 1986. Gemessene Werte können deutlich abweichen.</p>\n<p>'
+          '(30.12.2026). Reifen auf Pflaster und Schotter (nass: ohne Schmutz) und blockierte Räder: ebenda nach Horst Kuchling, Taschenbuch der Physik, 1986. Gemessene Werte können deutlich abweichen.</p>\n<p>'
           'Velo: \\(c_w = 0.69\\) für eine aufrecht sitzende Person aus '
           '<a href="https://de.wikipedia.org/wiki/Strömungswiderstandskoeffizient" target="_blank" rel="noopener">Wikipedia, Strömungswiderstandskoeffizient</a>. Die Rollreibungskraft '
           'passt zu den Werten für 40 mm breite Reifen auf Asphalt aus <a href="https://de.wikipedia.org/wiki/Rollwiderstand" target="_blank" rel="noopener">Wikipedia, Rollwiderstand</a> '
-          '(beide 30.12.2026). Stirnfläche und Luftdichte sind gerundete Annahmen.')
+          '(beide 30.12.2026). Longboard: \\(c_w = 0.78\\) für eine stehende Person, ebenda. Stirnflächen, Luftdichte und die Rollreibung des Longboards sind Annahmen.</p>\n<p>'
+          'Elektroauto: \\(c_w = 0.23\\) nach Herstellerangaben für mehrere neuere Modelle, gesammelt in <a href="https://de.wikipedia.org/wiki/Portal:Auto_und_Motorrad/Luftwiderstandsbeiwert" target="_blank" rel="noopener">Wikipedia, Luftwiderstandsbeiwert</a>. '
+          'Rollreibungszahlen für Autoreifen auf Asphalt und Schotter: Wikipedia, Rollwiderstand. Ladung sichern: nach vorne mit 80 % der Gewichtskraft (VDI 2700), aus '
+          '<a href="https://de.wikipedia.org/wiki/Ladungssicherung" target="_blank" rel="noopener">Wikipedia, Ladungssicherung</a> (alle 31.12.2026). Alle übrigen Daten der Aufgaben sind frei gewählt.')
 
 # Minuten je Teilaufgabe mit Kräfteskizze (Annahme, nicht erprobt); Teile zum Ankreuzen zählen WAHL_MINUTEN
 MINUTEN = dict(kern=3, vertiefung=6, anwendung=8, zusatz=10)
@@ -539,6 +544,269 @@ def f_achterbahn():
     return svg(s, -ende - 18, y0 - 56, ende + 18, 14, 'Ein Achterbahnwagen fährt nach rechts über eine kreisförmige Kuppe mit dem Radius 11 Meter. Er befindet sich am höchsten Punkt.')
 
 
+# ── Bausteine und Figuren zu Prüfungstypen, Anwendung und Zusatz ─────────────────────────────────
+def auto(farbe='#8fa3b5'):
+    """Personenwagen, fährt nach rechts, 126 Bildpunkte lang, Räder auf y = 0."""
+    s = f'<path d="M3 -12 V-25 Q4 -31 13 -33 L33 -35 L50 -50 H82 L101 -34 L116 -31 Q123 -28 123 -20 V-12 Z" fill="{farbe}" stroke="{TINTE}" stroke-width="1.6" stroke-linejoin="round"/>'
+    s += f'<path d="M39 -34 L52 -46 H65 V-34 Z M69 -46 H80 L94 -34 H69 Z" fill="#fff" stroke="{GRAU}" stroke-width="1.1" stroke-linejoin="round"/>' + recht(117, -27, 6, 6, '#f6e3a1', GRAU, 2, 1)
+    return s + rad(27, 11) + rad(98, 11)
+
+
+def nach_links(x, inhalt):
+    """Spiegelt einen Baustein, damit er nach links fährt; x ist sein rechtes Ende."""
+    return f'<g transform="translate({z(x)} 0) scale(-1 1)">{inhalt}</g>'
+
+
+def keil(w, L, farbe='#d9d6cf', unten=0):
+    """Ansteigende Unterlage der Länge L mit dem Winkel w; unten: Höhe unter dem tiefsten Punkt, wenn der Keil sehr flach ist."""
+    x, y = L * COS(w), -L * SIN(w)
+    return f'<polygon points="0,0 {x:.1f},{y:.1f} {x:.1f},{unten} 0,{unten}" fill="{farbe}" stroke="{TINTE}" stroke-width="1.6" stroke-linejoin="round"/>'
+
+
+def punkt(w, u, v):
+    """Ort in Koordinaten der Ebene (u hangaufwärts, v senkrecht dazu) als SVG-Koordinate."""
+    return u * COS(w) - v * SIN(w), -u * SIN(w) - v * COS(w)
+
+
+def v_hang(w, u, v, laenge, index=''):
+    """Geschwindigkeitspfeil parallel zur Ebene, negative Länge hangabwärts."""
+    x, y = punkt(w, u, v)
+    tx, ty = punkt(w, u + laenge / 2, v + 9)
+    return pfeil(x, y, laenge * COS(w), -laenge * SIN(w), GRUEN, 2.2) + zeichen(tx, ty, 'v', index, 'middle', GRUEN)
+
+
+def f_umlenkung():
+    s = boden(-10, 330) + recht(42, -112, 236, 9, HOLZ) + linie(62, -103, 62, -1, GRAU, 6) + linie(258, -103, 258, -1, GRAU, 6) + linie(62, -30, 258, -30, GRAU, 3)
+    for x, innen in ((30, 50), (290, 270)):                      # Rollen an Haltern, die am Tisch festgeschraubt sind
+        s += linie(innen, -114, x, -132, GRAU, 5) + recht(innen - 9, -117, 18, 6, GRAU, GRAU, 1) + kreis(x, -132, 12, FLAECHE)
+    s += f'<path d="M18 -82 V-132 A12 12 0 0 1 30 -144 H124 M196 -144 H290 A12 12 0 0 1 302 -132 V-82" fill="none" stroke="{TINTE}" stroke-width="2"/>'
+    s += kreis(30, -132, 3, TINTE) + kreis(290, -132, 3, TINTE) + recht(122, -155, 76, 22, '#fff', TINTE, 5) + kreis(124, -144, 2.6, TINTE) + kreis(196, -144, 2.6, TINTE) + text(160, -139, '? N', gr=14)
+    s += recht(-4, -82, 44, 40, '#8fa3b5') + recht(280, -82, 44, 40, '#8fa3b5') + text(18, -57, '4.0 kg', gr=13) + text(302, -57, '4.0 kg', gr=13) + text(160, -163, 'Kraftmesser', gr=13)
+    return svg(s, -14, -182, 334, 14, 'Ein Kraftmesser hängt waagrecht in einer Schnur über einem Tisch. Die Schnur läuft links und rechts über je eine Rolle, an beiden Enden hängt ein Körper mit 4.0 Kilogramm.')
+
+
+def f_slip():
+    w, L = 14, 330
+    s = f'<rect x="-62" y="-20" width="154" height="34" fill="#cfe3ee"/>' + linie(-62, -20, 80, -20, '#7fa8bd', 1.6)
+    s += keil(w, L, unten=14)
+    boot = recht(126, -13, 100, 6, GRAU) + rad(142, 7) + rad(210, 7) + linie(144, -13, 144, -24, GRAU, 4) + linie(208, -13, 208, -24, GRAU, 4)
+    boot += f'<path d="M122 -46 H232 Q226 -24 208 -23 H132 Q124 -26 122 -46 Z" fill="#fff" stroke="{TINTE}" stroke-width="1.8" stroke-linejoin="round"/>' + linie(124, -39, 229, -39, '#b3261e', 2.4)
+    boot += f'<path d="M160 -46 V-62 H188 L197 -46 Z" fill="#cfd8e2" stroke="{GRAU}" stroke-width="1.4" stroke-linejoin="round"/>'
+    boot += linie(226, -11, 296, -11, TINTE, 2.2) + kreis(227, -11, 2.8, TINTE) + recht(284, -5, 34, 5, GRAU) + linie(290, -4, 301, -18, GRAU, 4) + linie(312, -4, 301, -18, GRAU, 4) + kreis(301, -18, 9, FLAECHE) + kreis(301, -18, 3, TINTE)
+    s += gedreht(0, 0, w, boot) + text(-31, 2, 'See', gr=13)
+    s += text(punkt(w, 301, 38)[0], punkt(w, 301, 38)[1], 'Winde', gr=13) + text(L * COS(w) - 8, 8, 'Rampe', 'end', gr=13)
+    return svg(s, -62, -140, L * COS(w) + 8, 18, 'Eine Winde zieht ein Boot auf einem Bootswagen an einem Seil aus dem See eine Rampe hinauf. Das Seil verläuft parallel zur Rampe.')
+
+
+def f_bremsen():
+    w, L = 5, 330
+    s = keil(w, L, unten=14)
+    stein = ''.join(recht(u + (4 if k % 2 else 0), 1.5 + 6 * k, 9, 5, '#c6c0b4', '#a9a295', 1.5, 0.8) for k in (0, 1) for u in range(4, 316, 11))
+    s += gedreht(0, 0, w, stein + nach_links(286, auto()))
+    s += v_hang(w, 150, 24, -52, '0') + text(58, -44, 'talwärts', gr=13) + spitze(16, -48.5, math.pi, 9, GRAU) + linie(24, -48.5, 30, -48.5, GRAU, 2)
+    s += text(punkt(w, 224, 60)[0], punkt(w, 224, 60)[1], '1300 kg', gr=13)
+    return svg(s, -6, -104, L * COS(w) + 6, 18, 'Ein Auto fährt auf nassem Pflaster ein leichtes Gefälle hinunter, im Bild nach links.')
+
+
+def f_longboard():
+    w, L = 3, 320
+    st = f' stroke="{GRAU}" stroke-linecap="round" stroke-linejoin="round" fill="none"'
+    brett = recht(150, -13, 76, 4, HOLZ, TINTE, 2, 1.3) + ''.join(linie(x, -9, x, -5, GRAU, 4) + kreis(x, -4.4, 4.4, '#5a5040') for x in (163, 213))
+    brett += f'<polyline points="172,-17 178,-40 186,-62 206,-40 206,-17"{st} stroke-width="8"/><polyline points="186,-62 183,-94"{st} stroke-width="11"/><polyline points="183,-92 166,-78 154,-84"{st} stroke-width="5"/><polyline points="184,-92 200,-76 208,-62"{st} stroke-width="5"/>'
+    brett += linie(166, -14.5, 174, -14.5, TINTE, 4) + linie(200, -14.5, 208, -14.5, TINTE, 4) + kreis(180, -109, 9.5, GRAU, GRAU) + f'<path d="M169.5 -110 A10.5 10.5 0 0 1 190.5 -110 Z" fill="#b85a00" stroke="{TINTE}" stroke-width="1.2"/>'
+    s = keil(w, L, unten=14) + gedreht(0, 0, w, brett) + v_hang(w, 136, 48, -52)
+    return svg(s, -6, -142, L * COS(w) + 6, 18, 'Eine Person mit Helm steht auf einem Longboard und rollt eine schwach geneigte Strasse hinunter, im Bild nach links.')
+
+
+def f_rutschbahn():
+    w, L = 32, 226
+    x, y = L * COS(w), -L * SIN(w)
+    s = boden(-46, x + 76) + linie(x + 6, y, x + 6, -1, GRAU, 5) + linie(x + 44, y, x + 60, -1, GRAU, 4) + recht(x - 2, y - 4, 50, 6, '#aab4bf')
+    s += ''.join(linie(x + 44 + 16 * k / 6 - 0, y + (-y) * k / 6, x + 33 + 16 * k / 6, y + (-y) * k / 6, GRAU, 3) for k in range(1, 6)) + linie(x + 33, y, x + 49, -1, GRAU, 4)      # Leiter
+    s += linie(x + 6, y - 34, x + 44, y - 34, GRAU, 3) + linie(x + 6, y - 2, x + 6, y - 34, GRAU, 3) + linie(x + 44, y - 2, x + 44, y - 34, GRAU, 3)
+    s += linie(x * 0.5, y * 0.5 - 6, x * 0.5, -1, GRAU, 5)
+    st = f' stroke-linecap="round" stroke-linejoin="round" fill="none"'
+    bahn = recht(0, -9, L, 5, '#d98a3d') + recht(0, -19, L, 10, '#efc79b', TINTE, 3, 1.3)
+    kind = f'<polyline points="186,-25 160,-25 142,-21"{st} stroke="{GRAU}" stroke-width="8"/><polyline points="186,-26 192,-52"{st} stroke="#8d8069" stroke-width="10"/><polyline points="191,-48 176,-38 170,-28"{st} stroke="#8d8069" stroke-width="4.5"/>' + kreis(193, -65, 8.5, GRAU, GRAU)
+    s += f'<path d="M-34 -8 H-6 Q2 -8 8 -11" fill="none" stroke="#d98a3d" stroke-width="6" stroke-linecap="round"/>' + linie(-28, -6, -28, -1, GRAU, 5) + gedreht(0, 0, w, kind + bahn)
+    a, e = punkt(w, 0, 58), punkt(w, 164, 58)
+    q = math.radians(-w)
+    s += linie(*a, *e, TINTE, 1.2) + spitze(*a, q + math.pi, 8, TINTE) + spitze(*e, q, 8, TINTE)
+    for u in (0, 164):
+        s += linie(*punkt(w, u, 24 if u == 0 else 46), *punkt(w, u, 64), TINTE, 1, STRICH)
+    m = punkt(w, 82, 68)
+    s += text(m[0], m[1], '3.2 m', 'end') + winkelbogen(4, -1, w, 54, '32°')
+    return svg(s, -50, y - 66, x + 80, 14, 'Ein Kind sitzt oben auf einer Rutschbahn mit 32 Grad Neigung. Die Rutschstrecke ist 3.2 Meter lang, rechts führt eine Leiter hinauf.')
+
+
+def f_klotz_tisch():
+    s = boden(-10, 270) + recht(4, -106, 206, 10, HOLZ) + linie(20, -96, 20, -1, GRAU, 6) + linie(194, -96, 194, -1, GRAU, 6) + linie(20, -28, 194, -28, GRAU, 3)
+    s += recht(40, -138, 58, 32, '#d2ab72') + linie(40, -122, 98, -122, '#a67c45', 1.2) + text(69, -146, 'Klotz')
+    s += linie(206, -108, 224, -112, GRAU, 5) + kreis(226, -112, 11, FLAECHE)
+    s += f'<path d="M98 -123 H226 A11 11 0 0 1 237 -112 V-76" fill="none" stroke="{TINTE}" stroke-width="2"/>' + kreis(226, -112, 3, TINTE) + kreis(99, -123, 2.6, TINTE)
+    s += recht(222, -76, 30, 34, '#8fa3b5') + text(237, -28, 'Gewicht', gr=13)
+    return svg(s, -14, -164, 274, 14, 'Ein Holzklotz liegt auf einem Holztisch. Eine Schnur führt waagrecht über eine Rolle an der Tischkante zu einem Gewicht, das frei hängt.')
+
+
+def f_rangieren():
+    def wagen(x, b, name, masse):
+        s = recht(x, -24, b, 6, GRAU) + recht(x + 3, -62, b - 6, 38, '#c98b6b') + ''.join(linie(x + 3 + (b - 6) * k / 5, -62, x + 3 + (b - 6) * k / 5, -24, GRAU, 1.2) for k in range(1, 5))
+        s += ''.join(recht(x - 6 if r < 0 else x + b, -23, 6, 4, TINTE, TINTE, 0) for r in (-1, 1))
+        return s + ''.join(rad(x + d, 8, -3) for d in (16, 34, b - 34, b - 16)) + text(x + b / 2, -70, name, gr=13) + recht(x + b / 2 - 19, -53, 38, 19, '#fff', GRAU, 3, 1) + text(x + b / 2, -39, masse, gr=13)
+    s = boden(-10, 366) + linie(-10, -1.5, 366, -1.5, TINTE, 3)
+    s += recht(4, -24, 86, 6, GRAU) + recht(6, -50, 56, 26, '#c9543f') + recht(60, -72, 28, 48, '#c9543f') + recht(65, -66, 18, 15, '#cfd8e2', GRAU, 2, 1.2) + recht(56, -77, 36, 5, GRAU)
+    s += ''.join(linie(x, -46, x, -28, GRAU, 1.2) for x in (16, 24, 32, 40)) + recht(90, -23, 6, 4, TINTE, TINTE, 0) + rad(20, 8, -3) + rad(38, 8, -3) + rad(72, 8, -3)
+    s += text(44, -84, 'Lokomotive', gr=13) + wagen(102, 104, 'Wagen 1', '24 t') + wagen(218, 124, 'Wagen 2', '36 t')
+    return svg(s, -14, -102, 370, 14, 'Eine Rangierlokomotive steht links und schiebt zwei Güterwagen nach rechts. Die Puffer berühren sich.')
+
+
+def f_autofeder():
+    def wagen(tief, voll, name):
+        st = f' stroke="{GRAU}" stroke-linecap="round" fill="none"'
+        s = f'<g transform="translate(0 {tief})"><path d="M4 -24 V-40 Q5 -46 16 -48 L40 -51 L58 -72 H104 L126 -50 L144 -46 Q152 -43 152 -34 V-24 H136 A17 17 0 0 0 102 -24 H54 A17 17 0 0 0 20 -24 Z" fill="#eef1f4" stroke="{TINTE}" stroke-width="1.8" stroke-linejoin="round"/>'
+        s += f'<path d="M46 -50 L61 -68 H80 V-50 Z M85 -68 H101 L117 -50 H85 Z" fill="#fff" stroke="{GRAU}" stroke-width="1.1"/>'
+        s += (kreis(72, -60, 6, GRAU, GRAU) + kreis(94, -60, 6, GRAU, GRAU) + recht(14, -46, 20, 11, '#d9a441', TINTE, 2, 1.1) if voll else '') + '</g>'
+        for x in (37, 119):
+            s += rad(x, 13) + feder(x, -44 + tief, -13, 5, 5, '#b85a00') + linie(x - 9, -44 + tief, x + 9, -44 + tief, TINTE, 2.4)
+        return s + text(78, 24, name, gr=13)
+    s = boden(-10, 352) + wagen(0, False, 'leer') + f'<g transform="translate(192 0)">{wagen(9, True, "beladen")}</g>'
+    s += linie(4, -24, 370, -24, TINTE, 1, STRICH) + linie(346, -15, 370, -15, TINTE, 1.2) + linie(362, -46, 362, -30, TINTE, 1.2) + spitze(362, -24, math.pi / 2, 7, TINTE) + linie(362, 3, 362, -9, TINTE, 1.2) + spitze(362, -15, -math.pi / 2, 7, TINTE) + zeichen(374, -14, 's')
+    return svg(s, -14, -84, 388, 30, 'Zwei Mal dasselbe Auto von der Seite mit sichtbaren Federn über den Rädern: links leer, rechts beladen und um die Strecke s tiefer.')
+
+
+def f_rettungswinde():
+    s = f'<path d="M20 -176 Q22 -206 56 -208 H104 L176 -200 V-192 L112 -182 Q104 -168 84 -167 H44 Q24 -166 20 -176 Z" fill="#c9543f" stroke="{TINTE}" stroke-width="1.8" stroke-linejoin="round"/>'
+    s += f'<path d="M26 -184 Q30 -202 52 -202 V-184 Z" fill="#cfd8e2" stroke="{GRAU}" stroke-width="1.2"/>' + recht(62, -201, 28, 28, '#fff', GRAU, 3, 1.4)
+    s += linie(76, -208, 76, -220, TINTE, 4) + linie(-6, -221, 158, -221, TINTE, 3) + linie(172, -214, 182, -180, TINTE, 3) + linie(34, -166, 30, -156, GRAU, 2.6) + linie(88, -167, 92, -156, GRAU, 2.6) + linie(16, -156, 108, -156, GRAU, 3.4)
+    s += recht(94, -200, 26, 8, GRAU) + kreis(118, -192, 5, FLAECHE) + linie(118, -187, 118, -92, TINTE, 2)
+    st = ' stroke-linecap="round" stroke-linejoin="round" fill="none"'
+    for r, farbe in ((-1, '#d9822b'), (1, GRAU)):                 # Retter und gerettete Person, beide am Haken
+        x = 118 + 15 * r
+        s += linie(118, -90, x, -58, TINTE, 1.6) + f'<polyline points="{x},-62 {x},-34 {x + 3 * r},-18 {x + 2 * r},-4" stroke="{farbe}" stroke-width="9"{st}/><polyline points="{x},-60 {x + 9 * r},-44 {x + 4 * r},-34" stroke="{farbe}" stroke-width="4.5"{st}/>' + kreis(x + 2 * r, -74, 7.5, farbe, farbe)
+    s += recht(113, -95, 10, 7, GRAU) + f'<path d="M-20 22 Q30 6 84 14 T214 10 V34 H-20 Z" fill="#d9d6cf" stroke="{GRAU}" stroke-width="1.4"/>' + text(126, -134, 'Seil', 'start', gr=13)
+    return svg(s, -24, -232, 218, 36, 'Ein Helikopter schwebt über dem Gelände. Am Seil der Rettungswinde hängen eine Rettungsperson und eine gerettete Person.')
+
+
+def f_eauto():
+    s = boden(-10, 236) + f'<g transform="translate(20 0)">{auto("#7f9c86")}</g>' + recht(48, -20, 64, 7, '#d9a441', GRAU, 2, 1.1) + tempo(154, -24, 56)
+    return svg(s, -14, -64, 240, 14, 'Ein Elektroauto fährt auf ebener Strasse nach rechts.')
+
+
+def f_ladung():
+    s = boden(-10, 350) + recht(10, -38, 296, 8, GRAU) + recht(8, -46, 206, 8, HOLZ) + ''.join(linie(x, -46, x, -38, '#b98f55', 1) for x in range(34, 210, 26))
+    s += recht(210, -84, 7, 46, GRAU) + f'<path d="M228 -26 V-106 H266 L288 -72 V-26 Z" fill="#8fa3b5" stroke="{TINTE}" stroke-width="1.8" stroke-linejoin="round"/><path d="M238 -98 H262 L278 -72 H238 Z" fill="#fff" stroke="{GRAU}" stroke-width="1.2"/>'
+    s += recht(60, -62, 88, 16, '#aab4bf') + recht(66, -100, 34, 38, '#d5dbe2') + recht(104, -84, 40, 22, '#d5dbe2') + kreis(83, -82, 9, '#fff', GRAU) + recht(110, -79, 26, 8, GRAU) + linie(100, -92, 118, -92, GRAU, 4) + linie(118, -92, 118, -84, GRAU, 4)
+    s += rad(44, 15) + rad(80, 15) + rad(256, 15) + tempo(294, -52, 46) + text(104, -110, 'Maschine') + text(179, -53, 'Holzboden', gr=12)
+    return svg(s, -14, -128, 354, 14, 'Ein Lastwagen fährt nach rechts. Auf der Ladefläche aus Holz steht frei eine Maschine mit einem Fuss aus Stahl, vor ihr ist Platz bis zur Stirnwand.')
+
+
+def f_pflasterstrasse():
+    s = linie(-10, 0, 372, 0, GRAU, 2) + ''.join(recht(x + (6 if k % 2 else 0), 1.5 + 6.5 * k, 10, 5.5, '#c6c0b4', '#a9a295', 1.5, 0.8) for k in (0, 1) for x in range(-8, 360, 12))
+    s += f'<g transform="translate(4 0)">{auto()}</g>' + tempo(136, -22, 48, '0')
+    s += recht(312, -8, 9, 8, GRAU, GRAU, 0) + recht(352, -8, 9, 8, GRAU, GRAU, 0) + linie(316, -46, 316, -4, GRAU, 4) + linie(357, -46, 357, -4, GRAU, 4) + recht(306, -46, 62, 15, '#fff', '#b3261e', 2, 1.8)
+    s += ''.join(f'<polygon points="{x},-46 {x + 9},-46 {x + 3},-31 {x - 6},-31" fill="#b3261e"/>' for x in (314, 332, 350)) + mass(127, 306, 32, '40 m')
+    return svg(s, -14, -72, 376, 60, 'Ein Auto fährt auf einer Strasse mit Kleinpflaster auf eine Absperrung zu, die 40 Meter vor ihm steht.')
+
+
+def f_baupiste():
+    w, L = math.degrees(math.atan(0.15)), 350
+    s = keil(w, L, '#ded6c3') + ''.join(kreis(*punkt(w, u, -4 - 5 * (k % 3)), 1.6 + 0.5 * (k % 2), '#b3a88f', '#a09680', 0.6) for k, u in enumerate(range(120, 344, 8)))
+    zug = recht(34, -24, 92, 7, GRAU) + recht(38, -42, 84, 18, '#d98a3d') + f'<path d="M44 -42 Q80 -66 116 -42 Z" fill="#b9a27a" stroke="{GRAU}" stroke-width="1.2"/>' + rad(70, 10) + rad(92, 10)
+    zug += linie(126, -20, 158, -20, TINTE, 3.4) + kreis(156, -20, 3.4, TINTE)
+    zug += recht(156, -24, 128, 7, GRAU) + recht(160, -44, 72, 20, '#8fa3b5') + f'<path d="M238 -17 V-70 H262 L278 -46 L288 -42 V-17 Z" fill="#fff" stroke="{TINTE}" stroke-width="1.7" stroke-linejoin="round"/><path d="M244 -64 H260 L271 -45 H244 Z" fill="#cfd8e2" stroke="{GRAU}" stroke-width="1.1"/>' + rad(182, 12) + rad(262, 12)
+    s += gedreht(0, 0, w, zug)
+    for u, v, t in ((80, 72, 'Anhänger'), (222, 84, 'Transporter')):
+        s += text(*punkt(w, u, v), t, gr=13)
+    return svg(s, -8, -142, L * COS(w) + 8, 10, 'Ein Transporter mit angehängtem Anhänger steht auf einer ansteigenden Piste aus Schotter, beide zeigen bergauf.')
+
+
+def f_passkurve():
+    M, r = (84, 0), 52                                           # Haarnadelkurve von oben: oben kommt das Auto, unten geht es weiter
+    a, i, ende = r + 17, r - 17, 372
+    s = f'<path d="M{ende} {-a} H{M[0]} A{a} {a} 0 0 0 {M[0]} {a} H{ende} V{i} H{M[0]} A{i} {i} 0 0 1 {M[0]} {-i} H{ende} Z" fill="#d9d6cf" stroke="none"/>'
+    s += f'<path d="M{ende} {-a} H{M[0]} A{a} {a} 0 0 0 {M[0]} {a} H{ende} M{ende} {i} H{M[0]} A{i} {i} 0 0 1 {M[0]} {-i} H{ende}" fill="none" stroke="{GRAU}" stroke-width="1.8"/>'
+    s += f'<path d="M{ende} {-r} H{M[0]} A{r} {r} 0 0 0 {M[0]} {r} H{ende}" fill="none" stroke="#fff" stroke-width="1.6"{STRICH}/>'
+    wagen = recht(-21, -9.5, 42, 19, '#8fa3b5', TINTE, 6) + recht(-9, -7.5, 17, 15, '#cfd8e2', GRAU, 3, 1.2)
+    s += f'<g transform="translate(330 {-r})">{wagen}</g>' + pfeil(304, -r, -50, 0, GRUEN, 2.2) + zeichen(279, -r - 6, 'v', '0', 'middle', GRUEN)
+    s += linie(M[0], 0, M[0] - r * COS(20), -r * SIN(20), TINTE, 1.3) + kreis(*M, 3, TINTE) + text(M[0] + 7, 5, 'M', 'start') + text(M[0] - 12, 21, '12 m', gr=13)
+    s += linie(M[0], -a - 4, M[0], -a - 26, TINTE, 1, STRICH) + linie(232, -a - 4, 232, -a - 26, TINTE, 1, STRICH)
+    s += linie(M[0] + 4, -a - 18, 228, -a - 18, TINTE, 1.2) + spitze(M[0], -a - 18, math.pi, 8, TINTE) + spitze(232, -a - 18, 0, 8, TINTE) + text(158, -a - 25, '45 m')
+    s += recht(224, -a - 58, 16, 16, '#f2c94c', TINTE, 1, 1.4, f' transform="rotate(45 232 {-a - 50})"') + linie(232, -a - 38, 232, -a - 28, GRAU, 3) + text(250, -a - 45, 'Schild', 'start', gr=13)
+    s += text(230, -14, 'Gefälle 8 %', gr=13) + pfeil(272, -18.5, -84, 0, GRAU, 1.8).replace('<g>', '<g transform="translate(0 14)">')
+    return svg(s, 6, -a - 74, ende + 4, a + 8, 'Haarnadelkurve von oben. Ein Auto kommt oben rechts auf einem geraden Stück mit 8 Prozent Gefälle und fährt nach links auf die Kurve mit dem Radius 12 Meter zu. Das Schild steht 45 Meter vor dem Beginn der Kurve.')
+
+
+def f_hochregal():
+    s = boden(-50, 262) + recht(20, -222, 9, 221, '#aab4bf') + recht(8, -230, 60, 9, GRAU) + recht(4, -10, 92, 8, GRAU) + rad(18, 5) + rad(82, 5)      # Mast, Kopfträger, Fahrgestell
+    s += kreis(58, -212, 8, FLAECHE) + linie(58, -222, 58, -212, GRAU, 4) + kreis(58, -212, 2.6, TINTE)
+    s += f'<path d="M66 -90 V-212 A8 8 0 0 0 50 -212 V-20" fill="none" stroke="{TINTE}" stroke-width="2"/>' + recht(40, -28, 20, 18, '#8d8069') + kreis(50, -19, 5, FLAECHE)
+    s += recht(29, -58, 9, 24, GRAU) + recht(29, -40, 76, 6, GRAU) + linie(66, -90, 66, -40, TINTE, 2) + kreis(66, -40, 3, TINTE)
+    s += recht(68, -46, 36, 6, '#b98f55') + recht(71, -76, 30, 30, HOLZ) + linie(71, -61, 101, -61, '#b98f55', 1)
+    for y in (-2, -46, -90, -134, -178):                           # Regal rechts
+        s += recht(128, y - 5, 112, 5, '#aab4bf', GRAU, 0, 1)
+    s += linie(130, -226, 130, -1, GRAU, 4) + linie(238, -226, 238, -1, GRAU, 4) + linie(184, -226, 184, -1, GRAU, 2.6)
+    for x, y in ((140, -51), (196, -51), (140, -95), (196, -139), (140, -7)):
+        s += recht(x, y - 26, 32, 26, HOLZ, GRAU, 2, 1.2)
+    s += mass_senkrecht(-2, -178, -40, '8.0 m')
+    return svg(s, -56, -238, 266, 14, 'Ein Regalbediengerät mit Mast steht vor einem Hochregal. Ein Seil läuft über eine Rolle oben am Mast und hebt eine Palette mit Holzkiste um 8.0 Meter.')
+
+
+def f_loren():
+    w, L = 22, 330
+    s = keil(w, L, '#cfe0c4')
+    lore = lambda u, voll, h: (recht(u - 2, -13 - h, 66, 5, GRAU) + f'<path d="M{u} {-13 - h} L{u - 5} {-42 - h} H{u + 67} L{u + 62} {-13 - h} Z" fill="#aab4bf" stroke="{TINTE}" stroke-width="1.6" stroke-linejoin="round"/>'
+                               + (f'<path d="M{u - 2} {-42 - h} Q{u + 31} {-62 - h} {u + 64} {-42 - h} Z" fill="#6a3d5a" stroke="{GRAU}" stroke-width="1.2"/>' if voll else '') + rad(u + 14, 7, -h) + rad(u + 48, 7, -h))
+    seil = linie(62 + 64, -13, 300, -13, TINTE, 1.8) + linie(196 + 64, -31, 300, -31, TINTE, 1.8)
+    s += gedreht(0, 0, w, linie(0, -1, L, -1, TINTE, 2.6) + recht(296, -4, 14, 4, GRAU) + linie(303, -4, 303, -22, GRAU, 5) + f'<path d="M300 -31 A9 9 0 0 1 300 -13" fill="none" stroke="{TINTE}" stroke-width="1.8"/>' + kreis(300, -22, 8, FLAECHE) + kreis(300, -22, 2.6, TINTE)
+                 + seil.split('/>')[0] + '/>' + lore(62, False, 0) + lore(196, True, 0) + linie(262, -31, 300, -31, TINTE, 1.8))
+    s += v_hang(w, 248, 72, -40) + v_hang(w, 74, 56, 40) + winkelbogen(0, 0, w, 50, '22°')
+    for u, t in ((92, 'Lore 2 (leer)'), (226, 'Lore 1 (voll)')):
+        x, y = punkt(w, u, 100 if u > 200 else 84)
+        s += text(x - 6, y, t, 'middle', gr=13)
+    return svg(s, -8, -200, L * COS(w) + 8, 10, 'Zwei Loren stehen auf zwei nebeneinanderliegenden Gleisen am selben Hang mit 22 Grad Neigung. Ein Seil verbindet sie über eine Rolle oben am Hang. Die volle Lore fährt hinunter, die leere hinauf.')
+
+
+def f_looping():
+    r, x0 = 66, 150
+    cy = -r - 10
+    s = boden(-10, 322) + f'<path d="M0 -10 H{x0} A{r} {r} 0 1 0 {x0 - 1} {-2 * r - 10} A{r} {r} 0 0 0 {x0 + 8} -10 H312" fill="none" stroke="#d98a3d" stroke-width="5" stroke-linejoin="round"/>'
+    s += ''.join(linie(x, -8, x, -1, GRAU, 4) for x in (14, 84, 226, 296)) + linie(x0 - r - 3, cy, x0 - r - 26, -1, GRAU, 4) + linie(x0 + r + 3, cy, x0 + r + 26, -1, GRAU, 4)
+    wagen = recht(-17, -13, 34, 8, '#c9543f', TINTE, 3, 1.4) + f'<path d="M-9 -13 L-4 -20 H7 L11 -13 Z" fill="#cfd8e2" stroke="{TINTE}" stroke-width="1.2"/>' + kreis(-10, -4, 4, '#5a5040') + kreis(10, -4, 4, '#5a5040')
+    s += f'<g transform="translate({x0} {-2 * r - 7.5}) rotate(180)">{wagen}</g>' + pfeil(x0 - 22, -2 * r + 4, -40, 0, GRUEN, 2.2) + zeichen(x0 - 42, -2 * r + 21, 'v', '', 'middle', GRUEN)
+    s += linie(x0, cy, x0 + r * COS(20), cy + r * SIN(20), TINTE, 1.3) + kreis(x0, cy, 3, TINTE) + text(x0 - 7, cy + 5, 'M', 'end') + text(x0 + 26, cy + 2, '15 cm', gr=13)
+    return svg(s, -14, -2 * r - 22, 326, 14, 'Ein Spielzeugauto fährt durch einen Looping mit 15 Zentimetern Radius. Es befindet sich kopfüber am höchsten Punkt der Kreisbahn und bewegt sich dort nach links.')
+
+
+def f_haltegriff():
+    s = recht(0, -190, 210, 160, '#fff', TINTE, 14, 2.4) + recht(18, -162, 174, 74, '#cfd8e2', GRAU, 6, 1.4) + recht(-6, -34, 222, 12, GRAU) + rad(30, 15) + rad(180, 15) + boden(-22, 232)
+    x, y = 104, -176
+    s += linie(14, y, 196, y, TINTE, 4) + linie(24, -189, 24, y, GRAU, 3) + linie(186, -189, 186, y, GRAU, 3) + linie(x, y, x, y + 86, TINTE, 1.1, STRICH)
+    s += f'<g transform="translate({x} {y}) rotate(-15)">' + linie(0, 0, 0, 58, TINTE, 3) + f'<path d="M0 56 L-13 78 H13 Z" fill="none" stroke="{TINTE}" stroke-width="4" stroke-linejoin="round"/></g>'
+    s += f'<path d="M{x} {y + 48} A48 48 0 0 0 {x + 48 * SIN(15):.1f} {y + 48 * COS(15):.1f}" fill="none" stroke="{TINTE}" stroke-width="1.3"/>' + text(x - 6, y + 46, '15°', 'end', gr=13)
+    s += pfeil(-14, -110, -40, 0, GRAU, 2.2) + text(-34, -122, 'zur Mitte', gr=13) + text(-34, -90, 'der Kurve', gr=13)
+    return svg(s, -70, -198, 236, 14, 'Blick von hinten in einen Bus, der durch eine Linkskurve fährt. Ein Haltegriff an der Stange unter der Decke ist um 15 Grad gegen die Senkrechte ausgelenkt, weg vom Mittelpunkt der Kurve.')
+
+
+def f_seifenkiste():
+    w, L = 7, 320
+    kiste = f'<path d="M0 -10 V-24 Q2 -30 14 -31 H48 L62 -24 L96 -18 Q102 -16 102 -10 Z" fill="#d9a441" stroke="{TINTE}" stroke-width="1.7" stroke-linejoin="round"/>' + rad(18, 9) + rad(84, 9)
+    kiste += f'<polyline points="30,-31 34,-52" fill="none" stroke="{GRAU}" stroke-width="11" stroke-linecap="round"/><polyline points="35,-48 50,-38 58,-34" fill="none" stroke="{GRAU}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>' + kreis(36, -66, 9, GRAU, GRAU)
+    kiste += f'<path d="M26 -67 A10.5 10.5 0 0 1 47 -67 Z" fill="#b3261e" stroke="{TINTE}" stroke-width="1.2"/>'
+    s = keil(w, L) + gedreht(0, 0, w, nach_links(262, kiste)) + v_hang(w, 150, 24, -52) + winkelbogen(0, 0, w, 122)
+    return svg(s, -8, -126, L * COS(w) + 8, 10, 'Eine Seifenkiste mit Fahrerin rollt einen Hang mit dem Winkel Alpha hinunter, im Bild nach links.')
+
+
+def f_klotz_hang():
+    w, L = 30, 220
+    x, y = L * COS(w), -L * SIN(w)
+    s = boden(-14, x + 66) + keil(w, L, HOLZ) + gedreht(0, 0, w, recht(80, -33, 50, 32, '#d2ab72') + linie(80, -17, 130, -17, '#a67c45', 1.2) + linie(130, -20, L + 10, -20, TINTE, 2) + kreis(131, -20, 2.6, TINTE) + linie(L - 6, -1, L + 10, -9, GRAU, 5) + kreis(L + 10, -9, 11, FLAECHE) + kreis(L + 10, -9, 3, TINTE))
+    px, py = punkt(w, L + 10, 9)
+    ox, oy = punkt(w, L + 10, 20)
+    s += f'<path d="M{ox:.1f} {oy:.1f} A11 11 0 0 1 {px + 11:.1f} {py:.1f} V{py + 34:.1f}" fill="none" stroke="{TINTE}" stroke-width="2"/>' + recht(px - 3, py + 34, 28, 36, '#8fa3b5')
+    s += zeichen(px + 11, py + 57, 'm', '2', 'middle') + zeichen(*punkt(w, 105, 42), 'm', '1', 'middle') + winkelbogen(0, 0, w, 44)
+    return svg(s, -18, y - 46, x + 70, 14, 'Ein Klotz mit der Masse m eins liegt auf einer schiefen Ebene mit dem Winkel Alpha. Eine Schnur führt parallel zur Ebene über eine Rolle zu einem frei hängenden Körper mit der Masse m zwei.')
+
+
 # ── Kräfteskizzen: Beträge in N, daraus zeichnet plan() die Pfeile ───────────────────────────────
 KURZ = ('F_G', 'F_N')
 
@@ -570,6 +838,16 @@ def nur_gewicht(m, px):
 
 
 SIN, COS = (lambda grad: math.sin(math.radians(grad))), (lambda grad: math.cos(math.radians(grad)))
+
+
+def boot(a):
+    """Boot mit Wagen (900 kg) auf der Rampe mit 14°, Reibung 600 N, Beschleunigung a hangaufwärts."""
+    return hang(900, 14, {'F_S': 900 * (G * SIN(14) + a) + 600, 'F_R': -600}, 0.014, koerper=(74, 34), fuell='#d5dbe2')
+
+
+LOREN_S = 650 * (G * SIN(22) + (550 * G * SIN(22) - 600) / 1850) + 300                  # Seilkraft in z1
+KLOTZ_A = G * (2.5 - 2 * (SIN(30) + 0.2 * COS(30))) / 4.5                               # Beschleunigung und Seilkraft in z5
+KLOTZ_S = 2.5 * (G - KLOTZ_A)
 
 
 AUFGABEN = [
@@ -676,6 +954,20 @@ AUFGABEN = [
     r'<p><strong>Ansatz:</strong> Der Boden trägt nichts mehr, also ist \(F_N = 0\). Der Eimer ruht noch.</p>\[ F - F_G = 0 \]\[ F = m \cdot g \]\[ F = 8.00\;\text{kg} \cdot 9.81\;\text{m/s}^2 \approx 78.5\;\text{N} \]'
     r'<p>Zieht die Person noch stärker, hebt der Eimer ab. Kleiner als null kann die Normalkraft nicht werden: Der Boden kann nur drücken, nicht ziehen.</p>', '8.00*kg*g', werte=dict(F='8*kg*g', F_N='0*N'),
     figur_loesung=plan(8, (0, 0), {'F_G': (0, -8 * G), 'F': (0, 8 * G)}, 0.8, koerper=(80, 26))),
+ ]),
+
+ dict(id='ak8', abschnitt='A', kompetenz='4.4-1, 4.4-3', stufe='kern', titel='Kraftmesser in der Schnur', lernen='wechsel', figur=f_umlenkung(),
+  auftrag=r'Ein Kraftmesser hängt in einer Schnur zwischen zwei Rollen. An beiden Enden der Schnur hängt ein Körper mit \(4.0\;\text{kg}\), alles ist in Ruhe. Die Massen von Schnur und Kraftmesser und die Reibung sind vernachlässigbar.',
+  werte=dict(m='4.0*kg', F_G='4*kg*g', F_S='4*kg*g'), teile=[
+  t(r'Was zeigt der Kraftmesser an?', '39 N', r'<p><strong>Ansatz:</strong> Jeder Körper hängt ruhig, also gleicht die Kraft der Schnur seine Gewichtskraft aus. Diese Kraft herrscht überall in der Schnur, auch beim Kraftmesser.</p>'
+    r'\[ F_S = m \cdot g \]\[ F_S = 4.0\;\text{kg} \cdot 9.81\;\text{m/s}^2 \approx 39.2\;\text{N} \]<p>Links und rechts zieht die Schnur mit je \(39.2\;\text{N}\) am Kraftmesser. Er zeigt die Kraft auf einer Seite an, nicht die Summe der beiden und auch nicht null.</p>',
+    'anzeige(4.0*kg*g)', wahl=('0 N', '39 N', '78 N'), figur_loesung=senkrecht(4, 'F_S', 0, 1.7, 'einer der Körper')),
+  w(r'Der linke Körper wird entfernt, die Schnur dort an einem Haken in der Wand befestigt. Die Anzeige ist im Vergleich zu vorher …', GROSS, 'gleich gross',
+    r'<p>Die Kräfte sind dieselben wie bei a).</p><p>Rechts hängt weiterhin derselbe Körper ruhig an der Schnur. Links zieht jetzt der Haken so stark, wie vorher der Körper gezogen hat. Für den Kraftmesser ändert sich nichts.</p>',
+    'vergleich(4.0*kg*g, 4.0*kg*g)'),
+  t(r'Beide Körper werden durch solche mit \(6.5\;\text{kg}\) ersetzt. Was zeigt der Kraftmesser an?', r'\(F_S \approx 63.8\;\text{N}\)',
+    r'<p>Die Kräfte sind dieselben wie bei a), nur grösser.</p><p><strong>Ansatz:</strong> wie bei a).</p>\[ F_S = m \cdot g \]\[ F_S = 6.5\;\text{kg} \cdot 9.81\;\text{m/s}^2 \approx 63.8\;\text{N} \]', '6.5*kg*g',
+    werte=dict(m='6.5*kg', F_S='6.5*kg*g', F_G='6.5*kg*g')),
  ]),
 
  # ══ A: Vertiefung ════════════════════════════════════════════════════════════════════════════════
@@ -1190,6 +1482,53 @@ AUFGABEN = [
     'vergleich((30*kg*g*sin(35*grad) - 0.40*(30*kg*g*cos(35*grad)))/(30*kg), (15*kg*g*sin(35*grad) - 0.40*(15*kg*g*cos(35*grad)))/(15*kg))'),
  ]),
 
+ dict(id='dk8', abschnitt='D', kompetenz='4.4-4, 4.2-2', stufe='kern', titel='Boot auf der Rampe', lernen='hang', figur=f_slip(),
+  auftrag=r'Eine Winde zieht ein Boot auf einem Wagen eine Rampe hinauf. Das Seil verläuft parallel zur Rampe. Vergleiche die Kräfte auf Boot und Wagen.',
+  werte=dict(F_H='900*kg*g*sin(14*grad)', F_R='600*N', F_S='900*kg*g*sin(14*grad) + 600*N'), probe=['F_R'], teile=[
+  w(r'Das Boot fährt mit konstanter Geschwindigkeit hinauf. Die Seilkraft ist im Vergleich zu \(F_H + F_R\) …', GROSS, 'gleich gross',
+    r'<p>Bei konstanter Geschwindigkeit ist die Gesamtkraft null. Das Seil gleicht Hangabtriebskraft und Reibung aus: \(F_S = F_H + F_R\).</p>', 'vergleich(seil_hang(0), hang_gegen())', figur_loesung=boot(0)),
+  w(r'Beim Anfahren wird es schneller. Die Seilkraft ist im Vergleich zu \(F_H + F_R\) …', GROSS, 'grösser',
+    r'<p>Das Boot wird schneller, die Gesamtkraft zeigt also in Fahrtrichtung, die Rampe hinauf. Dafür muss das Seil stärker ziehen als \(F_H\) und \(F_R\) zusammen.</p>', 'vergleich(seil_hang(1), hang_gegen())', werte=dict(F_S='900*kg*g*sin(14*grad) + 600*N + 900*kg*0.8*m/s**2'), figur_loesung=boot(0.8)),
+  w(r'Kurz vor dem Halt wird es langsamer. Die Seilkraft ist im Vergleich zu \(F_H + F_R\) …', GROSS, 'kleiner',
+    r'<p>Das Boot fährt noch hinauf, wird aber langsamer. Die Gesamtkraft zeigt die Rampe hinunter. Das Seil zieht weiter nach oben, aber schwächer als \(F_H\) und \(F_R\) zusammen.</p>', 'vergleich(seil_hang(-1), hang_gegen())', werte=dict(F_S='900*kg*g*sin(14*grad) + 600*N - 900*kg*0.8*m/s**2'), figur_loesung=boot(-0.8)),
+  w(r'Die Normalkraft ist beim Anfahren im Vergleich zur Komponente der Gewichtskraft senkrecht zur Rampe …', GROSS, 'gleich gross',
+    r'<p>Die Kräfte sind dieselben wie bei b).</p><p>Senkrecht zur Rampe bewegt sich das Boot nicht, dort heben sich die Kräfte immer auf. Beschleunigt wird es nur längs der Rampe.</p>', 'vergleich(900*kg*g*cos(14*grad), 900*kg*g*cos(14*grad))'),
+ ]),
+
+ dict(id='dk9', abschnitt='D', kompetenz='4.2-2, 4.4-3', stufe='kern', titel='Bremsen im Gefälle', lernen='schlitten', quelle='blockierte Räder auf nassem Pflaster', figur=f_bremsen(),
+  auftrag=r'Ein altes Auto ohne ABS (\(1300\;\text{kg}\)) fährt mit \(30\;\text{km/h}\) eine Strasse mit \(5°\) Neigung hinunter. Der Fahrer bremst so stark, dass die Räder blockieren. Für blockierte Räder auf nassem Pflaster gilt \(\mu_{\text{G}} = 0.20\). Der Luftwiderstand ist vernachlässigbar.',
+  werte=dict(m='1300*kg', alpha='5*grad', mu_G='0.20', F_G='1300*kg*g', F_H='1300*kg*g*sin(5*grad)', F_N='1300*kg*g*cos(5*grad)', F_R='0.2*1300*kg*g*cos(5*grad)', a='0.2*g*cos(5*grad) - g*sin(5*grad)', v_0='30*km/h'), teile=[
+  t(r'Wie gross sind Hangabtriebskraft und Reibungskraft?', r'\(F_H \approx 1.11\;\text{kN}\), \(F_R \approx 2.54\;\text{kN}\)',
+    r'<p><strong>Ansatz:</strong> Die Räder gleiten, die Reibungskraft folgt also aus \(\mu_{\text{G}}\) und der Normalkraft. Sie wirkt gegen die Bewegung, also hangaufwärts.</p>'
+    r'\[ F_H = m \cdot g \cdot \sin\alpha \]\[ F_H = 1300\;\text{kg} \cdot 9.81\;\text{m/s}^2 \cdot \sin 5° \approx 1.11\;\text{kN} \]\[ F_N = m \cdot g \cdot \cos\alpha \]\[ F_N = 1300\;\text{kg} \cdot 9.81\;\text{m/s}^2 \cdot \cos 5° \approx 12.7\;\text{kN} \]\[ F_R = \mu_{\text{G}} \cdot F_N \]\[ F_R = 0.20 \cdot 12.7\;\text{kN} \approx 2.54\;\text{kN} \]',
+    '(1300*kg*g*sin(5*grad), 0.20*1300*kg*g*cos(5*grad))', figur_loesung=hang(1300, 5, {'F_R': 0.2 * 1300 * G * COS(5)}, 0.0095, koerper=(74, 34), fuell='#d5dbe2')),
+  t(r'Wie stark wird das Auto verzögert?', r'mit \(a \approx 1.10\;\text{m/s}^2\)',
+    r'<p>Die Kräfte sind dieselben wie bei a).</p><p><strong>Ansatz:</strong> Längs der Strasse ist die Gesamtkraft der Unterschied der beiden Kräfte. Sie zeigt hangaufwärts, das Auto wird langsamer.</p>'
+    r'\[ F_R - F_H = m \cdot a \]\[ a = \frac{F_R - F_H}{m} \]\[ a = \frac{2541\;\text{N} - 1111\;\text{N}}{1300\;\text{kg}} \approx 1.10\;\text{m/s}^2 \]<p>Auf ebener Strasse wären es \(1.96\;\text{m/s}^2\). Schon ein schwaches Gefälle nimmt der Bremse fast die Hälfte ihrer Wirkung.</p>',
+    '(0.20*1300*kg*g*cos(5*grad) - 1300*kg*g*sin(5*grad))/(1300*kg)'),
+  t(r'Wie weit rutscht das Auto bis zum Stillstand?', r'\(s \approx 31.6\;\text{m}\)',
+    r'<p>Auch jetzt sind die Kräfte dieselben wie bei a), die Verzögerung bleibt konstant.</p><p><strong>Ansatz:</strong> gleichmässiges Bremsen bis zum Stillstand.</p>'
+    r'\[ v_0 = 30\;\text{km/h} = \frac{30 \cdot 1000\;\text{m}}{3600\;\text{s}} \approx 8.33\;\text{m/s} \]\[ v_0^2 = 2 \cdot a \cdot s \]\[ s = \frac{v_0^2}{2 \cdot a} \]\[ s = \frac{(8.33\;\text{m/s})^2}{2 \cdot 1.10\;\text{m/s}^2} \approx 31.6\;\text{m} \]'
+    r'<p>In der Ebene sind es unter gleichen Bedingungen nur \(17.7\;\text{m}\).</p>',
+    'bremsweg(0.20*1300*kg*g*cos(5*grad) - 1300*kg*g*sin(5*grad), 1300*kg, 30*km/h)', werte=dict(s='(30*km/h)**2/(2*(0.2*g*cos(5*grad) - g*sin(5*grad)))')),
+ ]),
+
+ dict(id='dk10', abschnitt='D', kompetenz='4.4-4, 4.4-3', stufe='kern', titel='Longboard im Gefälle', lernen='luft', figur=f_longboard(),
+  beleg=r'\(c_w\) einer stehenden Person: Richtwert',
+  auftrag=r'Eine Person auf einem Longboard (zusammen \(80\;\text{kg}\)) rollt ohne Antrieb eine lange, gerade Strasse mit \(3.0°\) Neigung hinunter. Zuerst wird sie schneller, dann bleibt ihr Tempo konstant. Die Rollreibungskraft beträgt \(9.0\;\text{N}\).',
+  werte=dict(m='80*kg', alpha='3.0*grad', F_R='9.0*N', F_G='80*kg*g', F_N='80*kg*g*cos(3*grad)', F_H='80*kg*g*sin(3*grad)', F_L='80*kg*g*sin(3*grad) - 9*N'), teile=[
+  t(r'Wie gross ist die Hangabtriebskraft?', r'\(F_H \approx 41.1\;\text{N}\)',
+    r'<p>Statt \(F_G\) zeigt die Skizze nur ihre zwei Komponenten. Die Kräfte senkrecht zur Strasse sind verkürzt gezeichnet.</p><p><strong>Ansatz:</strong> Komponente der Gewichtskraft längs der Strasse.</p>\[ F_H = m \cdot g \cdot \sin\alpha \]\[ F_H = 80\;\text{kg} \cdot 9.81\;\text{m/s}^2 \cdot \sin 3.0° \approx 41.1\;\text{N} \]',
+    '80*kg*g*sin(3.0*grad)', figur_loesung=hang(80, 3, {'F_L': 80 * G * SIN(3) - 9, 'F_R': 9}, 1.5, koerper=(60, 44), verkuerzt=True)),
+  t(r'Wie gross ist der Luftwiderstand, sobald das Tempo konstant bleibt?', r'\(F_L \approx 32.1\;\text{N}\)',
+    r'<p>Die Kräfte sind dieselben wie bei a).</p><p><strong>Ansatz:</strong> Konstantes Tempo auf gerader Strecke heisst, die Gesamtkraft ist null. Luftwiderstand und Rollreibung gleichen zusammen die Hangabtriebskraft aus.</p>'
+    r'\[ F_H - F_L - F_R = 0 \]\[ F_L = F_H - F_R \]\[ F_L = 41.1\;\text{N} - 9.0\;\text{N} \approx 32.1\;\text{N} \]<p>Kurz nach dem Start ist der Luftwiderstand noch klein, darum wird die Person zuerst schneller.</p>', '80*kg*g*sin(3.0*grad) - 9.0*N'),
+  t(r'Es gilt \(F_L = \frac{1}{2} \cdot c_w \cdot A \cdot \rho_L \cdot v^2\) mit \(c_w = 0.78\), der Stirnfläche \(A = 0.60\;\text{m}^2\) und der Dichte der Luft \(\rho_L = 1.2\;\text{kg/m}^3\). Wie gross ist das konstante Tempo?', r'\(v \approx 10.7\;\text{m/s}\) (rund \(38\;\text{km/h}\))',
+    r'<p>Auch jetzt sind die Kräfte dieselben wie bei a).</p><p><strong>Ansatz:</strong> gegebene Formel, nach der Geschwindigkeit umgestellt.</p>\[ v^2 = \frac{2 \cdot F_L}{c_w \cdot A \cdot \rho_L} \]\[ v = \sqrt{\frac{2 \cdot F_L}{c_w \cdot A \cdot \rho_L}} \]'
+    r'\[ v = \sqrt{\frac{2 \cdot 32.1\;\text{N}}{0.78 \cdot 0.60\;\text{m}^2 \cdot 1.2\;\text{kg/m}^3}} \]\[ v \approx 10.7\;\text{m/s} \]\[ v = 10.7 \cdot 3.6\;\text{km/h} \approx 38\;\text{km/h} \]<p>Für ein Brett ohne Bremse ist das viel. Auf langen Strassen genügt dafür schon eine kleine Neigung.</p>',
+    '(grenztempo(80*kg*g*sin(3.0*grad) - 9.0*N, 0.5*0.78*(0.60*m**2)*(1.2*kg/m**3), 80*kg), None)', werte=dict(c_w='0.78', A='0.60*m**2', rho_L='1.2*kg/m**3', v='(2*(80*kg*g*sin(3*grad) - 9*N)/(0.78*0.6*1.2*kg/m))**0.5')),
+ ]),
+
  # ══ D: Vertiefung ════════════════════════════════════════════════════════════════════════════════
  dict(id='dv1', abschnitt='D', kompetenz='4.4-4, 4.2-2', stufe='vertiefung', titel='Kehrichtwagen am Berg', lernen='hang', figur=f_kehrichtwagen(),
   auftrag=r'Ein Kehrichtwagen (\(18\,000\;\text{kg}\)) fährt mit konstanter Geschwindigkeit eine Strasse hinauf. Rollreibung und Luftwiderstand betragen zusammen \(2.0\;\text{kN}\).',
@@ -1224,6 +1563,18 @@ AUFGABEN = [
     r'<p>Er kommt nur etwa halb so schnell zurück, wie er gestartet ist. Ohne Reibung wären es wieder \(3.0\;\text{m/s}\).</p>',
     '(endtempo(1*kg*g*sin(33*grad) - 0.40*(1*kg*g*cos(33*grad)), 1*kg, bremsweg(F=1*kg*g*sin(33*grad) + 0.40*(1*kg*g*cos(33*grad)), m=1*kg, v=3.0*m/s)), grenzwinkel(0.50) < 33*grad)',
     werte=dict(a='g*(sin(33*grad) - 0.4*cos(33*grad))', v='(2*g*(sin(33*grad) - 0.4*cos(33*grad))*(3*m/s)**2/(2*g*(sin(33*grad) + 0.4*cos(33*grad))))**0.5'), figur_loesung=hang(2, 33, {'F_R': 0.4 * 2 * G * COS(33)}, 4.6, fuell=HOLZ)),
+ ]),
+
+ dict(id='dv3', abschnitt='D', kompetenz='4.2-2, 4.4-3', stufe='vertiefung', titel='Messung auf der Rutschbahn', lernen='schlitten', figur=f_rutschbahn(),
+  auftrag=r'Auf einem Spielplatz messen Lernende, wie ein Kind eine Rutschbahn mit \(32°\) Neigung hinuntergleitet. Es startet aus der Ruhe und braucht für \(3.2\;\text{m}\) genau \(1.6\;\text{s}\). Der Luftwiderstand ist vernachlässigbar.',
+  werte=dict(m='28*kg', alpha='32*grad', s='3.2*m', t='1.6*s', a='2.50*m/s**2', F_G='28*kg*g', F_N='28*kg*g*cos(32*grad)', F_H='28*kg*g*sin(32*grad)', F_R='28*kg*(g*sin(32*grad) - 2.5*m/s**2)', mu_G='(g*sin(32*grad) - 2.5*m/s**2)/(g*cos(32*grad))'), probe=['m'], teile=[
+  t(r'Wie gross ist die Beschleunigung?', r'\(a = 2.50\;\text{m/s}^2\)',
+    r'<p><strong>Ansatz:</strong> gleichmässig beschleunigte Bewegung aus der Ruhe, Weg und Zeit sind gemessen.</p>\[ s = \frac{1}{2} \cdot a \cdot t^2 \]\[ a = \frac{2 \cdot s}{t^2} \]\[ a = \frac{2 \cdot 3.2\;\text{m}}{(1.6\;\text{s})^2} = 2.50\;\text{m/s}^2 \]'
+    r'<p>Ohne Reibung wären es \(5.20\;\text{m/s}^2\). Die Skizze zeigt darum eine Reibungskraft hangaufwärts.</p>', '2*3.2*m/(1.6*s)**2', figur_loesung=hang(28, 32, {'F_R': 28 * (G * SIN(32) - 2.5)}, 0.45)),
+  t(r'Bestimme daraus die Gleitreibungszahl. Muss man das Kind dafür wägen?', r'\(\mu_{\text{G}} \approx 0.324\); nein, die Masse kürzt sich weg.',
+    r'<p>Die Kräfte sind dieselben wie bei a).</p><p><strong>Ansatz:</strong> Grundgesetz längs der Rutschbahn, mit der Reibungskraft aus der Normalkraft.</p>\[ F_H - F_R = m \cdot a \]\[ m \cdot g \cdot \sin\alpha - \mu_{\text{G}} \cdot m \cdot g \cdot \cos\alpha = m \cdot a \]<p>Die Masse kürzt sich weg:</p>'
+    r'\[ \mu_{\text{G}} = \frac{g \cdot \sin\alpha - a}{g \cdot \cos\alpha} \]\[ \mu_{\text{G}} = \frac{9.81\;\text{m/s}^2 \cdot \sin 32° - 2.50\;\text{m/s}^2}{9.81\;\text{m/s}^2 \cdot \cos 32°} \]\[ \mu_{\text{G}} \approx 0.324 \]<p>So lässt sich eine Reibungszahl mit Messband, Stoppuhr und Winkelmesser bestimmen.</p>',
+    '(g*sin(32*grad) - 2*3.2*m/(1.6*s)**2)/(g*cos(32*grad))'),
  ]),
 
  # ══ E Gekoppelte Körper: nur Vertiefung ══════════════════════════════════════════════════════════
@@ -1262,6 +1613,35 @@ AUFGABEN = [
     r'\[ F_S = m_2 \cdot (g + a) \]\[ F_S = 150\;\text{kg} \cdot (9.81\;\text{m/s}^2 + 0.892\;\text{m/s}^2) \approx 1.61\;\text{kN} \]<p>Zum Vergleich die Gewichtskräfte:</p>\[ m_1 \cdot g = 180\;\text{kg} \cdot 9.81\;\text{m/s}^2 \approx 1.77\;\text{kN} \]\[ m_2 \cdot g = 150\;\text{kg} \cdot 9.81\;\text{m/s}^2 \approx 1.47\;\text{kN} \]'
     r'<p>Das muss so sein: Die Plattform sinkt immer schneller, also überwiegt dort die Gewichtskraft. Das Gegengewicht steigt immer schneller, also überwiegt dort die Seilkraft.</p>',
     '(180*kg*g - 180*kg*(180*kg*g - 150*kg*g)/(180*kg + 150*kg), 180*kg*g, 150*kg*g)'),
+ ]),
+
+ dict(id='ev3', abschnitt='E', kompetenz='4.2-2, 4.4-3', stufe='vertiefung', titel='Klotz und hängendes Gewicht', lernen='koppel', quelle='Holz auf Holz', figur=f_klotz_tisch(),
+  auftrag=r'Ein Holzklotz (\(2.00\;\text{kg}\)) liegt auf einem waagrechten Holztisch. Eine Schnur führt von ihm über eine Rolle zu einem Gewicht (\(1.50\;\text{kg}\)), das frei hängt. Für Holz auf Holz gilt \(\mu_{\text{H}} = 0.50\) und \(\mu_{\text{G}} = 0.40\). Die Massen von Schnur und Rolle und die Reibung der Rolle sind vernachlässigbar.',
+  werte=dict(m_1='2.00*kg', m_2='1.50*kg', mu_H='0.50', mu_G='0.40', F_S='1.5*kg*(g - 0.7*g/3.5)', F_R='0.4*2*kg*g', a='0.7*g/3.5'), teile=[
+  t(r'Zuerst wird der Klotz festgehalten. Setzt er sich nach dem Loslassen in Bewegung?', r'ja; die Schnur zieht mit \(14.7\;\text{N}\), die Haftreibung hält höchstens \(9.81\;\text{N}\).',
+    r'<p>Die Skizze zeigt, welche Reibungskraft es bräuchte, damit der Klotz liegen bleibt.</p><p><strong>Ansatz:</strong> In Ruhe zieht die Schnur mit der Gewichtskraft des hängenden Gewichts. Diese Kraft wird mit der grössten Haftreibungskraft verglichen.</p>'
+    r'\[ F_S = m_2 \cdot g \]\[ F_S = 1.50\;\text{kg} \cdot 9.81\;\text{m/s}^2 \approx 14.7\;\text{N} \]\[ F_{\text{H,max}} = \mu_{\text{H}} \cdot m_1 \cdot g \]\[ F_{\text{H,max}} = 0.50 \cdot 2.00\;\text{kg} \cdot 9.81\;\text{m/s}^2 = 9.81\;\text{N} \]<p>Die Haftreibung reicht nicht aus, der Klotz gleitet los.</p>',
+    '(1.50*kg*g, 0.50*2.00*kg*g, 1.50*kg*g > 0.50*2.00*kg*g)', werte=dict(F_S='1.5*kg*g', F_Hmax='0.5*2*kg*g', F_R='1.5*kg*g', a='0*m/s**2'), figur_loesung=waagrecht(2, {'F_S': 1.5 * G}, {'F_R': 1.5 * G}, 4, 'wenn der Klotz ruhig bliebe', fuell=HOLZ)),
+  t(r'Wie gross ist die Beschleunigung?', r'\(a \approx 1.96\;\text{m/s}^2\)',
+    r'<p><strong>Ansatz:</strong> \(m_1\) ist der Klotz, \(m_2\) das Gewicht. Die Schnur verbindet sie, beide haben dieselbe Beschleunigung. Das Grundgesetz gilt für jeden Körper einzeln.</p><p>Klotz, nach rechts:</p>\[ F_S - \mu_{\text{G}} \cdot m_1 \cdot g = m_1 \cdot a \]<p>Gewicht, nach unten:</p>\[ m_2 \cdot g - F_S = m_2 \cdot a \]<p>Beide Gleichungen addiert, die Seilkraft fällt weg:</p>'
+    r'\[ (m_2 - \mu_{\text{G}} \cdot m_1) \cdot g = (m_1 + m_2) \cdot a \]\[ a = \frac{(m_2 - \mu_{\text{G}} \cdot m_1) \cdot g}{m_1 + m_2} \]\[ a = \frac{(1.50\;\text{kg} - 0.40 \cdot 2.00\;\text{kg}) \cdot 9.81\;\text{m/s}^2}{3.50\;\text{kg}} \]\[ a \approx 1.96\;\text{m/s}^2 \]',
+    '(1.50*kg*g - 0.40*2.00*kg*g)/(2.00*kg + 1.50*kg)', figur_loesung=gleich([waagrecht(2, {'F_S': 1.5 * G * 0.8}, {'F_R': 0.8 * G}, 4, 'Klotz', fuell=HOLZ), senkrecht(1.5, 'F_S', -0.2 * G, 4, 'Gewicht')])),
+  t(r'Wie gross ist jetzt die Seilkraft? Warum ist sie kleiner als bei a)?', r'\(F_S \approx 11.8\;\text{N}\); das Gewicht wird nach unten beschleunigt.',
+    r'<p>Die Kräfte sind dieselben wie bei b).</p><p><strong>Ansatz:</strong> Gleichung des Gewichts, nach der Seilkraft umgestellt.</p>\[ F_S = m_2 \cdot (g - a) \]\[ F_S = 1.50\;\text{kg} \cdot (9.81\;\text{m/s}^2 - 1.96\;\text{m/s}^2) \approx 11.8\;\text{N} \]'
+    r'<p>Das Gewicht wird nach unten schneller, also überwiegt seine Gewichtskraft. Kontrolle am Klotz:</p>\[ 11.8\;\text{N} - 7.85\;\text{N} \approx 3.9\;\text{N} \]\[ 2.00\;\text{kg} \cdot 1.96\;\text{m/s}^2 \approx 3.9\;\text{N} \]',
+    '0.40*2.00*kg*g + 2.00*kg*(1.50*kg*g - 0.40*2.00*kg*g)/(2.00*kg + 1.50*kg)'),
+ ]),
+
+ dict(id='ev4', abschnitt='E', kompetenz='4.2-2, 4.4-1', stufe='vertiefung', titel='Rangieren mit zwei Wagen', lernen='anhaenger', figur=f_rangieren(),
+  auftrag=r'Eine Lokomotive schiebt zwei Güterwagen auf ebenem Gleis und beschleunigt sie mit \(0.15\;\text{m/s}^2\). Wagen 1 hat \(24\;\text{t}\) und einen Fahrwiderstand von \(1.2\;\text{kN}\), Wagen 2 hat \(36\;\text{t}\) und einen Fahrwiderstand von \(1.8\;\text{kN}\).', teile=[
+  t(r'Mit welcher Kraft schiebt die Lokomotive Wagen 1?', r'\(F_{\text{Schub}} = 12.0\;\text{kN}\)',
+    r'<p><strong>Ansatz:</strong> Die Lokomotive muss beide Wagen beschleunigen und beide Fahrwiderstände überwinden. Die Wagen lassen sich als ein einziger Körper betrachten.</p>\[ m = 24\;\text{t} + 36\;\text{t} = 60\,000\;\text{kg} \]\[ F_R = 1.2\;\text{kN} + 1.8\;\text{kN} = 3.0\;\text{kN} \]'
+    r'\[ F_{\text{Schub}} - F_R = m \cdot a \]\[ F_{\text{Schub}} = m \cdot a + F_R \]\[ F_{\text{Schub}} = 60\,000\;\text{kg} \cdot 0.15\;\text{m/s}^2 + 3000\;\text{N} \]\[ F_{\text{Schub}} = 12.0\;\text{kN} \]',
+    '(24*t + 36*t)*0.15*m/s**2 + 1.2*kN + 1.8*kN', werte=dict(m='60000*kg', a='0.15*m/s**2', F_R='3.0*kN', F_Schub='12*kN'), figur_loesung=waagrecht(60000, {'F_Schub': 12000}, {'F_R': 3000}, 0.0085, 'beide Wagen')),
+  t(r'Mit welcher Kraft \(F_K\) drückt Wagen 1 auf Wagen 2, und mit welcher Kraft drückt Wagen 2 auf Wagen 1?', r'beide mit \(F_K = 7.20\;\text{kN}\), in entgegengesetzter Richtung',
+    r'<p><strong>Ansatz:</strong> nur Wagen 2 freigeschnitten. Vorwärts schiebt ihn allein Wagen 1.</p>\[ F_K - F_R = m \cdot a \]\[ F_K = m \cdot a + F_R \]\[ F_K = 36\,000\;\text{kg} \cdot 0.15\;\text{m/s}^2 + 1800\;\text{N} = 7.20\;\text{kN} \]'
+    r'<p>Nach dem Wechselwirkungsgesetz drückt Wagen 2 gleich stark zurück. Die Schubkraft der Lokomotive kommt also nicht ganz bei Wagen 2 an: Der Rest beschleunigt Wagen 1 und überwindet dessen Fahrwiderstand.</p>\[ 12.0\;\text{kN} - 7.20\;\text{kN} - 1.2\;\text{kN} = 3.6\;\text{kN} \]\[ 24\,000\;\text{kg} \cdot 0.15\;\text{m/s}^2 = 3.6\;\text{kN} \]',
+    '36*t*0.15*m/s**2 + 1.8*kN', werte=dict(m='36*t', a='0.15*m/s**2', F_R='1.8*kN', F_K='7.2*kN'), figur_loesung=waagrecht(36000, {'F_K': 7200}, {'F_R': 1800}, 0.0085, 'Wagen 2')),
  ]),
 
  # ══ F Kreisbewegung: Kern ════════════════════════════════════════════════════════════════════════
@@ -1371,5 +1751,210 @@ AUFGABEN = [
     r'\[ m \cdot g = \frac{m \cdot v^2}{r} \]\[ v = \sqrt{g \cdot r} \]\[ v = \sqrt{9.81\;\text{m/s}^2 \cdot 11\;\text{m}} \approx 10.4\;\text{m/s} \]'
     r'<p>Achterbahnwagen haben deshalb auch Räder unter der Schiene. Sie halten den Wagen fest, wenn er schneller fährt.</p>',
     '((g*11*m)**0.5, None)', werte=dict(v='(g*11*m)**0.5', F_N='0*N'), figur_loesung=nur_gewicht(600, 0.016)),
+ ]),
+
+ # ══ Anwendungsaufgaben: über alle Abschnitte ═════════════════════════════════════════════════════
+ dict(id='w1', abschnitt='', kompetenz='4.4-3, 4.4-4', stufe='anwendung', niveau='einfach', titel='Volles Auto in die Ferien', figur=f_autofeder(),
+  auftrag=r'Ein Auto hat eine Leermasse von \(1350\;\text{kg}\). Seine Karosserie ruht auf vier gleichen Federn mit je \(24\;\text{kN/m}\). Vier Personen zu je \(75\;\text{kg}\) steigen ein, dazu kommen \(60\;\text{kg}\) Gepäck. Die Last verteilt sich gleichmässig auf die vier Federn.', teile=[
+  t(r'Um wie viele Zentimeter sinkt die Karosserie beim Einsteigen und Beladen?', r'\(s \approx 3.68\;\text{cm}\)',
+    r'<p>Die Skizze zeigt nur die Zuladung, \(F_F\) steht für die vier Federn zusammen.</p><p><strong>Ansatz:</strong> Gefragt ist die zusätzliche Verkürzung. Sie hängt nur von der Zuladung ab, die Leermasse braucht es nicht.</p>\[ m = 4 \cdot 75\;\text{kg} + 60\;\text{kg} = 360\;\text{kg} \]<p>Die vier Federn tragen diese Last gemeinsam, jede mit \(D \cdot s\):</p>'
+    r'\[ F_F = m \cdot g \]\[ F_F = 360\;\text{kg} \cdot 9.81\;\text{m/s}^2 \approx 3532\;\text{N} \]\[ F_F = 4 \cdot D \cdot s \]\[ s = \frac{F_F}{4 \cdot D} \]\[ s = \frac{3532\;\text{N}}{4 \cdot 24\,000\;\text{N/m}} \approx 3.68\;\text{cm} \]',
+    '(4*75*kg + 60*kg)*g/4/(24*kN/m)', werte=dict(m='360*kg', F_F='360*kg*g', D='24*kN/m', s='360*kg*g/(4*24*kN/m)'),
+    figur_loesung=plan(360, (0, 0), {'F_G': (0, -360 * G), 'F_F': (0, 360 * G)}, 0.02, 'Zuladung', koerper=(66, 40), boden=False, orte={'F_F': (-0.24, -1)}, links=('F_F',))),
+  t(r'Damit das Auto nicht aufsetzt, darf es höchstens um \(5.0\;\text{cm}\) einsinken. Reicht das für fünf Personen zu je \(80\;\text{kg}\) mit \(100\;\text{kg}\) Gepäck?', r'nein; erlaubt sind rund \(489\;\text{kg}\) Zuladung, es wären \(500\;\text{kg}\).',
+    r'<p>Die Kräfte sind dieselben wie bei a), nur grösser.</p><p><strong>Ansatz:</strong> dieselben Formeln, nach der Masse umgestellt. Alle vier Federn zusammen tragen die Zuladung.</p>\[ m \cdot g = 4 \cdot D \cdot s \]\[ m = \frac{4 \cdot D \cdot s}{g} \]\[ m = \frac{4 \cdot 24\,000\;\text{N/m} \cdot 0.050\;\text{m}}{9.81\;\text{m/s}^2} \approx 489\;\text{kg} \]'
+    r'<p>Die geplante Zuladung ist etwas zu gross:</p>\[ 5 \cdot 80\;\text{kg} + 100\;\text{kg} = 500\;\text{kg} \]<p>Mit gut zehn Kilogramm weniger Gepäck geht es knapp auf, über eine Bodenwelle würde das Auto trotzdem aufsetzen. Dazu kommt: Jedes Auto hat eine zulässige Zuladung, sie steht im Fahrzeugausweis.</p>',
+    '(4*24*kN/m*(5.0*cm)/g, 5*80*kg + 100*kg, 4*24*kN/m*(5.0*cm)/g < 5*80*kg + 100*kg)', werte=dict(D='24*kN/m', s='5.0*cm', m='4*24*kN/m*(5*cm)/g')),
+ ]),
+
+ dict(id='w2', abschnitt='', kompetenz='4.2-2, 4.4-4', stufe='anwendung', niveau='einfach', titel='Rettung mit dem Helikopter', figur=f_rettungswinde(),
+  auftrag=r'Ein Helikopter schwebt ruhig in der Luft. An seiner Winde hängen eine Rettungsperson und eine gerettete Person, mit Ausrüstung zusammen \(170\;\text{kg}\). Das Seil ist \(60\;\text{m}\) lang und darf mit höchstens \(2.60\;\text{kN}\) belastet werden. Seine Masse ist vernachlässigbar.', teile=[
+  t(r'Beim Anfahren zieht die Winde die beiden mit \(0.80\;\text{m/s}^2\) nach oben. Wie gross ist die Seilkraft?', r'\(F_S \approx 1.80\;\text{kN}\)',
+    r'<p><strong>Ansatz:</strong> Die Gesamtkraft zeigt nach oben, die Seilkraft ist also grösser als die Gewichtskraft.</p>\[ F_S - m \cdot g = m \cdot a \]\[ F_S = m \cdot (g + a) \]\[ F_S = 170\;\text{kg} \cdot (9.81\;\text{m/s}^2 + 0.80\;\text{m/s}^2) \approx 1.80\;\text{kN} \]',
+    '170*kg*g + 170*kg*0.80*m/s**2', werte=dict(m='170*kg', a='0.80*m/s**2', F_G='170*kg*g', F_S='170*kg*(g + 0.8*m/s**2)'), figur_loesung=senkrecht(170, 'F_S', 0.8, 0.06)),
+  t(r'Danach steigen sie mit konstant \(1.5\;\text{m/s}\). Wie gross ist die Seilkraft jetzt?', r'\(F_S \approx 1.67\;\text{kN}\)',
+    r'<p><strong>Ansatz:</strong> Bei konstanter Geschwindigkeit ist die Gesamtkraft null. Wie schnell es nach oben geht, spielt keine Rolle.</p>\[ F_S = m \cdot g \]\[ F_S = 170\;\text{kg} \cdot 9.81\;\text{m/s}^2 \approx 1.67\;\text{kN} \]',
+    '170*kg*g', werte=dict(m='170*kg', F_G='170*kg*g', F_S='170*kg*g'), figur_loesung=senkrecht(170, 'F_S', 0, 0.06)),
+  t(r'Es wartet noch eine dritte Person (\(85\;\text{kg}\)). Dürfen alle drei gemeinsam mit \(0.80\;\text{m/s}^2\) hochgezogen werden?', r'nein; die Seilkraft wäre rund \(2.71\;\text{kN}\).',
+    r'<p>Die Kräfte sind dieselben wie bei a), nur grösser.</p><p><strong>Ansatz:</strong> Formel aus Teil a) mit der neuen Masse.</p>\[ m = 170\;\text{kg} + 85\;\text{kg} = 255\;\text{kg} \]\[ F_S = 255\;\text{kg} \cdot (9.81\;\text{m/s}^2 + 0.80\;\text{m/s}^2) \approx 2.71\;\text{kN} \]'
+    r'<p>Das ist mehr als \(2.60\;\text{kN}\). Ruhig hängen dürften die drei gerade noch:</p>\[ F_G = 255\;\text{kg} \cdot 9.81\;\text{m/s}^2 \approx 2.50\;\text{kN} \]<p>Entscheidend ist das Anfahren. Sicherer sind zwei Fahrten.</p>',
+    '((170*kg + 85*kg)*(g + 0.80*m/s**2), (170*kg + 85*kg)*(g + 0.80*m/s**2) > 2.60*kN)', werte=dict(m='255*kg', F_S='255*kg*(g + 0.8*m/s**2)', F_G='255*kg*g')),
+ ]),
+
+ dict(id='w3', abschnitt='', kompetenz='4.4-4, 4.4-3', stufe='anwendung', niveau='mittel', titel='Elektroauto in der Stadt und auf der Autobahn', figur=f_eauto(),
+  beleg=r'\(c_w\) und Rollreibungszahl: Richtwerte',
+  auftrag=r'Ein Elektroauto ist \(4.7\;\text{m}\) lang und hat eine Masse von \(1800\;\text{kg}\). Es fährt auf ebener Strasse, es ist windstill. Für den Luftwiderstand gilt \(F_L = \frac{1}{2} \cdot c_w \cdot A \cdot \rho_L \cdot v^2\) mit \(c_w = 0.23\), \(A = 2.2\;\text{m}^2\) und \(\rho_L = 1.2\;\text{kg/m}^3\). '
+          r'Die Rollreibungskraft ist \(F_R = \mu_{\text{R}} \cdot F_N\) mit \(\mu_{\text{R}} = 0.012\).',
+  werte=dict(m='1800*kg', c_w='0.23', A='2.2*m**2', rho_L='1.2*kg/m**3', mu_R='0.012', F_N='1800*kg*g', F_G='1800*kg*g', F_R='0.012*1800*kg*g', k='0.3036*kg/m'), teile=[
+  t(r'Welche Antriebskraft braucht das Auto bei konstant \(50\;\text{km/h}\)?', r'\(F_A \approx 270\;\text{N}\)',
+    r'<p><strong>Ansatz:</strong> Bei konstanter Geschwindigkeit gleicht der Antrieb Luftwiderstand und Rollreibung aus.</p>\[ F_A = F_L + F_R \]\[ F_R = \mu_{\text{R}} \cdot m \cdot g \]\[ F_R = 0.012 \cdot 1800\;\text{kg} \cdot 9.81\;\text{m/s}^2 \approx 212\;\text{N} \]<p>Für den Luftwiderstand sind die festen Werte zu \(k\) zusammengefasst:</p>'
+    r'\[ F_L = k \cdot v^2 \]\[ k = \frac{1}{2} \cdot 0.23 \cdot 2.2\;\text{m}^2 \cdot 1.2\;\text{kg/m}^3 \]\[ k = 0.3036\;\text{kg/m} \]\[ v = 50\;\text{km/h} = \frac{50 \cdot 1000\;\text{m}}{3600\;\text{s}} \approx 13.89\;\text{m/s} \]\[ F_L = 0.3036\;\text{kg/m} \cdot (13.89\;\text{m/s})^2 \approx 59\;\text{N} \]\[ F_A = 58.6\;\text{N} + 211.9\;\text{N} \approx 270\;\text{N} \]'
+    r'<p>In der Stadt bremst vor allem die Rollreibung.</p>', '0.5*0.23*(2.2*m**2)*(1.2*kg/m**3)*(50*km/h)**2 + 0.012*1800*kg*g',
+    werte=dict(v='50*km/h', F_L='0.3036*kg/m*(50*km/h)**2', F_A='0.3036*kg/m*(50*km/h)**2 + 0.012*1800*kg*g'), figur_loesung=waagrecht(1800, {'F_A': 0.3036 * (50 / 3.6) ** 2 + 0.012 * 1800 * G}, {'F_L': 0.3036 * (50 / 3.6) ** 2, 'F_R': 0.012 * 1800 * G}, 0.2)),
+  t(r'Und bei konstant \(120\;\text{km/h}\)? Um welchen Faktor ist die Antriebskraft grösser als bei a)?', r'\(F_A \approx 549\;\text{N}\), rund doppelt so gross',
+    r'<p><strong>Ansatz:</strong> wie bei a). Die Rollreibung bleibt gleich, nur der Luftwiderstand wächst.</p>\[ v = 120\;\text{km/h} = \frac{120 \cdot 1000\;\text{m}}{3600\;\text{s}} \approx 33.33\;\text{m/s} \]\[ F_L = 0.3036\;\text{kg/m} \cdot (33.33\;\text{m/s})^2 \approx 337\;\text{N} \]\[ F_A = 337\;\text{N} + 212\;\text{N} = 549\;\text{N} \]'
+    r'<p>Vergleich:</p>\[ \frac{549\;\text{N}}{270\;\text{N}} \approx 2.0 \]<p>Die Geschwindigkeit ist \(2.4\)-mal so gross, der Luftwiderstand fast sechsmal. Für dieselbe Strecke braucht das Auto auf der Autobahn deshalb deutlich mehr Energie, die Reichweite sinkt.</p>',
+    '0.5*0.23*(2.2*m**2)*(1.2*kg/m**3)*(120*km/h)**2 + 0.012*1800*kg*g', werte=dict(v='120*km/h', F_L='0.3036*kg/m*(120*km/h)**2', F_A='0.3036*kg/m*(120*km/h)**2 + 0.012*1800*kg*g'),
+    figur_loesung=waagrecht(1800, {'F_A': 0.3036 * (120 / 3.6) ** 2 + 0.012 * 1800 * G}, {'F_L': 0.3036 * (120 / 3.6) ** 2, 'F_R': 0.012 * 1800 * G}, 0.2)),
+  t(r'Ab welchem Tempo ist der Luftwiderstand grösser als die Rollreibung?', r'ab \(v \approx 26.4\;\text{m/s}\) (rund \(95\;\text{km/h}\))',
+    r'<p>Die Kräfte sind dieselben wie bei a), gesucht ist das Tempo, bei dem \(F_L\) und \(F_R\) gleich gross sind.</p><p><strong>Ansatz:</strong> beide Kräfte gleichsetzen.</p>\[ k \cdot v^2 = F_R \]\[ v = \sqrt{\frac{F_R}{k}} \]\[ v = \sqrt{\frac{212\;\text{N}}{0.3036\;\text{kg/m}}} \approx 26.4\;\text{m/s} \]\[ v = 26.4 \cdot 3.6\;\text{km/h} \approx 95\;\text{km/h} \]'
+    r'<p>Bei einem weniger windschnittigen Auto liegt diese Grenze tiefer.</p>', '(grenztempo(0.012*1800*kg*g, 0.5*0.23*(2.2*m**2)*(1.2*kg/m**3), 1800*kg), None)', werte=dict(v='(0.012*1800*kg*g/(0.3036*kg/m))**0.5')),
+ ]),
+
+ dict(id='w4', abschnitt='', kompetenz='4.2-2, 4.4-3', stufe='anwendung', niveau='mittel', titel='Maschine auf dem Lastwagen', quelle='Stahl auf Holz', figur=f_ladung(),
+  auftrag=r'Eine Maschine mit einem Fuss aus Stahl (\(600\;\text{kg}\)) steht auf der hölzernen Ladefläche eines Lastwagens. Die Strasse ist eben. Für Stahl auf Holz gilt \(\mu_{\text{H}} = 0.50\) und \(\mu_{\text{G}} = 0.40\).',
+  werte=dict(m='600*kg', F_G='600*kg*g', F_N='600*kg*g', mu_H='0.50', mu_G='0.40'), teile=[
+  t(r'Die Maschine ist nicht gesichert. Wie stark darf der Lastwagen höchstens bremsen, ohne dass sie rutscht? Ändert sich die Antwort bei einer schwereren Maschine?', r'mit höchstens \(a \approx 4.91\;\text{m/s}^2\); nein, die Masse kürzt sich weg.',
+    r'<p><strong>Ansatz:</strong> Rutscht die Maschine nicht, wird sie gleich stark verzögert wie der Lastwagen. Die Kraft dafür liefert allein die Haftreibung.</p>\[ F_{\text{H,max}} = m \cdot a \]\[ \mu_{\text{H}} \cdot m \cdot g = m \cdot a \]\[ a = \mu_{\text{H}} \cdot g \]\[ a = 0.50 \cdot 9.81\;\text{m/s}^2 \approx 4.91\;\text{m/s}^2 \]'
+    r'<p>Bei einer Vollbremsung auf trockener Strasse wird diese Verzögerung überschritten. Ein grosses Gewicht hält die Ladung also nicht von selbst fest.</p>', '0.50*600*kg*g/(600*kg)', werte=dict(F_Hmax='0.5*600*kg*g', F_R='0.5*600*kg*g', a='0.5*g'), figur_loesung=waagrecht(600, {}, {'F_R': 0.5 * 600 * G}, 0.02)),
+  t(r'Nach den anerkannten Regeln der Technik muss eine Ladung nach vorne so gesichert sein, dass sie auch bei einer Verzögerung von \(0.80 \cdot g\) nicht rutscht. Gerechnet wird vorsichtig mit der Gleitreibung. Welche Kraft muss die Sicherung nach hinten aufbringen?', r'\(F \approx 2.35\;\text{kN}\)',
+    r'<p><strong>Ansatz:</strong> Reibung und Sicherung verzögern die Maschine gemeinsam.</p>\[ F + F_R = m \cdot a \]\[ F = m \cdot a - \mu_{\text{G}} \cdot m \cdot g \]\[ F = 0.80 \cdot m \cdot g - 0.40 \cdot m \cdot g \]\[ F = 0.40 \cdot 600\;\text{kg} \cdot 9.81\;\text{m/s}^2 \approx 2.35\;\text{kN} \]'
+    r'<p>Das entspricht der Gewichtskraft von rund \(240\;\text{kg}\). Ein Keil oder ein dünnes Seil genügt dafür nicht, es braucht Zurrgurte oder eine Ladung, die an der Stirnwand ansteht.</p>',
+    '0.80*600*kg*g - 0.40*600*kg*g', werte=dict(a='0.80*g', F_R='0.4*600*kg*g', F='0.4*600*kg*g'), figur_loesung=waagrecht(600, {}, {'F_R': 0.4 * 600 * G, 'F': 0.4 * 600 * G}, 0.022)),
+ ]),
+
+ dict(id='w5', abschnitt='', kompetenz='4.2-2, 4.4-3', stufe='anwendung', niveau='mittel', titel='Absperrung auf dem Pflaster', quelle='Reifen auf Kleinpflaster', figur=f_pflasterstrasse(),
+  auftrag=r'Auf einer ebenen Strasse mit Kleinpflaster taucht \(40\;\text{m}\) vor einem Auto eine Absperrung auf. Die Fahrerin reagiert nach \(1.0\;\text{s}\) und bremst dann so stark wie möglich, ohne dass die Räder blockieren. Für Reifen auf Kleinpflaster gilt trocken \(\mu_{\text{H}} = 0.55\) und nass \(\mu_{\text{H}} = 0.30\).',
+  werte=dict(m='1300*kg', t='1.0*s', F_G='1300*kg*g', F_N='1300*kg*g'), probe=['m'], teile=[
+  t(r'Reicht der Weg bei \(50\;\text{km/h}\), wenn die Strasse trocken ist?', r'ja; der Anhalteweg beträgt rund \(31.8\;\text{m}\).',
+    r'<p><strong>Ansatz:</strong> Anhalteweg gleich Reaktionsweg plus Bremsweg. Die grösste Verzögerung folgt aus der grössten Haftreibungskraft, die Masse kürzt sich weg.</p>\[ v_0 = 50\;\text{km/h} = \frac{50 \cdot 1000\;\text{m}}{3600\;\text{s}} \approx 13.9\;\text{m/s} \]\[ \mu_{\text{H}} \cdot m \cdot g = m \cdot a \]\[ a = 0.55 \cdot 9.81\;\text{m/s}^2 \approx 5.40\;\text{m/s}^2 \]'
+    r'\[ s = v_0 \cdot t + \frac{v_0^2}{2 \cdot a} \]\[ s = 13.9\;\text{m} + 17.9\;\text{m} \approx 31.8\;\text{m} \]<p>Es bleiben gut \(8\;\text{m}\) Reserve.</p>',
+    '(50*km/h*(1.0*s) + bremsweg(0.55*1300*kg*g, 1300*kg, 50*km/h), 50*km/h*(1.0*s) + bremsweg(0.55*1300*kg*g, 1300*kg, 50*km/h) < 40*m)', werte=dict(mu_H='0.55', v_0='50*km/h', a='0.55*g', F_R='0.55*1300*kg*g', s='50*km/h*(1*s) + (50*km/h)**2/(2*0.55*g)'), figur_loesung=waagrecht(1300, {}, {'F_R': 0.55 * 1300 * G}, 0.0095)),
+  t(r'Reicht er bei \(50\;\text{km/h}\) auch, wenn die Strasse nass ist? Falls nicht: Wie schnell wäre das Auto bei der Absperrung?', r'nein; es hätte dort noch rund \(6.26\;\text{m/s}\) (etwa \(23\;\text{km/h}\)).',
+    r'<p>Die Kräfte sind dieselben wie bei a), die Reibungskraft ist kleiner.</p><p><strong>Ansatz:</strong> Zuerst die Verzögerung und der Bremsweg, dann das Tempo nach der Strecke, die zum Bremsen bleibt.</p>\[ a = 0.30 \cdot 9.81\;\text{m/s}^2 \approx 2.94\;\text{m/s}^2 \]\[ s_B = \frac{(13.89\;\text{m/s})^2}{2 \cdot 2.943\;\text{m/s}^2} \approx 32.8\;\text{m} \]'
+    r'<p>Zum Bremsen bleiben nach dem Reaktionsweg nur \(26.1\;\text{m}\), das reicht nicht. Solange das Auto bremst, gilt:</p>\[ v^2 = v_0^2 - 2 \cdot a \cdot s \]\[ v = \sqrt{v_0^2 - 2 \cdot a \cdot s} \]\[ \sqrt{(13.89\;\text{m/s})^2 - 2 \cdot 2.943\;\text{m/s}^2 \cdot 26.1\;\text{m}} \]\[ v \approx 6.26\;\text{m/s} \]',
+    '(resttempo(0.30*1300*kg*g, 1300*kg, 50*km/h, 40*m - 50*km/h*(1.0*s)), None)', werte=dict(mu_H='0.30', v_0='50*km/h', a='0.30*g', F_R='0.3*1300*kg*g', s='40*m - 50*km/h*(1*s)', s_B='(50*km/h)**2/(2*0.3*g)', v='((50*km/h)**2 - 2*0.3*g*(40*m - 50*km/h*(1*s)))**0.5')),
+  t(r'Genügt \(30\;\text{km/h}\) bei nasser Strasse?', r'ja; der Anhalteweg beträgt rund \(20.1\;\text{m}\).',
+    r'<p>Die Kräfte sind dieselben wie bei b).</p><p><strong>Ansatz:</strong> Anhalteweg wie bei a).</p>\[ v_0 = 30\;\text{km/h} = \frac{30 \cdot 1000\;\text{m}}{3600\;\text{s}} \approx 8.33\;\text{m/s} \]\[ s = v_0 \cdot t + \frac{v_0^2}{2 \cdot a} \]\[ s = 8.33\;\text{m} + 11.8\;\text{m} \approx 20.1\;\text{m} \]'
+    r'<p>Das ist weniger als die Hälfte des Anhaltewegs bei \(50\;\text{km/h}\) auf nasser Strasse. Bei Nässe bringt langsameres Fahren also besonders viel.</p>',
+    '(30*km/h*(1.0*s) + bremsweg(0.30*1300*kg*g, 1300*kg, 30*km/h), 30*km/h*(1.0*s) + bremsweg(0.30*1300*kg*g, 1300*kg, 30*km/h) < 40*m)', werte=dict(mu_H='0.30', v_0='30*km/h', a='0.30*g', F_R='0.3*1300*kg*g', s='30*km/h*(1*s) + (30*km/h)**2/(2*0.3*g)')),
+ ]),
+
+ dict(id='w6', abschnitt='', kompetenz='4.2-2, 4.4-3, 4.4-4', stufe='anwendung', niveau='anspruchsvoll', titel='Mit Anhänger auf der Baupiste', quelle='Reifen auf gewalztem Schotter', beleg=r'Haftreibungszahl Reifen auf gewalztem Schotter (nass) und Rollreibungszahl: Richtwerte', figur=f_baupiste(),
+  auftrag=r'Ein Transporter mit Allradantrieb (\(3500\;\text{kg}\)) steht mit einem Anhänger (\(2500\;\text{kg}\)) auf einer Piste mit \(15\;\%\) Steigung und soll bergauf anfahren. Es hat geregnet: Für Reifen auf gewalztem Schotter gilt nass \(\mu_{\text{H}} = 0.50\). Die Rollreibungszahl ist für alle Räder \(\mu_{\text{R}} = 0.020\). Der Anhänger hat keinen Antrieb. '
+          r'Nimm an, dass die Kupplung nur parallel zur Piste zieht. Der Luftwiderstand ist vernachlässigbar.', werte=dict(alpha='arctan(0.15)', mu_H='0.50', mu_R='0.020'), teile=[
+  t(r'Welche Antriebskraft braucht es, um mit konstanter Geschwindigkeit hinaufzufahren?', r'\(F_A \approx 9.90\;\text{kN}\)',
+    r'<p>Die Skizze zeigt Transporter und Anhänger als einen Körper. Die Kräfte senkrecht zur Piste sind verkürzt gezeichnet.</p><p><strong>Ansatz:</strong> Der Antrieb gleicht Hangabtriebskraft und Rollreibung des ganzen Zugs aus.</p>\[ \alpha = \arctan(0.15) \approx 8.53° \]\[ m = 3500\;\text{kg} + 2500\;\text{kg} = 6000\;\text{kg} \]\[ F_H = m \cdot g \cdot \sin\alpha \]'
+    r'\[ F_H = 6000\;\text{kg} \cdot 9.81\;\text{m/s}^2 \cdot \sin 8.53° \]\[ F_H \approx 8731\;\text{N} \]\[ F_R = \mu_{\text{R}} \cdot m \cdot g \cdot \cos\alpha \]\[ F_R = 0.020 \cdot 6000\;\text{kg} \cdot 9.81\;\text{m/s}^2 \cdot \cos 8.53° \]\[ F_R \approx 1164\;\text{N} \]\[ F_A = F_H + F_R \]\[ F_A = 8731\;\text{N} + 1164\;\text{N} \approx 9.90\;\text{kN} \]',
+    '(3500*kg + 2500*kg)*g*(0.15/(1 + 0.15**2)**0.5 + 0.020/(1 + 0.15**2)**0.5)', werte=dict(m='6000*kg', F_H='6000*kg*g*sin(arctan(0.15))', F_N='6000*kg*g*cos(arctan(0.15))', F_R='0.02*6000*kg*g*cos(arctan(0.15))', F_A='6000*kg*g*(sin(arctan(0.15)) + 0.02*cos(arctan(0.15)))'),
+    figur_loesung=hang(6000, math.degrees(math.atan(0.15)), {'F_A': 6000 * G * 1.0 * (0.15 + 0.02) / 1.0225 ** 0.5, 'F_R': -6000 * G * 0.02 / 1.0225 ** 0.5}, 0.009, koerper=(96, 62), fuell='#d5dbe2', verkuerzt=True)),
+  t(r'Der Motor ist stark genug. Mit welcher Beschleunigung kann der Zug höchstens anfahren, ohne dass die Räder durchdrehen?', r'\(a \approx 1.18\;\text{m/s}^2\)',
+    r'<p><strong>Ansatz:</strong> Die grösste Antriebskraft ist die grösste Haftreibungskraft. Nur die Räder des Transporters treiben an, darum zählt nur seine Normalkraft. Beschleunigt wird der ganze Zug.</p>\[ F_{\text{H,max}} = \mu_{\text{H}} \cdot 3500\;\text{kg} \cdot g \cdot \cos\alpha \]\[ F_{\text{H,max}} = 0.50 \cdot 3500\;\text{kg} \cdot 9.81\;\text{m/s}^2 \cdot \cos 8.53° \]\[ F_{\text{H,max}} \approx 17.0\;\text{kN} \]'
+    r'<p>Hangabtriebskraft und Rollreibung sind aus Teil a) bekannt:</p>\[ F_A - F_H - F_R = m \cdot a \]\[ a = \frac{F_A - F_H - F_R}{m} \]\[ a = \frac{16\,978\;\text{N} - 9895\;\text{N}}{6000\;\text{kg}} \approx 1.18\;\text{m/s}^2 \]',
+    '(0.50*3500*kg*g*cos(arctan(0.15)) - (3500*kg + 2500*kg)*g*(sin(arctan(0.15)) + 0.020*cos(arctan(0.15))))/(3500*kg + 2500*kg)',
+    werte=dict(m='6000*kg', F_Hmax='0.5*3500*kg*g*cos(arctan(0.15))', F_A='0.5*3500*kg*g*cos(arctan(0.15))', F_H='6000*kg*g*sin(arctan(0.15))', F_N='6000*kg*g*cos(arctan(0.15))', F_R='0.02*6000*kg*g*cos(arctan(0.15))', a='(0.5*3500*g*cos(arctan(0.15)) - 6000*g*(sin(arctan(0.15)) + 0.02*cos(arctan(0.15))))/6000'),
+    figur_loesung=hang(6000, math.degrees(math.atan(0.15)), {'F_A': 0.5 * 3500 * G / 1.0225 ** 0.5, 'F_R': -6000 * G * 0.02 / 1.0225 ** 0.5}, 0.0075, koerper=(96, 62), fuell='#d5dbe2', verkuerzt=True)),
+  t(r'Wie schwer darf ein Anhänger höchstens sein, damit der Transporter mit ihm auf dieser Piste überhaupt anfahren kann?', r'rund \(6.79\;\text{t}\)',
+    r'<p>Die Kräfte sind dieselben wie bei a), jetzt ist \(F_A\) der Höchstwert aus Teil b).</p><p><strong>Ansatz:</strong> Im Grenzfall ist die Beschleunigung null. Mit \(m\) ist die Masse des ganzen Zugs gemeint.</p>\[ F_A = m \cdot g \cdot \sin\alpha + \mu_{\text{R}} \cdot m \cdot g \cdot \cos\alpha \]\[ m = \frac{F_A}{g \cdot (\sin\alpha + \mu_{\text{R}} \cdot \cos\alpha)} \]'
+    r'\[ \sin 8.53° + 0.020 \cdot \cos 8.53° \approx 0.1681 \]\[ m = \frac{16\,978\;\text{N}}{9.81\;\text{m/s}^2 \cdot 0.1681} \]\[ m \approx 10.3\;\text{t} \]<p>Davon gehören \(3.5\;\text{t}\) zum Transporter. Mit dem ungerundeten Wert bleiben für den Anhänger rund \(6.79\;\text{t}\).</p>'
+    r'<p>So viel ist hier nur von der Haftung her möglich. Zulässig ist, was im Fahrzeugausweis als Anhängelast steht, und auf einer schlammigen Stelle reicht die Haftung rasch nicht mehr.</p>',
+    'grenzlast(0.50*3500*kg, 0.15, 0.020) - 3500*kg', werte=dict(m='0.5*3500*kg/(0.15 + 0.02)', F_A='0.5*3500*kg*g*cos(arctan(0.15))')),
+ ]),
+
+ dict(id='w7', abschnitt='', kompetenz='4.2-2, 4.4-3', stufe='anwendung', niveau='anspruchsvoll', titel='Haarnadelkurve am Pass', quelle='Reifen auf Kopfsteinpflaster', figur=f_passkurve(),
+  auftrag=r'Eine alte Passstrasse mit Kopfsteinpflaster hat \(8\;\%\) Gefälle und führt in eine Haarnadelkurve, die selbst eben ist (Radius \(12\;\text{m}\)). \(45\;\text{m}\) vor der Kurve steht ein Schild. Es regnet: Für Reifen auf Kopfsteinpflaster gilt nass \(\mu_{\text{H}} = 0.40\). Der Luftwiderstand ist vernachlässigbar.',
+  werte=dict(m='1300*kg', r='12*m', mu_H='0.40', alpha='arctan(0.08)', F_G='1300*kg*g'), probe=['m'], teile=[
+  t(r'Wie schnell darf ein Auto in der Kurve höchstens sein, damit es nicht rutscht?', r'\(v \approx 6.86\;\text{m/s}\) (rund \(25\;\text{km/h}\))',
+    r'<p><strong>Ansatz:</strong> Die Haftreibung liefert die Zentripetalkraft. Beim grössten Tempo hat sie ihren Höchstwert erreicht.</p>\[ \mu_{\text{H}} \cdot m \cdot g = \frac{m \cdot v^2}{r} \]\[ v = \sqrt{\mu_{\text{H}} \cdot g \cdot r} \]\[ v = \sqrt{0.40 \cdot 9.81\;\text{m/s}^2 \cdot 12\;\text{m}} \approx 6.86\;\text{m/s} \]\[ v = 6.86 \cdot 3.6\;\text{km/h} \approx 25\;\text{km/h} \]',
+    '((0.40*g*12*m)**0.5, None)', werte=dict(v='(0.4*g*12*m)**0.5', F_R='0.4*1300*kg*g', F_N='1300*kg*g'), figur_loesung=waagrecht(1300, {}, {'F_R': 0.4 * 1300 * G}, 0.0115, 'von hinten gesehen', kurz=(), koerper=(76, 50), fuell='#d5dbe2')),
+  t(r'Ein Auto kommt mit \(50\;\text{km/h}\) und bremst auf dem geraden Stück so stark wie möglich auf das Tempo aus Teil a). Wie lang ist die Bremsstrecke?', r'\(s \approx 23.3\;\text{m}\)',
+    r'<p><strong>Ansatz:</strong> Bergab wirkt die Hangabtriebskraft gegen die Bremse. Zuerst die Verzögerung, dann die Strecke.</p>\[ \alpha = \arctan(0.08) \approx 4.57° \]\[ \mu_{\text{H}} \cdot m \cdot g \cdot \cos\alpha - m \cdot g \cdot \sin\alpha = m \cdot a \]\[ a = g \cdot (\mu_{\text{H}} \cdot \cos\alpha - \sin\alpha) \]\[ 0.40 \cdot \cos 4.57° - \sin 4.57° \approx 0.319 \]\[ a = 9.81\;\text{m/s}^2 \cdot 0.319 \approx 3.13\;\text{m/s}^2 \]'
+    r'\[ v_0 = 50\;\text{km/h} = \frac{50 \cdot 1000\;\text{m}}{3600\;\text{s}} \approx 13.9\;\text{m/s} \]\[ v_0^2 - v^2 = 2 \cdot a \cdot s \]\[ s = \frac{v_0^2 - v^2}{2 \cdot a} \]\[ s = \frac{(13.89\;\text{m/s})^2 - (6.86\;\text{m/s})^2}{2 \cdot 3.13\;\text{m/s}^2} \approx 23.3\;\text{m} \]',
+    'bremsstrecke(1300*kg*g*(0.40 - 0.08)/(1 + 0.08**2)**0.5, 1300*kg, 50*km/h, (0.40*g*12*m)**0.5)', werte=dict(v='(0.4*g*12*m)**0.5', v_0='50*km/h', a='g*(0.4*cos(arctan(0.08)) - sin(arctan(0.08)))', F_R='0.4*1300*kg*g*cos(arctan(0.08))', F_N='1300*kg*g*cos(arctan(0.08))', F_H='1300*kg*g*sin(arctan(0.08))', s='((50*km/h)**2 - 0.4*g*12*m)/(2*g*(0.4*cos(arctan(0.08)) - sin(arctan(0.08))))'),
+    figur_loesung=hang(1300, math.degrees(math.atan(0.08)), {'F_R': 0.4 * 1300 * G / 1.0064 ** 0.5}, 0.0095, koerper=(74, 34), fuell='#d5dbe2')),
+  t(r'Wer das Schild erreicht, reagiert nach \(1.0\;\text{s}\) und bremst dann so stark wie möglich. Genügt das bei \(50\;\text{km/h}\)? Und bei \(60\;\text{km/h}\)?', r'bei \(50\;\text{km/h}\) ja (rund \(37.2\;\text{m}\)), bei \(60\;\text{km/h}\) nein (rund \(53.5\;\text{m}\))',
+    r'<p>Die Kräfte sind dieselben wie bei b).</p><p><strong>Ansatz:</strong> Reaktionsweg plus Bremsstrecke, verglichen mit \(45\;\text{m}\). Die Strecken heissen \(s_1\) und \(s_2\).</p>\[ s_1 = 13.9\;\text{m} + 23.3\;\text{m} = 37.2\;\text{m} \]<p>Bei \(60\;\text{km/h}\), also \(16.7\;\text{m/s}\), ist die Bremsstrecke länger:</p>'
+    r'\[ \frac{(16.67\;\text{m/s})^2 - (6.86\;\text{m/s})^2}{2 \cdot 3.13\;\text{m/s}^2} \approx 36.9\;\text{m} \]\[ s_2 = 16.67\;\text{m} + 36.86\;\text{m} \approx 53.5\;\text{m} \]<p>Auch bei \(50\;\text{km/h}\) ist die Reserve klein, denn gerechnet ist mit bester Reaktion und voller Haftung. Das Schild steht für Regenwetter zu nahe an der Kurve, wenn viele schneller fahren.</p>',
+    '(None, 50*km/h*(1.0*s) + bremsstrecke(1300*kg*g*(0.40 - 0.08)/(1 + 0.08**2)**0.5, 1300*kg, 50*km/h, (0.40*g*12*m)**0.5), None, 60*km/h*(1.0*s) + bremsstrecke(1300*kg*g*(0.40 - 0.08)/(1 + 0.08**2)**0.5, 1300*kg, 60*km/h, (0.40*g*12*m)**0.5))',
+    werte=dict(s_1='50*km/h*(1*s) + ((50*km/h)**2 - 0.4*g*12*m)/(2*g*(0.4*cos(arctan(0.08)) - sin(arctan(0.08))))', s_2='60*km/h*(1*s) + ((60*km/h)**2 - 0.4*g*12*m)/(2*g*(0.4*cos(arctan(0.08)) - sin(arctan(0.08))))')),
+ ]),
+
+ dict(id='w8', abschnitt='', kompetenz='4.2-2, 4.4-3', stufe='anwendung', niveau='anspruchsvoll', titel='Palette im Hochregal', quelle='Holz auf Holz', figur=f_hochregal(),
+  auftrag=r'In einem Lager bringt ein Bediengerät Paletten an ihren Platz im Hochregal. Hubtisch, Palette und Kiste haben zusammen \(450\;\text{kg}\) und hängen an einem Seil. Die Holzkiste steht frei auf der Holzpalette, es gilt \(\mu_{\text{H}} = 0.50\). Reibung am Mast und Masse des Seils sind vernachlässigbar.', probe=['m'], teile=[
+  t(r'Der Hubtisch wird in \(6.0\;\text{s}\) um \(8.0\;\text{m}\) gehoben, in der ersten Hälfte gleichmässig schneller, in der zweiten gleichmässig langsamer. Wie gross ist die Seilkraft in den beiden Hälften?', r'\(4.81\;\text{kN}\), dann \(4.01\;\text{kN}\)',
+    r'<p>Die Beträge von Beschleunigung und Verzögerung sind gleich.</p><p><strong>Ansatz:</strong> In der ersten Hälfte legt der Hubtisch \(4.0\;\text{m}\) in \(3.0\;\text{s}\) aus der Ruhe zurück.</p>\[ a = \frac{2 \cdot s}{t^2} \]\[ a = \frac{2 \cdot 4.0\;\text{m}}{(3.0\;\text{s})^2} \approx 0.889\;\text{m/s}^2 \]<p>Schneller nach oben, die Gesamtkraft zeigt nach oben:</p>\[ F_S = m \cdot (g + a) \]\[ F_S = 450\;\text{kg} \cdot (9.81\;\text{m/s}^2 + 0.889\;\text{m/s}^2) \]\[ F_S \approx 4.81\;\text{kN} \]'
+    r'<p>Langsamer nach oben, die Gesamtkraft zeigt nach unten:</p>\[ 450\;\text{kg} \cdot (9.81\;\text{m/s}^2 - 0.889\;\text{m/s}^2) \approx 4.01\;\text{kN} \]',
+    '(450*kg*(g + 2*(8.0*m/2)/(6.0*s/2)**2), 450*kg*(g - 2*(8.0*m/2)/(6.0*s/2)**2))', werte=dict(m='450*kg', s='4.0*m', t='3.0*s', a='8*m/(9*s**2)', F_S='450*kg*(g + 8*m/(9*s**2))'),
+    figur_loesung=gleich([senkrecht(450, 'F_S', 8 / 9, 0.021, 'erste Hälfte'), senkrecht(450, 'F_S', -8 / 9, 0.021, 'zweite Hälfte')])),
+  t(r'Danach fährt das ganze Gerät waagrecht dem Regal entlang. Mit welcher Beschleunigung darf es höchstens anfahren, ohne dass die Kiste auf der Palette rutscht?', r'\(a \approx 4.91\;\text{m/s}^2\)',
+    r'<p>Die Skizze zeigt nur die Kiste.</p><p><strong>Ansatz:</strong> Die Kiste wird allein durch die Haftreibung beschleunigt. Ihre Masse kürzt sich weg.</p>\[ \mu_{\text{H}} \cdot m \cdot g = m \cdot a \]\[ a = \mu_{\text{H}} \cdot g \]\[ a = 0.50 \cdot 9.81\;\text{m/s}^2 \approx 4.91\;\text{m/s}^2 \]',
+    '0.50*g', werte=dict(mu_H='0.50', m='120*kg', a='0.5*g', F_R='0.5*120*kg*g'), figur_loesung=waagrecht(120, {'F_R': 0.5 * 120 * G}, {}, 0.11, fuell=HOLZ)),
+  t(r'Zur Sicherheit wird das Gerät höchstens halb so stark beschleunigt und gebremst wie bei b) berechnet, und es fährt höchstens mit \(4.0\;\text{m/s}\). Wie lange braucht es mindestens für \(30\;\text{m}\)?', r'\(t \approx 9.13\;\text{s}\)',
+    r'<p>Die Kräfte sind dieselben wie bei b), nur halb so gross.</p><p><strong>Ansatz:</strong> drei Phasen: anfahren, mit \(4.0\;\text{m/s}\) fahren, bremsen. Anfahren und Bremsen dauern gleich lange und sind gleich lang.</p>\[ a = \frac{4.905\;\text{m/s}^2}{2} \approx 2.45\;\text{m/s}^2 \]\[ t_1 = \frac{v}{a} \]\[ t_1 = \frac{4.0\;\text{m/s}}{2.4525\;\text{m/s}^2} \approx 1.63\;\text{s} \]'
+    r'\[ s_1 = \frac{1}{2} \cdot v \cdot t_1 \]\[ s_1 = \frac{1}{2} \cdot 4.0\;\text{m/s} \cdot 1.63\;\text{s} \approx 3.26\;\text{m} \]<p>Mit konstanter Geschwindigkeit fährt das Gerät den Rest:</p>\[ s_2 = 30\;\text{m} - 2 \cdot 3.26\;\text{m} \approx 23.5\;\text{m} \]\[ t_2 = \frac{s_2}{v} \]\[ t_2 = \frac{23.48\;\text{m}}{4.0\;\text{m/s}} \approx 5.87\;\text{s} \]\[ t = 2 \cdot t_1 + t_2 \]\[ t = 2 \cdot 1.63\;\text{s} + 5.87\;\text{s} \approx 9.13\;\text{s} \]'
+    r'<p>Heben und Fahren zusammen dauern so gut \(15\;\text{s}\). Fährt und hebt das Gerät gleichzeitig, sind es nur die \(9.13\;\text{s}\).</p>',
+    'fahrzeit(30*m, 0.50*g/2, 4.0*m/s)', werte=dict(v='4.0*m/s', a='g/4', t_1='4*m/s/(g/4)', s_1='8*m*m/(s*s)/(g/4)', s_2='30*m - 16*m*m/(s*s)/(g/4)', t_2='(30*m - 16*m*m/(s*s)/(g/4))/(4*m/s)', t='30*m/(4*m/s) + 4*m/s/(g/4)')),
+ ]),
+
+ # ══ Zusatz: über die einfachen Fälle des Lehrplans hinaus ════════════════════════════════════════
+ dict(id='z1', abschnitt='', kompetenz='4.2-2, 4.4-4', stufe='zusatz', titel='Zwei Loren am Rebberg', figur=f_loren(),
+  auftrag=r'In einem Rebberg mit \(22°\) Neigung sind zwei Loren durch ein Seil verbunden, das oben über eine Rolle läuft. Die volle Lore 1 (\(1200\;\text{kg}\)) fährt hinunter und zieht die leere Lore 2 (\(650\;\text{kg}\)) hinauf. Der Fahrwiderstand beträgt je \(300\;\text{N}\). Die Massen von Seil und Rolle sind vernachlässigbar, gebremst wird nicht.',
+  werte=dict(m_1='1200*kg', m_2='650*kg', alpha='22*grad', F_R='300*N', a='(550*kg*g*sin(22*grad) - 600*N)/(1850*kg)', F_S='650*kg*g*sin(22*grad) + 300*N + 650*kg*(550*kg*g*sin(22*grad) - 600*N)/(1850*kg)'), teile=[
+  t(r'Mit welcher Beschleunigung setzen sich die Loren in Bewegung?', r'\(a \approx 0.768\;\text{m/s}^2\)',
+    r'<p>Statt \(F_G\) zeigen die Skizzen nur ihre zwei Komponenten. Die Kräfte senkrecht zum Hang sind verkürzt gezeichnet.</p><p><strong>Ansatz:</strong> Beide Loren haben dieselbe Beschleunigung. Das Grundgesetz gilt für jede einzeln, positiv in ihrer Bewegungsrichtung.</p>'
+    r'<p>Lore 1, hangabwärts:</p>\[ m_1 \cdot g \cdot \sin\alpha - F_S - F_R = m_1 \cdot a \]<p>Lore 2, hangaufwärts:</p>\[ F_S - m_2 \cdot g \cdot \sin\alpha - F_R = m_2 \cdot a \]<p>Beide Gleichungen addiert, die Seilkraft fällt weg:</p>'
+    r'\[ (m_1 - m_2) \cdot g \cdot \sin\alpha - 2 \cdot F_R = (m_1 + m_2) \cdot a \]\[ a = \frac{(m_1 - m_2) \cdot g \cdot \sin\alpha - 2 \cdot F_R}{m_1 + m_2} \]\[ a = \frac{550\;\text{kg} \cdot 9.81\;\text{m/s}^2 \cdot \sin 22° - 600\;\text{N}}{1850\;\text{kg}} \]\[ a \approx 0.768\;\text{m/s}^2 \]'
+    r'<p>Schon nach \(40\;\text{m}\) wären die Loren fast \(8\;\text{m/s}\) schnell. Ohne Bremse geht es nicht.</p>',
+    '((1200*kg - 650*kg)*g*sin(22*grad) - 2*300*N)/(1200*kg + 650*kg)', figur_loesung=gleich([hang(1200, 22, {'F_S': LOREN_S, 'F_R': 300}, 0.026, 'Lore 1, fährt hinunter', koerper=(66, 58), verkuerzt=True), hang(650, 22, {'F_S': LOREN_S, 'F_R': -300}, 0.026, 'Lore 2, fährt hinauf', koerper=(66, 58), verkuerzt=True)])),
+  t(r'Wie gross ist die Seilkraft?', r'\(F_S \approx 3.19\;\text{kN}\)',
+    r'<p>Die Kräfte sind dieselben wie bei a).</p><p><strong>Ansatz:</strong> Gleichung von Lore 2, nach der Seilkraft umgestellt.</p>\[ F_S = m_2 \cdot g \cdot \sin\alpha + m_2 \cdot a + F_R \]\[ m_2 \cdot g \cdot \sin\alpha \approx 2389\;\text{N} \]\[ m_2 \cdot a \approx 499\;\text{N} \]\[ F_S = 2389\;\text{N} + 499\;\text{N} + 300\;\text{N} \]\[ F_S \approx 3.19\;\text{kN} \]'
+    r'<p>Kontrolle mit Lore 1:</p>\[ m_1 \cdot g \cdot \sin\alpha \approx 4410\;\text{N} \]\[ m_1 \cdot a \approx 922\;\text{N} \]\[ 4410\;\text{N} - 922\;\text{N} - 300\;\text{N} \approx 3.19\;\text{kN} \]',
+    '1200*kg*g*sin(22*grad) - 300*N - 1200*kg*((1200*kg - 650*kg)*g*sin(22*grad) - 2*300*N)/(1200*kg + 650*kg)'),
+ ]),
+
+ dict(id='z2', abschnitt='', kompetenz='4.2-2, 4.4-4', stufe='zusatz', titel='Spielzeugauto im Looping', figur=f_looping(),
+  auftrag=r'Ein Spielzeugauto (\(40\;\text{g}\)) fährt auf der Innenseite einer Bahn durch einen Looping. Sein Schwerpunkt bewegt sich auf einem Kreis mit \(15\;\text{cm}\) Radius. Betrachte den höchsten Punkt.',
+  werte=dict(m='40*gramm', r='15*cm', F_G='40*gramm*g'), teile=[
+  t(r'Wie schnell muss das Auto oben mindestens sein, damit es nicht herunterfällt? Gilt das auch für ein schwereres Auto?', r'\(v \approx 1.21\;\text{m/s}\); ja, die Masse kürzt sich weg.',
+    r'<p><strong>Ansatz:</strong> Der Mittelpunkt liegt unten, positiv ist nach unten. Im Grenzfall drückt die Bahn gerade nicht mehr auf das Auto, die Gewichtskraft allein ist die Zentripetalkraft.</p>\[ m \cdot g = \frac{m \cdot v^2}{r} \]\[ v = \sqrt{g \cdot r} \]\[ v = \sqrt{9.81\;\text{m/s}^2 \cdot 0.15\;\text{m}} \approx 1.21\;\text{m/s} \]'
+    r'<p>Ist das Auto langsamer, ist die Gewichtskraft grösser als die nötige Zentripetalkraft. Dann löst es sich von der Bahn.</p>', '(g*15*cm)**0.5', werte=dict(v='(g*15*cm)**0.5'), figur_loesung=nur_gewicht(0.04, 170)),
+  t(r'Oben fährt es mit \(1.6\;\text{m/s}\). Mit welcher Kraft drückt die Bahn auf das Auto, und in welche Richtung?', r'\(F_N \approx 0.290\;\text{N}\), nach unten',
+    r'<p><strong>Ansatz:</strong> Das Auto fährt innen, die Bahn liegt über ihm und drückt es nach unten. Gewichtskraft und Normalkraft zeigen beide zum Mittelpunkt, zusammen sind sie die Zentripetalkraft.</p>\[ F_G + F_N = \frac{m \cdot v^2}{r} \]\[ F_N = m \cdot \left(\frac{v^2}{r} - g\right) \]\[ F_N = 0.040\;\text{kg} \cdot \left(\frac{(1.6\;\text{m/s})^2}{0.15\;\text{m}} - 9.81\;\text{m/s}^2\right) \]\[ F_N \approx 0.290\;\text{N} \]'
+    r'<p>Es gibt keine Kraft, die das Auto nach oben an die Bahn drückt. Es drückt gegen die Bahn, weil es wegen seiner Trägheit geradeaus weiterfahren würde und die Bahn es nach unten ablenkt.</p>',
+    'zentri(40*gramm, 1.6*m/s, 15*cm) - 40*gramm*g', werte=dict(v='1.6*m/s', F_N='40*gramm*((1.6*m/s)**2/(15*cm) - g)'),
+    figur_loesung=plan(0.04, (0, -1.6 ** 2 / 0.15), {'F_G': (0, -0.04 * G), 'F_N': (0, -0.04 * (1.6 ** 2 / 0.15 - G))}, 170, koerper=(66, 30), boden=False, druck=('F_N',), orte={'F_N': (-0.24, 1)})),
+ ]),
+
+ dict(id='z3', abschnitt='', kompetenz='4.2-2, 4.4-4', stufe='zusatz', titel='Haltegriff im Bus', figur=f_haltegriff(),
+  auftrag=r'Ein Bus fährt mit konstantem Tempo \(v\) durch eine ebene Kurve mit dem Radius \(r\). Ein Haltegriff, der frei an einer Stange hängt, stellt sich schräg. Sein Winkel zur Senkrechten heisst \(\alpha\).',
+  werte=dict(m='0.15*kg', alpha='15*grad', r='30*m', v='(30*m*g*tan(15*grad))**0.5', F_S='0.15*kg*g/cos(15*grad)', F_G='0.15*kg*g'), probe=['m', 'alpha', 'r'], teile=[
+  t(r'Leite eine Formel her, mit der du aus \(\alpha\) und \(r\) das Tempo des Busses berechnen kannst.', r'\(v = \sqrt{r \cdot g \cdot \tan\alpha}\)',
+    r'<p><strong>Ansatz:</strong> Auf den Griff wirken nur Gewichtskraft und Seilkraft. Zusammen geben sie die Zentripetalkraft, sie zeigt waagrecht zum Mittelpunkt der Kurve. Die Seilkraft wird darum in eine senkrechte und eine waagrechte Komponente zerlegt.</p>'
+    r'<p>Senkrecht heben sich die Kräfte auf:</p>\[ F_S \cdot \cos\alpha = m \cdot g \]<p>Waagrecht bleibt die Zentripetalkraft:</p>\[ F_S \cdot \sin\alpha = \frac{m \cdot v^2}{r} \]<p>Zweite Gleichung durch die erste, \(F_S\) und \(m\) fallen weg:</p>\[ \tan\alpha = \frac{v^2}{r \cdot g} \]\[ v = \sqrt{r \cdot g \cdot \tan\alpha} \]'
+    r'<p>Grenzfall: Fährt der Bus geradeaus, ist \(r\) sehr gross. Dann ist \(\alpha\) null, der Griff hängt senkrecht.</p>', '(30*m*g*tan(15*grad))**0.5',
+    figur_loesung=plan(0.15, (-G * math.tan(math.radians(15)), 0), {'F_G': (0, -0.15 * G), 'F_S': (-0.15 * G * math.tan(math.radians(15)), 0.15 * G)}, 58, 'von hinten gesehen', koerper=(34, 30), boden=False)),
+  t(r'Du schätzt in einer Kurve mit \(r = 30\;\text{m}\) den Winkel auf \(15°\). Wie schnell fährt der Bus? Wie schnell wäre er beim doppelten Winkel?', r'\(v \approx 8.88\;\text{m/s}\) (rund \(32\;\text{km/h}\)); beim doppelten Winkel \(13.0\;\text{m/s}\), nur etwa anderthalbmal so schnell',
+    r'<p>Die Kräfte sind dieselben wie bei a).</p><p><strong>Ansatz:</strong> Formel aus Teil a).</p>\[ v = \sqrt{30\;\text{m} \cdot 9.81\;\text{m/s}^2 \cdot \tan 15°} \approx 8.88\;\text{m/s} \]\[ v = 8.88 \cdot 3.6\;\text{km/h} \approx 32\;\text{km/h} \]<p>Beim doppelten Winkel:</p>\[ \sqrt{30\;\text{m} \cdot 9.81\;\text{m/s}^2 \cdot \tan 30°} \approx 13.0\;\text{m/s} \]'
+    r'<p>Das Tempo steht im Quadrat, darum braucht es für den doppelten Winkel nicht das doppelte Tempo.</p>', '((30*m*g*tan(15*grad))**0.5, None, (30*m*g*tan(2*15*grad))**0.5)'),
+ ]),
+
+ dict(id='z4', abschnitt='', kompetenz='4.4-4, 4.4-3', stufe='zusatz', titel='Seifenkistenrennen', figur=f_seifenkiste(),
+  auftrag=r'Eine Seifenkiste mit Fahrerin (zusammen \(m\)) rollt ohne Antrieb einen langen Hang mit dem Winkel \(\alpha\) hinunter und erreicht ein konstantes Endtempo. Es gilt \(F_L = \frac{1}{2} \cdot c_w \cdot A \cdot \rho_L \cdot v^2\) und \(F_R = \mu_{\text{R}} \cdot F_N\).',
+  werte=dict(m='90*kg', alpha='7*grad', c_w='0.5', A='0.60*m**2', rho_L='1.2*kg/m**3', mu_R='0.015', F_G='90*kg*g', F_N='90*kg*g*cos(7*grad)', F_H='90*kg*g*sin(7*grad)', F_R='0.015*90*kg*g*cos(7*grad)', F_L='90*kg*g*(sin(7*grad) - 0.015*cos(7*grad))', v='(2*90*kg*g*(sin(7*grad) - 0.015*cos(7*grad))/(0.5*0.6*1.2*kg/m))**0.5'),
+  probe=['m', 'alpha', 'c_w', 'A', 'rho_L', 'mu_R'], teile=[
+  t(r'Leite eine Formel für das Endtempo her.', r'\(v = \sqrt{\frac{2 \cdot m \cdot g \cdot (\sin\alpha - \mu_{\text{R}} \cdot \cos\alpha)}{c_w \cdot A \cdot \rho_L}}\)',
+    r'<p>Statt \(F_G\) zeigt die Skizze nur ihre zwei Komponenten. Die Kräfte senkrecht zum Hang sind verkürzt gezeichnet.</p><p><strong>Ansatz:</strong> Beim Endtempo ist die Gesamtkraft null. Der Luftwiderstand gleicht aus, was die Rollreibung von der Hangabtriebskraft übrig lässt.</p>\[ F_L = F_H - F_R \]'
+    r'\[ F_L = m \cdot g \cdot (\sin\alpha - \mu_{\text{R}} \cdot \cos\alpha) \]<p>Formel für den Luftwiderstand eingesetzt und nach \(v\) umgestellt:</p>\[ v^2 = \frac{2 \cdot F_L}{c_w \cdot A \cdot \rho_L} \]\[ v = \sqrt{\frac{2 \cdot m \cdot g \cdot (\sin\alpha - \mu_{\text{R}} \cdot \cos\alpha)}{c_w \cdot A \cdot \rho_L}} \]'
+    r'<p>Grenzfall: Ist \(\tan\alpha\) nicht grösser als \(\mu_{\text{R}}\), wird die Klammer null oder negativ. Dann rollt die Kiste gar nicht von selbst.</p>',
+    'grenztempo(90*kg*g*(sin(7*grad) - 0.015*cos(7*grad)), 0.5*0.5*(0.60*m**2)*(1.2*kg/m**3), 90*kg)', figur_loesung=hang(90, 7, {'F_L': 90 * G * (SIN(7) - 0.015 * COS(7)), 'F_R': 0.015 * 90 * G * COS(7)}, 0.8, koerper=(74, 38), verkuerzt=True)),
+  t(r'Zwei Teams starten mit gleich gebauten Kisten, das eine mit \(90\;\text{kg}\), das andere mit \(135\;\text{kg}\) Gesamtmasse. Um wie viele Prozent ist das Endtempo des schwereren Teams grösser? Warum sind schwere Körper hier schneller, auf einer schiefen Ebene ohne Luft aber nicht?', r'rund \(22\;\%\); der Luftwiderstand hängt nicht von der Masse ab.',
+    r'<p>Die Kräfte sind dieselben wie bei a), beim schwereren Team sind alle anderthalbmal so gross.</p><p><strong>Ansatz:</strong> In der Formel steht die Masse unter der Wurzel, alles andere ist gleich. Das Verhältnis der Endtempi ist die Wurzel aus dem Verhältnis der Massen.</p>\[ \sqrt{\frac{135\;\text{kg}}{90\;\text{kg}}} \approx 1.22 \]'
+    r'<p>Hangabtriebskraft und Rollreibung wachsen mit der Masse, der Luftwiderstand bei gleichem Tempo nicht. Die schwere Kiste muss deshalb schneller werden, bis er gross genug ist. Ohne Luft wachsen alle Kräfte mit der Masse, und sie kürzt sich weg.</p>',
+    'grenztempo(135*kg*0.5*g, 0.3*kg/m, 135*kg)/grenztempo(90*kg*0.5*g, 0.3*kg/m, 90*kg) - 1'),
+ ]),
+
+ dict(id='z5', abschnitt='', kompetenz='4.2-2, 4.4-4', stufe='zusatz', titel='Eine Formel für viele Fälle', figur=f_klotz_hang(),
+  auftrag=r'Ein Klotz der Masse \(m_1\) liegt auf einer schiefen Ebene. Eine Schnur führt über eine Rolle zu einem Körper der Masse \(m_2\), der frei hängt und den Klotz die Ebene hinaufzieht. Der Winkel ist \(\alpha\), die Gleitreibungszahl \(\mu_{\text{G}}\). Die Massen von Schnur und Rolle sind vernachlässigbar.',
+  werte=dict(m_1='2.0*kg', m_2='2.5*kg', alpha='30*grad', mu_G='0.2', a='g*(2.5 - 2*(sin(30*grad) + 0.2*cos(30*grad)))/4.5', F_S='2.5*kg*(g - g*(2.5 - 2*(sin(30*grad) + 0.2*cos(30*grad)))/4.5)', F_R='0.2*2*kg*g*cos(30*grad)', a_0='(2.5 - 0.4)*g/4.5', a_90='0.5*g/4.5'),
+  probe=['m_1', 'm_2', 'alpha', 'mu_G'], teile=[
+  t(r'Leite eine Formel für die Beschleunigung her.', r'\(a = \frac{m_2 - m_1 \cdot (\sin\alpha + \mu_{\text{G}} \cdot \cos\alpha)}{m_1 + m_2} \cdot g\)',
+    r'<p><strong>Ansatz:</strong> Grundgesetz für jeden Körper einzeln, positiv in seiner Bewegungsrichtung. Der Klotz gleitet hinauf, die Reibung wirkt also hangabwärts.</p><p>Klotz, hangaufwärts:</p>\[ F_S - m_1 \cdot g \cdot \sin\alpha - \mu_{\text{G}} \cdot m_1 \cdot g \cdot \cos\alpha = m_1 \cdot a \]<p>Hängender Körper, nach unten:</p>\[ m_2 \cdot g - F_S = m_2 \cdot a \]<p>Beide Gleichungen addiert:</p>'
+    r'\[ m_2 \cdot g - m_1 \cdot g \cdot (\sin\alpha + \mu_{\text{G}} \cdot \cos\alpha) = (m_1 + m_2) \cdot a \]\[ a = \frac{m_2 - m_1 \cdot (\sin\alpha + \mu_{\text{G}} \cdot \cos\alpha)}{m_1 + m_2} \cdot g \]',
+    'g*(2.5 - 2.0*(sin(30*grad) + 0.2*cos(30*grad)))/(2.0 + 2.5)', figur_loesung=gleich([hang(2, 30, {'F_S': KLOTZ_S, 'F_R': -0.4 * G * COS(30)}, 3.6, 'Klotz', fuell=HOLZ), senkrecht(2.5, 'F_S', -KLOTZ_A, 3.6, 'hängender Körper')])),
+  t(r'Prüfe die Formel an den Grenzfällen \(\alpha = 0°\) und \(\alpha = 90°\). Welche bekannten Anordnungen beschreibt sie dort?', r'\(a_0 = \frac{m_2 - \mu_{\text{G}} \cdot m_1}{m_1 + m_2} \cdot g\): Klotz auf dem Tisch; \(a_{90} = \frac{m_2 - m_1}{m_1 + m_2} \cdot g\): zwei Körper hängen an einer Rolle',
+    r'<p>Es wirken dieselben Arten von Kräften wie bei a). Bei \(90°\) fallen Normalkraft und Reibung weg, die Kräfte sind dann nur noch Gewichtskraft und Seilkraft.</p><p><strong>Ansatz:</strong> Werte von Sinus und Kosinus einsetzen.</p><p>Waagrecht, \(\sin 0° = 0\) und \(\cos 0° = 1\):</p>\[ a_0 = \frac{m_2 - \mu_{\text{G}} \cdot m_1}{m_1 + m_2} \cdot g \]'
+    r'<p>So steht es in der Aufgabe «Klotz und hängendes Gewicht».</p><p>Senkrecht, \(\sin 90° = 1\) und \(\cos 90° = 0\):</p>\[ a_{90} = \frac{m_2 - m_1}{m_1 + m_2} \cdot g \]<p>Das ist die Formel aus «Materialaufzug mit Gegengewicht», der Klotz hängt jetzt frei.</p>'
+    r'<p>Ist der Zähler in der Formel negativ, zieht \(m_2\) nicht stark genug. Dann gilt sie nicht mehr: Der Klotz bleibt liegen oder gleitet hinunter, und die Reibung kehrt ihre Richtung um. Solche Kontrollen zeigen rasch, ob eine hergeleitete Formel stimmen kann.</p>',
+    '((2.5*kg - 0.2*2.0*kg)*g/(2.0*kg + 2.5*kg), (2.5*kg - 2.0*kg)*g/(2.0*kg + 2.5*kg))'),
  ]),
 ]

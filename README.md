@@ -22,7 +22,7 @@ Neben den Themenseiten stehen drei Rubriken mit eigenen Seiten. Jede hat eine Ü
 
 Anleitungen: `HOWTO-simulationen.md`, `HOWTO-praesentationen.md`, `HOWTO-werkzeuge.md`.
 
-Im Aufbau sind die **Lernpfade** (`lernpfade/`): Übungsaufgaben je Teilgebiet mit Resultat und Lösungsweg. Der Pilot zur Dynamik (4.2) ist noch nicht verlinkt.
+Im Aufbau sind die **Lernpfade** (`lernpfade/`): Übungsaufgaben je Teilgebiet mit Resultat und Lösungsweg. Fertig ist jener zur Dynamik (4.2).
 
 Die Vorwissenseiten sind zum **Nachschlagen** gebaut; wer denselben Stoff als Kurs durcharbeiten will, nimmt die beiden Vorwissen-Leitprogramme «Rechnen und Schliessen» und «Grössen, Messen, Druck». Kästen auf beiden Seiten verweisen aufeinander.
 
@@ -138,13 +138,13 @@ bleibt. Sie umfasst alle 44 Kompetenzen der Lerngebiete 4 bis 6. Gepflegt werden
 `_lg5.py` und `_lg6.py`, gebaut wird mit `python3 scripts/build-kompetenzen.py`.
 
 Mit `kompetenzen.html#tg-4-3` öffnet sich nur ein Teilgebiet; so verweisen die Themenseiten und Leitprogramme darauf
-(«Meinen Stand einschätzen»). Dieselben vier Gruppen gliedern die Startseite, der Link zur Matrix steht dort neben dem Titel. Die Spalte «Üben» füllt sich mit der
-neuen Aufgabensammlung (Lernpfad).
+(«Meinen Stand einschätzen»). Dieselben vier Gruppen gliedern die Startseite, der Link zur Matrix steht dort neben dem Titel. Die Spalte «Üben» führt zu den
+Lernpfaden, wo es sie schon gibt (Feld `lernpfad`).
 
 ## Lernpfade
 
-`lernpfade/dynamik.html` ist der Pilot der neuen Aufgabensammlung, seit 30. Dezember 2026. Fertig sind die Abschnitte A bis F mit
-50 Aufgaben. Resultat und Lösungsweg klappen getrennt auf, Fragen zum Antippen melden sofort zurück. Die Aufgaben lassen sich nach
+`lernpfade/dynamik.html` (seit 31. Dezember 2026) ist der erste Lernpfad: 70 Aufgaben mit 207 Teilaufgaben in den Stufen Kern, Vertiefung,
+Anwendung und Zusatz. Resultat und Lösungsweg klappen getrennt auf, Fragen zum Antippen melden sofort zurück. Die Aufgaben lassen sich nach
 Niveau filtern, nach Teilkapitel oder Kompetenz ordnen und als Aufgabenblatt drucken. Gepflegt werden `scripts/lernpfad_p4_2.py`
 (Aufgaben) und `scripts/lernpfad_figuren.py` (Kräfteskizzen):
 

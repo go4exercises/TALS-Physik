@@ -133,10 +133,10 @@ BAUSTELLE = {
 # liegt; abgearbeitet wird im jeweils anderen. Wer einen Eintrag erledigt,
 # streicht ihn hier und uebernimmt die Datei ins eigene Repo.
 OFFEN = [
-    dict(quelle='Mathe', was='Kompetenzmatrix: Spalte «Üben» mit dem Lernpfad fuellen (30.12.2026)',
-         wie='Erst nach der Freigabe von lernpfade/dynamik.html noetig. scripts/build-kompetenzen.py: freiwilliges Feld lernpfad je '
-             'Kompetenz (Liste von Links) ersetzt «Lernpfad folgt» und im naechsten Schritt den uebergang, zwei Stellen; Physik hat den '
-             'Text heute fest in Z. 168. Beschreibung des Felds in scripts/kompetenzen_daten.py.'),
+    dict(quelle='Mathe', was='Lernpfade: Uebersicht, Liste und Karopapier (31.12.2026)',
+         wie='Ab dem zweiten Lernpfad: scripts/lernpfade_liste.py nennt die fertigen, build-lernpfade.py baut daraus auch lernpfade.html '
+             '(uebersicht()), --nur prueft und baut einen noch nicht eingetragenen. Feld karo (mm) druckt Karopapier unter Zeichenaufgaben, '
+             'platz im Teil ueberschreibt die Schaetzung. verify_lernpfade.py zaehlt «lose» Teilaufgaben, deren Wortlaut die pruefung nicht erreicht.'),
 ]
 FACH = {
     'HOWTO-lernpfade.md': 'Niveau, Felder und Pruefer je Fach.',

@@ -29,6 +29,7 @@ KRAFT = {
     'F_oben': ('oben', 'Kraft der oberen Harasse', '#b85a00', 'rand'),
     'F_1': ('1', 'Kraft der vorderen Kupplung', '#b85a00', 'rand'),
     'F_2': ('2', 'Kraft der hinteren Kupplung', '#b85a00', 'rand'),
+    'F_K': ('K', 'Kontaktkraft', '#b85a00', (-1, 0.45)),
     'F_unten': ('unten', 'Kraft der unteren Harasse', '#1f5fa8', (-0.24, -1)),
 }
 
@@ -148,7 +149,7 @@ def plan(masse, a, kraefte, px, titel='', koerper=(104, 46), kurz=(), boden=True
                    mehr=f' data-kraft="{name}" data-n="{fx:.4f};{fy:.4f}" data-px="{dx:.3f};{dy:.3f}" data-kurz="{int(name in kurz)}"')
         s += f'<circle cx="{z(fuss[0])}" cy="{z(fuss[1])}" r="3" fill="{farbe}"/>' if name not in druck else ''
         breite = 14 + 7 * len(index)
-        if name == 'F_Schub':                                    # der Pfeil läuft über den Körper: Beschriftung vor dem Angriffspunkt
+        if name in ('F_Schub', 'F_K'):                                    # der Pfeil läuft über den Körper: Beschriftung vor dem Angriffspunkt
             s += zeichen(x - 7, y + 5, 'F', index, 'end', farbe)
             grenzen += [(x - 7 - breite, y + 12)]
         elif name in druck:                                      # Beschriftung am Anfang des Pfeils
@@ -168,8 +169,9 @@ def plan(masse, a, kraefte, px, titel='', koerper=(104, 46), kurz=(), boden=True
             ey = y + dy + (6 if dy < 0 else 2)
             if ort[1] == -1 and 0 < -dy - h < 14:                # Spitze knapp über dem Körper: Beschriftung nicht auf die Kante
                 ey -= 5
-            s += zeichen(x + (-8 if nach_links else 8), ey, 'F', index, 'end' if nach_links else 'start', farbe)
-            grenzen += [(x + (-8 - breite if nach_links else 8 + breite), ey), (x, ey + 8), (x, ey - 14)]
+            tx = x + dx                                          # schräges Seil: Beschriftung an der Spitze
+            s += zeichen(tx + (-8 if nach_links else 8), ey, 'F', index, 'end' if nach_links else 'start', farbe)
+            grenzen += [(tx + (-8 - breite if nach_links else 8 + breite), ey), (tx, ey + 8), (tx, ey - 14)]
         teile.append(f'{wort} {richtung(fx, fy)}')
     # Gesamtkraft getrennt vom Körper: bei waagrechten Kräften rechts darüber, bei senkrechten daneben
     gx, gy = sum(f[0] for f in kraefte.values()), sum(f[1] for f in kraefte.values())
@@ -191,6 +193,7 @@ def plan(masse, a, kraefte, px, titel='', koerper=(104, 46), kurz=(), boden=True
             s += zeichen(rand, y - 12, 'F', 'ges')
         else:
             s += zeichen(x + 11, 5, 'F', 'ges')
+            grenzen += [(x + 46, 0)]
         grenzen += [(rand + max(46, abs(dx) + 4), y), (rand, y - 28 if quer else -26)]
         teile.append(f'Gesamtkraft {richtung(gx, gy)}')
     xs, ys = [p[0] for p in grenzen], [p[1] for p in grenzen]
@@ -223,9 +226,12 @@ def hang(masse, winkel, laengs, px, titel='', koerper=(54, 32), ges=True, teile=
     A, B = P(-b / 2 - ab, -h / 2 - 1), P(b / 2 + auf, -h / 2 - 1)
     s = f'<polygon points="{z(A[0])},{z(A[1])} {z(B[0])},{z(B[1])} {z(B[0])},{z(A[1])}" fill="#f7f3ea" stroke="{FEIN}" stroke-width="1.6" stroke-linejoin="round"/>'
     s += f'<path d="M{z(A[0] + r)} {z(A[1])} A{r} {r} 0 0 0 {z(A[0] + r * c)} {z(A[1] - r * sn)}" fill="none" stroke="{TINTE}" stroke-width="1.3"/>'
-    s += zeichen(A[0] + (r + 6) * math.cos(w / 2), A[1] - 3 if winkel < 18 else A[1] - (r + 6) * math.sin(w / 2) + 5, 'α')
+    if winkel < 7:                                               # im flachen Keil hat α keinen Platz: darunter
+        s += zeichen(A[0] + r - 12, A[1] + 15, 'α')
+    else:
+        s += zeichen(A[0] + (r + 6) * math.cos(w / 2), A[1] - 3 if winkel < 18 else A[1] - (r + 6) * math.sin(w / 2) + 5, 'α')
     s += '<polygon points="' + ' '.join('{},{}'.format(*map(z, P(u, v))) for u, v in ((-b / 2, -h / 2), (b / 2, -h / 2), (b / 2, h / 2), (-b / 2, h / 2))) + f'" fill="{fuell}" stroke="{GRAU}" stroke-width="1.6" stroke-linejoin="round"/>'
-    grenzen, worte = [A, B, (B[0], A[1]), P(-b / 2, h / 2), P(b / 2, h / 2)], []
+    grenzen, worte = [A, B, (B[0], A[1] + 14 * (winkel < 7)), P(-b / 2, h / 2), P(b / 2, h / 2)], []
 
     def name(x, y, dx, dy, index, farbe, sym='F', anker=None):
         """Beschriftung hinter der Pfeilspitze, waagrecht gesetzt."""
@@ -260,7 +266,7 @@ def hang(masse, winkel, laengs, px, titel='', koerper=(54, 32), ges=True, teile=
     if verkuerzt:
         del kraefte['F_G']
     for k, f in laengs.items():
-        kraefte[k] = ((f * c, f * sn), ((b / 2 if f > 0 else -b / 2), 0 if KRAFT[k][3] == 'rand' else -h / 2 + 4))
+        kraefte[k] = ((f * c, f * sn), ((b / 2 if f > 0 else -b / 2), {'rand': 0, 'seite': 0.2 * h}.get(KRAFT[k][3], -h / 2 + 4)))
     for k, ((fx, fy), ort) in kraefte.items():
         index, wort, farbe, _ = KRAFT[k]
         x, y = P(*ort)
@@ -269,7 +275,7 @@ def hang(masse, winkel, laengs, px, titel='', koerper=(54, 32), ges=True, teile=
         s += pfeil(x, y, dx, dy, farbe, bruch=0.8 if q != px else 0, mehr=f' data-kraft="{k}" data-n="{fx:.4f};{fy:.4f}" data-px="{dx:.3f};{dy:.3f}" data-kurz="{int(q != px)}"')
         s += f'<circle cx="{z(x)}" cy="{z(y)}" r="{2.2 if math.hypot(dx, dy) < 16 else 3}" fill="{farbe}"/>'
         tx, ty = x + dx, y + dy
-        if k in laengs and ort[1] != 0:                          # an der Berührfläche: Beschriftung neben der Geraden, hangabwärts im Keil
+        if k in laengs and ort[1] < 0:                           # an der Berührfläche: Beschriftung neben der Geraden, hangabwärts im Keil
             if laengs[k] > 0:
                 tx, ty = tx - 9 * sn, ty - 9 * c
             elif winkel > 45:                                    # im Keil, rechts von F_G
