@@ -22,7 +22,7 @@ Neben den Themenseiten stehen drei Rubriken mit eigenen Seiten. Jede hat eine Ü
 
 Anleitungen: `HOWTO-simulationen.md`, `HOWTO-praesentationen.md`, `HOWTO-werkzeuge.md`.
 
-Im Aufbau sind die **Lernpfade** (`lernpfade/`, Übersicht `lernpfade.html`): Übungsaufgaben je Teilgebiet mit Resultat und Lösungsweg. Fertig ist jener zur Dynamik (4.2).
+Im Aufbau sind die **Lernpfade** (`lernpfade/`, Übersicht `lernpfade.html`): Übungsaufgaben je Teilgebiet mit Resultat und Lösungsweg. Fertig sind Dynamik (4.2) und Energie (4.3).
 
 Die Vorwissenseiten sind zum **Nachschlagen** gebaut; wer denselben Stoff als Kurs durcharbeiten will, nimmt die beiden Vorwissen-Leitprogramme «Rechnen und Schliessen» und «Grössen, Messen, Druck». Kästen auf beiden Seiten verweisen aufeinander.
 
@@ -143,13 +143,19 @@ Lernpfaden, wo es sie schon gibt (Feld `lernpfad`).
 
 ## Lernpfade
 
-`lernpfade/dynamik.html` (seit 31. Dezember 2026) ist der erste Lernpfad: 70 Aufgaben mit 207 Teilaufgaben in den Stufen Kern, Vertiefung,
-Anwendung und Zusatz. Resultat und Lösungsweg klappen getrennt auf, Fragen zum Antippen melden sofort zurück. Die Aufgaben lassen sich nach
-Niveau filtern, nach Teilkapitel oder Kompetenz ordnen und als Aufgabenblatt drucken. Gepflegt werden `scripts/lernpfad_p4_2.py`
+Ein Lernpfad je Teilgebiet, in den Stufen Kern, Vertiefung, Anwendung und Zusatz:
+
+| Lernpfad | Aufgaben | Teilaufgaben | Daten |
+|----------|---------:|-------------:|-------|
+| `lernpfade/dynamik.html` (4.2) | 70 | 207 | `scripts/lernpfad_p4_2.py` |
+| `lernpfade/energie.html` (4.3) | 56 | 155 | `scripts/lernpfad_p4_3.py` |
+
+Resultat und Lösungsweg klappen getrennt auf, Fragen zum Antippen melden sofort zurück. Die Aufgaben lassen sich nach
+Niveau filtern, nach Teilkapitel oder Kompetenz ordnen und als Aufgabenblatt drucken. Gepflegt werden die Datendateien
 (Aufgaben), `scripts/lernpfad_figuren.py` und `scripts/lernpfad_bild.py` (Figuren aus Zahlenwerten):
 
 ```bash
-python3 scripts/build-lernpfade.py     # Seite bauen, danach build-seo.py
+python3 scripts/build-lernpfade.py     # Seiten bauen, danach build-seo.py
 python3 scripts/verify_lernpfade.py    # jede Gleichung mit Einheiten nachrechnen, Pfeile messen
 ```
 

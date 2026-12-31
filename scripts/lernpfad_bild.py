@@ -153,7 +153,8 @@ def vektoren(kraefte, px, kette=False, res='', res_index='res', komponenten=(), 
 
 
 # Energieart: (Index, Farbe) wie im Trainer Energiebilanzen
-ENERGIE = {'pot': ('pot', BERNSTEIN), 'kin': ('kin', '#2e7d32'), 'sp': ('sp', LILA), 'th': ('th', '#c0392b'), 'zu': ('zu', ORANGE), 'ab': ('ab', GRAU)}
+ENERGIE = {'pot': ('pot', BERNSTEIN), 'kin': ('kin', '#2e7d32'), 'sp': ('sp', LILA), 'th': ('th', '#c0392b'), 'zu': ('zu', ORANGE), 'ab': ('ab', GRAU),
+           'R': ('R', '#c0392b'), 'Motor': ('Motor', ORANGE), 'Brems': ('Brems', LILA)}
 
 
 def bilanz(saeulen, hoehe=120, gleich=True, einheit='', alt=''):

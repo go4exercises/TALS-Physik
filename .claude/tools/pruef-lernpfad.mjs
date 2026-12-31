@@ -20,7 +20,7 @@ async function seite(w) {
   p.on('response', r => { if (r.status() >= 400) p.err.push(r.status() + ' ' + r.url()); });
   await p.goto(url);
   await p.evaluate(() => MathJax.startup.promise);
-  await p.addStyleTag({ content: '*, html { scroll-behavior: auto !important; transition: none !important; animation: none !important; }' });   // sonst wartet jeder Klick auf das sanfte Scrollen
+  await p.addStyleTag({ content: '*, html { scroll-behavior: auto !important; transition: none !important; animation: none !important; } #nav-root, .site-hdr { position: static !important; }' });   // sonst wartet jeder Klick auf das sanfte Scrollen
   await p.waitForTimeout(400);
   return p;
 }
@@ -58,8 +58,7 @@ async function durchspielen(w) {
 
   // Antippen: abwechselnd zuerst falsch und gleich richtig. Bei zwei Möglichkeiten gibt es nur einen Versuch.
   const an = await p.evaluate(() => [...document.querySelectorAll('.lpf-antwort')].map((f, i) => {
-    const soll = f.closest('.lpf-teil').querySelector('.lpf-res').textContent.trim();
-    const w = [...f.querySelectorAll('.lpf-wahl')], gut = w.find(x => x.textContent.trim() === soll), stand = f.querySelector('.lpf-stand');
+    const w = [...f.querySelectorAll('.lpf-wahl')], gut = w.find(x => x.dataset.wert === f.dataset.richtig), stand = f.querySelector('.lpf-stand');
     if (!gut) return false;
     let ok = true;
     if (i % 2) {

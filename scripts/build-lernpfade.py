@@ -132,10 +132,10 @@ STIL = '''
   .lpf-blatt .content h2 { font-size: 14pt; margin: 7mm 0 2mm; } .lpf-blatt .content h3.lpf-stufe { font-size: 12pt; margin: 4mm 0 2mm; }
   .lpf-blatt h2, .lpf-blatt h3 { break-after: avoid; }
   .lpf-blatt .lpf-karo { display: block; width: 100%; margin: 3mm 0 0; border: 0.6px solid #b9b4a8; border-width: 0 0.6px 0.6px 0; }
-  /* Die ganze Aufgabe am Stück, danach der Platz: die ersten 45 mm bleiben bei der Aufgabe, der Rest darf auf die nächste Seite laufen */
-  .lpf-blatt .lpf-frage { break-inside: avoid; padding-bottom: min(var(--platz), 45mm); }
-  .lpf-blatt .lpf-aufg::after { content: ''; display: block; height: max(0mm, var(--platz) - 45mm); }
-  .lpf-blatt .lpf-aufg.block { border: 0; border-top: 1px solid var(--linie); border-radius: 0; margin: 0; padding: 4mm 0 0; font-size: 10.5pt; }
+  /* Die ganze Aufgabe am Stück, danach der Platz: die ersten 65 mm bleiben bei der Aufgabe, der Rest ist ein Aussenabstand. Er endet am Seitenende, sonst entstünden leere Seiten */
+  .lpf-blatt .lpf-frage { break-inside: avoid; padding-bottom: min(var(--platz), 65mm); }
+  .lpf-blatt .lpf-frage:has(.lpf-karo) { padding-bottom: 5mm; }
+  .lpf-blatt .lpf-aufg.block { border: 0; border-top: 1px solid var(--linie); border-radius: 0; margin: 0 0 max(0mm, var(--platz) - 65mm); padding: 4mm 0 0; font-size: 10.5pt; }
   .lpf-blatt .lpf-nr { background: none; color: var(--tinte); border: 1px solid var(--tinte); } .lpf-blatt .lpf-bst { color: var(--tinte); }
   .lpf-blatt .lpf-teile { display: block; margin: 2mm 0 0; }
   .lpf-blatt .lpf-teil { margin-bottom: 2.5mm; }
@@ -598,6 +598,10 @@ def zwischen(s, marken):
 
 
 def main(argv):
+    fremd = [x for i, x in enumerate(argv) if x not in ('--nur', '--check') and argv[i - 1:i] != ['--nur']]
+    if fremd or argv[-1:] == ['--nur']:
+        print('Unbekannt oder unvollständig:', *(fremd or ['--nur KÜRZEL']), '— erlaubt:', '--nur KÜRZEL,', '--check')
+        return 2
     veraltet = False
     auftraege = [(m.SEITE['datei'], lambda m=m: seite(m)) for m in (
         importlib.import_module('lernpfad_' + p) for p in ([argv[argv.index('--nur') + 1]] if '--nur' in argv else PFADE))]

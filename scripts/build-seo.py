@@ -241,6 +241,12 @@ SEITEN = {
    titel='Lernpfad Dynamik (4.2): Aufgaben mit Lösungsweg',
    beschreibung='Aufgaben zur Dynamik mit Resultat, Kräfteskizze und ganzem Lösungsweg: Kräfte, Federkraft, Reibung, Grundgesetz, schiefe Ebene, gekoppelte Körper, Kreisbewegung und Anwendungen, Berufsmaturität TALS.',
    themen=['Dynamik', 'Grundgesetz der Mechanik', 'Kräfteskizze', 'Trägheitsgesetz', 'Federkraft', 'Reibung', 'Schiefe Ebene', 'Kreisbewegung', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/energie.html': dict(
+   ort='Lernpfad · Energie',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Energie (4.3): Aufgaben mit Lösungsweg',
+   beschreibung='Aufgaben zur Energie mit Resultat und ganzem Lösungsweg: Arbeit, Energieformen, Energieerhaltung, Reibung und Motor, Leistung, Wirkungsgrad, Energiebilanz der Erde, Berufsmaturität TALS.',
+   themen=['Energie', 'Arbeit', 'Energieerhaltungssatz', 'Leistung', 'Wirkungsgrad', 'Reibung', 'Spannenergie', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'leitprogramme/leitprogramm-dynamik.html': dict(
    ort='Leitprogramm · Dynamik',
    # Freigeschaltet am 06.10.2026 (nach /lp-pruefung).

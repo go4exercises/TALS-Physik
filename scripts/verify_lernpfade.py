@@ -766,6 +766,10 @@ def gegenprobe(pfade):
 
 
 def main(argv):
+    fremd = [x for i, x in enumerate(argv) if x not in ('--nur', '--lose', '--gegenprobe', '--check') and argv[i - 1:i] != ['--nur']]
+    if fremd or argv[-1:] == ['--nur']:
+        print('Unbekannt oder unvollständig:', *(fremd or ['--nur KÜRZEL']), '— erlaubt:', '--nur KÜRZEL,', '--lose', '--gegenprobe')
+        return 2
     pfade = [argv[argv.index('--nur') + 1]] if '--nur' in argv else PFADE
     if '--gegenprobe' in argv:
         return gegenprobe(pfade)
