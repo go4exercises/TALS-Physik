@@ -162,7 +162,7 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
   MATRIX- und den AUSWAHL-Marken: gepflegt werden `scripts/kompetenzen_lg4.py`, `_lg5.py`, `_lg6.py` (Regeln in
   `kompetenzen_daten.py`), gebaut mit `python3 scripts/build-kompetenzen.py`; der
   Wortlaut kommt aus dem `.rlp-kompetenzen`-Block der Themenseite. `--check` läuft im Pre-Flight und meldet tote Links,
-  eine leere Spalte und einen veralteten Stand als `[FEHLER]`. **Neues Material von Hand eintragen** (Clip, Präsentation,
+  eine leere Spalte und einen veralteten Stand als `[FEHLER]`. `scripts/verify_kompetenzen.py` rechnet die Prüfaufgaben nach (Rechnungen nur aus dem Auftrag in `scripts/kompetenzen_pruefung.py`; neue Aufgabe = dort eintragen). **Neues Material von Hand eintragen** (Clip, Präsentation,
   Leitprogramm, Simulation, Trainer): Dass es in der Matrix fehlt, meldet niemand.
   `#tg-4-3` zeigt nur dieses Teilgebiet (Verweis «Meinen Stand einschätzen» auf Themenseite und im Leitprogramm). Die
   Formeln der Prüfaufgaben setzt MathJax erst beim Öffnen der Zeile. Verweise auf den Einheitentrainer tragen eine

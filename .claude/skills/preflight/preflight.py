@@ -381,6 +381,12 @@ def run_deep(file_args, rep):
         if r.returncode != 0:
             rep.err("kompetenzen", ((r.stdout or "") + (r.stderr or "")).strip())
 
+    vk = scripts / "verify_kompetenzen.py"       # Pruefaufgaben der Matrix: Resultate, Gleichungen, Einheiten
+    if vk.is_file():
+        r = subprocess.run(["python3", str(vk)], capture_output=True, text=True)
+        if r.returncode != 0:
+            rep.err("kompetenzen", ((r.stdout or "") + (r.stderr or "")).strip())
+
     for name in ("build-lernpfade.py", "verify_lernpfade.py"):   # Lernpfade: aktuell gebaut, jede Teilaufgabe nachgerechnet
         lpf = scripts / name
         if lpf.is_file():

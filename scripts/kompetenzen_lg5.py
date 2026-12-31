@@ -49,7 +49,7 @@ TEIL = [
    stufen=[
     (r'Ich kann sagen, wie die beiden Skalen festgelegt sind.',
      r'Woran ist die Celsius-Skala festgemacht, wo beginnt die Kelvin-Skala? Warum gibt es keine negativen Temperaturen in Kelvin?',
-     r'<p>Celsius wählte zwei Fixpunkte des Wassers bei Normaldruck: Es schmilzt bei \(0\;°\text{C}\) und siedet bei \(100\;°\text{C}\). Dazwischen liegen hundert gleiche Schritte.</p><p>Die Kelvin-Skala beginnt am absoluten Nullpunkt bei \(-273.15\;°\text{C}\) und hat dieselbe Schrittweite. Dort ist die Teilchenbewegung am kleinsten, tiefer geht es nicht. Darum gibt es keine negativen Werte.</p>'),
+     r'<p>Die Celsius-Skala beruht auf zwei Fixpunkten des Wassers bei Normaldruck: Es schmilzt bei \(0\;°\text{C}\) und siedet bei \(100\;°\text{C}\). Dazwischen liegen hundert gleiche Schritte.</p><p>Die Kelvin-Skala beginnt am absoluten Nullpunkt bei \(-273.15\;°\text{C}\) und hat dieselbe Schrittweite. Dort ist die Teilchenbewegung am kleinsten, tiefer geht es nicht. Darum gibt es keine negativen Werte.</p>'),
     (r'Ich kann begründen, welche Skala zu welcher Anwendung passt.',
      r'Celsius oder Kelvin? Entscheide und begründe: Wetterbericht, Berechnung des Drucks in einem erwärmten Reifen, Fieberthermometer, Oberfläche eines Sterns.',
      r'<ul><li><strong>Wetterbericht:</strong> Celsius. Die Werte sind vertraut, und \(0\;°\text{C}\) zeigt, wann Wasser gefriert.</li><li><strong>Reifen:</strong> Kelvin. Der Druck eines Gases ist nur zur absoluten Temperatur proportional.</li><li><strong>Fieber:</strong> Celsius, es geht um kleine Unterschiede in einem vertrauten Bereich.</li><li><strong>Stern:</strong> Kelvin, üblich in der Forschung. Bei \(5800\;\text{K}\) macht der Unterschied von \(273\) wenig aus.</li></ul>'),
@@ -205,7 +205,7 @@ TEIL = [
    verbindet=[('4.3-6', 'Wirkungsgrad')],
    stufen=[
     (r'Ich kann erneuerbare Quellen, nicht erneuerbare Quellen und Techniken unterscheiden.',
-     r'Ordne zu und begründe kurz: Wasserkraft, Windenergie, Solarenergie, Biogas, Kernenergie, Wärmepumpe, Wärme-Kraft-Kopplung.',
+     r'Erneuerbare Quelle, nicht erneuerbare Quelle oder Technik? Ordne zu und begründe kurz: Wasserkraft, Windenergie, Solarenergie, Biogas, Kernenergie, Wärmepumpe, Wärme-Kraft-Kopplung.',
      r'<ul><li><strong>Erneuerbare Quellen:</strong> Wasserkraft, Wind, Sonne, Biogas. Ihre Energie fliesst laufend nach, letztlich von der Sonne.</li><li><strong>Nicht erneuerbare Quelle:</strong> Kernenergie. Uran ist ein Vorrat, der abnimmt. Beim Betrieb entsteht kaum Kohlendioxid, aber radioaktiver Abfall.</li><li><strong>Techniken, keine Quellen:</strong> Die Wärmepumpe hebt Umgebungswärme mit Strom auf Heiztemperatur. Die Wärme-Kraft-Kopplung nutzt die Abwärme der Stromerzeugung zum Heizen.</li></ul>'),
     (r'Ich kann das Potential einer Anlage abschätzen und ihre Grenzen nennen.',
      r'Auf ein Dach passen \(40\;\text{m}^2\) Solarmodule (\(\eta = 0.20\)). Die Sonne liefert \(1100\;\text{kWh}\) je Quadratmeter und Jahr. Reicht das für einen Haushalt mit \(4500\;\text{kWh}\) im Jahr? Und im Winterhalbjahr, wenn die Anlage \(30\;\%\) ihres Jahresertrags liefert, der Haushalt aber \(55\;\%\) seines Bedarfs hat?',

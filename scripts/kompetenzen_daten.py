@@ -15,7 +15,8 @@ Stufen: (Ich kann …, Aufgabe, Loesung) fuer 1 Verstehen, 2 Anwenden, 3 Uebertr
 Der Lehrplan kennt keine Stufen: keine Aufgabe heisst «Ziel des Lehrplans» oder «weiterfuehrend».
 `verbindet` (freiwillig): weitere Kompetenz, die Stufe 3 braucht und die nicht im Wortlaut der eigenen steht,
 z. B. [('4.4-3', 'Haftreibung')].
-Zahlen vor dem Eintragen mit python3 nachrechnen.
+Jede Rechnung einer Stufe steht zusaetzlich in kompetenzen_pruefung.py, nur aus dem Auftrag gebildet; verify_kompetenzen.py vergleicht sie im
+Pre-Flight mit der Loesung. Neue oder geaenderte Aufgabe: dort zuerst rechnen, dann --gegenprobe von Hand.
 """
 
 import kompetenzen_lg4

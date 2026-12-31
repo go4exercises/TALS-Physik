@@ -191,7 +191,7 @@ TEIL = [
    stufen=[
     (r'Ich kann sagen, was Energie ist, und die wesentlichen Energieformen nennen.',
      r'Was ist Energie? Und welche Energieform steckt vor allem im Wasser eines Stausees, in einem fahrenden Velo, in einem gespannten Bogen, in Benzin und in heissem Tee?',
-     r'<p>Energie ist die Fähigkeit, Arbeit zu verrichten. Stausee: Lageenergie. Velo: Bewegungsenergie. Bogen: Spannenergie. Benzin: chemische Energie. Tee: Wärme (innere Energie).</p>'),
+     r'<p>Energie ist die Fähigkeit, Arbeit zu verrichten. Stausee: Lageenergie. Velo: Bewegungsenergie. Bogen: Spannenergie. Benzin: chemische Energie. Tee: innere Energie (im Alltag oft «Wärme» genannt).</p>'),
     (r'Ich kann einen Vorgang als Kette von Energieumwandlungen beschreiben.',
      r'Ein Pumpspeicherwerk pumpt mit Strom Wasser in den oberen See und lässt es später durch eine Turbine hinunterfliessen. Beschreibe die Energieumwandlungen und begründe, warum das Wasser oben Energie besitzt.',
      r'<p>Elektrische Energie → Lageenergie des Wassers (Pumpe) → Bewegungsenergie (im Fallrohr) → elektrische Energie (Turbine und Generator). Bei jedem Schritt wird ein Teil zu Wärme.</p><p>Das Wasser oben besitzt Energie, weil es beim Hinunterfliessen Arbeit verrichten kann: Es dreht die Turbine.</p>'),
