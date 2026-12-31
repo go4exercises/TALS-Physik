@@ -139,7 +139,7 @@ p42_cards = [
      "Im Gleichgewicht trägt die Federkraft die Gewichtskraft:<br><b>D · s = m · g</b> → s = m·g / D."),
     # Reibung
     ("Formel für die Reibungskraft",
-     "<b>F_R = μ · F_N</b><br>μ = Reibungszahl (dimensionslos), F_N = Normalkraft. Die Reibung wirkt <b>entgegen</b> der Bewegung."),
+     "<b>F_R = μ · F_N</b><br>μ = Reibungszahl (dimensionslos), F_N = Normalkraft. Die Reibung wirkt <b>gegen das Gleiten</b> der Flächen aufeinander."),
     ("Unterschied Haft- und Gleitreibung?",
      "<b>Haftreibung</b>: solange der Körper ruht, bis maximal μ_H·F_N.<br><b>Gleitreibung</b>: während der Bewegung, fester Wert μ_G·F_N.<br>Meist μ_H ≥ μ_G → Anfahren braucht mehr Kraft als Weiterschieben."),
     ("Wovon hängt die Reibungskraft <i>nicht</i> ab?",
@@ -150,7 +150,7 @@ p42_cards = [
     ("Hangabtriebskraft auf der schiefen Ebene",
      "<b>F_H = m · g · sinα</b> — parallel zur Ebene, treibt den Körper hangabwärts."),
     ("Normalkraft auf der schiefen Ebene",
-     "<b>F_N = m · g · cosα</b> — senkrecht zur Ebene, drückt den Körper auf die Unterlage."),
+     "<b>F_N = m · g · cosα</b> — Kraft der Unterlage auf den Körper, senkrecht von der Ebene weg. Sie gleicht die Komponente der Gewichtskraft senkrecht zur Ebene aus."),
     ("Beschleunigung auf der schiefen Ebene (mit Reibung)",
      "<b>a = g · (sinα − μ·cosα)</b><br>Massenunabhängig! Ohne Reibung: a = g·sinα."),
     ("Wann bleibt ein Körper auf der schiefen Ebene liegen?",
@@ -174,7 +174,14 @@ p42_cards = [
     ("Einheit Newton in Basiseinheiten",
      "<b>1 N = 1 kg·m/s²</b> — folgt direkt aus F = m·a."),
     ("Typische Haftreibungszahl Gummi auf trockenem Asphalt",
-     "μ_H ≈ <b>0.9</b> (Gleitreibung ≈ 0.7). Deshalb ist eine Vollbremsung mit rollenden Rädern (ABS) effektiver als mit blockierten."),
+     "μ_H ≈ <b>0.8</b> (Gleitreibung ≈ 0.7). Deshalb ist eine Vollbremsung mit rollenden Rädern (ABS) effektiver als mit blockierten."),
+    # Kreisbewegung
+    ("Formel für die Zentripetalkraft",
+     "<b>F_z = m · v² / r = m · ω² · r</b><br>Sie zeigt immer zum Kreismittelpunkt. Doppelte Geschwindigkeit → vierfache Kraft."),
+    ("Ist die Zentripetalkraft eine eigene Kraftart?",
+     "Nein. Sie ist die <b>Gesamtkraft</b> zur Mitte, eine Rolle, die vorhandene Kräfte übernehmen: Haftreibung in der Kurve, Gravitation beim Mond, Kettenkraft und Gewichtskraft zusammen beim Kettenkarussell."),
+    ("Grösste Geschwindigkeit in einer ebenen Kurve",
+     "Haftreibung = Zentripetalkraft: μ_H · m · g = m · v² / r → <b>v = √(μ_H · g · r)</b>. Unabhängig von der Masse."),
 ]
 
 if __name__ == '__main__':
