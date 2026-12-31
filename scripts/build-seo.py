@@ -283,6 +283,12 @@ SEITEN = {
    titel='Lernpfad 5.1 Temperatur: Aufgaben mit Lösungsweg',
    beschreibung='Aufgaben zur Temperatur mit Resultat und Lösungsweg: Teilchenmodell, Aggregatzustände, Celsius und Kelvin, absoluter Nullpunkt, Berufsmaturität TALS.',
    themen=['Temperatur', 'Teilchenmodell', 'Aggregatzustände', 'Kelvin', 'Celsius', 'Absoluter Nullpunkt', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/waerme.html': dict(
+   ort='Lernpfad · 5.2 Wärme',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad 5.2 Wärme: Aufgaben mit Lösungsweg',
+   beschreibung='Aufgaben zur Wärme mit Resultat und ganzem Lösungsweg: Wärmekapazität, Mischungstemperatur, Schmelzen und Verdampfen, Heizwert, Wärmetransport, Berufsmaturität TALS.',
+   themen=['Wärme', 'Spezifische Wärmekapazität', 'Mischungstemperatur', 'Schmelzwärme', 'Verdampfungswärme', 'Heizwert', 'Wärmetransport', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'leitprogramme/leitprogramm-dynamik.html': dict(
    ort='Leitprogramm · Dynamik',
    # Freigeschaltet am 06.10.2026 (nach /lp-pruefung).
