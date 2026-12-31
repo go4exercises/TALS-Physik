@@ -4,13 +4,17 @@ r"""Weitere Figuren der Lernpfade aus Zahlenwerten, von scripts/verify_lernpfade
                  und rechnet die Summe der Momente und der Kräfte nach.
   vektoren(...)  Kräfte an einem Punkt oder aneinandergehängt, mit Resultierender, Komponenten und Winkeln.
   bilanz(...)    Energiebalken: je Zustand eine Säule, die Anteile gestapelt. Alle Säulen sind gleich hoch.
+  schaltung(...) Reihen- und Parallelschaltungen; Ströme und Spannungen rechnet der Baustein selbst, der Selbsttest prüft sie.
+  welle(...)     Sinuslinien über Ort oder Zeit, mit Massen für Wellenlänge, Periode und Amplitude.
+  bahn(...)      Bahnkurve eines Wurfs mit Achsen in Metern und Geschwindigkeitspfeilen.
   fluss(...)     Energieflussbild: Breite der Ströme im Massstab, oben die Nutzenergie, die übrigen zweigen nach unten ab.
 
 Alle geben ein SVG zurück und taugen als figur_loesung; als Ausgangsfigur nur, wenn sie nichts verraten.
 """
+import json
 import math
 
-from lernpfad_figuren import FEIN, FLAECHE, GRAU, GRUEN, TINTE, linie, mass, pfeil, recht, spitze, svg, text, z, zeichen
+from lernpfad_figuren import FEIN, FLAECHE, GRAU, GRUEN, TINTE, kreis, linie, mass, mass_senkrecht, pfeil, recht, spitze, svg, text, z, zeichen
 
 ROT, BLAU, ORANGE, LILA, BERNSTEIN = '#b3261e', '#1f5fa8', '#b85a00', '#6a3d9a', '#8a4a0e'
 
@@ -62,14 +66,15 @@ def hebel(laenge, kraefte, pxm, pxn, masse=(), dreh=0, alle=True, gleich=True, a
                f' data-hebel="{pxn};{pxm};{dreh};{int(alle)};{int(gleich)}" data-spann="{laenge}"')
 
 
-def vektoren(kraefte, px, kette=False, res='', res_index='res', komponenten=(), winkel=(), achsen=False, alt='', titel=''):
+def vektoren(kraefte, px, kette=False, res='', res_index='res', komponenten=(), winkel=(), achsen=False, alt='', titel='', sym='F'):
     """kraefte: [(Index, Fx, Fy, Farbe)] in N. kette: aneinandergehängt statt vom gleichen Punkt aus. px: Bildpunkte je Newton.
     res: 'summe' zeichnet die Resultierende, 'null' verlangt Gleichgewicht, '' prüft nur die Pfeile.
     komponenten: Indizes, deren Komponenten längs x und y gestrichelt dazukommen (F_x, F_y; bei mehreren mit dem Index davor).
-    winkel: [(von, bis, Radius, Beschriftung)] in Grad (ein fünfter Eintrag setzt die Beschriftung in eine andere Richtung), Gegenuhrzeigersinn ab der x-Achse, Scheitel im Punkt. achsen: x- und y-Achse."""
+    winkel: [(von, bis, Radius, Beschriftung)] in Grad (ein fünfter Eintrag setzt die Beschriftung in eine andere Richtung), Gegenuhrzeigersinn ab der x-Achse, Scheitel im Punkt. achsen: x- und y-Achse.
+    sym: Formelzeichen der Pfeile, für Geschwindigkeiten 'v' (dann Fx, Fy in m/s und px je m/s)."""
     s, xs, ys, worte = '', [0], [0], []
 
-    def schild(x, y, dx, dy, index, farbe, sym='F'):
+    def schild(x, y, dx, dy, index, farbe):
         n = math.hypot(dx, dy)
         ex, ey, b = dx / n, dy / n, _breite(index)
         anker = 'start' if ex > 0.35 else 'end' if ex < -0.35 else 'middle'
@@ -107,21 +112,21 @@ def vektoren(kraefte, px, kette=False, res='', res_index='res', komponenten=(), 
                 s += (f'<g data-vek="F_{name.replace(",", "")}" data-n="{fx if bx else 0:.4f};{fy if by else 0:.4f}" data-art="komp">'
                       + linie(x, y, x + bx * (1 - 7 / n), y + by * (1 - 7 / n), farbe, 2, ' stroke-dasharray="6 4"') + spitze(x + bx, y + by, math.atan2(by, bx), 9, farbe) + '</g>'
                       + linie(x + bx, y + by, x + dx, y + dy, FEIN, 1.2, ' stroke-dasharray="3 3"'))
-                s += zeichen(x + bx / 2, y + (17 if dy < 0 else -8), 'F', name, 'middle', farbe) if bx else zeichen(x + (-8 if dx > 0 else 8), y + by / 2 + 5, 'F', name, 'end' if dx > 0 else 'start', farbe)
+                s += zeichen(x + bx / 2, y + (17 if dy < 0 else -8), sym, name, 'middle', farbe) if bx else zeichen(x + (-8 if dx > 0 else 8), y + by / 2 + 5, sym, name, 'end' if dx > 0 else 'start', farbe)
                 b = _breite(name)
                 xs += [x + bx / 2 - b / 2, x + bx / 2 + b / 2] if bx else [x - 8 - b if dx > 0 else x + 8 + b]
                 ys += [y + 26 if dy < 0 else y - 24] if bx else []
         s += f'<g data-vek="F_{index}" data-n="{fx:.4f};{fy:.4f}" data-art="kraft">' + pfeil(x, y, dx, dy, farbe) + '</g>'
         if kette:                                                # Beschriftung neben der Mitte des Pfeils, aussen
             tx, ty, anker = aussen(x, y, dx, dy, 10)
-            s += zeichen(tx, ty, 'F', index, anker, farbe)
+            s += zeichen(tx, ty, sym, index, anker, farbe)
             xs += [tx - _breite(index), tx + _breite(index)]
             ys += [ty - 14, ty + 8]
         else:
             s += schild(x + dx, y + dy, dx, dy, index, farbe)
         xs.append(x + dx)
         ys.append(y + dy)
-        worte.append(f'F {index}')
+        worte.append(f'{sym} {index}')
         if kette:
             x, y = x + dx, y + dy
     gx, gy = sum(k[1] for k in kraefte), sum(k[2] for k in kraefte)
@@ -129,7 +134,7 @@ def vektoren(kraefte, px, kette=False, res='', res_index='res', komponenten=(), 
         s += f'<g data-vek="F_res" data-n="{gx:.4f};{gy:.4f}" data-art="res">' + pfeil(0, 0, gx * px, -gy * px, TINTE, 4) + '</g>'
         if kette:
             tx, ty, anker = aussen(0, 0, gx * px, -gy * px, 12)
-            s += zeichen(tx, ty, 'F', res_index, anker)
+            s += zeichen(tx, ty, sym, res_index, anker)
             xs += [tx - 36, tx + 36]
             ys += [ty - 14, ty + 8]
         else:
@@ -149,7 +154,7 @@ def vektoren(kraefte, px, kette=False, res='', res_index='res', komponenten=(), 
         y0 -= 20
         s += text(x0 + 4, y0 + 15, titel, 'start', TINTE, 14, ' font-weight="600"')
     gross = max(math.hypot(k[1], k[2]) for k in kraefte)
-    return svg(s, x0, y0, x1, y1, alt or ('Kräfte aneinandergehängt: ' if kette else 'Kräfte an einem Punkt: ') + ', '.join(worte) + '.', f' data-vektoren="{px};{res}" data-gross="{gross}"')
+    return svg(s, x0, y0, x1, y1, alt or (('Kräfte' if sym == 'F' else 'Geschwindigkeiten') + (' aneinandergehängt: ' if kette else ' an einem Punkt: ')) + ', '.join(worte) + '.', f' data-vektoren="{px};{res}" data-gross="{gross}"')
 
 
 # Energieart: (Index, Farbe) wie im Trainer Energiebilanzen
@@ -216,3 +221,191 @@ def fluss(ein, aus, breite=74, alt='', einheit=''):
     links = 8 + 8.6 * max(len(name), len(schrift(wert)))
     h = breite + tief + (28 + 17 + 8 + 0.2 * max([w * q for _, w in aus[1:]] or [0])) * (len(aus) > 1)
     return svg(s, -links - 4, -12, xmax + 6, h if len(aus) > 1 else breite + 12, alt or f'Energiefluss: {name} teilt sich auf in ' + ', '.join(n for n, _ in aus) + '.', ' data-fluss="1"')
+
+
+# ── Schaltungen ───────────────────────────────────────────────────────────────────────────────────
+KLEMMEN = {'R': 44, 'L': 26, 'A': 26, 'V': 26, 'S': 30}          # Breite des Zeichens
+
+
+def _mit_einheit(x, einheit):
+    """Drei Ziffern und passende Vorsilbe: 0.024 A wird 24 mA."""
+    if not x:
+        return f'0 {einheit}'
+    vor = 'k' if einheit == 'Ω' and x >= 1000 else 'm' if einheit in 'AV' and x < (1 if einheit == 'A' else 0.1) else ''
+    x *= {'k': 1e-3, 'm': 1e3, '': 1}[vor]
+    return f'{float(f"{x:.3g}"):g} {vor}{einheit}'
+
+
+def schaltung(baum, U=0, zeige='R', quelle='', alt='', ganz=True, namen=True, weit=94):
+    """Schaltung aus Reihen und Parallelzweigen, oben die Bauteile, unten die Quelle.
+    baum: Bauteil (Art, Index, Ohm) oder ['reihe', …] oder ['parallel', …], beliebig verschachtelt. Arten: 'R' Widerstand, 'L' Lampe,
+    'A' Amperemeter (0 Ω), 'V' Voltmeter (Ohm None: kein Strom), 'S' Schalter (0 geschlossen, None offen). Ein vierter Eintrag ersetzt die
+    angeschriebenen Werte, etwa '?' oder '6 V / 3 W'; '' lässt sie weg.
+    U: Spannung der Quelle in V. quelle: Beschriftung, leer schreibt U an. zeige: Auswahl aus 'RUI', was gerechnet neben jedem R und L steht.
+    ganz=False: Der Selbsttest vergleicht die Werte nicht mit jenen im Lösungsweg. weit: Platz je Bauteil."""
+    schrift, worte = [], []
+
+    def ohm(k):
+        if isinstance(k, tuple):
+            return k[2]
+        r = [ohm(x) for x in k[1:]]
+        if k[0] == 'reihe':
+            return None if None in r else sum(r)
+        r = [x for x in r if x is not None]
+        return None if not r else 0 if 0 in r else 1 / sum(1 / x for x in r)
+
+    def rechne(k, u, i):                                         # Spannung und Strom des Zweigs auf die Teile verteilen
+        if isinstance(k, tuple):
+            return dict(name=k[1], art=k[0], R=k[2], U=u, I=i, text=k[3] if len(k) > 3 else None)
+        if k[0] == 'reihe':
+            offen = [ohm(x) is None for x in k[1:]]              # die ganze Spannung liegt am offenen Teil
+            return dict(art='reihe', teile=[rechne(x, (u / sum(offen) if o else 0) if any(offen) else ohm(x) * i, i) for x, o in zip(k[1:], offen)])
+        if ohm(k) == 0:
+            if sum(ohm(x) == 0 for x in k[1:]) > 1:
+                raise ValueError('zwei Zweige ohne Widerstand: Aufteilung des Stroms unbestimmt')
+            return dict(art='parallel', teile=[rechne(x, 0, i if ohm(x) == 0 else 0) for x in k[1:]])
+        return dict(art='parallel', teile=[rechne(x, u, u / ohm(x) if ohm(x) is not None else 0) for x in k[1:]])
+    if ohm(baum) == 0:
+        raise ValueError('Kurzschluss der Quelle: mit einem kleinen Widerstand der Leitung zeichnen')
+    netz = rechne(baum, U, U / ohm(baum) if ohm(baum) else 0)
+
+    def zeilen(k):
+        if k['text'] is not None:
+            return [(x, None, None) for x in k['text'].split('|') if x]
+        return [(_mit_einheit(k[b], e), b, k[b]) for b, e in (('R', 'Ω'), ('U', 'V'), ('I', 'A')) if b in zeige and k['art'] in 'RL' and k[b] is not None]
+
+    def groesse(k):                                              # Breite, Höhe über und unter dem Draht
+        if 'teile' not in k:
+            return weit if k['art'] in 'RL' else 56, 30 if k['art'] in 'RS' else 36, 15 + 17 * len(zeilen(k))
+        g = [groesse(x) for x in k['teile']]
+        if k['art'] == 'reihe':
+            return sum(x[0] for x in g), max(x[1] for x in g), max(x[2] for x in g)
+        h = sum(x[1] + x[2] for x in g) + 8 * (len(g) - 1)
+        return max(x[0] for x in g) + 28, h / 2, h / 2
+
+    def male(k, x, y):                                           # vom linken Ende (x, y) aus; gibt die Zeichnung zurück
+        b = groesse(k)[0]
+        if 'teile' in k and k['art'] == 'reihe':
+            s = ''
+            for t in k['teile']:
+                s += male(t, x, y)
+                x += groesse(t)[0]
+            return s
+        if 'teile' in k:
+            s, oben, mitten = '', y - groesse(k)[1], []
+            for t in k['teile']:
+                tb, to, tu = groesse(t)
+                my = oben + to
+                frei = (b - 28 - tb) / 2
+                s += linie(x + 14, my, x + 14 + frei, my, TINTE, 1.8) + male(t, x + 14 + frei, my) + linie(x + b - 14 - frei, my, x + b - 14, my, TINTE, 1.8)
+                mitten.append(my)
+                oben += to + tu + 8
+            for q in (x + 14, x + b - 14):
+                s += linie(q, mitten[0], q, mitten[-1], TINTE, 1.8) + kreis(q, y, 2.6, TINTE)
+            return s + linie(x, y, x + 14, y, TINTE, 1.8) + linie(x + b - 14, y, x + b, y, TINTE, 1.8)
+        m, halb, art = x + b / 2, KLEMMEN[k['art']] / 2, k['art']
+        s = linie(x, y, m - halb, y, TINTE, 1.8) + linie(m + halb, y, x + b, y, TINTE, 1.8)
+        if art == 'R':
+            s += recht(m - halb, y - 8, 2 * halb, 16, '#fff', TINTE, 0, 1.8)
+        elif art == 'S':
+            s += (linie(m - halb, y, m + halb, y, TINTE, 1.8) if k['R'] == 0 else linie(m - halb, y, m + halb - 5, y - 14, TINTE, 1.8)) + kreis(m - halb, y, 2.6, TINTE) + kreis(m + halb, y, 2.6, '#fff')
+        else:
+            s += kreis(m, y, halb, '#fff', TINTE, 1.8)
+            q = halb * math.sqrt(0.5)
+            s += linie(m - q, y - q, m + q, y + q, TINTE, 1.6) + linie(m - q, y + q, m + q, y - q, TINTE, 1.6) if art == 'L' else text(m, y + 5, art, gr=14, mehr=' font-weight="600"')
+        if namen and k['name']:
+            s += zeichen(m, y - (17 if art in 'RS' else 21), art, k['name'], 'middle')
+        for i, (t, b_, w) in enumerate(zeilen(k)):
+            s += text(m, y + 27 + 17 * i, t, gr=14, farbe={'U': BLAU, 'I': ROT}.get(b_, TINTE), mehr=f' data-mess="{b_};{w:.8g}"' if b_ else '')
+        worte.append({'R': 'Widerstand', 'L': 'Lampe', 'A': 'Amperemeter', 'V': 'Voltmeter', 'S': 'Schalter ' + ('zu' if k['R'] == 0 else 'offen')}[art] + (f" {k['name']}" if k['name'] else ''))
+        return s
+    b, o, u = groesse(netz)
+    b0 = max(b, 210 if 'I' in zeige else 130)                    # Platz für den Gesamtstrom neben der Quelle
+    s = male(netz, (b0 - b) / 2, 0)
+    for x1, x2 in ((0, (b0 - b) / 2), ((b0 + b) / 2, b0)):
+        s += linie(x1, 0, x2, 0, TINTE, 1.8) if x2 > x1 else ''
+    tief, m = u + 34, b0 / 2
+    s += linie(0, 0, 0, tief, TINTE, 1.8) + linie(b0, 0, b0, tief, TINTE, 1.8) + linie(0, tief, m - 4, tief, TINTE, 1.8) + linie(m + 4, tief, b0, tief, TINTE, 1.8)
+    s += linie(m - 4, tief - 14, m - 4, tief + 14, TINTE, 1.8) + linie(m + 4, tief - 7, m + 4, tief + 7, TINTE, 3.4)
+    s += text(m - 13, tief - 6, '+', 'end', gr=14) + text(m + 13, tief - 6, '−', 'start', gr=14)
+    s += text(m, tief + 32, quelle or _mit_einheit(U, 'V'), gr=14)
+    if 'I' in zeige and ohm(baum):
+        s += spitze(m - 34, tief, math.pi, 10, ROT)              # aussen herum fliesst der Strom vom Pluspol nach links oben
+        s += text(m - 40, tief + 20, _mit_einheit(U / ohm(baum), 'A'), 'end', ROT, 14, f' data-mess="I;{U / ohm(baum):.8g}"')
+    daten = json.dumps(dict(U=U, ganz=ganz, baum=netz), ensure_ascii=False).replace("'", '’')
+    return svg(s, -12, -o - 8, b0 + 12, tief + 40, alt or 'Schaltung: ' + ', '.join(worte) + '.', f" data-schaltung='{daten}'")
+
+
+# ── Wellen ────────────────────────────────────────────────────────────────────────────────────────
+def welle(kurven, xmax, xschritt, ymax, yschritt, xname, yname, masse=(), punkte=(), alt=''):
+    """Sinuslinien über Ort oder Zeit; xname und yname: (Zeichen, Index, Einheit) wie bei graph.
+    kurven: [(Amplitude, Wellenlänge oder Periode, Phase in Grad, Farbe, Name, (x, y) des Namens)], ein siebter Eintrag (von, bis) zeichnet nur ein Stück.
+    masse: [('x', von, bis, y, Beschriftung)] waagrecht, [('y', von, bis, x, Beschriftung)] senkrecht, in Achsenwerten.
+    punkte: [(x, y, Name, Anker)]."""
+    b, h = 260, 66
+    px, py = b / xmax, h / ymax
+    s = ''
+    for i in range(round(xmax / xschritt) + 1):
+        s += linie(i * xschritt * px, h, i * xschritt * px, -h, '#ddd5c6', 1) + text(i * xschritt * px, h + 17, z(round(i * xschritt, 6)), gr=13)
+    for i in range(-round(ymax / yschritt), round(ymax / yschritt) + 1):
+        s += linie(0, -i * yschritt * py, b, -i * yschritt * py, '#ddd5c6', 1) + text(-7, -i * yschritt * py + 4.5, z(round(i * yschritt, 6)).replace('-', '−'), 'end', gr=13)
+    s += pfeil(0, 0, b + 16, 0, TINTE, 1.6) + pfeil(0, h, 0, -2 * h - 16, TINTE, 1.6)
+    achse = lambda n: f'<tspan font-style="italic">{n[0]}</tspan>' + (f'<tspan dy="4" font-size="11">{n[1]}</tspan><tspan dy="-4">' if n[1] else '<tspan>') + f' [{n[2]}]</tspan>'
+    s += text(b + 16, h + 34, achse(xname), 'end') + text(8, -h - 12, achse(yname), 'start')
+    for ampl, periode, phase, farbe, name, ort, *stueck in kurven:
+        von, bis = stueck[0] if stueck else (0, xmax)
+        n = max(40, round(40 * (bis - von) / periode))
+        zug = [(von + (bis - von) * i / n, ampl * math.sin(2 * math.pi * (von + (bis - von) * i / n) / periode + math.radians(phase))) for i in range(n + 1)]
+        s += ('<polyline points="' + ' '.join(f'{x * px:.2f},{-y * py:.2f}' for x, y in zug)
+              + f'" fill="none" stroke="{farbe}" stroke-width="2.8" stroke-linejoin="round" data-sinus="{ampl};{periode};{phase};{von};{bis}"/>')
+        if name:
+            s += text(ort[0] * px, -ort[1] * py, name, farbe=farbe, mehr=' font-weight="600"')
+    for art, von, bis, wo, name in masse:
+        s += mass(von * px, bis * px, -wo * py, name) if art == 'x' else mass_senkrecht(wo * px, -bis * py, -von * py, name)
+    for x, y, name, anker in punkte:
+        s += kreis(x * px, -y * py, 3.8, TINTE) + (text(x * px + {'start': 8, 'end': -8, 'middle': 0}[anker], -y * py - 8, name, anker, mehr=' font-weight="600"') if name else '')
+    links = max(36, 14 + 7.4 * max(len(z(round(i * yschritt, 6))) for i in range(-round(ymax / yschritt), 1)))
+    return svg(s, -links, -h - 30, b + 22, h + 40, alt or f'Diagramm einer Welle, {yname[0]} über {xname[0]}.', f' data-welle="{px};{py};{xname[2]}"')
+
+
+# ── Wurf ──────────────────────────────────────────────────────────────────────────────────────────
+def bahn(vx, vy, h0, xmax, xschritt, ymax, yschritt, px, pfeile=(), pv=0, punkte=(), masse=(), bis=None, alt=''):
+    """Bahnkurve ohne Luftwiderstand aus der Anfangsgeschwindigkeit (vx, vy) in m/s und der Starthöhe h0 in m, Achsen in Metern und gleich lang.
+    px: Bildpunkte je Meter. pfeile: [(Zeit in s, 'v' oder 'vxy')], 'vxy' zeichnet auch die Komponenten; pv: Bildpunkte je m/s.
+    punkte: [(Zeit, Name, Anker)]. masse wie bei welle. bis: Ende der Bahn in s, sonst der Boden."""
+    ende = bis or (vy + math.sqrt(vy * vy + 2 * 9.81 * h0)) / 9.81
+    ort = lambda t: (vx * t * px, -(h0 + vy * t - 9.81 * t * t / 2) * px)
+    b, h, s = xmax * px, ymax * px, ''
+    for i in range(round(xmax / xschritt) + 1):
+        s += linie(i * xschritt * px, 0, i * xschritt * px, -h, '#ddd5c6', 1) + text(i * xschritt * px, 17, z(round(i * xschritt, 6)), gr=13)
+    for i in range(round(ymax / yschritt) + 1):
+        s += linie(0, -i * yschritt * px, b, -i * yschritt * px, '#ddd5c6', 1) + text(-7, -i * yschritt * px + 4.5, z(round(i * yschritt, 6)), 'end', gr=13)
+    s += pfeil(0, 0, b + 16, 0, TINTE, 1.6) + pfeil(0, 0, 0, -h - 16, TINTE, 1.6)
+    s += text(b + 16, 34, '<tspan font-style="italic">x</tspan> [m]', 'end') + text(8, -h - 12, '<tspan font-style="italic">y</tspan> [m]', 'start')
+    s += '<polyline points="' + ' '.join('{:.2f},{:.2f}'.format(*ort(ende * i / 60)) for i in range(61)) + f'" fill="none" stroke="{BLAU}" stroke-width="2.6" data-kurve="1"/>'
+    xs, ys = [b + 22], [-h - 30, 40]
+    for t, art in pfeile:
+        x, y = ort(t)
+        teile = [('v', vx, vy - 9.81 * t)] + ([('vx', vx, 0), ('vy', 0, vy - 9.81 * t)] if art == 'vxy' else [])
+        for name, a, c in reversed(teile):
+            if math.hypot(a, c) * pv < 7:
+                continue
+            f_ = GRUEN if name == 'v' else ORANGE
+            s += f'<g data-tempo="{name};{t}" data-n="{a:.5f};{c:.5f}">' + pfeil(x, y, a * pv, -c * pv, f_, 2.6 if name == 'v' else 2) + '</g>'
+            n = math.hypot(a, c)
+            tx, ty = x + a * pv + 9 * a / n, y - c * pv - 9 * c / n + (10 if c < -0.4 * n else 0 if c > 0.4 * n else -8 if name == 'vx' and c == 0 and vy - 9.81 * t < 0 else 5)
+            if name == 'vy' and x < 20:                          # neben der y-Achse stehen Zahlen
+                tx, anker = x + 8, 'start'
+            else:
+                anker = 'start' if a else 'end'
+            s += f'<g stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">{zeichen(tx, ty, "v", name[1:], anker, f_)}</g>'
+            xs.append(tx + 26)
+            ys += [ty - 16, ty + 10]
+        s += kreis(x, y, 3.8, TINTE)
+    for t, name, anker in punkte:
+        x, y = ort(t)
+        s += kreis(x, y, 3.8, TINTE) + (text(x + {'start': 8, 'end': -8, 'middle': 0}[anker], y - 9, name, anker, mehr=' font-weight="600"') if name else '')
+    for art, von, bis_, wo, name in masse:
+        s += mass(von * px, bis_ * px, -wo * px, name) if art == 'x' else mass_senkrecht(wo * px, -bis_ * px, -von * px, name)
+    links = max(30, 14 + 7.4 * max(len(z(round(i * yschritt, 6))) for i in range(round(ymax / yschritt) + 1)))
+    return svg(s, -links, min(ys), max(xs), max(ys), alt or 'Bahnkurve eines Wurfs.', f' data-bahn="{vx};{vy};{h0};{px};{pv};{ende / 60}"')

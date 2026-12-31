@@ -350,29 +350,30 @@ def vt(punkte, tmax, vmax, vschritt, alt, phasen=()):
     return svg(s, -36, -h - 30, b + 22, 40, alt, ' data-vt="' + ' '.join(f'{t};{v}' for t, v in punkte) + '"')
 
 
-def graph(kurven, xmax, xschritt, ymax, yschritt, xname, yname, alt, flaechen=(), punkte=()):
+def graph(kurven, xmax, xschritt, ymax, yschritt, xname, yname, alt, flaechen=(), punkte=(), ymin=0):
     """Diagramm aus Geradenstücken. kurven: [(Punkte, Farbe, Name, (x, y) des Namens in Achsenwerten)], xname und yname: (Zeichen, Index, Einheit).
-    flaechen: [(Eckpunkte, Farbe, Name, (x, y))] in Achsenwerten, hell gefüllt; punkte: [(x, y, Name, Anker)] mit Punkt und Beschriftung."""
+    flaechen: [(Eckpunkte, Farbe, Name, (x, y))] in Achsenwerten, hell gefüllt; punkte: [(x, y, Name, Anker)] mit Punkt und Beschriftung.
+    ymin: unterster Wert (null oder negativ, Vielfaches von yschritt); die x-Achse bleibt bei null, ihre Zahlen stehen unter dem Diagramm."""
     b, h = 250, 140
-    X, Y = lambda x: x / xmax * b, lambda y: -y / ymax * h
-    s = ''
+    X, Y = lambda x: x / xmax * b, lambda y: -y / (ymax - ymin) * h
+    s, tief, oben = '', Y(ymin), Y(ymax)
     for i in range(round(xmax / xschritt) + 1):
-        s += linie(X(i * xschritt), 0, X(i * xschritt), -h, '#ddd5c6', 1) + text(X(i * xschritt), 17, z(i * xschritt), gr=13)
-    for i in range(round(ymax / yschritt) + 1):
-        s += linie(0, Y(i * yschritt), b, Y(i * yschritt), '#ddd5c6', 1) + text(-7, Y(i * yschritt) + 4.5, z(i * yschritt), 'end', gr=13)
-    s += pfeil(0, 0, b + 16, 0, TINTE, 1.6) + pfeil(0, 0, 0, -h - 16, TINTE, 1.6)
+        s += linie(X(i * xschritt), tief, X(i * xschritt), oben, '#ddd5c6', 1) + text(X(i * xschritt), tief + 17, z(i * xschritt), gr=13)
+    for i in range(round(ymin / yschritt), round(ymax / yschritt) + 1):
+        s += linie(0, Y(i * yschritt), b, Y(i * yschritt), '#ddd5c6', 1) + text(-7, Y(i * yschritt) + 4.5, z(i * yschritt).replace('-', '−'), 'end', gr=13)
+    s += pfeil(0, 0, b + 16, 0, TINTE, 1.6) + pfeil(0, tief, 0, -h - 16, TINTE, 1.6)
     for ecken, farbe, name, ort in flaechen:
         s = '<polygon points="' + ' '.join(f'{z(X(x))},{z(Y(y))}' for x, y in ecken) + f'" fill="{farbe}" fill-opacity="0.22"/>' + s + (text(X(ort[0]), Y(ort[1]), name, farbe=farbe, mehr=' font-weight="600"') if name else '')
     achse = lambda n: f'<tspan font-style="italic">{n[0]}</tspan>' + (f'<tspan dy="4" font-size="11">{n[1]}</tspan><tspan dy="-4">' if n[1] else '<tspan>') + f' [{n[2]}]</tspan>'
-    s += text(b + 16, 34, achse(xname), 'end') + text(8, -h - 12, achse(yname), 'start')
+    s += text(b + 16, tief + 34, achse(xname), 'end') + text(8, oben - 12, achse(yname), 'start')
     for zug, farbe, name, ort in kurven:
         s += '<polyline points="' + ' '.join(f'{z(X(x))},{z(Y(y))}' for x, y in zug) + f'" fill="none" stroke="{farbe}" stroke-width="3" stroke-linejoin="round"/>'
         if name:
             s += text(X(ort[0]), Y(ort[1]), name, farbe=farbe, mehr=' font-weight="600"')
     for x, y, name, anker in punkte:
         s += kreis(X(x), Y(y), 3.6, TINTE) + (text(X(x) + {'start': 7, 'end': -7, 'middle': 0}[anker], Y(y) - 8, name, anker) if name else '')
-    links = max(36, 14 + 7.4 * max(len(z(i * yschritt)) for i in range(round(ymax / yschritt) + 1)))
-    return svg(s, -links, -h - 30, b + 22, 40, alt, ' data-graph="1"')
+    links = max(36, 14 + 7.4 * max(len(z(i * yschritt)) for i in range(round(ymin / yschritt), round(ymax / yschritt) + 1)))
+    return svg(s, -links, oben - 30, b + 22, tief + 40, alt, ' data-graph="1"')
 
 
 # ── Bausteine der Ausgangsfiguren ─────────────────────────────────────────────────────────────────

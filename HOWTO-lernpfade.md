@@ -55,18 +55,22 @@ Felder je Aufgabe und Teil: im Kopf von `scripts/lernpfad_p4_2.py`. Zwei sind le
 
 **Einheiten** stehen in `scripts/lernpfad_einheiten.py`, für LaTeX wie für Python. Dort heisst das Gramm `gramm` (`g` ist die Fallbeschleunigung),
 der Liter `liter`, die Minute `minute`. `20\;°\text{C}` ist eine Temperatur und wird in Kelvin gerechnet, in Python `grad_c(20)`; eine
-Temperaturdifferenz schreibt man in `\text{K}`.
+Temperaturdifferenz schreibt man in `\text{K}`. Mikro und Ohm heissen in Python `um`, `us`, `uA`, `ohm`, `kohm`; in LaTeX gehen `\Omega`,
+`\text{kΩ}` und `\text{J/(kg·K)}`.
 
 **Figuren** entstehen aus Zahlenwerten, und der Selbsttest misst sie nach. Vor dem Selberzeichnen nachsehen, was es gibt:
 
 | Baustein | zeigt | in |
 |---|---|---|
 | `plan`, `hang`, `von_oben` | Kräfteskizze, schiefe Ebene, Kreisbahn | `lernpfad_figuren.py` |
-| `vt`, `graph` | Diagramm, auch mit Fläche unter der Linie und markierten Punkten | `lernpfad_figuren.py` |
+| `vt`, `graph` | Diagramm, auch mit Fläche unter der Linie, markierten Punkten und negativen Werten (`ymin`) | `lernpfad_figuren.py` |
 | `hebel` | Kräfte an einem Balken mit Hebelarmen; Momente und Kräfte müssen sich aufheben | `lernpfad_bild.py` |
-| `vektoren` | Kräfte an einem Punkt oder aneinandergehängt, Resultierende, Komponenten | `lernpfad_bild.py` |
+| `vektoren` | Kräfte an einem Punkt oder aneinandergehängt, Resultierende, Komponenten; mit `sym='v'` Geschwindigkeiten | `lernpfad_bild.py` |
 | `bilanz` | Energiebalken je Zustand, alle gleich hoch | `lernpfad_bild.py` |
 | `fluss` | Energieflussbild mit Nutzenergie und Verlusten | `lernpfad_bild.py` |
+| `schaltung` | Reihen- und Parallelschaltungen mit Quelle, Lampen, Schaltern und Messgeräten; Ströme und Spannungen rechnet der Baustein selbst | `lernpfad_bild.py` |
+| `welle` | Sinuslinien über Ort oder Zeit, mit Massen für Wellenlänge, Periode und Amplitude | `lernpfad_bild.py` |
+| `bahn` | Bahnkurve eines Wurfs mit Geschwindigkeitspfeilen und Komponenten | `lernpfad_bild.py` |
 
 Alle Pfeile einer Skizze haben denselben Massstab, verkürzte tragen zwei Querstriche. Ist ein Pfeil «kaum sichtbar», den Massstab oder
 die Angaben ändern, nicht die Grenze im Test. Ausgangsfiguren (Situation ohne Lösung) stehen in der Datendatei.

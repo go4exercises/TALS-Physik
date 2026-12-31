@@ -21,6 +21,7 @@ Was sich nicht auswerten lässt, ist ein Fehler, sonst würde ein unlesbarer Aus
                                                      (nach dem Bau von Hand aufrufen, nicht im Pre-Flight)
 """
 import importlib
+import json
 import math
 import os
 import re
@@ -38,7 +39,10 @@ fehler, lose, zahl = [], [], dict(resultate=0, wahl=0, gleichungen=0, terme=0, a
 
 # ── Einheiten: lernpfad_einheiten.py ──────────────────────────────────────────────────────────────
 def lesbar(tex):
-    r"""Grad und Prozent als Einheit schreiben, Tausender ohne Abstand: 12° wird 12\;\text{grad}, 14\,000 wird 14000."""
+    r"""Grad und Prozent als Einheit schreiben, Tausender ohne Abstand: 12° wird 12\;\text{grad}, 14\,000 wird 14000; \Omega und J/(kg·K) in lesbarer Form."""
+    tex = re.sub(r'\\text\{([kM])\}\s*\\Omega(?![a-zA-Z])', r'\\text{\1Ω}', tex.replace('μ', 'µ'))
+    tex = re.sub(r'\\Omega(?![a-zA-Z])', r'\\text{Ω}', tex)
+    tex = re.sub(r'\\text\{(\w+)/\((\w+)(?:·|\}\s*\\cdot\s*\\text\{)(\w+)\)\}', r'\\text{\1}/(\\text{\2}\\cdot\\text{\3})', tex)
     return re.sub(r'(?<=\d)\\,(?=\d{3})', '', tex).replace(r'°\text{C}', r'\;\text{gradC}').replace('°', r'\;\text{grad}').replace(r'\%', r'\text{proz}')
 
 
@@ -326,6 +330,9 @@ class Leser:
             elif x == '/' and (self.t[self.i + 1:self.i + 2] or ' ')[0][0] == '@':      # \text{m}^3/\text{s}
                 self.nimm()
                 v = v / self.potenz()
+            elif x == '/' and self.t[self.i + 1:self.i + 2] == ['('] and self.t[self.i + 2][0] == '@':      # \text{J}/(\text{kg}\cdot\text{K})
+                self.nimm()
+                v = v / self.grund()
             elif x and (x in ('(', '\\frac', '\\sin', '\\cos', '\\tan') or x[0] in '#0123456789'):
                 raise Unlesbar(f'Malpunkt fehlt vor {x}')
             else:
@@ -387,7 +394,9 @@ def wert(tex, env):
 REL = re.compile(r'(\\approx|\\lt(?![a-z])|\\gt(?![a-z])|=)')
 
 
-EINH = r'\\text\{[\w/]+\}(?:\^\d)?(?:/\\text\{\w+\}(?:\^\d)?)?'
+_U = r'\\text\{\w+\}(?:\^\d)?'
+_UP = _U + r'(?:\s*\\cdot\s*' + _U + ')*'
+EINH = r'(?:\\text\{\w+/\w+\}(?:\^\d)?|' + _UP + r'(?:/' + _U + r'|/\(' + _UP + r'\))?)'                   # m/s², Ω·mm²/m, J/(kg·K)
 ZAHL_EINHEIT = r'\d+(?:\.\d+)?(?:\s*\\cdot 10\^\{-?\d+\})?\s*\\;\s*' + EINH
 
 
@@ -428,7 +437,8 @@ hilfen = {}                                                      # HILFEN der ge
 
 
 _E = '(?:' + '|'.join(sorted([*EINHEITEN, 'grad'], key=len, reverse=True)) + r')(?:\*\*\d)?'
-PY_ANGABE = re.compile(r'(?<![\w.])\d+(?:\.\d+)?(?:e-?\d+)?\*' + _E + r'(?:/' + _E + r')?(?!\w)')
+_EP = _E + r'(?:\*' + _E + r'(?![\w(]))*'
+PY_ANGABE = re.compile(r'(?<![\w.])\d+(?:\.\d+)?(?:e-?\d+)?\*' + _EP + r'(?:/' + _E + r'(?!\w)|/\(' + _EP + r'\))?(?![\w(])')
 
 
 def rechne(ausdruck):
@@ -443,7 +453,7 @@ PFEIL = re.compile(r'<g data-kraft="(\w+)" data-n="([^"]+)" data-px="[^"]+" data
 def figur_pruefen(f, wo):
     """Jede Figur mit Messwerten wird nachgemessen; gibt die Kräfte der Kräfteskizze zurück."""
     zahl['bilder'] += 1
-    for marke, pruefer in (('data-masse', kraefteskizze), ('data-hebel', hebelbild), ('data-vektoren', vektorbild), ('data-bilanz', bilanzbild), ('data-fluss', flussbild)):
+    for marke, pruefer in (('data-masse', kraefteskizze), ('data-hebel', hebelbild), ('data-vektoren', vektorbild), ('data-bilanz', bilanzbild), ('data-fluss', flussbild), ('data-schaltung', schaltbild), ('data-welle', wellenbild), ('data-bahn', bahnbild)):
         if marke in f:
             return pruefer(f, wo)
     if not any(x in f for x in ('data-vt', 'data-graph', 'data-ohne-mass')):
@@ -535,6 +545,79 @@ def flussbild(f, wo):
         melde(f'{ein[0]:.4g} hinein, {sum(a for a, _ in aus):.4g} hinaus')
     if any(abs(b / a - ein[1] / ein[0]) > 0.02 * ein[1] / ein[0] for a, b in aus):
         melde('ein Strom ist nicht im Massstab gezeichnet')
+    return {}
+
+
+def schaltbild(f, wo):
+    """Schaltung: an jedem Bauteil gilt U = R · I, in Reihe fliesst derselbe Strom, parallel liegt dieselbe Spannung, die Quelle gibt alle Leistung ab."""
+    zahl['figuren'] += 1
+    melde = melder(wo)
+    d = json.loads(re.search(r"data-schaltung='([^']+)'", f).group(1))
+    gleich, leistung, werte = lambda x, y: abs(x - y) <= 1e-6 * max(abs(x), abs(y), 1e-9), [], {}
+
+    def geh(k):                                                  # gibt (Spannung, Strom) des Zweigs zurück
+        if 'teile' not in k:
+            if k['R'] is not None and not gleich(k['U'], k['R'] * k['I']) or k['R'] is None and k['I']:
+                melde(f"{k['name']}: {k['U']:.4g} V, {k['R']} Ω, {k['I']:.4g} A passen nicht zusammen")
+            leistung.append(k['U'] * k['I'])
+            if k['name']:
+                werte.update({f"{b}_{k['name']}": (k[b],) for b in 'RUI' if k[b]})
+            return k['U'], k['I']
+        paare = [geh(x) for x in k['teile']]
+        fest, summe = (1, 0) if k['art'] == 'reihe' else (0, 1)
+        if any(not gleich(p[fest], paare[0][fest]) for p in paare):
+            melde(f"{k['art']}: {paare} (Spannung, Strom)")
+        return (sum(p[0] for p in paare), paare[0][1]) if summe == 0 else (paare[0][0], sum(p[1] for p in paare))
+    U, I = geh(d['baum'])
+    if not gleich(U, d['U']) or not gleich(sum(leistung), U * I):
+        melde(f"Quelle {d['U']} V, Bauteile zusammen {U:.4g} V und {sum(leistung):.4g} W")
+    werte.update({'I_ges': (I,), 'R_ges': (U / I,)} if I else {})
+    for art, soll, schrift in re.findall(r'data-mess="(\w+);([^"]+)"[^>]*>(.*?)</text>', f):     # angeschriebene Werte
+        q, w = re.search(r'([\d.]+) (\S+)$', re.sub('<[^>]+>', '', schrift)).groups()
+        if abs(float(q) * EINHEIT[w].v - float(soll)) > 0.006 * float(soll):
+            melde(f'{art}: angeschrieben {q} {w}, gerechnet {soll}')
+    return werte if d['ganz'] else {}
+
+
+def wellenbild(f, wo):
+    """Sinuslinien: Amplitude und Wellenlänge (oder Periode) an der gezeichneten Linie gemessen."""
+    zahl['figuren'] += 1
+    melde = melder(wo)
+    px, py, einheit_x = re.search(r'data-welle="([^"]+)"', f).group(1).split(';')
+    px, py, werte = float(px), float(py), {}
+    linien = re.findall(r'<polyline points="([^"]+)"[^>]* data-sinus="([^"]+)"', f)
+    for zug, daten in linien:
+        ampl, periode, phase, von, bis = map(float, daten.split(';'))
+        punkte = [tuple(map(float, p.split(','))) for p in zug.split()]
+        if any(abs(-y / py - ampl * math.sin(2 * math.pi * x / px / periode + math.radians(phase))) > 0.03 * ampl for x, y in punkte):
+            melde('die Linie ist keine Sinuslinie mit den angegebenen Werten')
+        null = [x1 + (x2 - x1) * y1 / (y1 - y2) for (x1, y1), (x2, y2) in zip(punkte, punkte[1:]) if y1 * y2 < 0]
+        if len(null) > 2 and abs((null[2] - null[0]) / px - periode) > 0.02 * periode:
+            melde(f'Abstand gleicher Durchgänge {(null[2] - null[0]) / px:.4g} statt {periode}')
+        werte['T' if einheit_x in ('s', 'ms', 'µs') else 'lambda'] = (periode * EINHEIT[einheit_x].v,)
+    return werte if len(linien) == 1 else {}
+
+
+def bahnbild(f, wo):
+    """Bahnkurve eines Wurfs: Punkte in gleich grossen Zeitschritten nachgerechnet, Geschwindigkeitspfeile im Massstab."""
+    zahl['figuren'] += 1
+    melde = melder(wo)
+    vx, vy, h0, px, pv, dt = map(float, re.search(r'data-bahn="([^"]+)"', f).group(1).split(';'))
+    x, y, v = 0, h0, vy
+    punkte = [tuple(map(float, p.split(','))) for p in re.search(r'<polyline points="([^"]+)"[^>]* data-kurve="1"', f).group(1).split()]
+    for qx, qy in punkte:
+        if math.hypot(qx - x * px, qy + y * px) > 0.6:
+            melde(f'Bahnpunkt {qx / px:.3g}, {-qy / px:.3g} statt {x:.3g}, {y:.3g} m')
+            break
+        x, y, v = x + vx * dt, y + (v - g.v * dt / 2) * dt, v - g.v * dt
+    for name, t, a, b, innen in re.findall(r'<g data-tempo="([^";]+);([^";]+)" data-n="([^";]+);([^"]+)">(?:<g>)?(.*?)</g>', f, re.S):
+        zahl['pfeile'] += 1
+        a, b, t = float(a), float(b), float(t)
+        x1, y1, x2, y2 = gemessen(innen)
+        if math.hypot(x2 - x1 - a * pv, y2 - y1 + b * pv) > 0.4 or math.hypot(x1 - vx * t * px, y1 + (h0 + vy * t - g.v * t * t / 2) * px) > 0.6:
+            melde(f'Pfeil {name} bei t = {t} s stimmt nicht')
+        if abs(a - (0 if name == 'vy' else vx)) > 1e-3 or abs(b - (0 if name == 'vx' else vy - g.v * t)) > 1e-3:
+            melde(f'{name} bei t = {t} s ist {a}, {b} m/s')
     return {}
 
 
@@ -697,6 +780,9 @@ def teil_pruefen(a, wo, t, erster):
         da += [Q.von(rechne(quelle[k])) for k in a.get('probe', ()) if k in quelle]      # Buchstaben der Aufgabe: Beispielwerte
         for x in PY_ANGABE.findall(t['pruefung']):
             q = Q.von(rechne(x))
+            if '*' in x.split('*', 1)[1]:                        # Einheitenprodukt (Ω·mm²/m) oder Zahl mal Einheit mal weitere Einheit
+                einzeln = Q.von(rechne(re.match(r'[^*]+\*' + _E, x).group(0)))
+                q = einzeln if any(w.d == einzeln.d and abs(w.v - einzeln.v) <= 1e-9 * w.v for w in da) else q
             if q.v and not (x.endswith('*kg') and 'm' in a.get('probe', ())) and not any(w.d == q.d and abs(w.v - q.v) <= 1e-9 * w.v for w in da):
                 melde(f'pruefung: {x} steht nicht im Auftrag')
 
@@ -710,7 +796,7 @@ def teil_pruefen(a, wo, t, erster):
         if len(liste(t['figur_loesung'])) == 1:
             for name, k in ((ALIAS.get(n, n), k) for n, k in kraefte.items()):
                 if name in env and abs(math.hypot(*k) - abs(env[name].v)) > 1e-3 * math.hypot(*k):
-                    melde(f'{name}: Skizze {math.hypot(*k):.1f} N, Rechnung {env[name]}')
+                    melde(f'{name}: Figur {math.hypot(*k):.4g} (SI), Rechnung {env[name]}')
             # Zeigt eine Kraft verkehrt herum, stimmt ihr Betrag, aber nicht die Summe
             if 'a' in env and 'm' in env and 'F_G' in kraefte:
                 summe, ma = math.hypot(*map(sum, zip(*(k for n, k in kraefte.items() if n not in ('F_ges', 'F_H', 'F_Gs'))))), abs(env['m'].v * env['a'].v)

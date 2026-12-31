@@ -80,18 +80,18 @@ V = W / A
 EINHEIT = {
     'grad': Q(grad), 'proz': Q(0.01),
     'kg': kg, 'g': kg / 1000, 'mg': kg / 1e6, 't': 1000 * kg,
-    'm': m, 'dm': m / 10, 'cm': m / 100, 'mm': m / 1000, 'nm': m / 1e9, 'km': 1000 * m,
-    's': s, 'ms': s / 1000, 'min': 60 * s, 'h': h, 'd': 24 * h, 'Hz': 1 / s, 'kHz': 1000 / s, 'MHz': 1e6 / s,
+    'm': m, 'dm': m / 10, 'cm': m / 100, 'mm': m / 1000, 'µm': m / 1e6, 'nm': m / 1e9, 'km': 1000 * m,
+    's': s, 'ms': s / 1000, 'µs': s / 1e6, 'min': 60 * s, 'h': h, 'd': 24 * h, 'Hz': 1 / s, 'kHz': 1000 / s, 'MHz': 1e6 / s, 'GHz': 1e9 / s, 'THz': 1e12 / s,
     'N': N, 'kN': 1000 * N, 'MN': 1e6 * N, 'Nm': N * m, 'kNm': 1000 * N * m, 'Ncm': N * m / 100,
     'J': J, 'kJ': 1e3 * J, 'MJ': 1e6 * J, 'GJ': 1e9 * J, 'Wh': W * h, 'kWh': 1e3 * W * h, 'MWh': 1e6 * W * h, 'GWh': 1e9 * W * h, 'TWh': 1e12 * W * h,
-    'W': W, 'mW': W / 1000, 'kW': 1e3 * W, 'MW': 1e6 * W, 'GW': 1e9 * W,
+    'W': W, 'µW': W / 1e6, 'mW': W / 1000, 'kW': 1e3 * W, 'MW': 1e6 * W, 'GW': 1e9 * W,
     'Pa': Pa, 'hPa': 100 * Pa, 'kPa': 1e3 * Pa, 'MPa': 1e6 * Pa, 'mbar': 100 * Pa, 'bar': 1e5 * Pa,
     'l': m ** 3 / 1000, 'dl': m ** 3 / 1e4, 'ml': m ** 3 / 1e6, 'hl': m ** 3 / 10,
-    'K': K, 'A': A, 'mA': A / 1000, 'V': V, 'kV': 1000 * V, 'Ω': V / A, 'kΩ': 1000 * V / A, 'C': C, 'Ah': A * h, 'mAh': A * h / 1000,
+    'K': K, 'A': A, 'mA': A / 1000, 'µA': A / 1e6, 'V': V, 'mV': V / 1000, 'kV': 1000 * V, 'Ω': V / A, 'kΩ': 1000 * V / A, 'MΩ': 1e6 * V / A, 'C': C, 'mC': C / 1000, 'µC': C / 1e6, 'nC': C / 1e9, 'Ah': A * h, 'mAh': A * h / 1000,
 }
 # min, l und g haben als Python-Namen schon eine Bedeutung oder sind leicht zu verwechseln
-EINHEITEN = {{'min': 'minute', 'g': 'gramm', 'l': 'liter'}.get(k, k): v for k, v in EINHEIT.items() if k not in ('grad', 'proz', 'Ω', 'kΩ')}
-EINHEITEN.update(ohm=V / A)
+# In Python heissen Mikro und Ohm um, us, uA, … und ohm, kohm, Mohm
+EINHEITEN = {{'min': 'minute', 'g': 'gramm', 'l': 'liter'}.get(k, k.replace('µ', 'u').replace('Ω', 'ohm')): v for k, v in EINHEIT.items() if k not in ('grad', 'proz')}
 NULLPUNKT = 273.15                                                # 0 °C in Kelvin
 
 
