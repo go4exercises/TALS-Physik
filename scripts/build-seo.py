@@ -265,6 +265,12 @@ SEITEN = {
    titel='Lernpfad Wellen (6.1): Aufgaben mit Lösungsweg',
    beschreibung='Aufgaben zu Wellen mit Resultat und Lösungsweg: Periode, Frequenz, Wellenlänge, Wellengleichung, Schall, elektromagnetisches Spektrum, Laser, Treibhauseffekt, Berufsmaturität TALS.',
    themen=['Wellen', 'Frequenz', 'Wellenlänge', 'Wellengleichung', 'Schall', 'Elektromagnetisches Spektrum', 'Treibhauseffekt', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/elektrizitaet.html': dict(
+   ort='Lernpfad · Elektrizität',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Elektrizität (6.2): Aufgaben mit Lösungsweg',
+   beschreibung='Aufgaben zur Elektrizität mit Resultat und ganzem Lösungsweg: Ladung, Stromstärke, Spannung, Widerstand, Reihen- und Parallelschaltung, Leistung und Energie, Gefahren und Schutz, Berufsmaturität TALS.',
+   themen=['Elektrizität', 'Stromstärke', 'Spannung', 'Ohmsches Gesetz', 'Spezifischer Widerstand', 'Reihenschaltung', 'Parallelschaltung', 'Elektrische Leistung', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'leitprogramme/leitprogramm-dynamik.html': dict(
    ort='Leitprogramm · Dynamik',
    # Freigeschaltet am 06.10.2026 (nach /lp-pruefung).
