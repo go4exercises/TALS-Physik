@@ -203,7 +203,7 @@ MathJax = {
     </tbody>
   </table>
   \[ K = m \cdot p \]
-  <p>Der Preis ist das «pro»: \(3.20\;\text{CHF/kg}\) heisst «3.20 Franken <em>je</em> Kilogramm». Genau dieses «pro»-Denken steckt später in Geschwindigkeit (\(\text{m/s}\)), Dichte (\(\text{kg/l}\)) und Leistung (\(\text{J/s}\)).</p>
+  <p>Der Preis ist das «pro»: \(3.20\;\text{CHF/kg}\) heisst «3.20 Franken <em>je</em> Kilogramm».</p>
 </div>
 
 <div class="widget">
@@ -259,7 +259,7 @@ MathJax = {
     </div>
 
     <div class="live-box">
-      <div class="lb-item"><span class="lb-lab">Menge \(m\)</span><span class="lb-val" id="a1-menge">4.0 km</span></div>
+      <div class="lb-item"><span class="lb-lab" id="a1-lb-m">Strecke \(s\)</span><span class="lb-val" id="a1-menge">4.0 km</span></div>
       <div class="lb-item"><span class="lb-lab">Preis \(p\)</span><span class="lb-val" id="a1-preis">3.00 CHF/km</span></div>
       <div class="lb-item"><span class="lb-lab">Kosten \(K\)</span><span class="lb-val" id="a1-kosten">12.00 CHF</span></div>
       <div class="lb-item"><span class="lb-lab">Dreisatz (Fehler der Probe)</span><span class="lb-val" id="a1-drei">gilt</span></div>
@@ -524,7 +524,7 @@ MathJax = {
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <p><strong>Ansatz:</strong> Zylinder-Volumen mit \(r = d/2 = 0.12\;\text{m}\) und \(h = 0.15\;\text{m}\):</p>
-      \[ V = \pi \cdot r^{\,2} \cdot h = \pi \cdot (0.12)^2 \cdot 0.15 \approx 0.00679\;\text{m}^3 \approx 6.8\;\text{l} \]
+      \[ V = \pi \cdot r^{\,2} \cdot h = \pi \cdot (0.12\;\text{m})^2 \cdot 0.15\;\text{m} \approx 0.00679\;\text{m}^3 \approx 6.8\;\text{l} \]
       <p style="margin:10px 0 0">Ging das nicht auf Anhieb? → <a href="p0-1-vorwissen-mathematik.html#geometrie">0.1 — Flächen und Volumen</a></p>
     </div>
   </div>
@@ -578,7 +578,7 @@ MathJax = {
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <p><strong>Ansatz:</strong> Hubarbeit, dann Arbeit pro Zeit:</p>
-      \[ W = m \cdot g \cdot h = 70 \cdot 9.81 \cdot 8 \approx 5494\;\text{J} \approx 5.49\;\text{kJ} \]
+      \[ W = m \cdot g \cdot h = 70\;\text{kg} \cdot 9.81\;\text{m/s}^2 \cdot 8\;\text{m} \approx 5494\;\text{J} \approx 5.49\;\text{kJ} \]
       \[ P = \frac{W}{t} = \frac{5494\;\text{J}}{20\;\text{s}} \approx 275\;\text{W} \]
       <p style="margin:10px 0 0">Ging das nicht auf Anhieb? → <a href="p0-2-vorwissen-physik.html#energie">0.2 — Arbeit, Energie und Leistung</a></p>
     </div>
@@ -767,7 +767,8 @@ function a1SetSzenario(key){
   sp.min=z.pMin; sp.max=z.pMax; sp.step=z.pStep; sp.value=z.pDef;
   const lm=document.getElementById('a1-lab-m'), lp=document.getElementById('a1-lab-p');
   lm.innerHTML=z.xLab; lp.innerHTML=z.pLab;
-  if(window.MathJax && MathJax.typeset) try{ MathJax.typeset([lm,lp]); }catch(e){}
+  const lb=document.getElementById('a1-lb-m'); lb.innerHTML=z.xLab.replace(':','');   // Live-Box nennt dieselbe Grösse
+  if(window.MathJax && MathJax.typeset) try{ MathJax.typeset([lm,lp,lb]); }catch(e){}
   document.querySelectorAll('[data-a1]').forEach(b=>b.classList.toggle('aktiv', b.dataset.a1===key));
   drawA1();
 }
@@ -824,7 +825,7 @@ function drawA1() {
   const xAchse = z.xMax*1.05;
   // FESTE Kostenachse (Obergrenze beim höchsten Tarif): nur so verändert der
   // Preisregler sichtbar die Steigung, statt das Bild bloss neu zu skalieren.
-  const kAchse = a1Kosten(z.xMax, z.pMax, a1Szen)*1.08;
+  const kAchse = a1Kosten(z.xMax, z.pMax, a1Szen)*1.28;   // Luft oben: die Urteil-Marke deckt sonst den Punkt bei Maximum zu
   const gr = drawGrid(ctx, cv.W, cv.H, -xAchse*0.03, xAchse, -kAchse*0.05, kAchse);
   drawAxesUnits(ctx, cv.W, cv.H, gr.cx, gr.cy, z.achse, 'K [CHF]');
 

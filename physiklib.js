@@ -213,7 +213,13 @@ function tickNachzeichnen(ctx, labels, font, farbe) {
   if (!T || typeof T.a !== 'number' || !ctx.canvas) return;   // jsdom-Attrappe u. ä.
   const eintrag = { T, labels, font, farbe };
   const offen = _tickOffen.get(ctx);
-  if (offen) { offen.push(eintrag); return; }
+  if (offen) {
+    // Dasselbe Diagramm im selben Zug nochmals gezeichnet (Voreinstellung setzt mehrere
+    // Regler): Die Zahlen von vorher sind übermalt und dürfen nicht zurückkommen.
+    const i = offen.findIndex(o => 'abcdef'.split('').every(k => o.T[k] === T[k]));
+    if (i >= 0) offen.splice(i, 1);
+    offen.push(eintrag); return;
+  }
   _tickOffen.set(ctx, [eintrag]);
   Promise.resolve().then(() => {
     const alle = _tickOffen.get(ctx); _tickOffen.delete(ctx);

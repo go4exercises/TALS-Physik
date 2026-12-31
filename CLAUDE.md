@@ -449,6 +449,7 @@ laufen darum prompt-frei. `git push` steht bewusst unter `ask` — es hält an.
 ## Was die Sandbox-Werkstatt (Chat) übernimmt
 
 Abgeleitete Artefakte mit Spezial-Werkzeug bleiben besser im Chat, falls lokal nicht
-installiert: **Anki-APKG-Rebuilds** (ZIP+SQLite — lokal ok, wenn Python steht),
+installiert: **Anki-Decks neu anlegen** (ZIP+SQLite — lokal ok; bestehende Decks ändert
+`scripts/anki-nachfuehren.py`, siehe HOWTO-neue-themenseite §5),
 **xlsx-Recalc** (braucht LibreOffice), **docx-Generierung** (braucht docx-Skill/Libs).
 Inhalts-Edit lokal machen, abgeleitetes Artefakt danach regenerieren.

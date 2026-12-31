@@ -286,6 +286,11 @@ Skelett aus der Pilot-Themenseite p4-1 holen (`downloads/themen/p4-1-kinematik/.
 
 CSS in `downloads/print.css` (gespiegelt aus Mathe mit Bernstein-Akzent).
 
+Die Karten des Anki-Decks stehen in `scripts/build_apkg_p<lg>-<nr>.py`. Das Bauskript legt ein **neues** Deck an; für
+Änderungen an einem veröffentlichten Deck den Text dort anpassen und `python3 scripts/anki-nachfuehren.py` laufen lassen:
+Es überträgt nur die geänderten Karten und behält die Kennungen, damit Lernende beim erneuten Import ihren Lernstand
+behalten. `--check` meldet veraltete Decks und Zeichencodes im Kartentext. Neue Karten kommen ans Ende der Liste.
+
 ---
 
 ## 6. Pre-Flight
