@@ -47,6 +47,12 @@ MathJax = {
     wird dadurch zum <strong>Massenpunkt</strong> idealisiert.</p>
   </div>
 
+  <div class="block block-def">
+    <div class="block-titel">📘 Bahnkurve</div>
+    <p>Die <strong>Bahnkurve</strong> ist die Linie, die der Schwerpunkt im Laufe der Zeit im Raum durchläuft,
+    zum Beispiel eine Gerade, ein Kreis oder eine Parabel.</p>
+  </div>
+
   <h3>Skalare und vektorielle Grössen</h3>
   <table class="ftb-tabelle">
     <thead><tr><th>Grösse</th><th>Symbol</th><th>Typ</th><th>SI-Einheit</th></tr></thead>
@@ -70,7 +76,7 @@ MathJax = {
 
   <div class="block block-def">
     <div class="block-titel">📘 Momentangeschwindigkeit</div>
-    \[ v(t) = \lim_{\Delta t \to 0} \frac{\Delta s}{\Delta t} = \frac{ds}{dt} = \dot s \]
+    \[ v(t) = \lim_{\Delta t \to 0} \frac{\Delta s}{\Delta t} \]
     <p>Geschwindigkeit zu einem bestimmten Zeitpunkt — Tangentensteigung im \(s\)-\(t\)-Diagramm.</p>
   </div>
 
@@ -82,9 +88,10 @@ MathJax = {
 
   <div class="block block-def">
     <div class="block-titel">📘 Beschleunigung</div>
-    \[ a(t) = \frac{dv}{dt} = \dot v = \ddot s \]
-    <p>Zeitliche Änderung der Geschwindigkeit. Positives \(a\) bedeutet Geschwindigkeitszunahme
-    in Bewegungsrichtung, negatives \(a\) (Verzögerung) Abnahme.</p>
+    \[ a = \frac{\Delta v}{\Delta t} = \frac{v_2 - v_1}{t_2 - t_1} \]
+    <p>Zeitliche Änderung der Geschwindigkeit. Zeigt \(\vec a\) in Bewegungsrichtung,
+    wird der Körper schneller, zeigt \(\vec a\) dagegen, wird er langsamer (Verzögerung). Bei einer Bewegung in positive
+    Richtung ist \(a\) beim Bremsen negativ.</p>
   </div>
 
   <p><strong>Erdbeschleunigung:</strong>
@@ -146,12 +153,18 @@ MathJax = {
 
   <div class="block block-def">
     <div class="block-titel">📘 Freier Fall aus der Ruhe</div>
-    \[ v(t) = g \cdot t \qquad s(t) = \tfrac{1}{2}\, g \cdot t^2 \]
+    \[ v(t) = g \cdot t \qquad h(t) = \tfrac{1}{2}\, g \cdot t^2 \]
     <p>Mit \(g = 9.81\,\text{m/s}^2\).</p>
   </div>
 
   <p><strong>Zeitfreie Form (Aufprallgeschwindigkeit aus Fallhöhe \(h\)):</strong>
   \[ v = \sqrt{2 \cdot g \cdot h} \]
+
+  <div class="block block-def">
+    <div class="block-titel">📘 Senkrechter Wurf nach oben</div>
+    \[ v(t) = v_0 - g \cdot t \qquad t_S = \frac{v_0}{g} \qquad h_{\max} = \frac{v_0^2}{2 \cdot g} \]
+    <p>Am höchsten Punkt ist \(v = 0\), die Beschleunigung bleibt \(-g\).</p>
+  </div>
 
   <!-- ─────────────────── 7. WURFBEWEGUNG ─────────────────── -->
   <h2>7. Schiefer Wurf</h2>
@@ -169,10 +182,15 @@ MathJax = {
   <div class="block block-def">
     <div class="block-titel">📘 Wurfweite, Wurfhöhe, Flugzeit</div>
     <p>Bei Abwurf und Auftreffen auf gleicher Höhe gilt:</p>
-    \[ T_F = \frac{2 \cdot v_0 \cdot \sin\alpha}{g} \qquad
+    \[ t_F = \frac{2 \cdot v_0 \cdot \sin\alpha}{g} \qquad
        h_{\max} = \frac{v_0^2 \cdot \sin^2\alpha}{2 \cdot g} \]
     \[ s_x = \frac{v_0^2 \cdot \sin(2\alpha)}{g} \]
     <p>Maximale Wurfweite bei \(\alpha = 45°\).</p>
+  </div>
+
+  <div class="block block-def">
+    <div class="block-titel">📘 Waagrechter Wurf aus der Höhe \(h\)</div>
+    \[ t_F = \sqrt{\frac{2h}{g}} \qquad s_x = v_0 \cdot t_F \qquad v_y = g \cdot t_F \]
   </div>
 
   <!-- ─────────────────── 8. KREISBEWEGUNG ─────────────────── -->
@@ -223,7 +241,7 @@ MathJax = {
     <tbody>
       <tr><td>Gleichförmig</td><td>\(0\)</td><td>\(v\)</td><td>\(s_0 + v \cdot t\)</td></tr>
       <tr><td>Gleichmässig beschleunigt</td><td>\(a\)</td><td>\(v_0 + a \cdot t\)</td><td>\(s_0 + v_0 t + \tfrac{1}{2} a t^2\)</td></tr>
-      <tr><td>Freier Fall</td><td>\(g\)</td><td>\(g \cdot t\)</td><td>\(\tfrac{1}{2}\, g \cdot t^2\)</td></tr>
+      <tr><td>Freier Fall</td><td>\(g\)</td><td>\(g \cdot t\)</td><td>\(h = \tfrac{1}{2}\, g \cdot t^2\)</td></tr>
     </tbody>
   </table>
 

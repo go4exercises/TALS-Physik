@@ -117,9 +117,9 @@ p41_cards = [
     ("Was bedeutet <i>Massenpunkt</i>?",
      "Idealisierung eines ausgedehnten Körpers als <b>Punkt</b> mit der gesamten Masse — typischerweise am <b>Schwerpunkt</b>. Vereinfacht die Beschreibung der Translationsbewegung."),
     ("Definition der Geschwindigkeit",
-     "Zeitliche Änderung des Weges:<br>v = <b>ds/dt</b> = ṡ<br>Einheit: <b>m/s</b>"),
+     "Zeitliche Änderung des Weges:<br>v = <b>Δs/Δt</b><br>Einheit: <b>m/s</b>"),
     ("Definition der Beschleunigung",
-     "Zeitliche Änderung der Geschwindigkeit:<br>a = <b>dv/dt</b> = v̇ = s̈<br>Einheit: <b>m/s²</b>"),
+     "Zeitliche Änderung der Geschwindigkeit:<br>a = <b>Δv/Δt</b><br>Einheit: <b>m/s²</b>"),
     ("Welche Grössen der Kinematik sind <i>Skalare</i>, welche sind <i>Vektoren</i>?",
      "<b>Skalare</b>: Zeit t, Weg s (nur Länge)<br><b>Vektoren</b>: Ort r⃗, Geschwindigkeit v⃗, Beschleunigung a⃗ (mit Richtung)"),
     # Einheiten
@@ -136,18 +136,18 @@ p41_cards = [
      "<b>s-t</b>: Gerade mit Steigung v<br><b>v-t</b>: waagrechte Linie auf Höhe v<br><b>a-t</b>: Null-Linie (a = 0)"),
     # Gleichmässig beschleunigt
     ("Drei Bewegungsgleichungen der gleichmässig beschleunigten Bewegung",
-     "<b>a(t) = a</b> (konstant)<br><b>v(t) = v₀ + a · t</b><br><b>s(t) = s₀ + v₀ · t + ½ · a · t²</b>"),
+     "<b>v(t) = v₀ + a · t</b><br><b>s(t) = s₀ + v₀ · t + ½ · a · t²</b><br><b>v² = v₀² + 2 · a · (s − s₀)</b>"),
     ("Zeitfreie Gleichung der gleichmässig beschleunigten Bewegung",
      "<b>v² = v₀² + 2 · a · (s − s₀)</b><br>Nützlich, wenn t weder gegeben noch gesucht ist."),
     ("Wie sehen die s-t-, v-t- und a-t-Diagramme einer gleichmässig beschleunigten Bewegung aus?",
      "<b>s-t</b>: Parabel (Krümmung ∝ a)<br><b>v-t</b>: Gerade mit Steigung a<br><b>a-t</b>: waagrechte Linie auf Höhe a"),
     ("Was bedeutet die <i>Fläche unter dem v-t-Graphen</i>?",
-     "Der zurückgelegte <b>Weg Δs</b>. Bei konstantem v: Rechteck-Fläche v · t. Bei linearem v: Dreiecks- oder Trapez-Fläche."),
+     "Die <b>Ortsänderung Δs</b> (ohne Umkehr der zurückgelegte Weg). Bei konstantem v: Rechteck-Fläche v · t. Bei linearem v: Dreiecks- oder Trapez-Fläche."),
     ("Was bedeutet die <i>Steigung im v-t-Graphen</i>?",
      "Die <b>Beschleunigung a</b>. Bei einer geraden Linie: konstantes a. Bei einer Kurve: momentanes a als Tangentensteigung."),
     # Freier Fall
     ("Bewegungsgleichungen des freien Falls aus der Ruhe",
-     "Mit a = g, v₀ = 0, s₀ = 0:<br><b>v(t) = g · t</b><br><b>s(t) = ½ · g · t²</b>"),
+     "Mit a = g, v₀ = 0, s₀ = 0:<br><b>v(t) = g · t</b><br><b>h(t) = ½ · g · t²</b>"),
     ("Aufprallgeschwindigkeit nach einer Fallhöhe h (zeitfrei)",
      "Aus v² = 2 · g · h folgt:<br><b>v = √(2 · g · h)</b>"),
     ("Aus welcher Höhe muss ein Körper fallen, um beim Aufprall 50 km/h zu erreichen?",
@@ -156,11 +156,11 @@ p41_cards = [
     ("Bewegungsgleichungen des schiefen Wurfs (Ursprung am Abwurfort, y nach oben)",
      "<b>x(t) = v₀ · cos(α) · t</b><br><b>y(t) = v₀ · sin(α) · t − ½ · g · t²</b>"),
     ("Formel für die <i>Wurfweite</i> beim schiefen Wurf (gleiche Abwurf- und Auftreffhöhe)",
-     "<b>x_W = v₀² · sin(2α) / g</b><br>Maximum bei α = <b>45°</b>"),
+     "<b>s_x = v₀² · sin(2α) / g</b><br>Maximum bei α = <b>45°</b>"),
     ("Formel für die <i>maximale Wurfhöhe</i> beim schiefen Wurf",
      "<b>h_max = v₀² · sin²(α) / (2g)</b>"),
     ("Formel für die <i>Flugzeit</i> beim schiefen Wurf (gleiche Abwurf- und Auftreffhöhe)",
-     "<b>T_F = 2 · v₀ · sin(α) / g</b>"),
+     "<b>t_F = 2 · v₀ · sin(α) / g</b>"),
     ("Warum ist 45° der optimale Abwurfwinkel für die <i>Wurfweite</i> (bei gleicher Abwurf- und Auftreffhöhe)?",
      "Wegen sin(2α). Das ist maximal, wenn 2α = 90°, also <b>α = 45°</b>. Bei höherem oder tieferem Winkel: kürzere Weite."),
     # Kreisbewegung
@@ -190,7 +190,7 @@ p41_cards = [
     ("Was bedeutet eine negative Beschleunigung?",
      "Eine Beschleunigung entgegen der gewählten positiven Richtung. Bei einer Bewegung in positive Richtung heisst das <b>Verzögerung</b> (Verlangsamen). Bei einer Bewegung in negative Richtung beschleunigt sie den Körper."),
     ("Wie unterscheidet sich <i>Durchschnitts-</i> von <i>Momentangeschwindigkeit</i>?",
-     "<b>Durchschnitt</b>: v̄ = Δs / Δt über ein ganzes Intervall.<br><b>Moment</b>: v(t) = ds/dt zu einem Zeitpunkt — Tangentensteigung im s-t-Diagramm.<br>Bei konstantem v sind beide gleich."),
+     "<b>Durchschnitt</b>: v̄ = Δs / Δt über ein ganzes Intervall.<br><b>Moment</b>: v = Δs/Δt für ein sehr kleines Δt — Tangentensteigung im s-t-Diagramm.<br>Bei konstantem v sind beide gleich."),
 ]
 
 

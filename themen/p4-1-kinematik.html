@@ -205,7 +205,7 @@ MathJax = {
       <li>Ich kann die Geschwindigkeit als Vektor darstellen und damit Relativbewegungen berechnen.</li>
       <li>Ich kann Aufgaben zur gleichförmigen und zur gleichmässig beschleunigten Bewegung mit den drei Bewegungsgleichungen lösen.</li>
       <li>Ich kann Weg-Zeit- und Geschwindigkeit-Zeit-Diagramme über Steigung und Fläche lesen.</li>
-      <li>Ich kann den freien Fall und den schiefen Wurf beschreiben und den Bremsweg \(s=v_0^2/(2a)\) berechnen.</li>
+      <li>Ich kann den freien Fall und den schiefen Wurf beschreiben und den Bremsweg \(s=v_0^2/(2\,|a|)\) berechnen.</li>
       <li>Ich kann bei der Kreisbewegung Rotationsfrequenz, Winkelgeschwindigkeit und Zentripetalbeschleunigung bestimmen.</li>
     </ul>
   </div>
@@ -230,7 +230,7 @@ MathJax = {
     <span class="ah-trigger" tabindex="0" role="button" aria-haspopup="true" aria-label="Worauf achten? zu dieser Animation">💡 Worauf achten?</span>
     <div class="ah-pop" role="tooltip">
       <span class="ah-titel">Worauf achten?</span>
-      <div class="ah-text"><ul><li>Ziehe den orangen Punkt direkt im Diagramm: die Momentangeschwindigkeit springt zwischen den farbig markierten Phasen.</li><li>Setze \(t_1 = 0\) und \(t_2 = 60\;\text{min}\): die Durchschnittsgeschwindigkeit der ganzen Fahrt ist \(120\;\text{km/h}\) — obwohl der Zug auf freier Strecke \(140\text{–}160\;\text{km/h}\) fährt.</li><li>Ziehe die gestrichelten Marker \(t_1\) und \(t_2\): liegt das Intervall ganz in einer konstanten Phase, ist \(\bar{v}\) gleich der Momentangeschwindigkeit.</li><li>Lege das Intervall über den Zwischenhalt: \(\bar{v}\) sinkt deutlich, obwohl der Zug vorher und nachher schnell fährt.</li></ul></div>
+      <div class="ah-text"><ul><li>Ziehe den orangen Punkt direkt im Diagramm: Die Momentangeschwindigkeit steigt in den grünen Phasen, sinkt in den roten und bleibt in den blauen gleich.</li><li>Setze \(t_1 = 0\) und \(t_2 = 60\;\text{min}\): die Durchschnittsgeschwindigkeit der ganzen Fahrt ist \(120\;\text{km/h}\) — obwohl der Zug auf freier Strecke \(140\text{–}160\;\text{km/h}\) fährt.</li><li>Ziehe die gestrichelten Marker \(t_1\) und \(t_2\): liegt das Intervall ganz in einer konstanten Phase, ist \(\bar{v}\) gleich der Momentangeschwindigkeit.</li><li>Lege das Intervall über den Zwischenhalt: \(\bar{v}\) sinkt deutlich, obwohl der Zug vorher und nachher schnell fährt.</li></ul></div>
     </div>
   </div>
   <div class="anim-hinweis rechts">
@@ -308,7 +308,7 @@ MathJax = {
   <div class="block-titel">📘 Geschwindigkeit</div>
   <p>Die <strong>Durchschnittsgeschwindigkeit</strong> ist die zurückgelegte Strecke pro Zeit:</p>
   \[ \bar{v} = \frac{\Delta s}{\Delta t} \]
-  <p>Die <strong>Momentangeschwindigkeit</strong> ist die Geschwindigkeit zu einem bestimmten Zeitpunkt — formal der Grenzwert für \( \Delta t \to 0 \). In Vektor-Form:</p>
+  <p>Die <strong>Momentangeschwindigkeit</strong> ist die Geschwindigkeit zu einem bestimmten Zeitpunkt — formal der Grenzwert für \( \Delta t \to 0 \). In Vektor-Form gilt für ein sehr kleines \(\Delta t\):</p>
   \[ \vec{v} = \frac{\Delta \vec{s}}{\Delta t} \]
   <p>Der Geschwindigkeits-Vektor zeigt in Richtung der Bewegung. Sein <strong>Betrag</strong> — umgangssprachlich auch <em>Tempo</em> — gibt an, wie schnell die Bewegung ist, ohne Richtung. SI-Einheit: m/s (auch km/h gebräuchlich, mit \( 1\;\text{m/s} = 3.6\;\text{km/h} \)).</p>
 </div>
@@ -374,7 +374,8 @@ MathJax = {
   <div class="block-titel">📘 Beschleunigung</div>
   <p>Die <strong>Beschleunigung</strong> ist die Änderung der Geschwindigkeit pro Zeit:</p>
   \[ \vec{a} = \frac{\Delta \vec{v}}{\Delta t} \]
-  <p>SI-Einheit: \(\text{m/s}^2\). Positive Beschleunigung in Bewegungsrichtung bedeutet schneller werden; negative (oft als <em>Bremsbeschleunigung</em> oder <em>Verzögerung</em> bezeichnet) bedeutet langsamer werden.</p>
+  <p>SI-Einheit: \(\text{m/s}^2\). Zeigt die Beschleunigung in Bewegungsrichtung, wird der Körper schneller. Zeigt sie dagegen, wird er langsamer (<em>Bremsbeschleunigung</em> oder <em>Verzögerung</em>).</p>
+  <p>Das Vorzeichen von \(a\) sagt nur, ob die Beschleunigung in die gewählte positive Richtung zeigt: Bei einer Bewegung in positive Richtung bedeutet \(a \lt 0\) bremsen, bei einer Bewegung in negative Richtung bedeutet \(a \lt 0\) schneller werden.</p>
 </div>
 
 
@@ -504,12 +505,13 @@ Ort: \(s = 6\;\text{m/s} \cdot 15\;\text{s} = 90\;\text{m}\).</div></details></d
   <div class="block-titel">🔷 Herleitung</div>
   <p>Bei konstanter Beschleunigung \(a\) gilt für die Geschwindigkeit:</p>
   \[ v(t) = v_0 + a \cdot t \]
-  <p>Der zurückgelegte Weg ergibt sich als Fläche unter dem \(v\)-\(t\)-Graph. Bei einem Trapez mit den Seiten \(v_0\) und \(v(t)\) und der Breite \(t\):</p>
+  <p>Die Ortsänderung \(s - s_0\) ergibt sich als Fläche unter dem \(v\)-\(t\)-Graph. Bei einem Trapez mit den Seiten \(v_0\) und \(v(t)\) und der Breite \(t\):</p>
   <div class="cv-wrap" style="max-width:430px;margin:12px auto">
     <canvas id="herl-cv" height="220" role="img" aria-label="v-t-Diagramm: eine Gerade steigt von v null bei t gleich null auf v von t. Die Fläche darunter ist ein schraffiertes Trapez mit den parallelen Seiten v null und v von t und der Breite t — sie entspricht dem zurückgelegten Weg."></canvas>
   </div>
   \[ s(t) = s_0 + v_0 \cdot t + \tfrac{1}{2} \cdot a \cdot t^{\,2} \]
-  <p>Eliminiert man die Zeit, folgt die <em>zeitlose Bewegungsgleichung</em>. Dazu die erste Gleichung nach \(t\) auflösen und in die zweite einsetzen:</p>
+  <p>Solange der Körper nicht umkehrt, ist die Ortsänderung auch der zurückgelegte Weg. Flächen unter der Zeitachse zählen negativ: Dort bewegt sich der Körper zurück.</p>
+  <p>Eliminiert man die Zeit, folgt die <em>zeitfreie Bewegungsgleichung</em> (auch <em>zeitlose Gleichung</em>). Dazu die erste Gleichung nach \(t\) auflösen und in die zweite einsetzen:</p>
   \[ t = \frac{v - v_0}{a} \qquad\Rightarrow\qquad s - s_0 = v_0 \cdot \frac{v - v_0}{a} + \frac{1}{2}\,a \cdot \left( \frac{v - v_0}{a} \right)^{\!2} = \frac{v^{\,2} - v_0^{\,2}}{2\,a} \]
   <p>Umgestellt:</p>
   \[ v^{\,2} = v_0^{\,2} + 2 \cdot a \cdot (s - s_0) \]
@@ -531,7 +533,7 @@ Ort: \(s = 6\;\text{m/s} \cdot 15\;\text{s} = 90\;\text{m}\).</div></details></d
     <span class="ah-trigger" tabindex="0" role="button" aria-haspopup="true" aria-label="Erkenntnis zu dieser Animation">✓ Erkenntnis</span>
     <div class="ah-pop" role="tooltip">
       <span class="ah-titel">Erkenntnis</span>
-      <div class="ah-text"><ul><li>Konstante Beschleunigung: \(a\)-\(t\) waagrecht, \(v\)-\(t\) Gerade, \(s\)-\(t\) Parabel.</li><li>Steigung der \(v\)-\(t\)-Geraden ist \(a\); Steigung der \(s\)-\(t\)-Kurve ist \(v(t)\).</li><li>Fläche unter \(a\)-\(t\) ergibt \(\Delta v\), Fläche unter \(v\)-\(t\) ergibt \(s\).</li><li>\(v(t) = v_0 + a \cdot t\)</li><li>\(s(t) = s_0 + v_0 \cdot t + \tfrac{1}{2}\,a \cdot t^{2}\)</li></ul></div>
+      <div class="ah-text"><ul><li>Konstante Beschleunigung: \(a\)-\(t\) waagrecht, \(v\)-\(t\) Gerade, \(s\)-\(t\) Parabel.</li><li>Steigung der \(v\)-\(t\)-Geraden ist \(a\); Steigung der \(s\)-\(t\)-Kurve ist \(v(t)\).</li><li>Fläche unter \(a\)-\(t\) ergibt \(\Delta v\), Fläche unter \(v\)-\(t\) ergibt \(\Delta s\).</li><li>\(v(t) = v_0 + a \cdot t\)</li><li>\(s(t) = s_0 + v_0 \cdot t + \tfrac{1}{2}\,a \cdot t^{2}\)</li></ul></div>
     </div>
   </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -601,7 +603,7 @@ Ort: \(s = 6\;\text{m/s} \cdot 15\;\text{s} = 90\;\text{m}\).</div></details></d
 <summary class="mc-kopf">✏️ Mini-Check</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Wie sieht das \(a\)-\(t\)-Diagramm einer gleichmässig beschleunigten Bewegung aus?</p><ul class="mc-optionen"><li data-opt="A">eine waagrechte Linie</li><li data-opt="B">eine steigende Gerade</li><li data-opt="C">eine Parabel</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>A.</strong> Die Beschleunigung ist konstant, also waagrecht. (Das \(v\)-\(t\)-Diagramm ist eine Gerade, das \(s\)-\(t\)-Diagramm eine Parabel.)</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Bei gleichmässig beschleunigter Bewegung wächst der zurückgelegte Weg <span class="mc-luecke"></span> mit der Zeit.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">quadratisch — \(s \sim t^2\) (wegen \(s = \tfrac{1}{2}a\,t^2\)).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Ein Körper startet aus der Ruhe mit \(a = 2\;\text{m/s}^2\). Geschwindigkeit und Weg nach \(5\;\text{s}\)?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(v = a\cdot t = 2 \cdot 5 = 10\;\text{m/s}\); \(\;\; s = \tfrac{1}{2}a\,t^2 = \tfrac{1}{2}\cdot 2 \cdot 5^2 = 25\;\text{m}\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Ein Körper startet aus der Ruhe mit \(a = 2\;\text{m/s}^2\). Geschwindigkeit und Weg nach \(5\;\text{s}\)?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(v = a\cdot t = 2\;\text{m/s}^2 \cdot 5\;\text{s} = 10\;\text{m/s}\); \(\;\; s = \tfrac{1}{2}a\,t^2 = \tfrac{1}{2}\cdot 2\;\text{m/s}^2 \cdot (5\;\text{s})^2 = 25\;\text{m}\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Ein Auto bremst aus \(20\;\text{m/s}\) mit \(a = -5\;\text{m/s}^2\) bis zum Stillstand. Wie lang ist der Bremsweg?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Aus \(v^2 = v_0^2 + 2\,a\,s\) mit \(v = 0\): \(0 = 20^2 + 2\cdot(-5)\cdot s \Rightarrow 400 = 10\,s \Rightarrow s = 40\;\text{m}\).</div></details></div>
 </details>
 
@@ -695,9 +697,29 @@ Ort: \(s = 6\;\text{m/s} \cdot 15\;\text{s} = 90\;\text{m}\).</div></details></d
 <summary class="mc-kopf">✏️ Mini-Check</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Ohne Luftwiderstand fallen eine schwere und eine leichte Kugel aus gleicher Höhe …</p><ul class="mc-optionen"><li data-opt="A">die schwere kommt zuerst an</li><li data-opt="B">beide kommen gleichzeitig an</li><li data-opt="C">die leichte kommt zuerst an</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Im freien Fall ist die Beschleunigung für alle Körper gleich \(g\) — die Masse spielt keine Rolle.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Beim freien Fall nimmt die Geschwindigkeit in jeder Sekunde um rund <span class="mc-luecke"></span> zu.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(9.81\;\text{m/s}\) — das ist die Fallbeschleunigung \(g\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Wie lange fällt ein Körper frei aus \(20\;\text{m}\) Höhe?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(t = \sqrt{\dfrac{2h}{g}} = \sqrt{\dfrac{2 \cdot 20}{9.81}} \approx 2.02\;\text{s}\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Ein Stein fällt \(3\;\text{s}\) lang frei. Aus welcher Höhe wurde er losgelassen, und mit welcher Geschwindigkeit trifft er auf?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Höhe: \(h = \tfrac{1}{2}g\,t^2 = \tfrac{1}{2}\cdot 9.81 \cdot 3^2 \approx 44.1\;\text{m}\). Aufprall: \(v = g\,t = 9.81 \cdot 3 \approx 29.4\;\text{m/s}\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Wie lange fällt ein Körper frei aus \(20\;\text{m}\) Höhe?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(t = \sqrt{\dfrac{2h}{g}} = \sqrt{\dfrac{2 \cdot 20\;\text{m}}{9.81\;\text{m/s}^2}} \approx 2.02\;\text{s}\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Ein Stein fällt \(3\;\text{s}\) lang frei. Aus welcher Höhe wurde er losgelassen, und mit welcher Geschwindigkeit trifft er auf?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Höhe: \(h = \tfrac{1}{2}g\,t^2 = \tfrac{1}{2}\cdot 9.81\;\text{m/s}^2 \cdot (3\;\text{s})^2 \approx 44.1\;\text{m}\). Aufprall: \(v = g\,t = 9.81\;\text{m/s}^2 \cdot 3\;\text{s} \approx 29.4\;\text{m/s}\).</div></details></div>
 </details>
+
+<h3 id="senkrechter-wurf">Senkrechter Wurf nach oben</h3>
+
+<p>Beim senkrechten Wurf nach oben zählt die Richtung nach oben positiv. Die Beschleunigung ist die ganze Zeit \(a = -g\): beim Steigen, am höchsten Punkt und beim Fallen.</p>
+
+\[ v(t) = v_0 - g \cdot t \qquad y(t) = y_0 + v_0 \cdot t - \tfrac{1}{2} \cdot g \cdot t^{\,2} \]
+
+\[ v^{\,2} = v_0^{\,2} - 2 \cdot g \cdot (y - y_0) \]
+
+<p>Am höchsten Punkt ist die <strong>Geschwindigkeit</strong> null, die Beschleunigung aber nicht. Daraus folgen Steigzeit und Steighöhe:</p>
+
+\[ t_{\text{S}} = \frac{v_0}{g} \qquad h_{\max} = \frac{v_0^{\,2}}{2 \cdot g} \]
+
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel — Ball senkrecht nach oben</div>
+  <p>Ein Ball wird mit \(12\;\text{m/s}\) senkrecht nach oben geworfen. Wie lange steigt er, und wie hoch kommt er über den Abwurfpunkt?</p>
+  \[ t_{\text{S}} = \frac{v_0}{g} = \frac{12\;\text{m/s}}{9.81\;\text{m/s}^2} \approx 1.22\;\text{s} \]
+  \[ h_{\max} = \frac{v_0^{\,2}}{2 \cdot g} = \frac{(12\;\text{m/s})^2}{2 \cdot 9.81\;\text{m/s}^2} \approx 7.34\;\text{m} \]
+  <p>Zurück auf Abwurfhöhe ist er nach der doppelten Steigzeit, mit gleich grosser Geschwindigkeit nach unten.</p>
+</div>
 
 <h2 id="wurfparabel">Parabolische Bewegung (Schiefer Wurf)</h2>
 
@@ -705,7 +727,23 @@ Ort: \(s = 6\;\text{m/s} \cdot 15\;\text{s} = 90\;\text{m}\).</div></details></d
 
 \[ x(t) = v_0 \cos\alpha \cdot t \qquad y(t) = v_0 \sin\alpha \cdot t - \tfrac{1}{2} g \cdot t^{\,2} \]
 
-<p>Eliminiert man die Zeit, ergibt sich für die Bahnkurve eine <strong>Parabel</strong>.</p>
+<p>Eliminiert man die Zeit, ergibt sich für die Bahnkurve eine <strong>Parabel</strong>. Die Komponenten der Geschwindigkeit sind:</p>
+
+\[ v_x = v_0 \cos\alpha \qquad v_y(t) = v_0 \sin\alpha - g \cdot t \]
+
+<p>Liegen Abwurf und Landung gleich hoch, gilt für Flugzeit, Wurfhöhe und Wurfweite:</p>
+
+\[ t_{\text{F}} = \frac{2 \cdot v_0 \sin\alpha}{g} \qquad h_{\max} = \frac{(v_0 \sin\alpha)^2}{2 \cdot g} \]
+
+\[ s_x = v_x \cdot t_{\text{F}} = \frac{v_0^{\,2} \cdot \sin(2\alpha)}{g} \]
+
+<div class="block block-def">
+  <div class="block-titel">📘 Waagrechter Wurf</div>
+  <p>Beim waagrechten Wurf ist \(\alpha = 0\). Aus der Höhe \(h\) dauert er gleich lang wie der freie Fall:</p>
+  \[ t_{\text{F}} = \sqrt{\frac{2h}{g}} \qquad s_x = v_0 \cdot t_{\text{F}} \]
+  <p>Beim Aufprall hat die senkrechte Komponente den Betrag \(v_y = g \cdot t_{\text{F}}\). Geschwindigkeit und Winkel zum Boden folgen aus dem rechtwinkligen Dreieck:</p>
+  \[ v = \sqrt{v_0^{\,2} + v_y^{\,2}} \qquad \tan\beta = \frac{v_y}{v_0} \]
+</div>
 
 <!-- ANIM 4: Wurfparabel — Slider v0 und Winkel -->
 <div class="widget">
@@ -784,7 +822,7 @@ Ort: \(s = 6\;\text{m/s} \cdot 15\;\text{s} = 90\;\text{m}\).</div></details></d
 <summary class="mc-kopf">✏️ Mini-Check</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Aus welchem Abwurfwinkel ergibt sich (ohne Luftwiderstand) die grösste Wurfweite?</p><ul class="mc-optionen"><li data-opt="A">\(30°\)</li><li data-opt="B">\(45°\)</li><li data-opt="C">\(60°\)</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Bei \(45°\) ist \(\sin(2\alpha) = \sin 90° = 1\) maximal, also auch die Weite \(s_x = \dfrac{v_0^{\,2}\sin(2\alpha)}{g}\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Beim schiefen Wurf ist die waagrechte Teilbewegung <span class="mc-luecke"></span>, die senkrechte ist gleichmässig beschleunigt.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">gleichförmig — horizontal wirkt keine Kraft, daher konstante Geschwindigkeit.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Ein Ball wird waagrecht mit \(10\;\text{m/s}\) aus \(5\;\text{m}\) Höhe geworfen. Wie weit fliegt er bis zum Aufprall?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Fallzeit \(t = \sqrt{\dfrac{2h}{g}} = \sqrt{\dfrac{2\cdot 5}{9.81}} \approx 1.01\;\text{s}\); Weite \(s_x = v_0\cdot t \approx 10 \cdot 1.01 = 10.1\;\text{m}\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Ein Ball wird waagrecht mit \(10\;\text{m/s}\) aus \(5\;\text{m}\) Höhe geworfen. Wie weit fliegt er bis zum Aufprall? Wie schnell und unter welchem Winkel zum Boden trifft er auf?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Fallzeit \(t = \sqrt{\dfrac{2h}{g}} = \sqrt{\dfrac{2\cdot 5\;\text{m}}{9.81\;\text{m/s}^2}} \approx 1.01\;\text{s}\); Weite \(s_x = v_0\cdot t \approx 10\;\text{m/s} \cdot 1.01\;\text{s} = 10.1\;\text{m}\). Aufprall: \(v_y = g \cdot t \approx 9.90\;\text{m/s}\), \(v = \sqrt{v_0^2 + v_y^2} \approx 14.1\;\text{m/s}\) und \(\tan\beta = \dfrac{v_y}{v_0} \approx 0.990\), also \(\beta \approx 44.7°\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Im selben Moment wird ein Ball fallen gelassen und ein zweiter waagrecht weggeworfen — beide aus gleicher Höhe. Welcher landet zuerst?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Beide gleichzeitig. Die senkrechte Bewegung ist von der waagrechten unabhängig: gleiche Höhe und gleiche vertikale Beschleunigung \(g\) ergeben dieselbe Fallzeit.</div></details></div>
 </details>
 
@@ -850,8 +888,8 @@ Ort: \(s = 6\;\text{m/s} \cdot 15\;\text{s} = 90\;\text{m}\).</div></details></d
       </div>
       <div class="sl-grp">
       <label>Winkelgeschw. \(\omega\):</label>
-      <input type="range" id="a5-omega" min="0.3" max="3" value="1.5" step="0.1">
-      <span class="sl-val" id="a5-omega-val">1.5 rad/s</span>
+      <input type="range" id="a5-omega" min="0.3" max="3" value="2.5" step="0.1">
+      <span class="sl-val" id="a5-omega-val">2.5 rad/s</span>
 
       </div>
     </div>
@@ -862,10 +900,10 @@ Ort: \(s = 6\;\text{m/s} \cdot 15\;\text{s} = 90\;\text{m}\).</div></details></d
     </div>
 
     <div class="live-box">
-      <div class="lb-item"><span class="lb-lab">\(v = \omega \cdot r\)</span><span class="lb-val" id="a5-v">3.00 m/s</span></div>
-      <div class="lb-item"><span class="lb-lab">\(a_z = \omega^2 \cdot r\)</span><span class="lb-val" id="a5-az">4.50 m/s²</span></div>
-      <div class="lb-item"><span class="lb-lab">Umlaufzeit \(T\)</span><span class="lb-val" id="a5-T">4.19 s</span></div>
-      <div class="lb-item"><span class="lb-lab">Frequenz \(f\)</span><span class="lb-val" id="a5-f">0.24 Hz</span></div>
+      <div class="lb-item"><span class="lb-lab">\(v = \omega \cdot r\)</span><span class="lb-val" id="a5-v">5.00 m/s</span></div>
+      <div class="lb-item"><span class="lb-lab">\(a_z = \omega^2 \cdot r\)</span><span class="lb-val" id="a5-az">12.50 m/s²</span></div>
+      <div class="lb-item"><span class="lb-lab">Umlaufzeit \(T\)</span><span class="lb-val" id="a5-T">2.51 s</span></div>
+      <div class="lb-item"><span class="lb-lab">Frequenz \(f\)</span><span class="lb-val" id="a5-f">0.40 Hz</span></div>
     </div>
 
     <div class="cv-wrap">
@@ -888,8 +926,8 @@ Ort: \(s = 6\;\text{m/s} \cdot 15\;\text{s} = 90\;\text{m}\).</div></details></d
 <summary class="mc-kopf">✏️ Mini-Check</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Wohin zeigt bei der gleichförmigen Kreisbewegung die Beschleunigung?</p><ul class="mc-optionen"><li data-opt="A">tangential (in Bewegungsrichtung)</li><li data-opt="B">zum Kreismittelpunkt</li><li data-opt="C">nach aussen</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Die Zentripetalbeschleunigung \(\vec a_z\) zeigt stets zum Mittelpunkt und hält den Körper auf der Bahn.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Die Bahngeschwindigkeit \(\vec v\) ist <span class="mc-luecke"></span> zur Kreisbahn gerichtet.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">tangential — in jedem Punkt in Richtung der Tangente.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Ein Punkt rotiert mit \(r = 0.5\;\text{m}\) und Umlaufzeit \(T = 2\;\text{s}\). Berechne \(\omega\), \(v\) und \(a_z\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(\omega = \dfrac{2\pi}{T} \approx 3.14\;\text{s}^{-1}\); \(\;\; v = \omega\,r \approx 1.57\;\text{m/s}\); \(\;\; a_z = \dfrac{v^2}{r} \approx 4.93\;\text{m/s}^2\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Ein Punkt am Rand eines Rades (Radius \(0.30\;\text{m}\)) dreht sich mit \(120\) Umdrehungen pro Minute. Bahngeschwindigkeit und Zentripetalbeschleunigung?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">\(f = \dfrac{120}{60\;\text{s}} = 2\;\text{Hz}\), \(\;\omega = 2\pi f \approx 12.57\;\text{s}^{-1}\). Dann \(v = \omega\,r \approx 3.77\;\text{m/s}\) und \(a_z = \omega^2 r \approx 47.4\;\text{m/s}^2\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Ein Punkt rotiert mit \(r = 0.5\;\text{m}\) und Umlaufzeit \(T = 2\;\text{s}\). Berechne \(\omega\), \(v\) und \(a_z\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(\omega = \dfrac{2\pi}{T} \approx 3.14\;\text{rad/s}\); \(\;\; v = \omega\,r \approx 1.57\;\text{m/s}\); \(\;\; a_z = \dfrac{v^2}{r} \approx 4.93\;\text{m/s}^2\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Ein Punkt am Rand eines Rades (Radius \(0.30\;\text{m}\)) dreht sich mit \(120\) Umdrehungen pro Minute. Bahngeschwindigkeit und Zentripetalbeschleunigung?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">\(f = \dfrac{120}{60\;\text{s}} = 2\;\text{Hz}\), \(\;\omega = 2\pi f \approx 12.57\;\text{rad/s}\). Dann \(v = \omega\,r \approx 3.77\;\text{m/s}\) und \(a_z = \omega^2 r \approx 47.4\;\text{m/s}^2\).</div></details></div>
 </details>
 
 <h2 id="relativbewegung">Vektoraddition — Relativbewegung</h2>
@@ -1004,8 +1042,8 @@ Ort: \(s = 6\;\text{m/s} \cdot 15\;\text{s} = 90\;\text{m}\).</div></details></d
   <div class="loesung-body" id="l1">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
-      <p>Mit \(v(t) = v_0 + a \cdot t = 4 + 2 \cdot 6 = 16\;\text{m/s}\) (Live-Anzeige bestätigt).</p>
-      <p>Mit \(s(t) = v_0 \cdot t + \tfrac{1}{2} a \cdot t^{\,2} = 4 \cdot 6 + \tfrac{1}{2} \cdot 2 \cdot 36 = 24 + 36 = 60\;\text{m}\).</p>
+      <p>Mit \(v(t) = v_0 + a \cdot t = 4\;\text{m/s} + 2\;\text{m/s}^2 \cdot 6\;\text{s} = 16\;\text{m/s}\) (Live-Anzeige bestätigt).</p>
+      <p>Mit \(s(t) = v_0 \cdot t + \tfrac{1}{2} a \cdot t^{\,2} = 4\;\text{m/s} \cdot 6\;\text{s} + \tfrac{1}{2} \cdot 2\;\text{m/s}^2 \cdot (6\;\text{s})^2 = 60\;\text{m}\).</p>
     </div>
   </div>
 </div>
@@ -1013,13 +1051,13 @@ Ort: \(s = 6\;\text{m/s} \cdot 15\;\text{s} = 90\;\text{m}\).</div></details></d
 <!-- A2: Rechnen freier Fall -->
 <div class="block block-aufg">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A2</span><span class="aufg-titel-text">Freier Fall — Aufprallgeschwindigkeit</span></div>
-  <p>Eine Münze fällt aus \(1.5\;\text{m}\) Höhe vom Tisch. Mit welcher Geschwindigkeit trifft sie auf den Boden? Wie lange dauert der Fall? (Verwende \(g = 9.81\;\text{m/s}^2\).)</p>
+  <p>Dir fällt eine Münze aus \(1.5\;\text{m}\) Höhe aus der Hand. Mit welcher Geschwindigkeit trifft sie auf den Boden? Wie lange dauert der Fall? (Verwende \(g = 9.81\;\text{m/s}^2\).)</p>
   <button class="loesung-toggle" onclick="toggleL('l2')">▶ Lösung</button>
   <div class="loesung-body" id="l2">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <p>Aus \(h = \tfrac{1}{2} g \cdot t^{\,2}\) folgt</p>
-      \[ t = \sqrt{\frac{2h}{g}} = \sqrt{\frac{2 \cdot 1.5}{9.81}} \approx 0.553\;\text{s} \]
+      \[ t = \sqrt{\frac{2h}{g}} = \sqrt{\frac{2 \cdot 1.5\;\text{m}}{9.81\;\text{m/s}^2}} \approx 0.553\;\text{s} \]
       <p>und mit \(v = g \cdot t\):</p>
       \[ v \approx 9.81 \cdot 0.553 \approx 5.42\;\text{m/s} \;\approx\; 19.5\;\text{km/h} \]
     </div>
@@ -1041,8 +1079,8 @@ Ort: \(s = 6\;\text{m/s} \cdot 15\;\text{s} = 90\;\text{m}\).</div></details></d
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
         <li>\(v_0 = 50\;\text{km/h} = \dfrac{50}{3.6}\;\text{m/s} \approx 13.9\;\text{m/s}\)</li>
-        <li>Aus \(v = v_0 + a \cdot t = 0\) folgt \[ t = -\frac{v_0}{a} = -\frac{13.9}{-5.0} \approx 2.78\;\text{s} \]</li>
-        <li>Bremsweg über die zeitlose Bewegungsgleichung: \[ s = -\frac{v_0^{\,2}}{2a} = -\frac{(13.9)^2}{2 \cdot (-5.0)} \approx 19.3\;\text{m} \]</li>
+        <li>Aus \(v = v_0 + a \cdot t = 0\) folgt \[ t = -\frac{v_0}{a} = -\frac{13.9\;\text{m/s}}{-5.0\;\text{m/s}^2} \approx 2.78\;\text{s} \]</li>
+        <li>Bremsweg über die zeitfreie Bewegungsgleichung: \[ s = -\frac{v_0^{\,2}}{2a} = -\frac{(13.9\;\text{m/s})^2}{2 \cdot (-5.0\;\text{m/s}^2)} \approx 19.3\;\text{m} \]</li>
       </ol>
     </div>
   </div>
@@ -1060,7 +1098,7 @@ Ort: \(s = 6\;\text{m/s} \cdot 15\;\text{s} = 90\;\text{m}\).</div></details></d
       \[ y(t_F) = v_0 \sin\alpha \cdot t_F - \tfrac{1}{2} g \cdot t_F^{\,2} = 0 \]
       \[ t_F = \frac{2 \cdot v_0 \cdot \sin\alpha}{g} = \frac{2 \cdot 13 \cdot \sin 40°}{9.81} \approx 1.70\;\text{s} \]
       <p>In dieser Flugzeit legt sie horizontal (gleichförmig, \(v_x = v_0 \cos\alpha\)) zurück:</p>
-      \[ s_x = v_0 \cos\alpha \cdot t_F = 13 \cdot \cos 40° \cdot 1.70 \approx 9.96 \cdot 1.70 \approx 17.0\;\text{m} \]
+      \[ s_x = v_0 \cos\alpha \cdot t_F = 13\;\text{m/s} \cdot \cos 40° \cdot 1.70\;\text{s} \approx 17.0\;\text{m} \]
       <p>Probe mit <a class="anim-ref" href="#anim-schiefer-wurf">Animation 4</a> (Winkel \(40^\circ\), \(v_0 = 13\;\text{m/s}\)): Wurfweite \(\approx 17\;\text{m}\) — passt.</p>
     </div>
   </div>
@@ -1075,8 +1113,8 @@ Ort: \(s = 6\;\text{m/s} \cdot 15\;\text{s} = 90\;\text{m}\).</div></details></d
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       \[ \omega = \frac{2\pi}{T} = \frac{2\pi}{6.0} \approx 1.047\;\text{rad/s} \]
-      \[ v = \omega \cdot r = 1.047 \cdot 4.0 \approx 4.19\;\text{m/s} \]
-      \[ a_z = \omega^2 \cdot r = (1.047)^2 \cdot 4.0 \approx 4.39\;\text{m/s}^2 \]
+      \[ v = \omega \cdot r = 1.047\;\text{rad/s} \cdot 4.0\;\text{m} \approx 4.19\;\text{m/s} \]
+      \[ a_z = \omega^2 \cdot r = (1.047\;\text{rad/s})^2 \cdot 4.0\;\text{m} \approx 4.39\;\text{m/s}^2 \]
       <p>Das ist etwa \(0.45\;g\) — die Fahrgäste werden mit knapp der halben Erdbeschleunigung zur Mitte hin beschleunigt.</p>
     </div>
   </div>
@@ -1098,7 +1136,7 @@ Ort: \(s = 6\;\text{m/s} \cdot 15\;\text{s} = 90\;\text{m}\).</div></details></d
       <ol class="aufg-liste">
         <li>Pythagoras für senkrecht stehende Vektoren: \[ |\vec{v}_{\text{Ufer}}| = \sqrt{3.0^{\,2} + 2.0^{\,2}} = \sqrt{13} \approx 3.61\;\text{m/s} \]</li>
         <li>Die Überquerung wird allein durch die Querkomponente bestimmt: \[ t = \frac{60\;\text{m}}{3.0\;\text{m/s}} = 20\;\text{s} \]</li>
-        <li>Drift entlang der Strömung in dieser Zeit: \[ d = v_F \cdot t = 2.0 \cdot 20 = 40\;\text{m} \]</li>
+        <li>Drift entlang der Strömung in dieser Zeit: \[ d = v_F \cdot t = 2.0\;\text{m/s} \cdot 20\;\text{s} = 40\;\text{m} \]</li>
       </ol>
     </div>
   </div>
@@ -1114,6 +1152,7 @@ Ort: \(s = 6\;\text{m/s} \cdot 15\;\text{s} = 90\;\text{m}\).</div></details></d
     <tr><td>Geradlinig gleichförmig</td><td>\(v = \text{const.}\)</td><td>\(s = s_0 + v \cdot t\)</td><td>\(a = 0\)</td></tr>
     <tr><td>Gleichmässig beschleunigt</td><td>\(v = v_0 + a \cdot t\)</td><td>\(s = s_0 + v_0 t + \tfrac{1}{2} a t^{\,2}\)</td><td>\(a = \text{const.}\)</td></tr>
     <tr><td>Freier Fall</td><td>\(v = g \cdot t\)</td><td>\(h = \tfrac{1}{2} g t^{\,2}\)</td><td>\(g \approx 9.81\;\text{m/s}^2\)</td></tr>
+    <tr><td>Wurf</td><td>\(v_x = v_0 \cos\alpha\)<br>\(v_y = v_0 \sin\alpha - g \cdot t\)</td><td>\(x = v_0 \cos\alpha \cdot t\)<br>\(y = v_0 \sin\alpha \cdot t - \tfrac{1}{2} g t^{\,2}\)</td><td>\(a_x = 0\)<br>\(a_y = -g\)</td></tr>
     <tr><td>Gleichförmige Kreisbewegung</td><td>\(v = \omega \cdot r\)</td><td>\(s = v \cdot t\) entlang Bahn</td><td>\(a_z = \tfrac{v^2}{r}\) zur Mitte</td></tr>
   </tbody>
 </table>
@@ -1123,7 +1162,7 @@ Ort: \(s = 6\;\text{m/s} \cdot 15\;\text{s} = 90\;\text{m}\).</div></details></d
   <li>Geschwindigkeit ist Weg pro Zeit, Beschleunigung ist Geschwindigkeitsänderung pro Zeit — beide sind Vektoren.</li>
   <li>Gleichförmig: \(v=\text{const.}\), \(s=s_0+v\cdot t\). Gleichmässig beschleunigt: \(v=v_0+a\cdot t\), \(s=s_0+v_0 t+\tfrac12 a t^2\).</li>
   <li>Der freie Fall ist eine gleichmässig beschleunigte Bewegung mit \(g\approx 9.81\;\text{m/s}^2\) — unabhängig von der Masse.</li>
-  <li>Der waagrechte Wurf setzt sich aus gleichförmiger Horizontal- und beschleunigter Vertikalbewegung zusammen.</li>
+  <li>Beim Wurf laufen zwei Bewegungen gleichzeitig und unabhängig ab: waagrecht gleichförmig, senkrecht gleichmässig beschleunigt mit \(g\).</li>
   <li>Bei der gleichförmigen Kreisbewegung bleibt der Betrag von \(v\) konstant, die Richtung ändert sich ständig.</li>
   <li>Die Zentripetalbeschleunigung \(a_z=v^2/r\) zeigt immer zur Kreismitte.</li>
   <li>Relativbewegungen werden durch vektorielle Addition der Geschwindigkeiten beschrieben.</li>
@@ -1655,7 +1694,7 @@ function drawA0() {
     // Beide Zeilen bleiben ganz im Bild und rechts der y-Achse
     const imBild = (x, w) => Math.min(cv.W - w / 2 - 4, Math.max(gr.cx(0) + w / 2 + 6, x));
     const vbX = X(t1) + 0.30 * (X(t2) - X(t1));
-    const vbT = 'v̄ = ' + vbar.toFixed(1) + ' km/h';
+    const vbT = 'Durchschnitt: ' + vbar.toFixed(1) + ' km/h';
     ctx.fillText(vbT, imBild(vbX, ctx.measureText(vbT).width), gr.cy(vbar) - 8);
     ctx.font = '13px "Source Sans 3",sans-serif'; ctx.fillStyle = '#7a6a92';
     const gfT = 'gleiche Fläche wie die Kurve';
@@ -1816,7 +1855,7 @@ function drawSekante() {
   const vtan = vOf(t0);
   document.getElementById('sek-t0-val').textContent = t0.toFixed(1) + ' s';
   document.getElementById('sek-dt-val').textContent = dtt.toFixed(1) + ' s';
-  flTex('sek-eq', ['\\bar{v} = \\frac{\\Delta s}{\\Delta t}', '= \\frac{' + texE(ds.toFixed(1),'m') + '}{' + texE(dtt.toFixed(1),'s') + '}',
+  flTex('sek-eq', ['\\bar{v} = \\frac{\\Delta s}{\\Delta t}', '= \\frac{' + texE(ds.toFixed(2),'m') + '}{' + texE(dtt.toFixed(1),'s') + '}',
                    '= ' + texE(vbar.toFixed(2),'m/s')]);
   flTex('sek-eq2', ['\\text{Tangente: } v(t_0) = a\\cdot t_0', '= ' + texE(SEK_A,'m/s') + '^2\\cdot ' + texE(t0.toFixed(1),'s'),
                     '= ' + texE(vtan.toFixed(2),'m/s')]);
@@ -2543,10 +2582,11 @@ function drawA4() {
 
   // Hinweis zur Achsenskalierung: breit einzeilig, schmal zweizeilig
   const HINW = '13px "Source Sans 3",sans-serif';
-  if (W >= 560) setze('Achsen verschieden skaliert — der Winkel wirkt im Bild grösser', [[W - 10, 56, 'right']], '#6b7280', HINW);
+  const wirkt = 'Winkel wirkt im Bild ' + (pxY > pxX ? 'grösser' : 'kleiner');
+  if (W >= 560) setze('Achsen verschieden skaliert — der ' + wirkt, [[W - 10, 56, 'right']], '#6b7280', HINW);
   else {
     setze('Achsen verschieden skaliert:', [[W - 8, 56, 'right']], '#6b7280', HINW);
-    setze('der Winkel wirkt im Bild grösser', [[W - 8, 72, 'right']], '#6b7280', HINW);
+    setze('der ' + wirkt, [[W - 8, 72, 'right']], '#6b7280', HINW);
   }
 
   // Zuerst die Pfeile (sie sitzen am engsten), dann α, Scheitel, Weite und Momentanhöhe
@@ -2648,6 +2688,25 @@ function a5Tick(ts) {
   drawA5();
   if (a5State.running) a5State.rafId = requestAnimationFrame(a5Tick);
 }
+// Text mit tiefgestelltem Index: «a_z», «v_Ufer»; achtet auf textAlign, umriss zeichnet hellen Grund
+function mitIndex(ctx, text, x, y, umriss) {
+  const f = typeof ctx.font === 'string' ? ctx.font : '13px sans-serif', al = ctx.textAlign, klein = f.replace(/(\d+(\.\d+)?)px/, (_, n) => Math.round(n * 0.77) + 'px');
+  const teile = text.split(/(_[A-Za-z]+)/).filter(Boolean).map(t => ({ tief: t[0] === '_', s: t.replace(/^_/, '') }));
+  teile.forEach(t => { ctx.font = t.tief ? klein : f; t.w = ctx.measureText(t.s).width; });
+  const breite = teile.reduce((a, t) => a + t.w, 0);
+  let p = al === 'center' ? x - breite / 2 : (al === 'right' ? x - breite : x);
+  ctx.textAlign = 'left';
+  [umriss, false].forEach((rand, k) => {
+    if (k === 0 && !rand) return;
+    let q = p;
+    teile.forEach(t => {
+      ctx.font = t.tief ? klein : f;
+      if (rand) ctx.strokeText(t.s, q, y + (t.tief ? 4 : 0)); else ctx.fillText(t.s, q, y + (t.tief ? 4 : 0));
+      q += t.w;
+    });
+  });
+  ctx.font = f; ctx.textAlign = al;
+}
 function drawA5() {
   const r     = +document.getElementById('a5-r').value;
   const omega = +document.getElementById('a5-omega').value;
@@ -2722,7 +2781,7 @@ function drawA5() {
   // a_z,max = 3²·3 = 27 m/s².
   const A5_VMAX = 9, A5_AZMAX = 27, A5_PX = scale * 1.9;
   const vLen = v / A5_VMAX * A5_PX;
-  drawArrow(ctx, px, py, px + tx * vLen, py + ty * vLen, '#1f6b3a', 2.8, 11);
+  if (vLen >= 11) drawArrow(ctx, px, py, px + tx * vLen, py + ty * vLen, '#1f6b3a', 2.8, 11);
   // Beschriftungen nur an Pfeilen, die lang genug sind — die Werte stehen
   // ohnehin in der Legende; an einem Stummel stapelten sie sich.
   if (vLen >= 14) {
@@ -2732,21 +2791,21 @@ function drawA5() {
 
   // Zentripetal-Beschleunigung (zur Mitte), Beschriftung neben der Pfeilmitte
   const aLen = az / A5_AZMAX * A5_PX;
-  drawArrow(ctx, px, py, px - nx * aLen, py - ny * aLen, '#9b1c1c', 2.5, 10);
+  if (aLen >= 10) drawArrow(ctx, px, py, px - nx * aLen, py - ny * aLen, '#9b1c1c', 2.5, 10);
   if (aLen >= 14) {
     ctx.fillStyle = '#9b1c1c';
-    ctx.fillText('a_z', px - nx * aLen * 0.5 + tx * 16, py - ny * aLen * 0.5 + ty * 16 + 4);
+    mitIndex(ctx, 'a_z', px - nx * aLen * 0.5 + tx * 16, py - ny * aLen * 0.5 + ty * 16 + 4);
   }
   // Werte als Legende oben links — bei kurzen Pfeilen kollidieren Beschriftungen
   // sonst miteinander und mit dem Radius.
   ctx.textAlign = 'left'; ctx.font = 'bold 13px JetBrains Mono,monospace';
   ctx.fillStyle = '#1f6b3a'; ctx.fillText('v   = ' + v.toFixed(2) + ' m/s', 12, 20);
-  ctx.fillStyle = '#9b1c1c'; ctx.fillText('a_z = ' + az.toFixed(2) + ' m/s²', 12, 38);
+  ctx.fillStyle = '#9b1c1c'; mitIndex(ctx, 'a_z = ' + az.toFixed(2) + ' m/s²', 12, 38);
   ctx.fillStyle = '#6b7280'; ctx.font = '13px "Source Sans 3",sans-serif';
   if (a5schmal) {
     ctx.fillText('Pfeillängen streng proportional', 12, 56);
-    ctx.fillText('(v bis 9 m/s; a_z bis 27 m/s²)', 12, 72);
-  } else ctx.fillText('Pfeillängen streng proportional (v bis 9 m/s; a_z bis 27 m/s²)', 12, 56);
+    mitIndex(ctx, '(v bis 9 m/s; a_z bis 27 m/s²)', 12, 72);
+  } else mitIndex(ctx, 'Pfeillängen streng proportional (v bis 9 m/s; a_z bis 27 m/s²)', 12, 56);
 
   // Mittelpunkt
   ctx.fillStyle = '#1c1a17';
@@ -2795,7 +2854,7 @@ function drawA6() {
   const gamma = Math.atan2(vRx, vRy) * 180 / Math.PI;  // Drift gegenüber Senkrechte (Fluss-Querung-Idealkurs)
 
   document.getElementById('a6-vu').textContent    = vR.toFixed(2) + ' m/s';
-  document.getElementById('a6-gamma').textContent = (vSy > 0 ? gamma : 0).toFixed(1) + '°';
+  document.getElementById('a6-gamma').textContent = vSy > 1e-9 ? gamma.toFixed(1) + '°' : '—';
 
   const a6el = document.getElementById('a6-cv'); a6el.style.width = '';
   const a6w = a6el.offsetWidth || 600;
@@ -2813,7 +2872,7 @@ function drawA6() {
   ctx.beginPath(); ctx.moveTo(0, H - 8); ctx.lineTo(W, H - 8); ctx.stroke();
   // Strömungspfeile (kleine, im Hintergrund)
   ctx.strokeStyle = 'rgba(60,100,140,0.5)'; ctx.lineWidth = 1.5;
-  for (let x = 20; x < W - 30; x += 60) {
+  if (vf > 0) for (let x = 20; x < W - 30; x += 60) {
     for (let y = 30; y < H - 30; y += 50) {
       drawArrow(ctx, x, y, x + 18, y, 'rgba(60,100,140,0.45)', 1.2, 5);
     }
@@ -2846,15 +2905,15 @@ function drawA6() {
     ctx.fillStyle = color;
     ctx.textAlign    = nx < -0.25 ? 'right'  : nx > 0.25 ? 'left' : 'center';
     ctx.textBaseline = ny < -0.25 ? 'bottom' : ny > 0.25 ? 'top'  : 'middle';
-    ctx.fillText(text, mx + nx * 16, my + ny * 16);
+    mitIndex(ctx, text, mx + nx * 16, my + ny * 16);
   }
 
   ctx.font = 'bold 13px JetBrains Mono,monospace';
   // Beschriftung an fester Stelle, mit hellem Grund
   function lab(text, x, y, color, align, base) {
     ctx.save(); ctx.textAlign = align; ctx.textBaseline = base;
-    ctx.strokeStyle = '#c0d8e8'; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeText(text, x, y);
-    ctx.fillStyle = color; ctx.fillText(text, x, y); ctx.restore();
+    ctx.strokeStyle = '#c0d8e8'; ctx.lineWidth = 4; ctx.lineJoin = 'round';
+    ctx.fillStyle = color; mitIndex(ctx, text, x, y, true); ctx.restore();
   }
   const lenS = Math.hypot(Sdx, Sdy) || 1;
   const ux = Sdx / lenS, uy = Sdy / lenS;              // Richtung von vₛ
@@ -2866,7 +2925,7 @@ function drawA6() {
   if (ohneFluss) {
     // Ohne Strömung ist v_Ufer = vₛ: ein Pfeil, eine Beschriftung
     drawArrow(ctx, ox, oy, Sx, Sy, '#9b1c1c', 3, 11);
-    lab('vₛ = v_Ufer', (ox + Sx) / 2 + nx * 22, (oy + Sy) / 2 + ny * 22, '#9b1c1c',
+    lab('v_S = v_Ufer', (ox + Sx) / 2 + nx * 22, (oy + Sy) / 2 + ny * 22, '#9b1c1c',
         nx < -0.25 ? 'right' : nx > 0.25 ? 'left' : 'center', Math.abs(nx) > 0.25 ? 'middle' : 'bottom');
   } else if (flach) {
     // Kollinear (β nahe 0° oder 180°): v_F und v_Ufer seitlich versetzt, damit
@@ -2876,14 +2935,14 @@ function drawA6() {
     drawArrow(ctx, Sx - nx * d, Sy - ny * d, Rx - nx * d, Ry - ny * d, '#5b2d8e', 2.8, 10);
     drawArrow(ctx, ox + nx * d, oy + ny * d, Rx + nx * d, Ry + ny * d, '#9b1c1c', 3, 11);
     const gegen = (Rdx - Sdx) * ux + (Rdy - Sdy) * uy < 0;   // Fluss gegen vₛ
-    if (gegen) lab('vₛ', Sx + ux * 12, Sy + uy * 12, '#1f6b3a', ux < 0 ? 'right' : 'left', 'middle');
-    else       lab('vₛ', (ox + Sx) / 2 - nx * 18, (oy + Sy) / 2 - ny * 18, '#1f6b3a', 'center', 'top');
+    if (gegen) lab('v_S', Sx + ux * 12, Sy + uy * 12, '#1f6b3a', ux < 0 ? 'right' : 'left', 'middle');
+    else       lab('v_S', (ox + Sx) / 2 - nx * 18, (oy + Sy) / 2 - ny * 18, '#1f6b3a', 'center', 'top');
     lab('v_F', (Sx + Rx) / 2 - nx * 22, (Sy + Ry) / 2 - ny * 22, '#5b2d8e', 'center', 'top');
     lab('v_Ufer', (ox + Rx) / 2 + nx * 18, (oy + Ry) / 2 + ny * 18, '#9b1c1c', 'center', 'bottom');
   } else {
     // Vektor vS (Schwimmer)
     drawArrow(ctx, ox, oy, Sx, Sy, '#1f6b3a', 2.8, 10);
-    vLabel(ox, oy, Sx, Sy, 'vₛ', '#1f6b3a');
+    vLabel(ox, oy, Sx, Sy, 'v_S', '#1f6b3a');
     // Vektor vF (Fluss) — von der vS-Spitze aus
     drawArrow(ctx, Sx, Sy, Rx, Ry, '#5b2d8e', 2.8, 10);
     vLabel(Sx, Sy, Rx, Ry, 'v_F', '#5b2d8e');
@@ -2917,7 +2976,7 @@ function drawA6Fluss() {
   ctx.beginPath(); ctx.moveTo(L, T); ctx.lineTo(W - Rm, T); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(L, B); ctx.lineTo(W - Rm, B); ctx.stroke();
   // Strömungspfeile
-  for (let y = T + 16; y < B - 8; y += 26)
+  if (+document.getElementById('a6-vf').value > 0) for (let y = T + 16; y < B - 8; y += 26)
     for (let x = L + 20; x < W - Rm - 30; x += 70)
       drawArrow(ctx, x, y, x + 18, y, 'rgba(60,100,140,0.40)', 1.2, 5);
   // x-Skala
@@ -2948,8 +3007,9 @@ function drawA6Fluss() {
   ctx.lineTo(px(0), py(A6_B) - 16); ctx.closePath(); ctx.fill();
   if (!erreicht) {
     ctx.fillStyle = '#9b1c1c'; ctx.font = 'bold 13px "Source Sans 3",sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('β = ' + document.getElementById('a6-beta').value + '°: keine Querkomponente — das Zielufer wird nie erreicht',
-                 W / 2, (T + B) / 2);
+    const kein = 'β = ' + document.getElementById('a6-beta').value + '°: keine Querkomponente', nie = 'das Zielufer wird nie erreicht';
+    if (W < 520) { ctx.fillText(kein + ',', W / 2, (T + B) / 2 - 9); ctx.fillText(nie, W / 2, (T + B) / 2 + 9); }
+    else ctx.fillText(kein + ' — ' + nie, W / 2, (T + B) / 2);
     return;
   }
   // Bahn bis zum aktuellen Zeitpunkt
