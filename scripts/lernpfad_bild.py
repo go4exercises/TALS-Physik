@@ -351,7 +351,7 @@ def welle(kurven, xmax, xschritt, ymax, yschritt, xname, yname, masse=(), punkte
     for i in range(-round(ymax / yschritt), round(ymax / yschritt) + 1):
         s += linie(0, -i * yschritt * py, b, -i * yschritt * py, '#ddd5c6', 1) + text(-7, -i * yschritt * py + 4.5, z(round(i * yschritt, 6)).replace('-', '−'), 'end', gr=13)
     s += pfeil(0, 0, b + 16, 0, TINTE, 1.6) + pfeil(0, h, 0, -2 * h - 16, TINTE, 1.6)
-    achse = lambda n: f'<tspan font-style="italic">{n[0]}</tspan>' + (f'<tspan dy="4" font-size="11">{n[1]}</tspan><tspan dy="-4">' if n[1] else '<tspan>') + f' [{n[2]}]</tspan>'
+    achse = lambda n: '<tspan font-style="italic"' + (' font-family="var(--serif)"' if n[0] == 'ϑ' else '') + f'>{n[0]}</tspan>' + (f'<tspan dy="4" font-size="11">{n[1]}</tspan><tspan dy="-4">' if n[1] else '<tspan>') + f' [{n[2]}]</tspan>'
     s += text(b + 16, h + 34, achse(xname), 'end') + text(8, -h - 12, achse(yname), 'start')
     for ampl, periode, phase, farbe, name, ort, *stueck in kurven:
         von, bis = stueck[0] if stueck else (0, xmax)

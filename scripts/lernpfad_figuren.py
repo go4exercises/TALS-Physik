@@ -364,7 +364,7 @@ def graph(kurven, xmax, xschritt, ymax, yschritt, xname, yname, alt, flaechen=()
     s += pfeil(0, 0, b + 16, 0, TINTE, 1.6) + pfeil(0, tief, 0, -h - 16, TINTE, 1.6)
     for ecken, farbe, name, ort in flaechen:
         s = '<polygon points="' + ' '.join(f'{z(X(x))},{z(Y(y))}' for x, y in ecken) + f'" fill="{farbe}" fill-opacity="0.22"/>' + s + (text(X(ort[0]), Y(ort[1]), name, farbe=farbe, mehr=' font-weight="600"') if name else '')
-    achse = lambda n: f'<tspan font-style="italic">{n[0]}</tspan>' + (f'<tspan dy="4" font-size="11">{n[1]}</tspan><tspan dy="-4">' if n[1] else '<tspan>') + f' [{n[2]}]</tspan>'
+    achse = lambda n: '<tspan font-style="italic"' + (' font-family="var(--serif)"' if n[0] == 'ϑ' else '') + f'>{n[0]}</tspan>' + (f'<tspan dy="4" font-size="11">{n[1]}</tspan><tspan dy="-4">' if n[1] else '<tspan>') + f' [{n[2]}]</tspan>'
     s += text(b + 16, tief + 34, achse(xname), 'end') + text(8, oben - 12, achse(yname), 'start')
     for zug, farbe, name, ort in kurven:
         s += '<polyline points="' + ' '.join(f'{z(X(x))},{z(Y(y))}' for x, y in zug) + f'" fill="none" stroke="{farbe}" stroke-width="3" stroke-linejoin="round"/>'
