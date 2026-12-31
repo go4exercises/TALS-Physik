@@ -281,7 +281,8 @@ def schaltung(baum, U=0, zeige='R', quelle='', alt='', ganz=True, namen=True, we
         if k['art'] == 'reihe':
             return sum(x[0] for x in g), max(x[1] for x in g), max(x[2] for x in g)
         h = sum(x[1] + x[2] for x in g) + 8 * (len(g) - 1)
-        return max(x[0] for x in g) + 28, h / 2, h / 2
+        knoten = (g[0][1] + h - g[-1][2]) / 2                    # Mitte zwischen dem ersten und dem letzten Zweig
+        return max(x[0] for x in g) + 28, knoten, h - knoten
 
     def male(k, x, y):                                           # vom linken Ende (x, y) aus; gibt die Zeichnung zurück
         b = groesse(k)[0]

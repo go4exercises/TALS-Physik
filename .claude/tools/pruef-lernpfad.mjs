@@ -120,10 +120,17 @@ async function blatt(niveau, ordnung) {
   const kopf = await p.evaluate(() => document.querySelector('.lpf-ansicht').textContent);
   await p.emulateMedia({ media: 'print' });                    // vor dem PDF messen: Es löst afterprint aus und beendet die Druckansicht
   const loesung = await p.evaluate(() => [...document.querySelectorAll('.lpf-weg, .lpf-res, .lpf-stand')].filter(e => e.offsetParent).length);
+  const breit = await p.evaluate(() => {                       // Satzbreite A4 mit 15 mm Rand: Ragt eine Figur hinaus, schneidet der Druck sie ab
+    const c = document.querySelector('.content'); c.style.width = '680px';
+    const rand = c.getBoundingClientRect().right + 1;
+    const r = [...document.querySelectorAll('.lpf-aufg .lpf-figuren svg')].filter(e => e.getClientRects().length && e.getBoundingClientRect().right > rand).map(e => e.closest('.lpf-aufg').id);
+    c.style.width = ''; return r;
+  });
   await p.emulateMedia({ media: null });
   await p.pdf({ path: `${ziel}/blatt-${niveau}.pdf`, preferCSSPageSize: true });
   const zurueck = await p.evaluate(() => { dispatchEvent(new Event('afterprint')); return !document.body.classList.contains('lpf-blatt'); });
   melde('Blatt', kopf, zurueck && !loesung, `${ziel}/blatt-${niveau}.pdf`);
+  melde('Blatt', 'Figuren in der Satzbreite', !breit.length, breit.join(', '));
 }
 
 async function niveaus() {

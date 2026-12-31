@@ -141,6 +141,7 @@ STIL = '''
   .lpf-blatt .lpf-teil { margin-bottom: 2.5mm; }
   .lpf-blatt .lpf-text { overflow: visible; } .lpf-blatt .lpf-antwort { gap: 1.5mm 7mm; }
   .lpf-blatt .lpf-figuren:not(.lpf-vier) { flex-wrap: nowrap; gap: 6mm; } .lpf-blatt .lpf-fig { min-width: 0; }
+  .lpf-blatt .lpf-vier { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); }
   .lpf-blatt .lpf-wahl { border: 0; background: none; color: var(--tinte); opacity: 1; padding: 0; min-height: 0; font-weight: 400; }
   .lpf-blatt .lpf-wahl::after { content: none; }
   .lpf-blatt .lpf-wahl::before { content: ''; display: inline-block; width: 3.4mm; height: 3.4mm; border: 1px solid var(--tinte); margin-right: 2mm; vertical-align: -0.5mm; }

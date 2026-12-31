@@ -88,6 +88,7 @@ EINHEIT = {
     'Pa': Pa, 'hPa': 100 * Pa, 'kPa': 1e3 * Pa, 'MPa': 1e6 * Pa, 'mbar': 100 * Pa, 'bar': 1e5 * Pa,
     'l': m ** 3 / 1000, 'dl': m ** 3 / 1e4, 'ml': m ** 3 / 1e6, 'hl': m ** 3 / 10,
     'K': K, 'A': A, 'mA': A / 1000, 'µA': A / 1e6, 'V': V, 'mV': V / 1000, 'kV': 1000 * V, 'Ω': V / A, 'kΩ': 1000 * V / A, 'MΩ': 1e6 * V / A, 'C': C, 'mC': C / 1000, 'µC': C / 1e6, 'nC': C / 1e9, 'Ah': A * h, 'mAh': A * h / 1000,
+    'CHF': Q(1), 'Rp': Q(0.01),
 }
 # min, l und g haben als Python-Namen schon eine Bedeutung oder sind leicht zu verwechseln
 # In Python heissen Mikro und Ohm um, us, uA, … und ohm, kohm, Mohm
