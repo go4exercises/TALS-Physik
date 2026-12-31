@@ -1,0 +1,3 @@
+"""Die fertigen Lernpfade in der Reihenfolge des Lehrplans; gelesen von build-lernpfade.py und verify_lernpfade.py.
+Ein Lernpfad kommt erst hierher, wenn er fertig geprüft ist: Von hier aus erscheint er auf der Übersicht lernpfade.html."""
+PFADE = ['p4_2']

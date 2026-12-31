@@ -91,6 +91,7 @@ function buildNav(cfg) {
     { href:`${prefix}formelsammlung.html`,  nr:'∑',   tit:'Formelsammlung',               cur:(cfg.id==='formeln') },
     { href:`${prefix}clips.html`,           nr:'▶',   tit:'Clips',                        cur:(cfg.id==='clips') },
     { href:`${prefix}leitprogramme.html`,   nr:'LP',  tit:'Leitprogramme',                cur:(cfg.id==='leitprogramme') },
+    { href:`${prefix}lernpfade.html`,       nr:'ÜB',  tit:'Lernpfade',                    cur:(cfg.id==='lernpfade') },
     // Simulationen und Werkzeuge: eigene Seiten in simulationen/ und werkzeuge/,
     // verlinkt aus dem Abschnitt der Themenseite (HOWTO-simulationen.md, HOWTO-werkzeuge.md)
     { href:`${prefix}simulationen.html`,    nr:'SIM', tit:'Simulationen',                 cur:(cfg.id==='simulationen') },
@@ -101,7 +102,7 @@ function buildNav(cfg) {
       tit:'Formelsammlung illustriert — zum Herunterladen und Drucken', extern:true },
   ];
   // Auf den Nachschlagen-Seiten startet im Mobilmenü «Nachschlagen» offen statt «Themen».
-  const refAktiv = ['glossar', 'kompetenzen', 'formeln', 'leitprogramme', 'simulationen', 'werkzeuge', 'praesentationen', 'clips'].includes(cfg.id);
+  const refAktiv = ['glossar', 'kompetenzen', 'formeln', 'leitprogramme', 'lernpfade', 'simulationen', 'werkzeuge', 'praesentationen', 'clips'].includes(cfg.id);
   function renderRefDropdown() {
     const intern = refItems.map(r =>
       `<a href="${r.href}" class="${r.cur?'dd-aktiv':''}"${r.extern?' target="_blank" rel="noopener"':''}>
@@ -142,7 +143,7 @@ function buildNav(cfg) {
       <li>Kapitel 0 Vorwissen (5 Seiten: Alltagstour, Rechnen, Grössen, Messen, SI-Basiseinheiten)</li>
       <li>Je Teilgebiet: interaktive Animationen, Aufgaben, Zusammenfassung, Druckseiten, Anki-Deck und externe Ressourcen</li>
       <li>Zu jedem Lerngebiet: Präsentationen, Leitprogramme, Clips, Werkzeuge und Simulationen</li>
-      <li><a href="${prefix}lernpfade/dynamik.html" class="meta-link">Lernpfad Dynamik</a>: Übungsaufgaben in vier Stufen mit Lösungsweg und Aufgabenblatt</li>
+      <li><a href="${prefix}lernpfade.html" class="meta-link">Lernpfade</a>: Übungsaufgaben zu einem Teilgebiet in vier Stufen mit Lösungsweg und Aufgabenblatt, die ersten zur Mechanik</li>
       <li>Kompetenzmatrix zu allen 44 Kompetenzen des RLP, mit Prüfaufgaben und Selbsteinschätzung</li>
       <li>Nachschlagen: Glossar und Formelsammlung, auch illustriert als PDF</li>
       <li>Schwesterprojekt: <a href="https://mathe.begreifbar.ch/" target="_blank" rel="noopener" class="meta-link">Mathe begreifbar</a> — gleicher Aufbau für das Fach Mathematik</li>

@@ -53,24 +53,42 @@ Felder je Aufgabe und Teil: im Kopf von `scripts/lernpfad_p4_2.py`. Zwei sind le
 - **`pruefung`** wird aus dem **Auftrag** gebildet, nie aus dem Resultat abgeschrieben. Sonst prüft der Test sich selbst.
 - **`werte`** gibt den Formelzeichen im Lösungsweg ihren Wert. Steht dort `a` und `m`, wird auch die Summe der gezeichneten Kräfte geprüft.
 
-Kräfteskizzen entstehen aus Beträgen in N (`scripts/lernpfad_figuren.py`): `hang()` für die schiefe Ebene, `von_oben()` für Kreisbahnen.
+**Einheiten** stehen in `scripts/lernpfad_einheiten.py`, für LaTeX wie für Python. Dort heisst das Gramm `gramm` (`g` ist die Fallbeschleunigung),
+der Liter `liter`, die Minute `minute`. `20\;°\text{C}` ist eine Temperatur und wird in Kelvin gerechnet, in Python `grad_c(20)`; eine
+Temperaturdifferenz schreibt man in `\text{K}`.
+
+**Figuren** entstehen aus Zahlenwerten, und der Selbsttest misst sie nach. Vor dem Selberzeichnen nachsehen, was es gibt:
+
+| Baustein | zeigt | in |
+|---|---|---|
+| `plan`, `hang`, `von_oben` | Kräfteskizze, schiefe Ebene, Kreisbahn | `lernpfad_figuren.py` |
+| `vt`, `graph` | Diagramm, auch mit Fläche unter der Linie und markierten Punkten | `lernpfad_figuren.py` |
+| `hebel` | Kräfte an einem Balken mit Hebelarmen; Momente und Kräfte müssen sich aufheben | `lernpfad_bild.py` |
+| `vektoren` | Kräfte an einem Punkt oder aneinandergehängt, Resultierende, Komponenten | `lernpfad_bild.py` |
+| `bilanz` | Energiebalken je Zustand, alle gleich hoch | `lernpfad_bild.py` |
+| `fluss` | Energieflussbild mit Nutzenergie und Verlusten | `lernpfad_bild.py` |
+
 Alle Pfeile einer Skizze haben denselben Massstab, verkürzte tragen zwei Querstriche. Ist ein Pfeil «kaum sichtbar», den Massstab oder
-die Angaben ändern, nicht die Grenze im Test.
+die Angaben ändern, nicht die Grenze im Test. Ausgangsfiguren (Situation ohne Lösung) stehen in der Datendatei.
 
 ## 4 · Bauen
 
-1. `scripts/lernpfad_p<lg>_<nr>.py` anlegen (Kopie von 4.2, Inhalt ersetzen); Kürzel in `PFADE` von `build-lernpfade.py` **und**
-   `verify_lernpfade.py`, dort auch `UMFANG`.
-2. `python3 scripts/verify_lernpfade.py` rechnet alles nach. Was er nicht lesen kann, meldet er als Fehler.
-3. `python3 scripts/build-lernpfade.py`, danach `build-seo.py`. Die HTML-Datei ist ganz generiert, nie von Hand ändern.
-4. Einbinden (§6), erst nach der Freigabe.
+1. `scripts/lernpfad_p<lg>_<nr>.py` anlegen (Aufbau wie 4.2, Inhalt ersetzen). Was nur für dieses Thema gilt, steht in der Datendatei:
+   `SEITE` (Titel, Präsentation oder Liste davon, Sätze zu Skizzen und Rechnen), `UMFANG` (Aufgaben und Teile je Abschnitt und Stufe),
+   `SKIZZE = False`, wenn nicht jede Aufgabe eine Kräfteskizze braucht, `HILFEN` (eigene Rechenhilfen für `pruefung`).
+2. `python3 scripts/verify_lernpfade.py --nur p4_3 --lose` rechnet alles nach. Was er nicht lesen kann, meldet er als Fehler. «Lose» sind
+   Teile, deren Wortlaut mit der Rechnung nicht verbunden ist: selber lesen.
+3. `python3 scripts/build-lernpfade.py --nur p4_3`. Die HTML-Datei ist ganz generiert, nie von Hand ändern.
+4. Ist der Lernpfad geprüft, das Kürzel in `scripts/lernpfade_liste.py` eintragen: Von dort lesen beide Skripte, und daraus entsteht die
+   Übersicht `lernpfade.html`.
+5. Einbinden (§6).
 
 ## 5 · Prüfen
 
 | Was | Womit |
 |---|---|
 | Resultate, Lösungswege, Einheiten, Kräftepfeile | `verify_lernpfade.py` (im Pre-Flight) |
-| Merkt der Test Fehler überhaupt? | `verify_lernpfade.py --gegenprobe` (rund 15 s): verfälscht jede Ziffer einzeln |
+| Merkt der Test Fehler überhaupt? | `verify_lernpfade.py --gegenprobe` (rund 20 s): verfälscht jede Ziffer einzeln |
 | Knöpfe, Antippen, Filter, Ordnung, Breite, Druck | `node .claude/tools/pruef-lernpfad.mjs <url> <ordner>` (rund 45 s; Zusatz `1280`, `360` oder `blatt` prüft nur diesen Teil) |
 | Aussehen | die Bilder und die Seiten des Aufgabenblatts ansehen |
 | Fachlich und didaktisch | Skill `check-quali` |
@@ -87,13 +105,13 @@ Beim lokalen Server einen freien Port wählen: Auf 8899 läuft oft jener einer M
    sich der Lernpfad nach Kompetenz geordnet an dieser Stelle. Ohne das Feld steht dort «Lernpfad folgt».
 2. **Themenseite:** Kasten «✏️ Aufgaben zum Üben» oben beim Verweis auf das Leitprogramm; im **Leitprogramm** eine
    Zeile nach dem Gesamttest (`scripts/lp/<name>/seite.py`).
-3. **Startseite:** Kachel unter «Üben». Sie zeigt auf den einzigen Lernpfad; ab dem zweiten auf eine Übersicht wie in Mathe.
-4. **`build-seo.py`:** Eintrag in `SEITEN`, `noindex` nur bis zur Freigabe; **`build-suchindex.py`** laufen lassen.
-5. **`nav.js`** (Panel «Ausblick»), `README.md`, `CLAUDE.md`.
+3. **Übersicht** `lernpfade.html`: entsteht aus `lernpfade_liste.py`. Startseite und Menü «Nachschlagen» zeigen dorthin.
+4. **`build-seo.py`:** Eintrag in `SEITEN`; **`build-kompetenzen.py`** und **`build-suchindex.py`** laufen lassen.
+5. `README.md`, `CLAUDE.md`.
 
 ## 7 · Die Seite
 
 Der Kopf ist kompakt: «So arbeitest du» eingeklappt, Übersicht, darunter **eine Zeile** mit zwei Auswahllisten (Niveau, Ordnung) und dem
 Druckknopf, auch bei 360 px. Geordnet wird nach Teilkapitel oder Kompetenz (die erste im Feld `kompetenz` zählt). Das Aufgabenblatt zeigt
 die gewählte Ansicht ohne Lösungen: jede Aufgabe mit allen Teilaufgaben am Stück, danach der Platz zum Lösen aus `platz()`. Gespeichert
-wird nichts. Änderungen am Aussehen gehören in `build-lernpfade.py` und über `OFFEN` in `scripts/abgleich.py` auch nach Mathe.
+wird nichts. `karo=60` bei der Aufgabe druckt 60 mm Karopapier unter eine Zeichenaufgabe, `platz` am Teil ersetzt die Schätzung. Änderungen am Aussehen gehören in `build-lernpfade.py` und über `OFFEN` in `scripts/abgleich.py` auch nach Mathe.

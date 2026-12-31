@@ -229,6 +229,12 @@ SEITEN = {
                 'Kontrollfragen im Clip, Übungen mit Rückmeldung und Gesamttest als PDF.',
    themen=['Physik', 'Kinematik', 'Geschwindigkeit', 'Beschleunigung', 'freier Fall',
            'Wurf', 'Relativbewegung', 'Kreisbewegung', 'Leitprogramm']),
+ 'lernpfade.html': dict(
+   ort='Nachschlagen · Lernpfade',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfade — Übungsaufgaben mit Lösungsweg',
+   beschreibung='Lernpfade zur Physik der Berufsmaturität: Übungsaufgaben zu einem Teilgebiet in vier Stufen, je mit Resultat und ganzem Lösungsweg, auch als Aufgabenblatt.',
+   themen=['Physik', 'Aufgaben mit Lösungen', 'Übungen', 'Berufsmaturität']),
  'lernpfade/dynamik.html': dict(
    ort='Lernpfad · Dynamik',
    typ='article', lrt='Aufgabensammlung',

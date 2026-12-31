@@ -323,6 +323,7 @@ def seiten_aus_navjs(root):
                                  ('simulationen.html', 'SIM', 'Simulationen', 'thema'),
                                  ('werkzeuge.html', 'WZ', 'Werkzeuge', 'thema'),
                                  ('praesentationen.html', 'PRÄ', 'Präsentationen', 'thema'),
+                                 ('lernpfade.html', 'ÜB', 'Lernpfade', 'thema'),
                                  ('clips.html', '▶', 'Clips', 'thema')]:
         if os.path.exists(os.path.join(root, url)):
             seiten.append({'nr': nr, 'titel': titel, 'url': url, 'mode': mode})

@@ -16,7 +16,7 @@ r"""Selbsttest der Lernpfade (scripts/lernpfad_*.py), im Pre-Flight aufgerufen. 
   6. Umfang (UMFANG), Pflichtfelder, eindeutige ids, kein ß, kein Dezimalkomma.
 Was sich nicht auswerten lässt, ist ein Fehler, sonst würde ein unlesbarer Ausdruck still als geprüft gelten.
 
-  python3 scripts/verify_lernpfade.py [--check]
+  python3 scripts/verify_lernpfade.py [--check] [--nur p4_3] [--lose]   --lose zeigt Teile, deren Wortlaut mit der Rechnung nicht verbunden ist
   python3 scripts/verify_lernpfade.py --gegenprobe   verfälscht jede Ziffer einzeln und zeigt, was der Test nicht merkt
                                                      (nach dem Bau von Hand aufrufen, nicht im Pre-Flight)
 """
@@ -25,106 +25,21 @@ import math
 import os
 import re
 import sys
+from concurrent.futures import ProcessPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-PFADE = ['p4_2']
-# (Abschnitt, Stufe): (Aufgaben, Teilaufgaben) nach dem Auftrag vom 30.12.2026; Richtwerte, im Kern dürfen es mehr sein
-UMFANG = {'p4_2': {('A', 'kern'): (6, 16), ('A', 'vertiefung'): (1, 2), ('B', 'kern'): (6, 22), ('B', 'vertiefung'): (2, 4),
-                   ('C', 'kern'): (7, 14), ('C', 'vertiefung'): (3, 6), ('D', 'kern'): (4, 8), ('D', 'vertiefung'): (3, 6),
-                   ('E', 'vertiefung'): (4, 10), ('F', 'kern'): (4, 8), ('F', 'vertiefung'): (2, 4),
-                   ('', 'anwendung'): (8, 20), ('', 'zusatz'): (5, 10)}}
+from lernpfad_einheiten import EINHEIT, EINHEITEN, N, NULLPUNKT, Einheit, K, Q, Unlesbar, arccos, arcsin, arctan, cos, g, grad, h, kg, m, s, sin, tan  # noqa: E402
+from lernpfade_liste import PFADE  # noqa: E402
+
 PFLICHT = ('id', 'abschnitt', 'kompetenz', 'stufe', 'titel', 'auftrag', 'teile')
 MATHE = re.compile(r'\\\((.*?)\\\)|\\\[(.*?)\\\]', re.S)
-fehler, zahl = [], dict(resultate=0, wahl=0, gleichungen=0, terme=0, angaben=0, figuren=0, pfeile=0)
+fehler, lose, zahl = [], [], dict(resultate=0, wahl=0, gleichungen=0, terme=0, angaben=0, figuren=0, pfeile=0, bilder=0)
 
 
-# ── Grössen mit Einheit: Dimension (kg, m, s) ─────────────────────────────────────────────────────
-class Q:
-    def __init__(self, v, d=(0, 0, 0)):
-        self.v, self.d = float(v), tuple(d)
-
-    @staticmethod
-    def von(x):
-        return x if isinstance(x, Q) else Q(x)
-
-    def _gleich(self, o, was):
-        o = Q.von(o)
-        if self.d != o.d and 0 not in (self.v, o.v):             # 0 darf ohne Einheit stehen
-            raise Einheit(f'{was}: {self} und {o} haben verschiedene Einheiten')
-        return o, self.d if self.v else o.d
-
-    def __add__(self, o):
-        o, d = self._gleich(o, 'Summe')
-        return Q(self.v + o.v, d)
-
-    def __sub__(self, o):
-        o, d = self._gleich(o, 'Differenz')
-        return Q(self.v - o.v, d)
-
-    def __mul__(self, o):
-        o = Q.von(o)
-        return Q(self.v * o.v, (a + b for a, b in zip(self.d, o.d)))
-
-    def __truediv__(self, o):
-        o = Q.von(o)
-        return Q(self.v / o.v, (a - b for a, b in zip(self.d, o.d)))
-
-    def __pow__(self, n):
-        n = n.v if isinstance(n, Q) else n
-        return Q(self.v ** n, (a * n for a in self.d))
-
-    def __neg__(self):
-        return Q(-self.v, self.d)
-
-    def __radd__(self, o):
-        return Q.von(o) + self
-
-    def __rsub__(self, o):
-        return Q.von(o) - self
-
-    def __rtruediv__(self, o):
-        return Q.von(o) / self
-
-    def __lt__(self, o):
-        return self.v < self._gleich(o, 'Vergleich')[0].v
-
-    def __gt__(self, o):
-        return self.v > self._gleich(o, 'Vergleich')[0].v
-
-    __rmul__ = __mul__
-
-    def __repr__(self):
-        return f'{self.v:.6g} {self.d}'
-
-
-class Unlesbar(Exception):
-    pass
-
-
-class Einheit(Exception):
-    pass
-
-
-kg, m, s = Q(1, (1, 0, 0)), Q(1, (0, 1, 0)), Q(1, (0, 0, 1))
-N, h = kg * m / s ** 2, 3600 * s
-grad = math.pi / 180
-EINHEIT = dict(kg=kg, g=kg / 1000, grad=Q(grad), proz=Q(0.01), t=1000 * kg, m=m, cm=m / 100, mm=m / 1000, km=1000 * m, s=s, min=60 * s, h=h, N=N, kN=1000 * N)
-g = 9.81 * m / s ** 2
-
-
+# ── Einheiten: lernpfad_einheiten.py ──────────────────────────────────────────────────────────────
 def lesbar(tex):
     r"""Grad und Prozent als Einheit schreiben, Tausender ohne Abstand: 12° wird 12\;\text{grad}, 14\,000 wird 14000."""
-    return re.sub(r'(?<=\d)\\,(?=\d{3})', '', tex).replace('°', r'\;\text{grad}').replace(r'\%', r'\text{proz}')
-
-
-def winkelfunktion(f, x):
-    x = Q.von(x)
-    if any(x.d):
-        raise Einheit(f'{f.__name__}: {x} ist keine reine Zahl')
-    return Q(f(x.v))
-
-
-sin, cos, tan, arcsin, arctan = ((lambda x, f=f: winkelfunktion(f, x)) for f in (math.sin, math.cos, math.tan, math.asin, math.atan))
+    return re.sub(r'(?<=\d)\\,(?=\d{3})', '', tex).replace(r'°\text{C}', r'\;\text{gradC}').replace('°', r'\;\text{grad}').replace(r'\%', r'\text{proz}')
 
 
 def einheit(t):
@@ -341,15 +256,15 @@ def staerker(F, m1, m2):
     return 'beide gleich stark' if a1 == a2 else 'Person 1' if a1 > a2 else 'Person 2'
 
 
-NAMEN = dict(sin=sin, cos=cos, tan=tan, arcsin=arcsin, arctan=arctan, pi=math.pi, grad=grad, gramm=kg / 1000, endtempo=endtempo, grenzwinkel=grenzwinkel, steigung=steigung,
-             grenztempo=grenztempo, resttempo=resttempo, bremsstrecke=bremsstrecke, grenzlast=grenzlast, fahrzeit=fahrzeit, anzeige=anzeige, seil_hang=seil_hang, hang_gegen=hang_gegen, t=1000 * kg,
+NAMEN = dict(EINHEITEN, sin=sin, cos=cos, tan=tan, arcsin=arcsin, arctan=arctan, arccos=arccos, pi=math.pi, grad_c=lambda x: Q(x + NULLPUNKT, K.d), grad=grad, endtempo=endtempo, grenzwinkel=grenzwinkel, steigung=steigung,
+             grenztempo=grenztempo, resttempo=resttempo, bremsstrecke=bremsstrecke, grenzlast=grenzlast, fahrzeit=fahrzeit, anzeige=anzeige, seil_hang=seil_hang, hang_gegen=hang_gegen,
              skizze_hang=skizze_hang, pro_minute=pro_minute, zentri=zentri, faktor=faktor, kreispfeil=kreispfeil, zentripetal=zentripetal, summe_null=summe_null, kraftart=kraftart, skizze=skizze, koffer=koffer, gegenkraft=gegenkraft, haftkraft=haftkraft, reibungsart=reibungsart, staerker=staerker,
-             cm=m / 100, mm=m / 1000, urteil=urteil, vergleich=vergleich, tempo=tempo, seilkraft=seilkraft, kg=kg, m=m, s=s, N=N, kN=1000 * N, km=1000 * m, h=h, g=g, bremsweg=bremsweg, anfahrt=anfahrt, reibungszahl=reibungszahl)
+             urteil=urteil, vergleich=vergleich, tempo=tempo, seilkraft=seilkraft, g=g, bremsweg=bremsweg, anfahrt=anfahrt, reibungszahl=reibungszahl)
 
 
 # ── LaTeX lesen ───────────────────────────────────────────────────────────────────────────────────
-GROESSE = r'(?P<delta>\\Delta\s*)?(?P<buchst>\\mu(?![a-zA-Z])|\\rho(?![a-zA-Z])|\\alpha(?![a-zA-Z])|\\omega(?![a-zA-Z])|\\pi(?![a-zA-Z])|[a-zA-Z])(?:_(?:\{\\text\{(?P<i1>[\w,]+)\}\}|\{(?P<i2>\w+)\}|(?P<i3>\w)))?'
-TOKEN = re.compile(r'(?P<befehl>\\cdot|\\frac|\\sqrt|\\(?:sin|cos|tan|arctan|arcsin)(?![a-z]))|\\text\{(?P<einh>[\w/]+)\}(?:\^(?P<hoch>\d))?|' + GROESSE + r'|\d+(?:\.\d+)?|[-+()^{}]')
+GROESSE = r'(?P<delta>\\Delta\s*)?(?P<buchst>\\mu(?![a-zA-Z])|\\rho(?![a-zA-Z])|\\alpha(?![a-zA-Z])|\\omega(?![a-zA-Z])|\\eta(?![a-zA-Z])|\\beta(?![a-zA-Z])|\\gamma(?![a-zA-Z])|\\lambda(?![a-zA-Z])|\\vartheta(?![a-zA-Z])|\\pi(?![a-zA-Z])|[a-zA-Z])(?:_(?:\{\\text\{(?P<i1>[\w,]+)\}\}|\{(?P<i2>\w+)\}|(?P<i3>\w)))?'
+TOKEN = re.compile(r'(?P<befehl>\\cdot|\\frac|\\sqrt|\\(?:sin|cos|tan|arctan|arcsin|arccos)(?![a-z]))|\\text\{(?P<einh>[\w/]+)\}(?:\^(?P<hoch>\d))?|' + GROESSE + r'|\d+(?:\.\d+)?|[-+()^{}/]')
 
 
 def zerlege(tex):
@@ -371,6 +286,11 @@ def zerlege(tex):
         else:
             tok.append(k.group(0))
         i = k.end()
+    # 20 °C ist eine Temperatur, keine Differenz: gleich in Kelvin umrechnen, ein Vorzeichen davor gehört zur Zahl
+    while '@gradC^1@' in tok:
+        i = tok.index('@gradC^1@')
+        minus = i > 1 and tok[i - 2] == '-' and (i == 2 or tok[i - 3] in ('(', '{'))
+        tok[i - 1 - minus:i + 1] = [f"{(-1 if minus else 1) * float(tok[i - 1]) + NULLPUNKT}", '@K^1@']
     return tok
 
 
@@ -403,6 +323,9 @@ class Leser:
                 v = v * self.potenz()
             elif x and x[0] == '@':                              # nur Zahl mal Einheit steht ohne Malpunkt
                 v = v * self.potenz()
+            elif x == '/' and (self.t[self.i + 1:self.i + 2] or ' ')[0][0] == '@':      # \text{m}^3/\text{s}
+                self.nimm()
+                v = v / self.potenz()
             elif x and (x in ('(', '\\frac', '\\sin', '\\cos', '\\tan') or x[0] in '#0123456789'):
                 raise Unlesbar(f'Malpunkt fehlt vor {x}')
             else:
@@ -442,7 +365,7 @@ class Leser:
         if x == '\\frac':
             z = self.gruppe()
             return z / self.gruppe()
-        if x[1:] in ('sin', 'cos', 'tan', 'arcsin', 'arctan'):   # das Argument ist ein Zeichen, eine Klammer oder eine Gradzahl
+        if x[1:] in ('sin', 'cos', 'tan', 'arcsin', 'arctan', 'arccos'):   # das Argument ist ein Zeichen, eine Klammer oder eine Gradzahl
             v = self.grund()
             if self.da() and self.da()[0] == '@':
                 v = v * self.grund()
@@ -464,12 +387,17 @@ def wert(tex, env):
 REL = re.compile(r'(\\approx|\\lt(?![a-z])|\\gt(?![a-z])|=)')
 
 
+EINH = r'\\text\{[\w/]+\}(?:\^\d)?(?:/\\text\{\w+\}(?:\^\d)?)?'
+ZAHL_EINHEIT = r'\d+(?:\.\d+)?(?:\s*\\cdot 10\^\{-?\d+\})?\s*\\;\s*' + EINH
+
+
 def rundung(tex):
     """Halbe Einheit der letzten gezeigten Stelle in SI, None bei einem Term."""
-    k = re.fullmatch(r'\s*-?(\d+(?:\.(\d+))?)\s*(?:\\;)?\s*(\\text\{[\w/]+\}(?:\^\d)?)?\s*', tex)
+    k = re.fullmatch(r'\s*-?(\d+(?:\.(\d+))?)\s*(?:\\cdot 10\^\{(-?\d+)\})?\s*(?:\\;)?\s*(' + EINH + r')?\s*', tex)
     if not k:
         return None
-    return 0.5000001 * 10 ** -len(k.group(2) or '') * (wert('1' + k.group(3), {}).v if k.group(3) else 1)
+    faktor = 1 if not k.group(4) or 'gradC' in k.group(4) else wert('1' + k.group(4), {}).v
+    return 0.5000001 * 10 ** (int(k.group(3) or 0) - len(k.group(2) or '')) * faktor
 
 
 def kette(tex, env):
@@ -496,8 +424,15 @@ def formeln(t):
     return [a or b for a, b in MATHE.findall(t)]
 
 
+hilfen = {}                                                      # HILFEN der gerade geprüften Datendatei
+
+
+_E = '(?:' + '|'.join(sorted([*EINHEITEN, 'grad'], key=len, reverse=True)) + r')(?:\*\*\d)?'
+PY_ANGABE = re.compile(r'(?<![\w.])\d+(?:\.\d+)?(?:e-?\d+)?\*' + _E + r'(?:/' + _E + r')?(?!\w)')
+
+
 def rechne(ausdruck):
-    return eval(ausdruck, dict(NAMEN))
+    return eval(ausdruck, {**NAMEN, **hilfen})
 
 
 # ── Figuren ───────────────────────────────────────────────────────────────────────────────────────
@@ -506,6 +441,107 @@ PFEIL = re.compile(r'<g data-kraft="(\w+)" data-n="([^"]+)" data-px="[^"]+" data
 
 
 def figur_pruefen(f, wo):
+    """Jede Figur mit Messwerten wird nachgemessen; gibt die Kräfte der Kräfteskizze zurück."""
+    zahl['bilder'] += 1
+    for marke, pruefer in (('data-masse', kraefteskizze), ('data-hebel', hebelbild), ('data-vektoren', vektorbild), ('data-bilanz', bilanzbild), ('data-fluss', flussbild)):
+        if marke in f:
+            return pruefer(f, wo)
+    if not any(x in f for x in ('data-vt', 'data-graph', 'data-ohne-mass')):
+        fehler.append(f'{wo}: Figur der Lösung ohne Messwerte (graph, bilanz, hebel, …; sonst data-ohne-mass="1")')
+    return {}
+
+
+def melder(wo):
+    return lambda t: fehler.append(f'{wo} Figur: {t}')
+
+
+def gemessen(innen):
+    """Pfeil, so wie er gezeichnet ist: Fuss der ersten Schaftlinie und Spitze des Dreiecks."""
+    x1, y1 = map(float, re.search(r'<line x1="([^"]+)" y1="([^"]+)"[^>]+stroke-width="(?:1\.6|1\.8|2|2\.6|3|4)"', innen).groups())
+    x2, y2 = map(float, re.search(r'points="([^ ]+) ', innen).group(1).split(','))
+    return x1, y1, x2, y2
+
+
+def hebelbild(f, wo):
+    """Kräfte an einem Balken: Pfeile massstäblich, Angriffspunkte an der richtigen Stelle, Summe der Momente null (und der Kräfte, wenn alle da sind)."""
+    zahl['figuren'] += 1
+    melde = melder(wo)
+    pxn, pxm, dreh, alle, gleich = map(float, re.search(r'data-hebel="([^"]+)"', f).group(1).split(';'))
+    fx = fy = moment = gross = 0
+    for name, daten, innen in re.findall(r'<g data-last="([^"]+)" data-n="([^"]+)"><g>(.*?)</g>', f, re.S):
+        zahl['pfeile'] += 1
+        ort, kx, ky = map(float, daten.split(';'))
+        x1, y1, x2, y2 = gemessen(innen)
+        if abs(x1 - ort * pxm) > 0.2:
+            melde(f'{name} greift nicht bei {ort} m an')
+        if math.hypot(x2 - x1 - kx * pxn, y2 - y1 + ky * pxn) > 0.4:
+            melde(f'{name}: Pfeil {x2 - x1:.1f}, {y1 - y2:.1f} statt {kx * pxn:.1f}, {ky * pxn:.1f} Bildpunkte')
+        if math.hypot(x2 - x1, y2 - y1) < 7:
+            melde(f'{name} ist kaum sichtbar')
+        fx, fy, moment, gross = fx + kx, fy + ky, moment + (ort - dreh) * ky, max(gross, math.hypot(kx, ky))
+    spann = float(re.search(r'data-spann="([^"]+)"', f).group(1))
+    if gleich and abs(moment) > 2e-3 * gross * spann:
+        melde(f'Summe der Momente ist {moment:.4g} N·m statt null')
+    if alle and math.hypot(fx, fy) > 2e-3 * gross:
+        melde(f'Summe der Kräfte ist {fx:.4g}, {fy:.4g} N statt null')
+    return {}
+
+
+def vektorbild(f, wo):
+    """Vektoren von einem Punkt aus oder aneinandergehängt: Länge und Richtung im Massstab, die Resultierende ist die Summe der übrigen."""
+    zahl['figuren'] += 1
+    melde = melder(wo)
+    px, resu = re.search(r'data-vektoren="([^";]+);(\w*)"', f).groups()
+    px, summe, res = float(px), [0, 0], None
+    for name, n, art, innen in re.findall(r'<g data-vek="([^"]+)" data-n="([^"]+)" data-art="(\w+)">(?:<g>)?(.*?)</g>', f, re.S):
+        zahl['pfeile'] += 1
+        kx, ky = map(float, n.split(';'))
+        x1, y1, x2, y2 = gemessen(innen)
+        if math.hypot(x2 - x1 - kx * px, y2 - y1 + ky * px) > 0.4:
+            melde(f'{name}: Pfeil {x2 - x1:.1f}, {y1 - y2:.1f} statt {kx * px:.1f}, {ky * px:.1f} Bildpunkte')
+        if art == 'kraft':
+            summe = [summe[0] + kx, summe[1] + ky]
+        elif art == 'res':
+            res = (kx, ky)
+    gross = max(map(abs, summe + [1e-9]))
+    if resu == 'null' and math.hypot(*summe) > 1e-2 * float(re.search(r'data-gross="([^"]+)"', f).group(1)):
+        melde(f'Summe {summe} ist nicht null')
+    if resu == 'summe' and (res is None or math.hypot(res[0] - summe[0], res[1] - summe[1]) > 5e-3 * gross):
+        melde(f'Resultierende {res} ist nicht die Summe {summe}')
+    return {}
+
+
+def bilanzbild(f, wo):
+    """Energiebalken: Höhe im Massstab, und alle Säulen sind gleich hoch (Energieerhaltung, auch mit Motor und Reibung)."""
+    zahl['figuren'] += 1
+    melde = melder(wo)
+    px, gleich = map(float, re.search(r'data-bilanz="([^"]+)"', f).group(1).split(';'))
+    summen = {}
+    for saeule, wert_, hoehe in re.findall(r'<rect[^>]* data-saeule="(\d+)" data-j="([^"]+)" data-h="([^"]+)"', f):
+        summen[saeule] = summen.get(saeule, 0) + float(wert_)
+        if abs(float(wert_) * px - float(hoehe)) > 0.1:
+            melde(f'Balken {float(wert_):.4g} J ist {hoehe} statt {float(wert_) * px:.1f} Bildpunkte hoch')
+    if gleich and max(summen.values()) - min(summen.values()) > 3e-3 * max(summen.values()):
+        melde(f'die Säulen sind verschieden hoch: {summen}')
+    return {}
+
+
+def flussbild(f, wo):
+    """Energieflussbild: Breite im Massstab, was hineingeht, kommt heraus."""
+    zahl['figuren'] += 1
+    melde = melder(wo)
+    ein, *aus = [(float(a), float(b)) for a, b in re.findall(r'data-strom="([^"]+)" data-breit="([^"]+)"', f)]
+    if abs(ein[0] - sum(a for a, _ in aus)) > 2e-3 * ein[0]:
+        melde(f'{ein[0]:.4g} hinein, {sum(a for a, _ in aus):.4g} hinaus')
+    if any(abs(b / a - ein[1] / ein[0]) > 0.02 * ein[1] / ein[0] for a, b in aus):
+        melde('ein Strom ist nicht im Massstab gezeichnet')
+    return {}
+
+
+ALIAS = {'F_Auf': 'F_A'}                                         # Name der Kraft im Text, wenn er vom Kurznamen der Figur abweicht
+
+
+def kraefteskizze(f, wo):
     mit_ges, oben = 'data-ges="0"' not in f, 'data-oben="1"' in f
     melde = lambda t: fehler.append(f'{wo} Kräfteskizze: {t}')
     zahl['figuren'] += 1
@@ -602,6 +638,8 @@ def teil_pruefen(a, wo, t, erster):
             melde(f'Antwort «{t["resultat"]}», ausgerechnet «{soll}», zur Wahl stehen {t["wahl"]}')
         soll = ()
     res = [] if 'wahl' in t else formeln(t['resultat'])
+    if 'wahl' not in t and all(x is None or isinstance(x, bool) for x in (soll if isinstance(soll, tuple) else (soll,))):
+        lose.append(f"{wo}: {t['resultat']}")                    # der Wortlaut ist mit der Rechnung nicht verbunden: selber lesen
     i = 0
     for x in soll if isinstance(soll, tuple) else (soll,):
         if isinstance(x, bool):
@@ -620,7 +658,7 @@ def teil_pruefen(a, wo, t, erster):
         if abs(v.v - x.v) > (rundung(letzt) or 1e-3 * abs(x.v)):
             melde(f'Resultat {letzt.strip()} = {v}, pruefung = {x}')
         ziffern = re.match(r'\s*-?0*\.?0*(\d[\d.]*)', letzt)
-        if rundung(letzt) and ziffern and len(ziffern.group(1).replace('.', '')) not in (2, 3) and not re.search(r'\d00\b', letzt):
+        if rundung(letzt) and ziffern and len(ziffern.group(1).replace('.', '')) not in (2, 3) and not re.search(r'\d00\b', letzt) and not t.get('genau'):
             melde(f'Resultat {letzt.strip()} hat nicht 2 oder 3 signifikante Ziffern')
 
     # 2. alle Gleichungen, dazu einzelne Zahlen und Terme (sie müssen lesbar sein)
@@ -635,12 +673,12 @@ def teil_pruefen(a, wo, t, erster):
     # 3. Angaben
     text = a['auftrag'] + t['text']
     for k, v in quelle.items():
-        if re.fullmatch(r'-?[\d.]+(?:\*[\w/*]+)?', v) and not v.startswith('0*') and not v.endswith('*g'):
+        if (re.fullmatch(r'-?[\d.]+(?:\*[\w/*]+)?', v) or re.fullmatch(r'grad_c\(-?[\d.]+\)', v)) and not v.startswith('0*') and not v.endswith('*g'):
             z = v.split('*')[0].lstrip('-')
             soll_v = Q.von(rechne(v))
             zahl['angaben'] += 1
             ganz = text + t['loesung']
-            zahlen = re.findall(r'\d+(?:\.\d+)?(?:\s*\\;\s*\\text\{[\w/]+\}(?:\^\d)?)?', ganz)
+            zahlen = re.findall(ZAHL_EINHEIT + r'|\d+(?:\.\d+)?', ganz)
             glieder = [x for f in formeln(ganz) for x in REL.split(f)[0::2]]
             gefunden = False
             for x in zahlen + glieder:
@@ -655,9 +693,9 @@ def teil_pruefen(a, wo, t, erster):
     # 3b. Die pruefung rechnet mit den Zahlen der Aufgabenstellung (abgelesene Werte stehen im Diagramm)
     # Fragen zum Ankreuzen ohne Zahlen rechnen mit Beispielwerten
     if ('wahl' not in t or a.get('kraefte_gegeben') is True) and not any('data-vt' in f or 'data-graph' in f for f in liste(a.get('figur'))):
-        da = [wert(x, {}) for x in re.findall(r'\d+(?:\.\d+)?\s*\\;\s*\\text\{[\w/]+\}(?:\^\d)?', a['auftrag'] + ''.join(x['text'] for x in a['teile']))]
+        da = [wert(x, {}) for x in re.findall(ZAHL_EINHEIT, a['auftrag'] + ''.join(x['text'] for x in a['teile']))]
         da += [Q.von(rechne(quelle[k])) for k in a.get('probe', ()) if k in quelle]      # Buchstaben der Aufgabe: Beispielwerte
-        for x in re.findall(r'(?<![\w.])\d+(?:\.\d+)?\*(?:kg/m\*\*3|m\*\*2|kg|grad|gramm|kN/m|kN|km/h|N/m|N|m/s\*\*2|m/s|cm|mm|m|s|t)\b', t['pruefung']):
+        for x in PY_ANGABE.findall(t['pruefung']):
             q = Q.von(rechne(x))
             if q.v and not (x.endswith('*kg') and 'm' in a.get('probe', ())) and not any(w.d == q.d and abs(w.v - q.v) <= 1e-9 * w.v for w in da):
                 melde(f'pruefung: {x} steht nicht im Auftrag')
@@ -670,7 +708,7 @@ def teil_pruefen(a, wo, t, erster):
     for f in liste(t.get('figur_loesung')):
         kraefte = figur_pruefen(f, wo)
         if len(liste(t['figur_loesung'])) == 1:
-            for name, k in kraefte.items():
+            for name, k in ((ALIAS.get(n, n), k) for n, k in kraefte.items()):
                 if name in env and abs(math.hypot(*k) - abs(env[name].v)) > 1e-3 * math.hypot(*k):
                     melde(f'{name}: Skizze {math.hypot(*k):.1f} N, Rechnung {env[name]}')
             # Zeigt eine Kraft verkehrt herum, stimmt ihr Betrag, aber nicht die Summe
@@ -680,41 +718,62 @@ def teil_pruefen(a, wo, t, erster):
                     melde(f'Summe der gezeichneten Kräfte {summe:.1f} N, m · a = {ma:.1f} N')
 
 
-def gegenprobe():
+def lade(pfad):
+    """Datendatei; ohne Angabe bei der Aufgabe gilt SKIZZE der Datei (braucht jede Aufgabe eine Kräfteskizze?)."""
+    modul = importlib.import_module('lernpfad_' + pfad)
+    hilfen.clear()
+    hilfen.update(getattr(modul, 'HILFEN', {}))
+    for a in modul.AUFGABEN:
+        a.setdefault('skizze', getattr(modul, 'SKIZZE', True))
+    return modul
+
+
+def gegen_aufgabe(auftrag):
+    """Eine Aufgabe der Gegenprobe: (Zahl der Ziffern, nicht gemerkte Stellen)."""
+    pfad, feld, nr = auftrag
+    a, n, still = lade(pfad).AUFGABEN[nr], 0, []
+    ohne = {**a, 'auftrag': lesbar(a['auftrag']), 'skizze': False, 'teile': [{**t, **{k: lesbar(t[k]) for k in ('text', 'resultat', 'loesung')}} for t in a['teile']]}
+    for i, t in enumerate(ohne['teile']):
+        t.pop('figur_loesung', None)
+        s = t[feld]
+        formel = [m.span() for m in MATHE.finditer(s)]
+        for m in re.finditer(r'\d', s):
+            if not any(x <= m.start() < y for x, y in formel):
+                continue
+            n += 1
+            fehler.clear()
+            falsch = {**t, feld: s[:m.start()] + str((int(m.group()) + 1) % 10) + s[m.end():]}
+            teile = [*ohne['teile'][:i], falsch, *ohne['teile'][i + 1:]]
+            try:
+                teil_pruefen({**ohne, 'teile': teile}, pfad, falsch, i == 0)
+            except Exception:                                    # nicht mehr auswertbar: ebenfalls gemerkt
+                continue
+            if not fehler:
+                still.append(f"{a['id']}{'abcdefghij'[i]}: …{s[max(0, m.start() - 22):m.start()]}>{m.group()}<{s[m.end():m.end() + 12]}…")
+    return n, still
+
+
+def gegenprobe(pfade):
     """Jede Ziffer in den Formeln um 1 erhöhen: Merkt der Selbsttest es nicht, prüft er diese Stelle nicht. Figuren bleiben weg."""
-    for pfad in PFADE:
-        aufgaben = importlib.import_module('lernpfad_' + pfad).AUFGABEN
-        for feld in ('resultat', 'loesung', 'text'):
-            n, still = 0, []
-            for a in aufgaben:
-                ohne = {**a, 'auftrag': lesbar(a['auftrag']), 'skizze': False, 'teile': [{**t, **{k: lesbar(t[k]) for k in ('text', 'resultat', 'loesung')}} for t in a['teile']]}
-                for i, t in enumerate(ohne['teile']):
-                    t.pop('figur_loesung', None)
-                    s = t[feld]
-                    formel = [m.span() for m in MATHE.finditer(s)]
-                    for m in re.finditer(r'\d', s):
-                        if not any(x <= m.start() < y for x, y in formel):
-                            continue
-                        n += 1
-                        fehler.clear()
-                        falsch = {**t, feld: s[:m.start()] + str((int(m.group()) + 1) % 10) + s[m.end():]}
-                        teile = [*ohne['teile'][:i], falsch, *ohne['teile'][i + 1:]]
-                        try:
-                            teil_pruefen({**ohne, 'teile': teile}, pfad, falsch, i == 0)
-                        except Exception:                        # nicht mehr auswertbar: ebenfalls gemerkt
-                            continue
-                        if not fehler:
-                            still.append(f"{a['id']}{'abcdefghij'[i]}: …{s[max(0, m.start() - 22):m.start()]}>{m.group()}<{s[m.end():m.end() + 12]}…")
-            print(f'{pfad} {feld}: {n} Ziffern verfälscht, {len(still)} nicht gemerkt', *still, sep='\n   ')
+    with ProcessPoolExecutor(max_workers=min(8, os.cpu_count() or 1)) as pool:
+        for pfad in pfade:
+            for feld in ('resultat', 'loesung', 'text'):
+                auftraege = [(pfad, feld, nr) for nr in range(len(lade(pfad).AUFGABEN))]
+                teile = list(pool.map(gegen_aufgabe, auftraege))
+                still = [x for _, xs in teile for x in xs]
+                print(f'{pfad} {feld}: {sum(n for n, _ in teile)} Ziffern verfälscht, {len(still)} nicht gemerkt', *still, sep='\n   ')
     return 0
 
 
 def main(argv):
+    pfade = [argv[argv.index('--nur') + 1]] if '--nur' in argv else PFADE
     if '--gegenprobe' in argv:
-        return gegenprobe()
-    for pfad in PFADE:
-        modul = importlib.import_module('lernpfad_' + pfad)
-        aufgaben = modul.AUFGABEN
+        return gegenprobe(pfade)
+    for pfad in pfade:
+        zahl.update(dict.fromkeys(zahl, 0))
+        bisher = len(lose)
+        modul = lade(pfad)
+        aufgaben, REIB = modul.AUFGABEN, getattr(modul, 'REIBUNG', {})
         for a in aufgaben:                                       # Grad, Prozent und Tausender für den Leser unten
             a['auftrag'] = lesbar(a['auftrag'])
             for t in a['teile']:
@@ -737,13 +796,13 @@ def main(argv):
                 fehler.append(f'{wo}: ß, $ oder Dezimalkomma')
             mu = re.findall(r'\\mu_\{\\text\{G\}\} = ([\d.]+)', a['auftrag'] + ''.join(t['text'] for t in a['teile']))
             haft = re.findall(r'\\mu_\{\\text\{H\}\} = ([\d.]+)', a['auftrag'] + ''.join(t['text'] for t in a['teile']))
-            if any(float(x) not in modul.HAFTUNG.get(a.get('quelle'), ()) for x in haft):
+            if any(float(x) not in getattr(modul, 'HAFTUNG', {}).get(a.get('quelle'), ()) for x in haft):
                 fehler.append(f'{wo}: Haftreibungszahl {haft} ohne Beleg in HAFTUNG')
-            if (mu or a.get('quelle')) and (a.get('quelle') not in (modul.REIBUNG if mu else {**modul.REIBUNG, **modul.HAFTUNG}) or any(float(x) != modul.REIBUNG[a['quelle']] for x in mu)
+            if (mu or a.get('quelle')) and (a.get('quelle') not in (REIB if mu else {**REIB, **getattr(modul, 'HAFTUNG', {})}) or any(float(x) != REIB[a['quelle']] for x in mu)
                                             or not all(x in alles for x in re.split(' auf ', a['quelle']))):
                 fehler.append(f'{wo}: Reibungszahl {mu} ohne Beleg in REIBUNG (quelle = {a.get("quelle")})')
             for f in liste(a.get('figur')):
-                if a.get('kraefte_gegeben'):
+                if a.get('kraefte_gegeben') and 'data-masse' in f:
                     # Die Pfeile müssen die Kräfte zeigen, die in der Aufgabe stehen
                     for k, (x, y) in figur_pruefen(f, wo).items():
                         if a['kraefte_gegeben'] != 'richtung' and x and f'{math.hypot(x, y):.0f}\\;\\text{{N}}' not in alles:
@@ -756,16 +815,18 @@ def main(argv):
                     teil_pruefen(a, teil, t, i == 0)
                 except Exception as ex:                          # ein kaputter Ausdruck soll die übrigen nicht verdecken
                     fehler.append(f'{teil}: {type(ex).__name__} {ex}')
-        for k, soll in UMFANG[pfad].items():
+        for k, soll in modul.UMFANG.items():
             n = ist.get(k, (0, 0))
             if any(x < y for x, y in zip(n, soll)) if k[1] == 'kern' else any(abs(x - y) > max(1, 0.1 * y) for x, y in zip(n, soll)):
                 fehler.append(f'{pfad}: {" ".join(k)} hat {n}, verlangt sind {soll}')
         print(f"Lernpfad {pfad}: {len(aufgaben)} Aufgaben, {sum(n[1] for n in ist.values())} Teilaufgaben; geprüft: "
-              + ', '.join(f'{v} {k}' for k, v in zahl.items()))
+              + ', '.join(f'{v} {k}' for k, v in zahl.items()) + f', lose {len(lose) - bisher}')
+    if '--lose' in argv:
+        print('Lose (Resultat selber lesen):', *lose, sep='\n  ')
     if fehler:
         print('FEHLER:', *dict.fromkeys(fehler), sep='\n  ')
         return 1
-    print('Alle Resultate, Lösungswege, Einheiten und Kräfteskizzen stimmen.')
+    print('Alle Resultate, Lösungswege, Einheiten und Figuren stimmen.')
     return 0
 
 

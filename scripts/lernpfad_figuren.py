@@ -30,6 +30,8 @@ KRAFT = {
     'F_1': ('1', 'Kraft der vorderen Kupplung', '#b85a00', 'rand'),
     'F_2': ('2', 'Kraft der hinteren Kupplung', '#b85a00', 'rand'),
     'F_K': ('K', 'Kontaktkraft', '#b85a00', (-1, 0.45)),
+    'F_Auf': ('A', 'Auftriebskraft', '#1f5fa8', (-0.24, 0)),
+    'F_Hand': ('Hand', 'Kraft der Hand', '#b85a00', 'rand'),
     'F_unten': ('unten', 'Kraft der unteren Harasse', '#1f5fa8', (-0.24, -1)),
 }
 
@@ -348,8 +350,9 @@ def vt(punkte, tmax, vmax, vschritt, alt, phasen=()):
     return svg(s, -36, -h - 30, b + 22, 40, alt, ' data-vt="' + ' '.join(f'{t};{v}' for t, v in punkte) + '"')
 
 
-def graph(kurven, xmax, xschritt, ymax, yschritt, xname, yname, alt):
-    """Diagramm aus Geradenstücken. kurven: [(Punkte, Farbe, Name, (x, y) des Namens in Achsenwerten)], xname und yname: (Zeichen, Index, Einheit)."""
+def graph(kurven, xmax, xschritt, ymax, yschritt, xname, yname, alt, flaechen=(), punkte=()):
+    """Diagramm aus Geradenstücken. kurven: [(Punkte, Farbe, Name, (x, y) des Namens in Achsenwerten)], xname und yname: (Zeichen, Index, Einheit).
+    flaechen: [(Eckpunkte, Farbe, Name, (x, y))] in Achsenwerten, hell gefüllt; punkte: [(x, y, Name, Anker)] mit Punkt und Beschriftung."""
     b, h = 250, 140
     X, Y = lambda x: x / xmax * b, lambda y: -y / ymax * h
     s = ''
@@ -358,13 +361,18 @@ def graph(kurven, xmax, xschritt, ymax, yschritt, xname, yname, alt):
     for i in range(round(ymax / yschritt) + 1):
         s += linie(0, Y(i * yschritt), b, Y(i * yschritt), '#ddd5c6', 1) + text(-7, Y(i * yschritt) + 4.5, z(i * yschritt), 'end', gr=13)
     s += pfeil(0, 0, b + 16, 0, TINTE, 1.6) + pfeil(0, 0, 0, -h - 16, TINTE, 1.6)
+    for ecken, farbe, name, ort in flaechen:
+        s = '<polygon points="' + ' '.join(f'{z(X(x))},{z(Y(y))}' for x, y in ecken) + f'" fill="{farbe}" fill-opacity="0.22"/>' + s + (text(X(ort[0]), Y(ort[1]), name, farbe=farbe, mehr=' font-weight="600"') if name else '')
     achse = lambda n: f'<tspan font-style="italic">{n[0]}</tspan>' + (f'<tspan dy="4" font-size="11">{n[1]}</tspan><tspan dy="-4">' if n[1] else '<tspan>') + f' [{n[2]}]</tspan>'
     s += text(b + 16, 34, achse(xname), 'end') + text(8, -h - 12, achse(yname), 'start')
-    for punkte, farbe, name, ort in kurven:
-        s += '<polyline points="' + ' '.join(f'{z(X(x))},{z(Y(y))}' for x, y in punkte) + f'" fill="none" stroke="{farbe}" stroke-width="3" stroke-linejoin="round"/>'
+    for zug, farbe, name, ort in kurven:
+        s += '<polyline points="' + ' '.join(f'{z(X(x))},{z(Y(y))}' for x, y in zug) + f'" fill="none" stroke="{farbe}" stroke-width="3" stroke-linejoin="round"/>'
         if name:
             s += text(X(ort[0]), Y(ort[1]), name, farbe=farbe, mehr=' font-weight="600"')
-    return svg(s, -36, -h - 30, b + 22, 40, alt, ' data-graph="1"')
+    for x, y, name, anker in punkte:
+        s += kreis(X(x), Y(y), 3.6, TINTE) + (text(X(x) + {'start': 7, 'end': -7, 'middle': 0}[anker], Y(y) - 8, name, anker) if name else '')
+    links = max(36, 14 + 7.4 * max(len(z(i * yschritt)) for i in range(round(ymax / yschritt) + 1)))
+    return svg(s, -links, -h - 30, b + 22, 40, alt, ' data-graph="1"')
 
 
 # ── Bausteine der Ausgangsfiguren ─────────────────────────────────────────────────────────────────

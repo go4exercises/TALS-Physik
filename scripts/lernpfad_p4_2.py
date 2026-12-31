@@ -34,6 +34,10 @@ SEITE = dict(
     datei='lernpfade/dynamik.html', nr='4.2', titel='Dynamik', matrix=['4.2', '4.4'],
     vorwissen=r'gleichmässig beschleunigte Bewegung mit \(a = \frac{\Delta v}{\Delta t}\), auch als Steigung im \(v\)-\(t\)-Diagramm. Aus der Ruhe gilt \(v = a \cdot t\), beim Bremsen bis zum Stillstand \(v_0^2 = 2 \cdot a \cdot s\).',
     praesentation='praesentationen/dynamik.html', vorlink=('Präsentation Kinematik', 'praesentationen/kinematik.html'),
+    vorher='Zeichne selbst eine Kräfteskizze, bevor du rechnest.',
+    skizzen=r'<strong>Kräfteskizzen im Lösungsweg:</strong> Innerhalb einer Skizze sind die Pfeile massstäblich. Pfeile mit zwei Querstrichen sind verkürzt gezeichnet, sonst wären sie zu lang. \(F_G\) und \(F_N\) sind leicht versetzt, damit man beide sieht. '
+            r'Die Gesamtkraft \(F_{\text{ges}}\) steht getrennt vom Körper: Sie ist die Summe der Kräfte und keine zusätzliche Kraft.',
+    rechnen=r'\(g = 9.81\;\text{m/s}^2\).', druck=r'\(g = 9.81\;\text{m/s}^2\)',
 )
 
 # Die sechs Abschnitte in fester Reihenfolge; auf der Seite steht nur, was Aufgaben hat.
@@ -101,6 +105,12 @@ QUELLE = ('Reibungszahlen: Richtwerte für trockene Oberflächen aus Rainer Mül
           'Elektroauto: \\(c_w = 0.23\\) nach Herstellerangaben für mehrere neuere Modelle, gesammelt in <a href="https://de.wikipedia.org/wiki/Portal:Auto_und_Motorrad/Luftwiderstandsbeiwert" target="_blank" rel="noopener">Wikipedia, Luftwiderstandsbeiwert</a>. '
           'Rollreibungszahlen für Autoreifen auf Asphalt und Schotter: Wikipedia, Rollwiderstand. Ladung sichern: nach vorne mit 80 % der Gewichtskraft (VDI 2700), aus '
           '<a href="https://de.wikipedia.org/wiki/Ladungssicherung" target="_blank" rel="noopener">Wikipedia, Ladungssicherung</a> (alle 31.12.2026). Alle übrigen Daten der Aufgaben sind frei gewählt.')
+
+# (Abschnitt, Stufe): (Aufgaben, Teilaufgaben) nach dem Auftrag vom 30.12.2026; Richtwerte, im Kern dürfen es mehr sein
+UMFANG = {('A', 'kern'): (6, 16), ('A', 'vertiefung'): (1, 2), ('B', 'kern'): (6, 22), ('B', 'vertiefung'): (2, 4),
+          ('C', 'kern'): (7, 14), ('C', 'vertiefung'): (3, 6), ('D', 'kern'): (4, 8), ('D', 'vertiefung'): (3, 6),
+          ('E', 'vertiefung'): (4, 10), ('F', 'kern'): (4, 8), ('F', 'vertiefung'): (2, 4),
+          ('', 'anwendung'): (8, 20), ('', 'zusatz'): (5, 10)}
 
 # Minuten je Teilaufgabe mit Kräfteskizze (Annahme, nicht erprobt); Teile zum Ankreuzen zählen WAHL_MINUTEN
 MINUTEN = dict(kern=3, vertiefung=6, anwendung=8, zusatz=10)
@@ -1940,7 +1950,7 @@ AUFGABEN = [
   t(r'Zwei Teams starten mit gleich gebauten Kisten, das eine mit \(90\;\text{kg}\), das andere mit \(135\;\text{kg}\) Gesamtmasse. Um wie viele Prozent ist das Endtempo des schwereren Teams grösser? Warum sind schwere Körper hier schneller, auf einer schiefen Ebene ohne Luft aber nicht?', r'rund \(22\;\%\); der Luftwiderstand hängt nicht von der Masse ab.',
     r'<p>Die Kräfte sind dieselben wie bei a), beim schwereren Team sind alle anderthalbmal so gross.</p><p><strong>Ansatz:</strong> In der Formel steht die Masse unter der Wurzel, alles andere ist gleich. Das Verhältnis der Endtempi ist die Wurzel aus dem Verhältnis der Massen.</p>\[ \sqrt{\frac{135\;\text{kg}}{90\;\text{kg}}} \approx 1.22 \]'
     r'<p>Hangabtriebskraft und Rollreibung wachsen mit der Masse, der Luftwiderstand bei gleichem Tempo nicht. Die schwere Kiste muss deshalb schneller werden, bis er gross genug ist. Ohne Luft wachsen alle Kräfte mit der Masse, und sie kürzt sich weg.</p>',
-    'grenztempo(135*kg*0.5*g, 0.3*kg/m, 135*kg)/grenztempo(90*kg*0.5*g, 0.3*kg/m, 90*kg) - 1'),
+    'grenztempo(135*kg*0.5*g, 0.5*0.5*(0.60*m**2)*(1.2*kg/m**3), 135*kg)/grenztempo(90*kg*0.5*g, 0.5*0.5*(0.60*m**2)*(1.2*kg/m**3), 90*kg) - 1'),
  ]),
 
  dict(id='z5', abschnitt='', kompetenz='4.2-2, 4.4-4', stufe='zusatz', titel='Eine Formel für viele Fälle', figur=f_klotz_hang(),

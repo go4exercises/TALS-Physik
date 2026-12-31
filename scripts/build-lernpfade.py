@@ -6,9 +6,11 @@ Gepflegt werden die Datendateien scripts/lernpfad_<seite>.py (Felder: Kopf von l
 Zum Lernen verweist die Seite auf Folien der Präsentation (Titel aus data-stichwort) und auf die Themenseite. Der Text der
 Links «Themenseite», «Werkzeuge» und «Verknüpfen» kommt aus der Kompetenzmatrix (kompetenzen_lg*.py).
 Aus tals-mathe übernommen (30.12.2026). In Physik gliedern Abschnitte (ABSCHNITTE) statt Kompetenzen, dazu kommen Figuren.
-Mit SEITE['pilot'] steht auf der Seite, welche Abschnitte fertig sind.
+Was nur für ein Thema gilt (Skizzen, g, zweite Präsentation), steht in SEITE der Datendatei. Welche Lernpfade es gibt, steht in
+lernpfade_liste.py; daraus entsteht auch die Übersicht lernpfade.html.
 
-  python3 scripts/build-lernpfade.py            schreiben (danach build-seo.py)
+  python3 scripts/build-lernpfade.py            schreiben (danach build-seo.py und build-suchindex.py)
+  python3 scripts/build-lernpfade.py --nur p4_3 eine Datei bauen, auch wenn sie noch nicht in lernpfade_liste.py steht
   python3 scripts/build-lernpfade.py --check    nur prüfen (so ruft der Pre-Flight es auf)
 Exit 0 = aktuell, 1 = veraltet, 2 = Fehler (toter Link, Aufgabe ohne Kompetenz, …). Rechnen: scripts/verify_lernpfade.py
 """
@@ -24,8 +26,8 @@ sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 _spec = importlib.util.spec_from_file_location('build_kompetenzen', os.path.join(ROOT, 'scripts', 'build-kompetenzen.py'))
 km = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(km)                                     # Links prüfen, Wortlaut lesen, Formeln binden: derselbe Code
+from lernpfade_liste import PFADE  # noqa: E402
 
-PFADE = ['p4_2']
 STUFEN = [('kern', 'Kernaufgaben', 'Kern'), ('vertiefung', 'Vertiefung', 'Vertiefung'),
           ('anwendung', 'Anwendungsaufgaben', 'Anwendung'), ('zusatz', 'Zusatz', 'Zusatz')]
 NIVEAU = ['einfach', 'mittel', 'anspruchsvoll']
@@ -103,8 +105,8 @@ STIL = '''
 .lpf-druckkopf, .lpf-tafel[hidden], .lpf-abschnitt[hidden] { display: none !important; }
 .lpf-gruppe[hidden], .lpf-leer > :not(h2) { display: none; }
 .lpf-leer::after { content: 'Auf diesem Niveau gibt es hier keine Aufgaben.'; color: var(--tinte-2); }
+.lpf-karo { display: none; }
 .lpf-quelle { font-size: 0.88rem; color: var(--tinte); margin: 2px 0 8px; }
-.lpf-pilot { border-left: 4px solid var(--bernstein); padding-left: 12px; }
 @media (max-width: 600px) {
   .lpf-tafel { font-size: 0.8rem; } .lpf-tafel small { white-space: nowrap; } .lpf-tafel th, .lpf-tafel td { padding: 6px 4px; }
   .lpf-nachlesen { margin-left: 0; flex-basis: 100%; }
@@ -129,6 +131,7 @@ STIL = '''
   .lpf-druckkopf strong { font: 700 17pt var(--serif); } .lpf-druckkopf div { flex-basis: 100%; font-size: 8.3pt; }
   .lpf-blatt .content h2 { font-size: 14pt; margin: 7mm 0 2mm; } .lpf-blatt .content h3.lpf-stufe { font-size: 12pt; margin: 4mm 0 2mm; }
   .lpf-blatt h2, .lpf-blatt h3 { break-after: avoid; }
+  .lpf-blatt .lpf-karo { display: block; width: 100%; margin: 3mm 0 0; border: 0.6px solid #b9b4a8; border-width: 0 0.6px 0.6px 0; }
   /* Die ganze Aufgabe am Stück, danach der Platz: die ersten 45 mm bleiben bei der Aufgabe, der Rest darf auf die nächste Seite laufen */
   .lpf-blatt .lpf-frage { break-inside: avoid; padding-bottom: min(var(--platz), 45mm); }
   .lpf-blatt .lpf-aufg::after { content: ''; display: block; height: max(0mm, var(--platz) - 45mm); }
@@ -239,13 +242,21 @@ def zeilen_binden(t):
     return re.sub(r'\\\[(.*?)\\\]', zeile, t)
 
 
+def praesentationen(S):
+    """Eine Präsentation oder mehrere (Ziel, Name); Folien der zweiten schreibt man in der Datendatei als (1, Nummer)."""
+    p = S['praesentation']
+    return [(p, 'Präsentation ' + S['titel'])] if isinstance(p, str) else p
+
+
 def folie(nr, S, wo):
     """(Linktext, Ziel) einer Folie der Präsentation; der Titel steht dort als data-stichwort."""
-    stichworte = re.findall(r'data-stichwort="([^"]*)"', km.lesen(S['praesentation']) or '')
+    welche, nr = nr if isinstance(nr, tuple) else (0, nr)
+    datei = praesentationen(S)[welche][0]
+    stichworte = re.findall(r'data-stichwort="([^"]*)"', km.lesen(datei) or '')
     if not 1 <= nr <= len(stichworte):
-        fehler.append(f'{wo}: Folie {nr} gibt es in {S["praesentation"]} nicht')
-        return f'Folie {nr}', S['praesentation']
-    return f'Folie {nr}, {html.unescape(stichworte[nr - 1])}', f"{S['praesentation']}#{nr}"
+        fehler.append(f'{wo}: Folie {nr} gibt es in {datei} nicht')
+        return f'Folie {nr}', datei
+    return f'Folie {nr}, {html.unescape(stichworte[nr - 1])}', f"{datei}#{nr}"
 
 
 def minuten(teile, stufe, modul):
@@ -262,9 +273,17 @@ def wahlfeld(b, t):
 
 def platz(t):
     """Millimeter zum Lösen auf dem gedruckten Aufgabenblatt, geschätzt aus dem Lösungsweg: Formelzeilen und Kräfteskizze."""
+    if 'platz' in t:
+        return t['platz']                                        # zum Beispiel 0, wenn auf das Karofeld gezeichnet wird
     if 'wahl' in t:
         return 10 if len(t['wahl']) == 2 else 1                  # zwei Antworten: Richtig/Falsch mit Begründung
     return min(90, max(25, 8 + 9 * len(re.findall(r'\\\[', t['loesung'])) + (28 if t.get('figur_loesung') else 0)))
+
+
+def karofeld(hoehe, kennung):
+    """Karopapier (5 mm) zum Zeichnen, nur auf dem gedruckten Aufgabenblatt; hoehe in Millimetern."""
+    return (f'<svg class="lpf-karo" style="height:{hoehe}mm" aria-hidden="true"><defs><pattern id="karo-{kennung}" width="5mm" height="5mm" patternUnits="userSpaceOnUse">'
+            f'<path d="M0 0H20M0 0V20" stroke="#b9b4a8" stroke-width="0.6" fill="none"/></pattern></defs><rect width="100%" height="100%" fill="url(#karo-{kennung})"/></svg>')
 
 
 def figuren(f):
@@ -299,7 +318,7 @@ def aufgabe(a, nr, modul):
     <span class="lpf-marke">{stufe}</span><span class="lpf-marke">{a['kompetenz']}</span></div>
   <p>{binden(a['auftrag'])}</p>{figuren(a.get('figur'))}{quelle}
   <div class="lpf-teile{' lpf-lang' if lang else ''}">{teile}
-  </div></div>
+  </div>{karofeld(a['karo'], a['id']) if 'karo' in a else ''}</div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-{a['id']}">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-{a['id']}">Ganzer Lösungsweg</button>{lesen}</div>
   <div class="lpf-weg lpf-zu" hidden>{weg}
   </div>
@@ -421,15 +440,10 @@ def seite(modul):
     filter_ = ''.join(f'<option value="{s}" data-name="{k}">{"Alle Niveaus" if s == "alle" else k} ({n})</option>'
                       for s, k, n in [('alle', 'Alle', len(AUFG))] + [(s, k, zaehler[s]) for s, _, k in STUFEN if s in zaehler])
     n_alle = sum(len(a['teile']) for a in AUFG)
-    offen = [x['id'] for x in modul.ABSCHNITTE if x not in fertig]
-    pilot = ''
-    if S.get('pilot'):
-        pilot = (f'\n  <p class="lpf-pilot"><strong>Pilot:</strong> Fertig {"ist bisher Abschnitt" if len(fertig) == 1 else "sind bisher die Abschnitte"} '
-                 f'{", ".join(x["id"] for x in fertig)}. {"Es folgen die Abschnitte " + ", ".join(offen[:-1]) + " und " + offen[-1] + " sowie " if len(offen) > 1 else "Es folgen "}'
-                 'die Anwendungs- und Zusatzaufgaben.</p>')
-    pruef = ' und '.join(link(f"{tg['nr']}-{i}", f"kompetenzen.html#k-{tg['nr'].replace('.', '-')}-{i}", datei) for i in range(1, len(tg['kompetenzen']) + 1))
+    *pruef, letzte = [link(f"{tg['nr']}-{i}", f"kompetenzen.html#k-{tg['nr'].replace('.', '-')}-{i}", datei) for i in range(1, len(tg['kompetenzen']) + 1)]
+    pruef = ', '.join(pruef) + ' und ' + letzte
     vor = link(*S['vorlink'], datei)
-    praes = link(f"Präsentation {S['titel']}", S['praesentation'], datei)
+    praes = ' oder der '.join(link(n, z, datei) for z, n in praesentationen(S))
     quellen = f'\n<h2 id="quellen">Quellen</h2>\n<p>{modul.QUELLE}</p>' if any(a.get('quelle') or a.get('beleg') for a in AUFG) else ''
     return f"""<!DOCTYPE html>
 <html lang="de-CH">
@@ -466,13 +480,12 @@ MathJax = {{
 
 <p class="lead">{zahl(len(AUFG), 'Aufgaben')} mit {n_alle} Teilaufgaben. Zu jeder Aufgabe gibt es das Resultat und den ganzen Lösungsweg.</p>
 
-{pilot}
 <details class="lpf-anleitung">
   <summary><h2 id="anleitung">So arbeitest du</h2></summary>
-  <p>Löse zuerst die <strong>Kernaufgaben</strong>, in jeder Aufgabe von a) an. Zeichne selbst eine Kräfteskizze, bevor du rechnest. Vergleiche mit «Resultat». Stimmt etwas nicht, suche den Fehler zuerst selbst und öffne dann «Ganzer Lösungsweg». Gibt es Antworten zur Auswahl, tippst du eine an und siehst sofort, ob sie stimmt.</p>
+  <p>Löse zuerst die <strong>Kernaufgaben</strong>, in jeder Aufgabe von a) an. {S['vorher']} Vergleiche mit «Resultat». Stimmt etwas nicht, suche den Fehler zuerst selbst und öffne dann «Ganzer Lösungsweg». Gibt es Antworten zur Auswahl, tippst du eine an und siehst sofort, ob sie stimmt.</p>
   <p>Danach folgt die <strong>Vertiefung</strong>. Die Kern- und Vertiefungsaufgaben solltest du alle sicher können. Unter der Übersicht wählst du, welche Aufgaben du siehst und wie sie geordnet sind. Diese Auswahl kannst du auch als Aufgabenblatt drucken, ohne Lösungen und mit Platz zum Lösen. Für ein PDF wählst du im Druckfenster «Als PDF speichern».</p>
-  <p><strong>Kräfteskizzen im Lösungsweg:</strong> Innerhalb einer Skizze sind die Pfeile massstäblich. Pfeile mit zwei Querstrichen sind verkürzt gezeichnet, sonst wären sie zu lang. \\(F_G\\) und \\(F_N\\) sind leicht versetzt, damit man beide sieht. Die Gesamtkraft \\(F_{{\\text{{ges}}}}\\) steht getrennt vom Körper: Sie ist die Summe der Kräfte und keine zusätzliche Kraft.</p>
-  <p><strong>Rechnen:</strong> \\(g = 9.81\\;\\text{{m/s}}^2\\). Gerundet wird erst am Schluss, meist auf drei signifikante Ziffern. Taschenrechner und Formelsammlung sind immer erlaubt.</p>
+  <p>{binden(S['skizzen'])}</p>
+  <p><strong>Rechnen:</strong> {S['rechnen']} Gerundet wird erst am Schluss, meist auf drei signifikante Ziffern. Taschenrechner und Formelsammlung sind immer erlaubt.</p>
   <p>Die Niveaus ordnen die Aufgaben. Sie sind eine andere Einteilung als Verstehen, Anwenden und Übertragen in der <a href="../kompetenzen.html#tg-{tg['nr'].replace('.', '-')}">Kompetenzmatrix</a>. Die Nummer rechts im Titel nennt die Kompetenz des Lehrplans. Stehen dort zwei, zählt beim Ordnen die erste.</p>
   <p><strong>Vorwissen:</strong> {binden(S['vorwissen'])} Unsicher? {vor}</p>
   <p><strong>Neu im Thema?</strong> Beginne mit der {praes}. Auch «Nachlesen» bei den Aufgaben führt dorthin, direkt auf die passende Folie. Die Präsentation braucht einen grossen Bildschirm, am Handy hilft die <a href="../{tg['seite']}">Themenseite</a>.</p>
@@ -487,7 +500,7 @@ MathJax = {{
   <select id="lpf-ordnung" aria-label="Aufgaben ordnen" autocomplete="off"><option value="teil" data-name="Teilkapitel">Nach Teilkapitel</option><option value="komp" data-name="Kompetenz">Nach Kompetenz</option></select>
   <button type="button" class="lpf-druck" aria-label="Aufgabenblatt drucken"><span>Aufgabenblatt drucken</span><b>Drucken</b></button>
 </div>
-<div class="lpf-druckkopf"><strong>Lernpfad {S['titel']}</strong><span>Name: ______________________ &nbsp; Datum: ____________</span><div><span class="lpf-ansicht"></span> · \\(g = 9.81\\;\\text{{m/s}}^2\\) · Lösungen{' und Quellen' if quellen else ''}: physik.begreifbar.ch/{datei}</div></div>{koerper}
+<div class="lpf-druckkopf"><strong>Lernpfad {S['titel']}</strong><span>Name: ______________________ &nbsp; Datum: ____________</span><div><span class="lpf-ansicht"></span> · {S['druck']} · Lösungen{' und Quellen' if quellen else ''}: physik.begreifbar.ch/{datei}</div></div>{koerper}
 
 <h2 id="schluss">Sitzt es?</h2>
 <p>Löse in der Kompetenzmatrix die Prüfaufgaben zu {pruef} und schätze deinen Stand neu ein.</p>{quellen}
@@ -507,6 +520,78 @@ buildNav({{ id:'p{S['nr'].replace('.', '-')}', kapitelNr:'{S['nr']}', kapitelTit
 """
 
 
+STIL_UEBERSICHT = '''
+/* Kacheln wie auf leitprogramme.html: die Kachel führt zum Lernpfad, die Pille zur Themenseite */
+.lp-bereich { margin: 18px 0 6px; font-family: var(--serif); font-weight: 600; color: var(--tinte); }
+.lp-lg { font-family: var(--mono); font-size: 0.66rem; font-weight: 700; padding: 2px 7px; border-radius: 4px; vertical-align: 1px; background: var(--bernstein-hell); color: var(--bernstein); }
+.lp-kacheln { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+.karte-lp { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; min-height: 56px;
+  background: var(--weiss); border: 1px solid var(--linie); border-radius: 8px; padding: 9px 9px 9px 15px; overflow: hidden;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
+.karte-lp::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--bernstein); }
+.karte-lp:hover, .karte-lp:focus-within { transform: translateY(-2px); box-shadow: var(--sl); border-color: var(--bernstein-rand); }
+.karte-lp > .karte { position: absolute; inset: 0; z-index: 0; border-radius: 8px; }
+.lp-zeile { position: relative; z-index: 1; pointer-events: none; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.lp-zeile .k-tit { font-family: var(--serif); font-size: 0.95rem; font-weight: 600; color: var(--tinte); line-height: 1.25; }
+.lp-menge { position: relative; z-index: 1; pointer-events: none; font-size: 0.82rem; color: var(--tinte-2); }
+.ts-link { pointer-events: auto; flex-shrink: 0; font-family: var(--mono); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.3px; border-radius: 3px; padding: 1px 6px; text-decoration: none;
+  color: var(--bernstein); background: var(--bernstein-hell); border: 1px solid var(--bernstein-rand); }
+.ts-link:hover, .ts-link:focus-visible { background: var(--bernstein); color: var(--weiss); }
+'''
+BEREICHE = {'4': 'Mechanik', '5': 'Thermodynamik', '6': 'Wellen und Elektrizität'}
+
+
+def uebersicht():
+    """lernpfade.html: eine Kachel je fertigem Lernpfad, nach Lerngebiet."""
+    bloecke = ''
+    module = [importlib.import_module('lernpfad_' + p) for p in PFADE]
+    for lg, bereich in BEREICHE.items():
+        da = [m for m in module if m.SEITE['nr'][0] == lg]
+        if not da:
+            continue
+        bloecke += f'\n<p class="lp-bereich"><span class="lp-lg">{lg}</span> {bereich}</p>\n<div class="lp-kacheln">'
+        for m in da:
+            S, teile = m.SEITE, sum(len(a['teile']) for a in m.AUFGABEN)
+            tg = next(t for t in km.TEILGEBIETE if t['nr'] == S['nr'])
+            bloecke += (f'\n  <div class="karte-lp">\n    <a href="{S["datei"]}" class="karte" aria-label="Lernpfad {S["titel"]}"></a>'
+                        f'\n    <div class="lp-zeile"><span class="k-tit">{S["titel"]}</span><a href="{tg["seite"]}" class="ts-link" title="Themenseite {S["nr"]} {tg["titel"]}">{S["nr"]}</a></div>'
+                        f'\n    <div class="lp-menge">{len(m.AUFGABEN)} Aufgaben mit {teile} Teilaufgaben</div>\n  </div>')
+        bloecke += '\n</div>'
+    return f'''<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lernpfade — Physik begreifbar</title>
+{SEO[0]}
+{SEO[1]}
+<link rel="stylesheet" href="schriften.css">
+<link rel="stylesheet" href="style.css">
+<!-- Diese Seite ist generiert: scripts/build-lernpfade.py aus scripts/lernpfade_liste.py. Nicht von Hand ändern. -->
+<style>{STIL_UEBERSICHT}</style>
+</head>
+<body>
+<div id="nav-root"></div>
+<div class="page-wrap">
+  <main class="content">
+    <div class="page-titel">
+      <div class="pt-bereich">ÜB · Nachschlagen</div>
+      <h1 class="pt-h1">Lernpfade</h1>
+      <p class="pt-untertitel">Ein Lernpfad ist die Aufgabensammlung zu einem Teilgebiet: Kernaufgaben, Vertiefung, Anwendungen und freiwilliger Zusatz. Zu jeder Aufgabe gibt es das Resultat und den ganzen Lösungsweg. Du wählst Niveau und Reihenfolge und kannst die Auswahl als Aufgabenblatt drucken.</p>
+    </div>
+{bloecke}
+
+  </main>
+</div>
+{FUSS[0]}
+{FUSS[1]}
+<script src="nav.js"></script>
+<script>buildNav({{ id: 'lernpfade' }});</script>
+</body>
+</html>
+'''
+
+
 def zwischen(s, marken):
     m = re.search(re.escape(marken[0]) + r'.*?' + re.escape(marken[1]), s, re.S)
     return m.group(0) if m else None
@@ -514,10 +599,13 @@ def zwischen(s, marken):
 
 def main(argv):
     veraltet = False
-    for pfad in PFADE:
-        modul = importlib.import_module('lernpfad_' + pfad)
-        ziel = os.path.join(ROOT, modul.SEITE['datei'])
-        neu = seite(modul)
+    auftraege = [(m.SEITE['datei'], lambda m=m: seite(m)) for m in (
+        importlib.import_module('lernpfad_' + p) for p in ([argv[argv.index('--nur') + 1]] if '--nur' in argv else PFADE))]
+    if '--nur' not in argv:
+        auftraege.append(('lernpfade.html', uebersicht))
+    for datei, bauen in auftraege:
+        ziel = os.path.join(ROOT, datei)
+        neu = bauen()
         if fehler:
             print('FEHLER in den Lernpfaden:', *dict.fromkeys(fehler), sep='\n  ')
             return 2
@@ -527,14 +615,14 @@ def main(argv):
             if behalten:
                 neu = neu.replace(zwischen(neu, marken), behalten)
         if neu == alt:
-            print(f"{modul.SEITE['datei']} aktuell.")
+            print(f"{datei} aktuell.")
         elif '--check' in argv:
             veraltet = True
-            print(f"{modul.SEITE['datei']} VERALTET — python3 scripts/build-lernpfade.py")
+            print(f"{datei} VERALTET — python3 scripts/build-lernpfade.py")
         else:
             os.makedirs(os.path.dirname(ziel), exist_ok=True)
             open(ziel, 'w', encoding='utf-8').write(neu)
-            print(f"{modul.SEITE['datei']} geschrieben.")
+            print(f"{datei} geschrieben.")
     return 1 if veraltet else 0
 
 

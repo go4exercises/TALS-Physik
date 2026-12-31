@@ -22,7 +22,7 @@ Neben den Themenseiten stehen drei Rubriken mit eigenen Seiten. Jede hat eine Ü
 
 Anleitungen: `HOWTO-simulationen.md`, `HOWTO-praesentationen.md`, `HOWTO-werkzeuge.md`.
 
-Im Aufbau sind die **Lernpfade** (`lernpfade/`): Übungsaufgaben je Teilgebiet mit Resultat und Lösungsweg. Fertig ist jener zur Dynamik (4.2).
+Im Aufbau sind die **Lernpfade** (`lernpfade/`, Übersicht `lernpfade.html`): Übungsaufgaben je Teilgebiet mit Resultat und Lösungsweg. Fertig ist jener zur Dynamik (4.2).
 
 Die Vorwissenseiten sind zum **Nachschlagen** gebaut; wer denselben Stoff als Kurs durcharbeiten will, nimmt die beiden Vorwissen-Leitprogramme «Rechnen und Schliessen» und «Grössen, Messen, Druck». Kästen auf beiden Seiten verweisen aufeinander.
 
@@ -146,7 +146,7 @@ Lernpfaden, wo es sie schon gibt (Feld `lernpfad`).
 `lernpfade/dynamik.html` (seit 31. Dezember 2026) ist der erste Lernpfad: 70 Aufgaben mit 207 Teilaufgaben in den Stufen Kern, Vertiefung,
 Anwendung und Zusatz. Resultat und Lösungsweg klappen getrennt auf, Fragen zum Antippen melden sofort zurück. Die Aufgaben lassen sich nach
 Niveau filtern, nach Teilkapitel oder Kompetenz ordnen und als Aufgabenblatt drucken. Gepflegt werden `scripts/lernpfad_p4_2.py`
-(Aufgaben) und `scripts/lernpfad_figuren.py` (Kräfteskizzen):
+(Aufgaben), `scripts/lernpfad_figuren.py` und `scripts/lernpfad_bild.py` (Figuren aus Zahlenwerten):
 
 ```bash
 python3 scripts/build-lernpfade.py     # Seite bauen, danach build-seo.py

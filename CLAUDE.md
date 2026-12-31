@@ -167,11 +167,12 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
   `#tg-4-3` zeigt nur dieses Teilgebiet (Verweis «Meinen Stand einschätzen» auf Themenseite und im Leitprogramm). Die
   Formeln der Prüfaufgaben setzt MathJax erst beim Öffnen der Zeile. Verweise auf den Einheitentrainer tragen eine
   Vorauswahl (`werkzeuge/CLAUDE.md`).
-- `lernpfade/` — **Lernpfade** (Aufgabensammlung je Teilgebiet, seit 30.12.2026; wie in Mathe). **Anleitung: `HOWTO-lernpfade.md`.** Fertig ist `dynamik.html`
+- `lernpfade/` — **Lernpfade** (Aufgabensammlung je Teilgebiet, seit 30.12.2026; wie in Mathe). **Anleitung: `HOWTO-lernpfade.md`.** Übersicht `lernpfade.html`, ebenfalls generiert;
+  welche fertig sind, steht in `scripts/lernpfade_liste.py` (`--nur p4_3` baut und prüft einen, der noch nicht dort steht). Vorbild ist `dynamik.html`
   (4.2, freigegeben und verlinkt am 31.12.2026: Abschnitte A bis F, Anwendungs- und Zusatzaufgaben). **Generiert** mit
   `python3 scripts/build-lernpfade.py` (danach `build-seo.py`) aus `scripts/lernpfad_p4_2.py` (Aufgaben, Regeln im Dateikopf) und
-  `scripts/lernpfad_figuren.py` (Kräfteskizzen aus Beträgen in N, `hang()` für die schiefe Ebene, `von_oben()` für Kreisbahnen). `scripts/verify_lernpfade.py` rechnet jede Gleichung mit
-  Einheiten nach und misst die Pfeile; beide laufen im Pre-Flight. Im Browser spielt `.claude/tools/pruef-lernpfad.mjs` die Seite durch. Nur eigene Aufgaben, nichts aus Lehrbüchern, Sammlungen
+  `scripts/lernpfad_figuren.py` (Kräfteskizzen aus Beträgen in N, `hang()` für die schiefe Ebene, `von_oben()` für Kreisbahnen), `scripts/lernpfad_bild.py` (Hebel, Vektoren, Energiebalken, Energiefluss) und `scripts/lernpfad_einheiten.py`. `scripts/verify_lernpfade.py` rechnet jede Gleichung mit
+  Einheiten nach und misst die Figuren; beide laufen im Pre-Flight. Im Browser spielt `.claude/tools/pruef-lernpfad.mjs` die Seite durch. Nur eigene Aufgaben, nichts aus Lehrbüchern, Sammlungen
   oder Prüfungen. Entscheide vom 30. und 31.12.2026: Niveau nach RLP-BM und Berufsmaturitätsprüfungen, deren Aufgabentypen gehören in den Kern; 4.4 bekommt einen eigenen, kürzeren Lernpfad
   (Drehmoment, Auflagerkräfte); beschreibende Kompetenzen kommen mit Antippen, Zuordnen und kurzen Begründungen vor, ohne eigene Rechenaufgaben; zum Lernen auf
   Folien der Präsentation und auf die Themenseite verweisen (bei der Aufgabe nur auf die Folie), nicht auf Leitprogramm und Clips;
