@@ -247,6 +247,12 @@ SEITEN = {
    titel='Lernpfad Energie (4.3): Aufgaben mit Lösungsweg',
    beschreibung='Aufgaben zur Energie mit Resultat und ganzem Lösungsweg: Arbeit, Energieformen, Energieerhaltung, Reibung und Motor, Leistung, Wirkungsgrad, Energiebilanz der Erde, Berufsmaturität TALS.',
    themen=['Energie', 'Arbeit', 'Energieerhaltungssatz', 'Leistung', 'Wirkungsgrad', 'Reibung', 'Spannenergie', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/statik.html': dict(
+   ort='Lernpfad · Statik',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Statik (4.4): Aufgaben mit Lösungsweg',
+   beschreibung='Aufgaben zur Statik mit Resultat, Kräfteskizze und ganzem Lösungsweg: Kräfte zusammensetzen und zerlegen, Seile, Drehmoment und Hebel, Auflagerkräfte, Schwerpunkt und Kippen, Berufsmaturität TALS.',
+   themen=['Statik', 'Drehmoment', 'Hebelgesetz', 'Auflagerkräfte', 'Kräfteparallelogramm', 'Schwerpunkt', 'Kippen', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'leitprogramme/leitprogramm-dynamik.html': dict(
    ort='Leitprogramm · Dynamik',
    # Freigeschaltet am 06.10.2026 (nach /lp-pruefung).
