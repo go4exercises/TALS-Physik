@@ -232,7 +232,8 @@ mehrere Kapitel ab, springt jeder Verweis mit `#n` auf die erste Folie seines Te
 Wie `HOWTO-werkzeuge.md` §7: `git mv`, alte Adresse in `404.html` (`WEITERLEITUNGEN`), alle Verweise
 umstellen.
 
-**Die Foliennummer ist eine Adresse.** Lernpfade, Themenseiten, Leitprogramme und Kompetenzmatrix verweisen mit `<name>.html#16` auf einzelne Folien.
+**Die Foliennummer ist eine Adresse.** Lernpfade, Kompetenzmatrix und das Leitprogramm Kinematik verweisen mit `<name>.html#16` auf einzelne
+Folien, die Themenseiten 5.1 bis 5.3 nennen die Nummern im Text.
 Wird eine Folie eingefügt, gestrichen oder verschoben: `scripts/lernpfad_*.py` (Felder `LERNEN` und `lernen`), `scripts/kompetenzen_lg*.py`,
 `themen/` und `leitprogramme/` nach dem Dateinamen durchsuchen und die Nummern nachführen. Der Pre-Flight merkt bei den Lernpfaden nur, wenn es die
 Nummer nicht mehr gibt, nicht wenn sie auf eine andere Folie zeigt.
