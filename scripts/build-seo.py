@@ -259,6 +259,12 @@ SEITEN = {
    titel='Lernpfad Hydrostatik (4.5): Aufgaben mit Lösungsweg',
    beschreibung='Aufgaben zur Hydrostatik mit Resultat und ganzem Lösungsweg: Druck, Schweredruck, Luftdruck, Manometer, Pascal’sches Gesetz, hydraulische Presse, Auftrieb, Schwimmen und Sinken, Berufsmaturität TALS.',
    themen=['Hydrostatik', 'Druck', 'Schweredruck', 'Luftdruck', 'Pascal’sches Gesetz', 'Hydraulische Presse', 'Auftrieb', 'Archimedisches Prinzip', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/wellen.html': dict(
+   ort='Lernpfad · Wellen',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Wellen (6.1): Aufgaben mit Lösungsweg',
+   beschreibung='Aufgaben zu Wellen mit Resultat und Lösungsweg: Periode, Frequenz, Wellenlänge, Wellengleichung, Schall, elektromagnetisches Spektrum, Laser, Treibhauseffekt, Berufsmaturität TALS.',
+   themen=['Wellen', 'Frequenz', 'Wellenlänge', 'Wellengleichung', 'Schall', 'Elektromagnetisches Spektrum', 'Treibhauseffekt', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'leitprogramme/leitprogramm-dynamik.html': dict(
    ort='Leitprogramm · Dynamik',
    # Freigeschaltet am 06.10.2026 (nach /lp-pruefung).
