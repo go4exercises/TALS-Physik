@@ -451,7 +451,7 @@ def seite(modul):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lernpfad {S['titel']} — Physik begreifbar</title>
+<title>Lernpfad {S['nr']} {S['titel']} — Physik begreifbar</title>
 {SEO[0]}
 {SEO[1]}
 <link rel="stylesheet" href="../schriften.css">
@@ -475,8 +475,8 @@ MathJax = {{
 <main class="content">
 
 <div class="page-titel">
-  <div class="pt-bereich">Physik · {S['nr']} {S['titel']} · Üben</div>
-  <h1 class="pt-h1">Lernpfad {S['titel']}</h1>
+  <div class="pt-bereich">Physik · Teilgebiet {S['nr']} · Üben</div>
+  <h1 class="pt-h1">Lernpfad {S['nr']} {S['titel']}</h1>
 </div>
 
 <p class="lead">{zahl(len(AUFG), 'Aufgaben')} mit {n_alle} Teilaufgaben. Zu jeder Aufgabe gibt es das Resultat und den ganzen Lösungsweg.</p>
@@ -501,7 +501,7 @@ MathJax = {{
   <select id="lpf-ordnung" aria-label="Aufgaben ordnen" autocomplete="off"><option value="teil" data-name="Teilkapitel">Nach Teilkapitel</option><option value="komp" data-name="Kompetenz">Nach Kompetenz</option></select>
   <button type="button" class="lpf-druck" aria-label="Aufgabenblatt drucken"><span>Aufgabenblatt drucken</span><b>Drucken</b></button>
 </div>
-<div class="lpf-druckkopf"><strong>Lernpfad {S['titel']}</strong><span>Name: ______________________ &nbsp; Datum: ____________</span><div><span class="lpf-ansicht"></span> · {S['druck']} · Lösungen{' und Quellen' if quellen else ''}: physik.begreifbar.ch/{datei}</div></div>{koerper}
+<div class="lpf-druckkopf"><strong>Lernpfad {S['nr']} {S['titel']}</strong><span>Name: ______________________ &nbsp; Datum: ____________</span><div><span class="lpf-ansicht"></span> · {S['druck']} · Lösungen{' und Quellen' if quellen else ''}: physik.begreifbar.ch/{datei}</div></div>{koerper}
 
 <h2 id="schluss">Sitzt es?</h2>
 <p>Löse in der Kompetenzmatrix die Prüfaufgaben zu {pruef} und schätze deinen Stand neu ein.</p>{quellen}
@@ -554,8 +554,8 @@ def uebersicht():
         for m in da:
             S, teile = m.SEITE, sum(len(a['teile']) for a in m.AUFGABEN)
             tg = next(t for t in km.TEILGEBIETE if t['nr'] == S['nr'])
-            bloecke += (f'\n  <div class="karte-lp">\n    <a href="{S["datei"]}" class="karte" aria-label="Lernpfad {S["titel"]}"></a>'
-                        f'\n    <div class="lp-zeile"><span class="k-tit">{S["titel"]}</span><a href="{tg["seite"]}" class="ts-link" title="Themenseite {S["nr"]} {tg["titel"]}">{S["nr"]}</a></div>'
+            bloecke += (f'\n  <div class="karte-lp">\n    <a href="{S["datei"]}" class="karte" aria-label="Lernpfad {S["nr"]} {S["titel"]}"></a>'
+                        f'\n    <div class="lp-zeile"><span class="k-tit">{S["nr"]} {S["titel"]}</span><a href="{tg["seite"]}" class="ts-link" title="Themenseite {S["nr"]} {tg["titel"]}">{S["nr"]}</a></div>'
                         f'\n    <div class="lp-menge">{len(m.AUFGABEN)} Aufgaben mit {teile} Teilaufgaben</div>\n  </div>')
         bloecke += '\n</div>'
     return f'''<!DOCTYPE html>

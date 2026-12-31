@@ -40,7 +40,7 @@ fehler, lose, zahl = [], [], dict(resultate=0, wahl=0, gleichungen=0, terme=0, a
 # ── Einheiten: lernpfad_einheiten.py ──────────────────────────────────────────────────────────────
 def lesbar(tex):
     r"""Grad und Prozent als Einheit schreiben, Tausender ohne Abstand: 12° wird 12\;\text{grad}, 14\,000 wird 14000; \Omega und J/(kg·K) in lesbarer Form."""
-    tex = re.sub(r'\\text\{([kM])\}\s*\\Omega(?![a-zA-Z])', r'\\text{\1Ω}', tex.replace('μ', 'µ'))
+    tex = re.sub(r'\\text\{([kM])\}\s*\\Omega(?![a-zA-Z])', r'\\text{\1Ω}', tex.replace('μ', 'µ').replace(r'\bar{v}', r'v_{\text{m}}'))
     tex = re.sub(r'\\Omega(?![a-zA-Z])', r'\\text{Ω}', tex)
     tex = re.sub(r'\\text\{(\w+)/\((\w+)(?:·|\}\s*\\cdot\s*\\text\{)(\w+)\)\}', r'\\text{\1}/(\\text{\2}\\cdot\\text{\3})', tex)
     return re.sub(r'(?<=\d)\\,(?=\d{3})', '', tex).replace(r'°\text{C}', r'\;\text{gradC}').replace('°', r'\;\text{grad}').replace(r'\%', r'\text{proz}')

@@ -99,12 +99,12 @@ def vektoren(kraefte, px, kette=False, res='', res_index='res', komponenten=(), 
         qx, qy = dy / n, -dx / n
         r = 1 if (x + dx / 2 - mx) * qx + (y + dy / 2 - my) * qy >= -1e-6 else -1
         qx, qy = r * qx, r * qy
-        return x + dx / 2 + weg * qx, y + dy / 2 + weg * qy + 5 + 4 * max(0, qy), 'start' if qx > 0.35 else 'end' if qx < -0.35 else 'middle'
+        return x + dx / 2 + weg * qx, y + dy / 2 + weg * qy + 5 + 4 * max(0, qy) - 3 * max(0, -qy), 'start' if qx > 0.35 else 'end' if qx < -0.35 else 'middle'
 
     for index, fx, fy, farbe in kraefte:
         dx, dy = fx * px, -fy * px
         if index in komponenten:
-            vor = '' if len(komponenten) == 1 else index + ','
+            vor = '0' if index == '0' else '' if len(komponenten) == 1 else index + ','      # v_0x wie im Text
             for name, (ax, ay), (bx, by) in ((vor + 'x', (0, 0), (dx, 0)), (vor + 'y', (0, 0), (0, dy))):
                 n = math.hypot(bx, by)
                 if n < 1:
@@ -112,7 +112,7 @@ def vektoren(kraefte, px, kette=False, res='', res_index='res', komponenten=(), 
                 s += (f'<g data-vek="F_{name.replace(",", "")}" data-n="{fx if bx else 0:.4f};{fy if by else 0:.4f}" data-art="komp">'
                       + linie(x, y, x + bx * (1 - 7 / n), y + by * (1 - 7 / n), farbe, 2, ' stroke-dasharray="6 4"') + spitze(x + bx, y + by, math.atan2(by, bx), 9, farbe) + '</g>'
                       + linie(x + bx, y + by, x + dx, y + dy, FEIN, 1.2, ' stroke-dasharray="3 3"'))
-                s += zeichen(x + bx / 2, y + (17 if dy < 0 else -8), sym, name, 'middle', farbe) if bx else zeichen(x + (-8 if dx > 0 else 8), y + by / 2 + 5, sym, name, 'end' if dx > 0 else 'start', farbe)
+                s += zeichen(x + bx / 2, y + (17 if dy < 0 else -10), sym, name, 'middle', farbe) if bx else zeichen(x + (-8 if dx > 0 else 8), y + by / 2 + 5, sym, name, 'end' if dx > 0 else 'start', farbe)
                 b = _breite(name)
                 xs += [x + bx / 2 - b / 2, x + bx / 2 + b / 2] if bx else [x - 8 - b if dx > 0 else x + 8 + b]
                 ys += [y + 26 if dy < 0 else y - 24] if bx else []
@@ -394,11 +394,18 @@ def bahn(vx, vy, h0, xmax, xschritt, ymax, yschritt, px, pfeile=(), pv=0, punkte
             f_ = GRUEN if name == 'v' else ORANGE
             s += f'<g data-tempo="{name};{t}" data-n="{a:.5f};{c:.5f}">' + pfeil(x, y, a * pv, -c * pv, f_, 2.6 if name == 'v' else 2) + '</g>'
             n = math.hypot(a, c)
-            tx, ty = x + a * pv + 9 * a / n, y - c * pv - 9 * c / n + (10 if c < -0.4 * n else 0 if c > 0.4 * n else -8 if name == 'vx' and c == 0 and vy - 9.81 * t < 0 else 5)
-            if name == 'vy' and x < 20:                          # neben der y-Achse stehen Zahlen
-                tx, anker = x + 8, 'start'
+            nx, ny = -c / n, -a / n                              # Senkrechte nach oben: Die Tangente liegt über der Bahn, dort ist Platz für die Schrift
+            if name == 'v':
+                weit = 9 if art == 'vxy' and c < 0 else -4       # neben v_x hinter die Spitze, sonst neben den Pfeil
+                tx, ty, anker = x + a * pv + weit * a / n + 12 * nx, y - c * pv - weit * c / n + 12 * ny + 5, 'middle' if weit < 0 else 'start'
+                if x < 20 and abs(c) < 1e-9:                     # sonst stösst die Schrift an «y [m]»
+                    tx, ty, anker = x + a * pv + 9, y + 5, 'start'
+            elif name == 'vx':
+                tx, ty, anker = x + a * pv - 6, y - 10 if vy - 9.81 * t < 0 else y + 18, 'middle'
+            elif x < 20:                                         # neben der y-Achse stehen Zahlen
+                tx, ty, anker = x + 8, y - c * pv + 9, 'start'
             else:
-                anker = 'start' if a else 'end'
+                tx, ty, anker = x - 8, y - c * pv + 5, 'end'
             s += f'<g stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">{zeichen(tx, ty, "v", name[1:], anker, f_)}</g>'
             xs.append(tx + 26)
             ys += [ty - 16, ty + 10]

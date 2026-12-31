@@ -94,7 +94,7 @@ def pfeil(x, y, dx, dy, farbe, b=2.6, bruch=0, mehr=''):
 
 def tempo(x, y, laenge, index='', zusatz=''):
     """Geschwindigkeitspfeil der Ausgangsfigur (grün)."""
-    return pfeil(x, y, laenge, 0, GRUEN, 2.2) + zeichen(x + laenge / 2, y - 7, 'v', index, 'middle', GRUEN, zusatz)
+    return pfeil(x, y, laenge, 0, GRUEN, 2.2) + zeichen(x + laenge / 2, y - (10 if index else 7), 'v', index, 'middle', GRUEN, zusatz)      # mit Index mehr Luft, sonst steht er auf der Spitze
 
 
 def svg(inhalt, x0, y0, x1, y1, alt, mehr=''):

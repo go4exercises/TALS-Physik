@@ -969,7 +969,7 @@ gt = f'''
           </table>
           <p>Aufgabe → Kapitel → Kompetenz: G1 → <a href="#k1">1</a> → K1, K2 · G2 → <a href="#k2">2</a>, <a href="#k3">3</a> → K3 (G2b: Saughöhe, Kapitel 3) · G3 → <a href="#k2">2</a> → K3 · G4 → <a href="#k4">4</a> → K4 · G5 → <a href="#k5">5</a> → K5 · G6 → <a href="#k6">6</a> → K5</p>
           <p>🎯 <a href="../kompetenzen.html#tg-4-5">Meinen Stand einschätzen</a>: Halte in der Kompetenzmatrix fest, was du sicher kannst und was noch fehlt.</p>
-          <p>✏️ <a href="../lernpfade/hydrostatik.html">Lernpfad Hydrostatik</a>: weitere Aufgaben in vier Stufen, mit Resultat und Lösungsweg.</p>
+          <p>✏️ <a href="../lernpfade/hydrostatik.html">Lernpfad 4.5 Hydrostatik</a>: weitere Aufgaben in vier Stufen, mit Resultat und Lösungsweg.</p>
         </div>
       </div>
     </section>'''

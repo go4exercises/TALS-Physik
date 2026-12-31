@@ -83,9 +83,11 @@ die Angaben ändern, nicht die Grenze im Test. Ausgangsfiguren (Situation ohne L
 2. `python3 scripts/verify_lernpfade.py --nur p4_3 --lose` rechnet alles nach. Was er nicht lesen kann, meldet er als Fehler. «Lose» sind
    Teile, deren Wortlaut mit der Rechnung nicht verbunden ist: selber lesen.
 3. `python3 scripts/build-lernpfade.py --nur p4_3`. Die HTML-Datei ist ganz generiert, nie von Hand ändern.
-4. Ist der Lernpfad geprüft, das Kürzel in `scripts/lernpfade_liste.py` eintragen: Von dort lesen beide Skripte, und daraus entsteht die
+4. **Titel wie im Lehrplan** (Entscheid 31.12.2026, wie in Mathe): `nr` und `titel` in `SEITE` ergeben «Lernpfad 4.4 Statik von Festkörpern», so heisst er
+   auch in allen Verweisen und in der Matrix. Keine eigenen Kurznamen.
+5. Ist der Lernpfad geprüft, das Kürzel in `scripts/lernpfade_liste.py` eintragen: Von dort lesen beide Skripte, und daraus entsteht die
    Übersicht `lernpfade.html`.
-5. Einbinden (§6).
+6. Einbinden (§6).
 
 ## 5 · Prüfen
 

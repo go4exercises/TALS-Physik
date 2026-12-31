@@ -20,7 +20,7 @@ SKIZZE = False                                                    # keine Kräft
 SEITE = dict(
     datei='lernpfade/elektrizitaet.html', nr='6.2', titel='Elektrizität', matrix=['6.2'],
     vorwissen=r'Energie und Leistung \(E = P \cdot t\), Kreisfläche \(A = \frac{\pi \cdot d^2}{4}\), Formeln umstellen. Vorsätze: \(1\;\text{mA} = 10^{-3}\;\text{A}\), \(1\;\text{k}\Omega = 1000\;\Omega\), \(1\;\text{kWh} = 3.6\;\text{MJ}\).',
-    praesentation='praesentationen/elektrizitaet.html', vorlink=('Lernpfad Energie, Leistung', 'lernpfade/energie.html'),
+    praesentation='praesentationen/elektrizitaet.html', vorlink=('Lernpfad 4.3 Energie, Leistung', 'lernpfade/energie.html'),
     vorher='Zeichne zuerst einen Schaltplan und schreibe alle gegebenen Werte an.',
     skizzen=r'<strong>Schaltpläne:</strong> Im Lösungsweg steht unter jedem Widerstand, was gerechnet ist: Widerstand schwarz, Spannung blau, Stromstärke rot. Der rote Pfeil zeigt die technische Stromrichtung, vom Pluspol zum Minuspol.',
     rechnen=r'Elementarladung \(e = 1.602 \cdot 10^{-19}\;\text{C}\). Spezifischer Widerstand \(\rho\) in \(\Omega\cdot\text{mm}^2/\text{m}\) bei 20 °C: Kupfer \(0.017\), Aluminium \(0.028\), Eisen \(0.10\), Konstantan \(0.49\). Leitungen haben keinen Widerstand, Messgeräte beeinflussen nichts, und Lampen haben immer denselben Widerstand, wenn nichts anderes steht.',

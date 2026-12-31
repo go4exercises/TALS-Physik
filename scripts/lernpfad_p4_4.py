@@ -1,8 +1,8 @@
 r"""Lernpfad 4.4 Statik: nur die Aufgaben. Felder: Kopf von lernpfad_p4_2.py. Darstellung: build-lernpfade.py, Nachrechnung: verify_lernpfade.py.
 
 Umfang nach dem Auftrag vom 31.12.2026: ein eigener, kürzerer Lernpfad zu Drehmoment, Auflagerkräften und Gleichgewicht der Momente.
-Kräfte erkennen, Federkraft, Reibung und schiefe Ebene stehen im Lernpfad Dynamik (Abschnitte A, B, D), hier nur der Verweis.
-Eigene Aufgaben: keine Zahlen und Situationen aus Themenseite, Leitprogramm, Präsentation, Kompetenzmatrix und Lernpfad Dynamik.
+Kräfte erkennen, Federkraft, Reibung und schiefe Ebene stehen im Lernpfad 4.2 Dynamik (Abschnitte A, B, D), hier nur der Verweis.
+Eigene Aufgaben: keine Zahlen und Situationen aus Themenseite, Leitprogramm, Präsentation, Kompetenzmatrix und Lernpfad 4.2 Dynamik.
 
 Bezeichnungen: F_G Gewichtskraft des Körpers, den die Skizze zeigt; Lasten darauf mit einem Wort als Index (F_Kiste, m_Kiste). F_S Seilkraft, zwei verschiedene
 F_1, F_2. F_A, F_B Auflagerkräfte, F_D Kraft am Drehpunkt, F_K Kraft an der Kippkante, F_res Resultierende (F_R ist die Reibungskraft). r Hebelarm, l Länge des
@@ -24,9 +24,9 @@ SIN, COS, TAN = (lambda w: math.sin(math.radians(w))), (lambda w: math.cos(math.
 SKIZZE = False
 
 SEITE = dict(
-    datei='lernpfade/statik.html', nr='4.4', titel='Statik', matrix=['4.4'],
+    datei='lernpfade/statik.html', nr='4.4', titel='Statik von Festkörpern', matrix=['4.4'],
     vorwissen=r'Gewichtskraft \(F_G = m \cdot g\) und die Winkelfunktionen im rechtwinkligen Dreieck: Sinus ist Gegenkathete durch Hypotenuse, Kosinus Ankathete durch Hypotenuse, Tangens Gegenkathete durch Ankathete.',
-    praesentation='praesentationen/statik.html', vorlink=('Präsentation Dynamik', 'praesentationen/dynamik.html'),
+    praesentation=[('praesentationen/statik.html', 'Präsentation Statik')], vorlink=('Präsentation Dynamik', 'praesentationen/dynamik.html'),
     vorher='Mach dir zuerst eine Skizze mit allen Kräften und dem Drehpunkt.',
     skizzen=r'<strong>Skizzen im Lösungsweg:</strong> Innerhalb einer Skizze sind alle Kraftpfeile im gleichen Massstab gezeichnet. Der Punkt am Pfeil ist der Angriffspunkt, eine gestrichelte Linie in Richtung der Kraft die Wirkungslinie. '
             r'Der Hebelarm \(r\) ist der senkrechte Abstand vom Drehpunkt D zur Wirkungslinie. Drehmomente sind im Gegenuhrzeigersinn positiv. '
@@ -38,12 +38,12 @@ SEITE = dict(
 ABSCHNITTE = [
     dict(id='A', titel='Kräfte als Vektoren, Resultierende',
          kurz=r'Eine Kraft hat Betrag, Richtung und Angriffspunkt. Hier zerlegst du Kräfte in Komponenten und setzt mehrere zur Resultierenden \(F_{\text{res}}\) zusammen (in der Präsentation heisst sie \(F_R\), hier steht \(F_R\) für die Reibungskraft). '
-              r'Kräfte erkennen und einzeichnen übst du im <a href="../lernpfade/dynamik.html#a">Lernpfad Dynamik, Abschnitt A</a>.',
+              r'Kräfte erkennen und einzeichnen übst du im <a href="../lernpfade/dynamik.html#a">Lernpfad 4.2 Dynamik, Abschnitt A</a>.',
          lernen=[2, 3, 4], themenseite=['themen/p4-4-statik.html#komponenten', 'themen/p4-4-statik.html#resultierende'],
          werkzeuge=['werkzeuge/freischneiden.html#aufgabe-kraefteplan'], simulationen=[]),
     dict(id='B', titel='Gleichgewicht am Punkt',
          kurz=r'Greifen alle Kräfte an einem Punkt an, genügt eine Bedingung: Ihre Summe ist null, waagrecht und senkrecht. Seilkräfte heissen hier \(F_S\), zwei verschiedene \(F_1\) und \(F_2\) (in der Präsentation \(S_1\) und \(S_2\)). Reibung und schiefe Ebene, auch das sind Gleichgewichte, stehen im '
-              r'Lernpfad Dynamik, <a href="../lernpfade/dynamik.html#b">Abschnitt B</a> und <a href="../lernpfade/dynamik.html#d">Abschnitt D</a>.',
+              r'Lernpfad 4.2 Dynamik, <a href="../lernpfade/dynamik.html#b">Abschnitt B</a> und <a href="../lernpfade/dynamik.html#d">Abschnitt D</a>.',
          lernen=[8, 9, 11], themenseite=['themen/p4-4-statik.html#punkt'],
          werkzeuge=['werkzeuge/freischneiden.html#aufgabe-kraefteplan'], simulationen=[('Flaschenzug (3D)', 'simulationen/mechanik-3d.html#flaschenzug')]),
     dict(id='C', titel='Drehmoment und Hebel',

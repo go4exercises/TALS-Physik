@@ -5,7 +5,7 @@ Eigene Aufgaben: Nichts aus Lehrbüchern oder Sammlungen übernehmen (öffentlic
 Leitprogramm, Präsentation oder Kompetenzmatrix wiederholen.
 
 Gerechnet wird nur zu 6.1-1 (Wellengrössen und c = λ · f, auch bei Schall und Licht). Die Kompetenzen 6.1-2 bis 6.1-5 sind beschreibend:
-antippen, zuordnen, kurz begründen. Die Energiebilanz der Erde steht im Lernpfad Energie (4.3), Abschnitt F, und fehlt hier.
+antippen, zuordnen, kurz begründen. Die Energiebilanz der Erde steht im Lernpfad 4.3 Energie, Abschnitt F, und fehlt hier.
 Figuren: Wellenlinien, Verdichtungen, Spektrum, Energiestufen und Strahlungskurven sind aus Zahlen gerechnet. Was aus einem Diagramm
 abgelesen wird, misst pruefung an der gezeichneten Linie nach (gemessen).
 """
@@ -50,8 +50,8 @@ ABSCHNITTE = [
          lernen=[19, 20, 21, 22], themenseite=[T6 + '#spektrum', T6 + '#emission', T6 + '#absorption'],
          werkzeuge=['werkzeuge/einheitentrainer.html#aufgabe-laenge:nm.um.mm.cm.m.km'], simulationen=['simulationen/wellen-3d.html#emwelle']),
     dict(id='E', titel='Treibhauseffekt',
-         kurz=r'Hier geht es um die Wellenlängen: Welche Strahlung kommt durch die Atmosphäre, welche absorbieren die Treibhausgase? Die Energiebilanz der Erde übst du im Lernpfad Energie.',
-         lernen=[22], themenseite=[T6 + '#absorption', ('Lernpfad Energie, Energiebilanz der Erde', 'lernpfade/energie.html#f')],
+         kurz=r'Hier geht es um die Wellenlängen: Welche Strahlung kommt durch die Atmosphäre, welche absorbieren die Treibhausgase? Die Energiebilanz der Erde übst du im Lernpfad 4.3 Energie.',
+         lernen=[22], themenseite=[T6 + '#absorption', ('Lernpfad 4.3 Energie, Energiebilanz der Erde', 'lernpfade/energie.html#f')],
          werkzeuge=[], simulationen=[('Treibhausgase im Leitprogramm', 'leitprogramme/leitprogramm-wellen.html#k6')]),
 ]
 
