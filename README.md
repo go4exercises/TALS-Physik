@@ -22,7 +22,7 @@ Neben den Themenseiten stehen drei Rubriken mit eigenen Seiten. Jede hat eine Ü
 
 Anleitungen: `HOWTO-simulationen.md`, `HOWTO-praesentationen.md`, `HOWTO-werkzeuge.md`.
 
-Im Aufbau sind die **Lernpfade** (`lernpfade/`, Übersicht `lernpfade.html`): Übungsaufgaben je Teilgebiet mit Resultat und Lösungsweg. Fertig sind Dynamik (4.2), Energie (4.3), Statik (4.4), Hydrostatik (4.5), Wellen (6.1) und Elektrizität (6.2).
+Im Aufbau sind die **Lernpfade** (`lernpfade/`, Übersicht `lernpfade.html`): Übungsaufgaben je Teilgebiet mit Resultat und Lösungsweg. Fertig sind Kinematik (4.1), Dynamik (4.2), Energie (4.3), Statik (4.4), Hydrostatik (4.5), Wellen (6.1) und Elektrizität (6.2).
 
 Die Vorwissenseiten sind zum **Nachschlagen** gebaut; wer denselben Stoff als Kurs durcharbeiten will, nimmt die beiden Vorwissen-Leitprogramme «Rechnen und Schliessen» und «Grössen, Messen, Druck». Kästen auf beiden Seiten verweisen aufeinander.
 
@@ -147,6 +147,7 @@ Ein Lernpfad je Teilgebiet, in den Stufen Kern, Vertiefung, Anwendung und Zusatz
 
 | Lernpfad | Aufgaben | Teilaufgaben | Daten |
 |----------|---------:|-------------:|-------|
+| `lernpfade/kinematik.html` (4.1) | 56 | 143 | `scripts/lernpfad_p4_1.py` |
 | `lernpfade/dynamik.html` (4.2) | 70 | 207 | `scripts/lernpfad_p4_2.py` |
 | `lernpfade/energie.html` (4.3) | 56 | 155 | `scripts/lernpfad_p4_3.py` |
 | `lernpfade/statik.html` (4.4) | 37 | 95 | `scripts/lernpfad_p4_4.py` |

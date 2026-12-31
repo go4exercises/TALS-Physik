@@ -271,6 +271,12 @@ SEITEN = {
    titel='Lernpfad 6.2 Elektrizität: Aufgaben mit Lösungsweg',
    beschreibung='Aufgaben zur Elektrizität mit Resultat und ganzem Lösungsweg: Ladung, Stromstärke, Spannung, Widerstand, Reihen- und Parallelschaltung, Leistung und Energie, Gefahren und Schutz, Berufsmaturität TALS.',
    themen=['Elektrizität', 'Stromstärke', 'Spannung', 'Ohmsches Gesetz', 'Spezifischer Widerstand', 'Reihenschaltung', 'Parallelschaltung', 'Elektrische Leistung', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/kinematik.html': dict(
+   ort='Lernpfad · 4.1 Kinematik des Schwerpunkts',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad 4.1 Kinematik des Schwerpunkts: Aufgaben mit Lösungsweg',
+   beschreibung='Aufgaben zur Kinematik mit Resultat und ganzem Lösungsweg: gleichförmige und beschleunigte Bewegung, Diagramme, freier Fall, Wurf, Geschwindigkeitsvektoren, Kreisbewegung, Berufsmaturität TALS.',
+   themen=['Kinematik', 'Geschwindigkeit', 'Beschleunigung', 'Freier Fall', 'Waagrechter Wurf', 'Relativbewegung', 'Kreisbewegung', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'leitprogramme/leitprogramm-dynamik.html': dict(
    ort='Leitprogramm · Dynamik',
    # Freigeschaltet am 06.10.2026 (nach /lp-pruefung).

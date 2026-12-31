@@ -891,6 +891,7 @@ gt = f'''
           </table>
           <p>Aufgabe → Kapitel → Kompetenz: G1 → <a href="#k1">1</a>, <a href="#k2">2</a>, <a href="#k4">4</a> → K1 · G2 → <a href="#k1">1</a>, <a href="#k2">2</a> → K3, K1 · G3 → <a href="#k3">3</a> → K2 · G4, G5 → <a href="#k4">4</a> → K3 · G6 → <a href="#k5">5</a> → K4, K1</p>
           <p>🎯 <a href="../kompetenzen.html#tg-4-1">Meinen Stand einschätzen</a>: Halte in der Kompetenzmatrix fest, was du sicher kannst und was noch fehlt.</p>
+          <p>✏️ <a href="../lernpfade/kinematik.html">Lernpfad 4.1 Kinematik des Schwerpunkts</a>: weitere Aufgaben in vier Stufen, mit Resultat und Lösungsweg.</p>
         </div>
       </div>
     </section>'''

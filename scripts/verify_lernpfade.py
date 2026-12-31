@@ -402,7 +402,7 @@ ZAHL_EINHEIT = r'\d+(?:\.\d+)?(?:\s*\\cdot 10\^\{-?\d+\})?\s*\\;\s*' + EINH
 
 def rundung(tex):
     """Halbe Einheit der letzten gezeigten Stelle in SI, None bei einem Term."""
-    k = re.fullmatch(r'\s*-?(\d+(?:\.(\d+))?)\s*(?:\\cdot 10\^\{(-?\d+)\})?\s*(?:\\;)?\s*(' + EINH + r')?\s*', tex)
+    k = re.fullmatch(r'\s*-?(\d+(?:\.(\d+))?)\s*(?:\\cdot 10\^\{(-?\d+)\})?\s*(?:\\;\s*)*(' + EINH + r')?\s*', tex)
     if not k:
         return None
     faktor = 1 if not k.group(4) or 'gradC' in k.group(4) else wert('1' + k.group(4), {}).v
