@@ -253,6 +253,12 @@ SEITEN = {
    titel='Lernpfad Statik (4.4): Aufgaben mit Lösungsweg',
    beschreibung='Aufgaben zur Statik mit Resultat, Kräfteskizze und ganzem Lösungsweg: Kräfte zusammensetzen und zerlegen, Seile, Drehmoment und Hebel, Auflagerkräfte, Schwerpunkt und Kippen, Berufsmaturität TALS.',
    themen=['Statik', 'Drehmoment', 'Hebelgesetz', 'Auflagerkräfte', 'Kräfteparallelogramm', 'Schwerpunkt', 'Kippen', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/hydrostatik.html': dict(
+   ort='Lernpfad · Hydrostatik',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Hydrostatik (4.5): Aufgaben mit Lösungsweg',
+   beschreibung='Aufgaben zur Hydrostatik mit Resultat und ganzem Lösungsweg: Druck, Schweredruck, Luftdruck, Manometer, Pascal’sches Gesetz, hydraulische Presse, Auftrieb, Schwimmen und Sinken, Berufsmaturität TALS.',
+   themen=['Hydrostatik', 'Druck', 'Schweredruck', 'Luftdruck', 'Pascal’sches Gesetz', 'Hydraulische Presse', 'Auftrieb', 'Archimedisches Prinzip', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'leitprogramme/leitprogramm-dynamik.html': dict(
    ort='Leitprogramm · Dynamik',
    # Freigeschaltet am 06.10.2026 (nach /lp-pruefung).

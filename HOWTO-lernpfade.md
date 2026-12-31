@@ -28,7 +28,7 @@ Kräfteskizze und ganzem Lösungsweg. Wer nur damit arbeitet, übt den ganzen St
 | **Zusatz** | freiwillig: allgemeine Formeln, Grenzfälle | 5 / 10 |
 
 - **Kern und Vertiefung sollen alle sicher können.** So steht es auch auf der Seite.
-- **Mengen sind Richtwerte.** Jeder Aufgabentyp des Teilgebiets kommt vor; mit einfachen Aufgaben beginnen.
+- **Mengen sind Richtwerte.** Die Lernpfade 4.3 bis 4.5 haben 37 bis 56 Aufgaben mit 95 bis 155 Teilen. Jeder Aufgabentyp des Teilgebiets kommt vor; mit einfachen Aufgaben beginnen.
 - **Taschenrechner und Formelsammlung sind in Physik immer erlaubt.** Die Marke «oHm» gibt es nur in Mathe.
 - Der Massstab ist der Lehrplan, nicht eine einzelne Klasse.
 - **Beschreibende Kompetenzen** kommen mit Antippen, Zuordnen und kurzen Begründungen vor, ohne eigene Rechenaufgaben.
@@ -92,10 +92,16 @@ die Angaben ändern, nicht die Grenze im Test. Ausgangsfiguren (Situation ohne L
 | Knöpfe, Antippen, Filter, Ordnung, Breite, Druck | `node .claude/tools/pruef-lernpfad.mjs <url> <ordner>` (rund 45 s; Zusatz `1280`, `360` oder `blatt` prüft nur diesen Teil) |
 | Aussehen | die Bilder und die Seiten des Aufgabenblatts ansehen |
 | Fachlich und didaktisch | Skill `check-quali` |
+| Unabhängig nachgerechnet | ein frischer Agent bekommt nur die Aufgaben ohne Lösung, rechnet sie und vergleicht erst danach |
+| Eigenständig | derselbe Agent vergleicht Situation, Aufbau und Zahlen mit den Vorlagen und mit dem übrigen Lehrmittel |
 
 **Was der Selbsttest nicht sieht:** Zahlen, die allein im Satz stehen («das sind gut 11 km/h»), und die letzte Stelle, wenn sie in der
 Rundung verschwindet. Bei der Dynamik sind das 528 von 3167 Ziffern in den Lösungswegen; die Gegenprobe listet sie auf, die Satzzahlen
 rechnet man von Hand nach. Ebenso wenig sieht er unklare Aufträge, Doppelungen und ein falsches Niveau.
+
+**Häufige Befunde aus 4.3 bis 4.5:** Situation oder Aufbau zu nahe an einer Vorlage, obwohl die Zahlen neu sind; zu viele Teile im Kern, die
+dasselbe prüfen; ein Seil, eine Stütze oder ein Gestell ohne Befestigung; dieselbe Kraft mit zwei Zeichen im selben Lernpfad; ein Sachkontext mit
+unrealistischen Werten.
 
 Beim lokalen Server einen freien Port wählen: Auf 8899 läuft oft jener einer Mathe-Sitzung.
 
@@ -107,11 +113,15 @@ Beim lokalen Server einen freien Port wählen: Auf 8899 läuft oft jener einer M
    Zeile nach dem Gesamttest (`scripts/lp/<name>/seite.py`).
 3. **Übersicht** `lernpfade.html`: entsteht aus `lernpfade_liste.py`. Startseite und Menü «Nachschlagen» zeigen dorthin.
 4. **`build-seo.py`:** Eintrag in `SEITEN`; **`build-kompetenzen.py`** und **`build-suchindex.py`** laufen lassen.
-5. `README.md`, `CLAUDE.md`.
+5. `README.md` (Tabelle der Lernpfade), `CLAUDE.md` nur bei neuen Regeln.
+
+Mehrere Lernpfade nebeneinander: Datendateien und Seiten, die noch nicht eingebunden sind, vor `build-suchindex.py` und dem Commit aus dem Repo
+nehmen. Der Suchindex liest den ganzen Ordner `lernpfade/`.
 
 ## 7 · Die Seite
 
 Der Kopf ist kompakt: «So arbeitest du» eingeklappt, Übersicht, darunter **eine Zeile** mit zwei Auswahllisten (Niveau, Ordnung) und dem
 Druckknopf, auch bei 360 px. Geordnet wird nach Teilkapitel oder Kompetenz (die erste im Feld `kompetenz` zählt). Das Aufgabenblatt zeigt
-die gewählte Ansicht ohne Lösungen: jede Aufgabe mit allen Teilaufgaben am Stück, danach der Platz zum Lösen aus `platz()`. Gespeichert
+die gewählte Ansicht ohne Lösungen: jede Aufgabe mit allen Teilaufgaben am Stück, danach der Platz zum Lösen aus `platz()`. Die ersten 65 mm davon bleiben
+bei der Aufgabe, der Rest endet am Seitenende. Gespeichert
 wird nichts. `karo=60` bei der Aufgabe druckt 60 mm Karopapier unter eine Zeichenaufgabe, `platz` am Teil ersetzt die Schätzung. Änderungen am Aussehen gehören in `build-lernpfade.py` und über `OFFEN` in `scripts/abgleich.py` auch nach Mathe.
