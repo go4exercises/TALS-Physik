@@ -28,7 +28,7 @@ Kräfteskizze und ganzem Lösungsweg. Wer nur damit arbeitet, übt den ganzen St
 | **Zusatz** | freiwillig: allgemeine Formeln, Grenzfälle | 5 / 10 |
 
 - **Kern und Vertiefung sollen alle sicher können.** So steht es auch auf der Seite.
-- **Mengen sind Richtwerte.** Die Lernpfade 4.3 bis 4.5 haben 37 bis 56 Aufgaben mit 95 bis 155 Teilen. Jeder Aufgabentyp des Teilgebiets kommt vor; mit einfachen Aufgaben beginnen.
+- **Mengen sind Richtwerte.** Die übrigen Lernpfade haben 25 (5.1) bis 56 Aufgaben mit 65 bis 155 Teilen. Jeder Aufgabentyp des Teilgebiets kommt vor; mit einfachen Aufgaben beginnen.
 - **Taschenrechner und Formelsammlung sind in Physik immer erlaubt.** Die Marke «oHm» gibt es nur in Mathe.
 - Der Massstab ist der Lehrplan, nicht eine einzelne Klasse.
 - **Beschreibende Kompetenzen** kommen mit Antippen, Zuordnen und kurzen Begründungen vor, ohne eigene Rechenaufgaben.

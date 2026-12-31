@@ -289,6 +289,12 @@ SEITEN = {
    titel='Lernpfad 5.2 Wärme: Aufgaben mit Lösungsweg',
    beschreibung='Aufgaben zur Wärme mit Resultat und ganzem Lösungsweg: Wärmekapazität, Mischungstemperatur, Schmelzen und Verdampfen, Heizwert, Wärmetransport, Berufsmaturität TALS.',
    themen=['Wärme', 'Spezifische Wärmekapazität', 'Mischungstemperatur', 'Schmelzwärme', 'Verdampfungswärme', 'Heizwert', 'Wärmetransport', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/ausdehnung.html': dict(
+   ort='Lernpfad · 5.3 Wärmeausdehnung',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad 5.3 Wärmeausdehnung: Aufgaben mit Lösungsweg',
+   beschreibung='Aufgaben zur Wärmeausdehnung mit Resultat und ganzem Lösungsweg: Längen- und Volumenausdehnung, Zustandsgleichung idealer Gase, Druck, Volumen und Temperatur, Berufsmaturität TALS.',
+   themen=['Wärmeausdehnung', 'Längenausdehnung', 'Volumenausdehnung', 'Ideales Gas', 'Zustandsgleichung', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'leitprogramme/leitprogramm-dynamik.html': dict(
    ort='Leitprogramm · Dynamik',
    # Freigeschaltet am 06.10.2026 (nach /lp-pruefung).
