@@ -1084,6 +1084,8 @@ Hier nur, was für beide Arten nicht verhandelbar ist.
   `kompetenzen.html` (§4.1): Präsentation unter «Lernen», Werkzeug unter «Automatisieren», Simulation unter «Verknüpfen».
 - **Lernpfad** (seit 30.12.2026, wie in Mathe): Aufgaben zu einem Teilgebiet mit Resultat und Lösungsweg (`lernpfade/`), ganz
   generiert, mit `style.css` und `nav.js`. Er gehört in der Matrix unter «Üben» und wird erst nach der Freigabe verlinkt.
+- **Teilgebiete heissen überall wie im Rahmenlehrplan** (Lernpfade, Kompetenzmatrix, Metadaten), mit der Nummer davor:
+  «4.4 Statik von Festkörpern», nicht «Statik». Keine eigenen Kurznamen (seit 31.12.2026, wie in Mathe).
 - Alles Weitere: `HOWTO-simulationen.md`, `HOWTO-werkzeuge.md`, `HOWTO-praesentationen.md`, `HOWTO-lernpfade.md`.
 
 ---

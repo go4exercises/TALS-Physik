@@ -62,8 +62,8 @@ UMFANG = {('A', 'kern'): (5, 14), ('A', 'vertiefung'): (1, 3), ('B', 'kern'): (4
           ('', 'anwendung'): (3, 7), ('', 'zusatz'): (2, 4)}
 
 # Minuten je Teilaufgabe (Annahme, nicht erprobt); Teile zum Antippen zählen WAHL_MINUTEN
-MINUTEN = dict(kern=3, vertiefung=6, anwendung=7, zusatz=10)
-WAHL_MINUTEN = 1
+MINUTEN = dict(kern=4, vertiefung=6, anwendung=7, zusatz=10)
+WAHL_MINUTEN = 2
 
 
 def t(text, resultat, loesung, pruefung, **mehr):
@@ -834,7 +834,7 @@ AUFGABEN = [
  ]),
 
  dict(id='ck6', abschnitt='C', kompetenz='5.1-2', stufe='kern', titel='Celsius oder Kelvin?', lernen='skalen',
-  auftrag=r'Im Kühlschrank sind es \(5\;°\text{C}\), in der Küche \(23\;°\text{C}\). Überlege bei jeder Frage, welche Skala du brauchst.', teile=[
+  auftrag=r'Im Kühlschrank sind es \(5\;°\text{C}\), in der Küche \(23\;°\text{C}\). Überlege bei jeder Frage, welche Skala du brauchst.', beleg='Siedepunkt von Helium: Wikipedia, Helium, 31.12.2026', teile=[
   w(r'Um wie viel ist es in der Küche wärmer als im Kühlschrank? Musst du dafür zuerst in Kelvin umrechnen?', ('ja, beide Werte', 'ja, nur den höheren Wert', 'nein'), 'nein',
     r'<p>Eine Differenz ist auf beiden Skalen gleich gross: \(23\;°\text{C} - 5\;°\text{C} = 18\;\text{K}\). Der verschobene Nullpunkt fällt beim Subtrahieren weg.</p>', "'nein' if abs((kelvin(23) - kelvin(5)).v - (23 - 5)) < 1e-6 else 'ja, beide Werte'"),
   w(r'Eine verschlossene, leere Flasche kommt aus dem Kühlschrank in die Küche. Um welchen Faktor nimmt die mittlere Bewegungsenergie der Luftteilchen darin zu? Musst du dafür zuerst in Kelvin umrechnen?', ('ja, beide Werte', 'ja, nur den höheren Wert', 'nein'), 'ja, beide Werte',
@@ -888,7 +888,7 @@ AUFGABEN = [
     "[n for n, f, v in (('Wasser', 0, 100), ('Stickstoff', -210, -196), ('Methan', -182, -162)) if zustand(94 - 273.15, f, v) == 'flüssig'][0]"),
  ]),
 
- dict(id='w3', abschnitt='', kompetenz='5.1-1, 5.1-3', stufe='anwendung', niveau='anspruchsvoll', titel='Luft in ihre Gase zerlegen', lernen='zustand', figur=f_luft(),
+ dict(id='w3', abschnitt='', kompetenz='5.1-1, 5.1-3', stufe='anwendung', niveau='mittel', titel='Luft in ihre Gase zerlegen', lernen='zustand', figur=f_luft(),
   auftrag=r'Sauerstoff lässt sich aus Luft gewinnen: Man kühlt sie stark ab und trennt die Gase nach ihren Siedepunkten. Betrachte jedes Gas für sich allein bei Normaldruck.', beleg='Schmelz- und Siedepunkte: Richtwerte', teile=[
   w(r'Die Luft hatte \(20\;°\text{C}\) und wird auf \(86\;\text{K}\) abgekühlt. Welche der drei Gase sind dann flüssig?', ('nur Sauerstoff', 'Argon und Sauerstoff', 'alle drei'), 'Argon und Sauerstoff',
     r'<p><strong>Ansatz:</strong> Das Diagramm ist in °C beschriftet, also zuerst umrechnen:</p>\[ 86 - 273.15 = -187.15 \]<p>Bei rund \(-187\;°\text{C}\) geht man senkrecht durch die Streifen: Sauerstoff und Argon sind flüssig, Argon nur in dem schmalen Bereich von \(-189\;°\text{C}\) bis \(-186\;°\text{C}\). Stickstoff siedet schon bei \(-196\;°\text{C}\) und ist darum noch gasförmig.</p>', 'fluessige(86 - 273.15)', figur_loesung=f_luft([(-187.15, ROT)])),

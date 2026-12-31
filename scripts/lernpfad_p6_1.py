@@ -75,8 +75,8 @@ UMFANG = {('A', 'kern'): (5, 16), ('A', 'vertiefung'): (1, 3), ('B', 'kern'): (5
           ('D', 'kern'): (6, 15), ('D', 'vertiefung'): (1, 2), ('E', 'kern'): (3, 9), ('', 'anwendung'): (5, 12), ('', 'zusatz'): (3, 6)}
 
 # Minuten je Teilaufgabe (Annahme, nicht erprobt); Teile zum Antippen zählen WAHL_MINUTEN
-MINUTEN = dict(kern=3, vertiefung=6, anwendung=7, zusatz=10)
-WAHL_MINUTEN = 1
+MINUTEN = dict(kern=4, vertiefung=6, anwendung=7, zusatz=10)
+WAHL_MINUTEN = 2
 
 
 def t(text, resultat, loesung, pruefung, **mehr):
@@ -880,7 +880,7 @@ AUFGABEN = [
   auftrag=r'Ordne zu. Überlege zuerst, was schwingt und in welche Richtung sich die Welle ausbreitet.', teile=[
   w(r'Jemand zupft eine gespannte Wäscheleine an. Ein Buckel läuft die Leine entlang.', ART, 'Querwelle', r'<p>Die Leine bewegt sich auf und ab, der Buckel läuft der Leine entlang. Schwingung und Ausbreitung stehen senkrecht zueinander.</p>', 'wellenart((0, 1))'),
   w(r'In einer dichten Warteschlange stolpert die hinterste Person nach vorn. Der Stoss geht von Person zu Person weiter.', ART, 'Längswelle', r'<p>Jede Person bewegt sich ein wenig nach vorn und wieder zurück, und auch der Stoss läuft nach vorn. Wo gerade gestossen wird, stehen die Leute dichter: eine Verdichtung.</p>', 'wellenart((1, 0))'),
-  w(r'Der Ton einer Trompete kommt durch die Luft bis zum Publikum.', ART, 'Längswelle', r'<p>Luftteilchen schwingen in der Richtung hin und her, in der sich der Schall ausbreitet. Dabei entstehen Verdichtungen und Verdünnungen. Quer zueinander kann man Luftschichten verschieben, ohne dass sie zurückfedern. Darum gibt es in Gasen keine Querwellen aus Schall.</p>', 'wellenart((1, 0))'),
+  w(r'Der Ton einer Trompete kommt durch die Luft bis zum Publikum.', ART, 'Längswelle', r'<p>Luftteilchen schwingen in der Richtung hin und her, in der sich der Schall ausbreitet. Dabei entstehen Verdichtungen und Verdünnungen. Quer verschobene Luftschichten federn nicht zurück. Darum ist Schall in Gasen immer eine Längswelle.</p>', 'wellenart((1, 0))'),
  ]),
 
  dict(id='ck2', abschnitt='C', kompetenz='6.1-2, 6.1-3, 6.1-1', stufe='kern', titel='Lange Spiralfeder', lernen='quer', figur=f_spirale(),
@@ -1001,7 +1001,7 @@ AUFGABEN = [
   auftrag=r'Entscheide mit den Wellenlängen: Was wird durchgelassen, was absorbiert?', teile=[
   w(r'Bringe die Schritte in die richtige Reihenfolge. A: Treibhausgase absorbieren einen Teil der Infrarotstrahlung. B: Der Boden erwärmt sich und sendet Infrarotstrahlung aus. C: Sonnenlicht geht durch die Atmosphäre. D: Die Gase strahlen Infrarot aus, auch zurück zum Boden.', ('C – A – B – D', 'C – B – A – D', 'B – A – C – D'), 'C – B – A – D',
     r'<p>Das sichtbare Sonnenlicht kommt fast ungehindert zum Boden (C). Der Boden erwärmt sich und strahlt im Infrarot (B). Einen Teil davon absorbieren die Treibhausgase (A). Sie strahlen selbst wieder, in alle Richtungen, auch nach unten (D). Darum ist der Boden wärmer als ohne diese Gase.</p>', 'kausal()'),
-  w(r'Richtig oder falsch? Treibhausgase wirken wie ein Spiegel: Sie werfen die Strahlung des Bodens zurück, ohne sie aufzunehmen.', RF, 'Falsch', r'<p>Die Moleküle absorbieren die Strahlung und werden dadurch zum Schwingen angeregt. Danach senden sie selbst Strahlung aus, nach oben und nach unten. Bei einem Spiegel würde gar nichts absorbiert.</p>', "urteil(probe('Treibhausgase') == 'Proben ')"),
+  w(r'Richtig oder falsch? Treibhausgase wirken wie ein Spiegel: Sie werfen die Strahlung des Bodens zurück, ohne sie aufzunehmen.', RF, 'Falsch', r'<p>Die Moleküle absorbieren die Strahlung und werden dadurch zum Schwingen angeregt. Danach senden sie selbst Strahlung aus, nach oben und nach unten. Ein Spiegel dagegen nimmt fast nichts auf, er lenkt die Strahlung nur um.</p>', "urteil(probe('Treibhausgase') == 'Proben ')"),
   w(r'Was verstärkt den Treibhauseffekt?', ('Methan aus Rindermägen', 'Sauerstoff aus Wäldern', 'das Ozonloch über der Antarktis'), 'Methan aus Rindermägen', r'<p>Methan absorbiert im Infrarot und ist ein Treibhausgas. Sauerstoff absorbiert dort nicht. Das Ozonloch lässt mehr Ultraviolett von der Sonne durch, das ist ein anderes Problem mit einer anderen Wellenlänge.</p>', "verstaerkt(**{'Methan aus Rindermägen': 'Methan', 'Sauerstoff aus Wäldern': 'Sauerstoff', 'das Ozonloch über der Antarktis': 'weniger Ozon'})"),
  ]),
 

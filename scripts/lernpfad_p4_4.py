@@ -68,8 +68,8 @@ LERNEN = {'wirkung': 2, 'komponenten': 3, 'resultierende': 4, 'rolle': 5, 'ruhe'
 UMFANG = {('A', 'kern'): (4, 12), ('A', 'vertiefung'): (1, 3), ('B', 'kern'): (3, 7), ('B', 'vertiefung'): (2, 4), ('C', 'kern'): (7, 22), ('C', 'vertiefung'): (2, 4),
           ('D', 'kern'): (4, 10), ('D', 'vertiefung'): (2, 5), ('E', 'kern'): (3, 8), ('E', 'vertiefung'): (1, 2), ('', 'anwendung'): (5, 12), ('', 'zusatz'): (3, 6)}
 
-MINUTEN = dict(kern=3, vertiefung=6, anwendung=8, zusatz=10)
-WAHL_MINUTEN = 1
+MINUTEN = dict(kern=4, vertiefung=6, anwendung=8, zusatz=10)
+WAHL_MINUTEN = 2
 
 
 def t(text, resultat, loesung, pruefung, **mehr):

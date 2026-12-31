@@ -68,8 +68,8 @@ UMFANG = {('A', 'kern'): (5, 17), ('A', 'vertiefung'): (1, 2), ('B', 'kern'): (7
           ('D', 'kern'): (8, 22), ('D', 'vertiefung'): (3, 7), ('', 'anwendung'): (6, 15), ('', 'zusatz'): (4, 8)}
 
 # Minuten je Teilaufgabe (Annahme, nicht erprobt); Teile zum Antippen zählen WAHL_MINUTEN
-MINUTEN = dict(kern=3, vertiefung=6, anwendung=7, zusatz=10)
-WAHL_MINUTEN = 1
+MINUTEN = dict(kern=4, vertiefung=6, anwendung=7, zusatz=10)
+WAHL_MINUTEN = 2
 
 
 def t(text, resultat, loesung, pruefung, **mehr):

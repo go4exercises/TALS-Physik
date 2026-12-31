@@ -68,7 +68,7 @@ LERNEN = {'waerme': 14, 'misch': 15, 'kocher': 16, 'eisen': 17, 'heizkurve': 18,
 
 _W = lambda name, wort: f'<a href="https://de.wikipedia.org/wiki/{name}" target="_blank" rel="noopener">{wort}</a>'
 QUELLE = ('Stoffwerte und Heizwerte wie auf der Themenseite Wärme und in der Formelsammlung. Tabellenwerte schwanken je nach Quelle um einige Prozent, die Wärmekapazitäten von Aluminium, Kupfer, Eisen, Beton, Ziegel, Glas, Eis und Wasser '
-          'stehen zum Vergleich in ' + _W('Spezifische_Wärmekapazität', 'Wikipedia, Spezifische Wärmekapazität') + '. Unterkühltes Wasser: ' + _W('Unterkühlung_(Thermodynamik)', 'Wikipedia, Unterkühlung')
+          'stehen zum Vergleich in ' + _W('Spezifische_Wärmekapazität', 'Wikipedia, Spezifische Wärmekapazität') + '. Heizwerte: ' + _W('Heizwert', 'Wikipedia, Heizwert') + '. Unterkühltes Wasser: ' + _W('Unterkühlung_(Thermodynamik)', 'Wikipedia, Unterkühlung')
           + '. Strahlung vom Himmel: ' + _W('Atmosphärische_Gegenstrahlung', 'Wikipedia, Atmosphärische Gegenstrahlung') + '. Wirkungsgrade der Anlagen auf der Insel: ' + _W('Wirkungsgrad', 'Wikipedia, Wirkungsgrad')
           + ' (gewählt innerhalb der dort genannten Bereiche), ihre Treibhausgase: <a href="https://en.wikipedia.org/wiki/Life-cycle_greenhouse_gas_emissions_of_energy_sources" target="_blank" rel="noopener">Wikipedia (englisch), Life-cycle greenhouse gas emissions of energy sources</a>, Medianwerte des Weltklimarats (IPCC) von 2014'
           + ' (alle gelesen am 31.12.2026). Alle übrigen Daten der Aufgaben, auch die anderen Wirkungsgrade und die Verluste, sind frei gewählt.')
@@ -78,8 +78,8 @@ UMFANG = {('A', 'kern'): (6, 16), ('A', 'vertiefung'): (1, 3), ('B', 'kern'): (5
           ('D', 'kern'): (4, 10), ('D', 'vertiefung'): (1, 3), ('E', 'kern'): (6, 16), ('', 'anwendung'): (7, 18), ('', 'zusatz'): (4, 8)}
 
 # Minuten je Teilaufgabe (Annahme, nicht erprobt); Teile zum Antippen zählen WAHL_MINUTEN
-MINUTEN = dict(kern=3, vertiefung=6, anwendung=7, zusatz=10)
-WAHL_MINUTEN = 1
+MINUTEN = dict(kern=4, vertiefung=6, anwendung=7, zusatz=10)
+WAHL_MINUTEN = 2
 
 
 def t(text, resultat, loesung, pruefung, **mehr):

@@ -73,14 +73,14 @@ LERNEN = {'arbeitsweg': 2, 'momentan': 3, 'treffen': 4, 'boot': 5, 'durchschnitt
           'scheitel': 14, 'anfahren': 15, 'zug': 16, 'einholen': 17, 'fall': 18, 'hoch': 19, 'unabhaengig': 20, 'waagrecht': 21, 'schief': 22, 'tisch': 24,
           'drehzahl': (1, 2), 'omega': (1, 4), 'karussell': (1, 5), 'schnur': (1, 8), 'az': (1, 9), 'azdiagramm': (1, 10), 'kurve': (1, 11), 'rad': (1, 7)}
 
-UMFANG = {('A', 'kern'): (7, 20), ('A', 'vertiefung'): (2, 5), ('B', 'kern'): (8, 22), ('B', 'vertiefung'): (3, 7),
+UMFANG = {('A', 'kern'): (7, 20), ('A', 'vertiefung'): (2, 5), ('B', 'kern'): (8, 22), ('B', 'vertiefung'): (2, 5),
           ('C', 'kern'): (4, 10), ('C', 'vertiefung'): (2, 4), ('D', 'kern'): (4, 10), ('D', 'vertiefung'): (2, 5),
           ('E', 'kern'): (4, 12), ('E', 'vertiefung'): (2, 4), ('F', 'kern'): (5, 13), ('F', 'vertiefung'): (2, 4),
-          ('', 'anwendung'): (7, 18), ('', 'zusatz'): (4, 9)}
+          ('', 'anwendung'): (7, 18), ('', 'zusatz'): (5, 11)}
 
 # Minuten je Teilaufgabe (Annahme, nicht erprobt); Teile zum Antippen zählen WAHL_MINUTEN
-MINUTEN = dict(kern=3, vertiefung=6, anwendung=7, zusatz=10)
-WAHL_MINUTEN = 1
+MINUTEN = dict(kern=4, vertiefung=6, anwendung=7, zusatz=10)
+WAHL_MINUTEN = 2
 
 
 def t(text, resultat, loesung, pruefung, **mehr):
@@ -1262,16 +1262,6 @@ AUFGABEN = [
     figur_loesung=graph([(kurve(lambda x: 3 * x - 0.6 * x * x, 0, 5), BLAU, '', (0, 0)), ([(0, 3), (5, 3)], FEIN, '', (0, 0))], 6, 1, 4, 1, ZEITEN, ORT, 'Ort-Zeit-Diagramm: Parabel von null auf 3.75 Meter bei 2.5 Sekunden und zurück auf null bei 5 Sekunden. Sie schneidet die Linie bei 3 Metern zweimal.', punkte=[(1.382, 3, '', 'end'), (3.618, 3, '', 'start')])),
  ]),
 
- dict(id='bv3', abschnitt='B', kompetenz='4.1-3', stufe='vertiefung', titel='Drei Lichtschranken', figur=f_lichtschranken(),
-  auftrag=r'Ein leerer Schlitten gleitet gleichmässig beschleunigt einen flachen Hang hinunter. Drei Lichtschranken stehen im Abstand von je \(10.0\;\text{m}\). Für die erste Strecke braucht er \(4.00\;\text{s}\), für die zweite \(2.43\;\text{s}\).', teile=[
-  t(r'Berechne die Beschleunigung und die Geschwindigkeit bei der ersten Lichtschranke.', r'\(a \approx 0.502\;\text{m/s}^2\), \(v_1 \approx 1.50\;\text{m/s}\)',
-    r'<p><strong>Ansatz:</strong> Bei gleichmässiger Beschleunigung ist die Durchschnittsgeschwindigkeit eines Abschnitts gleich der Momentangeschwindigkeit in der Mitte seiner Zeit.</p>\[ v_A = \frac{10.0\;\text{m}}{4.00\;\text{s}} = 2.50\;\text{m/s} \]\[ v_B = \frac{10.0\;\text{m}}{2.43\;\text{s}} \approx 4.115\;\text{m/s} \]<p>Zwischen diesen beiden Zeitpunkten vergehen die zweite Hälfte der ersten und die erste Hälfte der zweiten Zeit:</p>\[ \Delta t = 2.00\;\text{s} + 1.215\;\text{s} = 3.215\;\text{s} \]\[ a = \frac{v_B - v_A}{\Delta t} \]\[ a = \frac{4.115\;\text{m/s} - 2.50\;\text{m/s}}{3.215\;\text{s}} \approx 0.502\;\text{m/s}^2 \]\[ v_1 = v_A - a \cdot 2.00\;\text{s} \approx 1.50\;\text{m/s} \]<p>Der andere Weg sind zwei Gleichungen für die beiden Strecken mit den Unbekannten \(v_1\) und \(a\).</p>',
-    'schranken(10.0*m, 4.00*s, 2.43*s)[:2]', werte=dict(v_A='10.0*m/(4.00*s)', v_B='10.0*m/(2.43*s)', Dt='3.215*s', a='schranken(10.0*m, 4.00*s, 2.43*s)[0]', v_1='schranken(10.0*m, 4.00*s, 2.43*s)[1]')),
-  t(r'Der Schlitten wurde weiter oben aus der Ruhe losgelassen. Wie weit oberhalb der ersten Lichtschranke war das?', r'\(\Delta s \approx 2.22\;\text{m}\)',
-    r'<p><strong>Ansatz:</strong> Geschwindigkeit-Weg-Gesetz mit Anfangsgeschwindigkeit null.</p>\[ v_1^2 = 2 \cdot a \cdot \Delta s \]\[ \Delta s = \frac{v_1^2}{2 \cdot a} \]\[ \Delta s = \frac{(1.495\;\text{m/s})^2}{2 \cdot 0.5024\;\text{m/s}^2} \approx 2.22\;\text{m} \]<p>Rechnest du mit den gerundeten Werten \(1.50\;\text{m/s}\) und \(0.502\;\text{m/s}^2\) weiter, erhältst du \(2.24\;\text{m}\). Zwischenwerte darum im Rechner stehen lassen.</p>',
-    'schranken(10.0*m, 4.00*s, 2.43*s)[2]', werte=dict(a='schranken(10.0*m, 4.00*s, 2.43*s)[0]', v_1='schranken(10.0*m, 4.00*s, 2.43*s)[1]', Ds='schranken(10.0*m, 4.00*s, 2.43*s)[2]')),
- ]),
-
  # ── C Freier Fall und senkrechter Wurf ───────────────────────────────────────────────────────────
  dict(id='ck1', abschnitt='C', kompetenz='4.1-3', stufe='kern', titel='Zapfen von der Tanne', lernen='fall',
   auftrag=r'Ein Tannzapfen löst sich und fällt aus der Ruhe zu Boden. Der Luftwiderstand ist vernachlässigt.', teile=[
@@ -1704,11 +1694,21 @@ AUFGABEN = [
 
  dict(id='z4', abschnitt='', kompetenz='4.1-4, 4.1-2', stufe='zusatz', titel='Zwei Läuferinnen auf der Kreisbahn', figur=f_rundbahn(),
   auftrag=r'Zwei Eisläuferinnen starten nebeneinander und fahren gleichförmig im selben Drehsinn um einen Platz. Läuferin 1 fährt innen mit \(25.0\;\text{m}\) Radius und \(8.0\;\text{m/s}\), Läuferin 2 aussen mit \(30.0\;\text{m}\) Radius und \(8.5\;\text{m/s}\).', teile=[
-  t(r'Nach welcher Zeit sind sie zum ersten Mal wieder nebeneinander, das heisst auf demselben Radius?', r'\(t \approx 171\;\text{s}\)',
+  t(r'Nach welcher Zeit sind sie zum ersten Mal wieder nebeneinander, das heisst vom Mittelpunkt aus in derselben Richtung?', r'\(t \approx 171\;\text{s}\)',
     r'<p><strong>Ansatz:</strong> Auf den Winkel kommt es an, nicht auf den Weg. Zuerst die Winkelgeschwindigkeiten:</p>\[ \omega_1 = \frac{8.0\;\text{m/s}}{25.0\;\text{m}} = 0.320\;\text{rad/s} \]\[ \omega_2 = \frac{8.5\;\text{m/s}}{30.0\;\text{m}} \approx 0.2833\;\text{rad/s} \]<p>Läuferin 1 ist langsamer, dreht aber schneller. Nebeneinander sind sie wieder, wenn sie eine ganze Runde Vorsprung hat:</p>\[ \omega_1 \cdot t - \omega_2 \cdot t = 2 \cdot \pi \]\[ t = \frac{2 \cdot \pi}{0.320\;\text{rad/s} - 0.28333\;\text{rad/s}} \]\[ t \approx 171\;\text{s} \]<p>Läuferin 1 hat dann knapp \(9\) Runden hinter sich.</p>',
     'einrunden(25.0*m, 8.0*m/s, 30.0*m, 8.5*m/s)', werte=dict(omega_1='8.0*m/s/(25.0*m)', omega_2='8.5*m/s/(30.0*m)', t='2*pi/(8.0*m/s/(25.0*m) - 8.5*m/s/(30.0*m))')),
   t(r'Wie gross ist der Betrag der Geschwindigkeit, mit der sich Läuferin 2 gegenüber Läuferin 1 bewegt, wenn sie nebeneinander fahren? Und wie gross, wenn sie einander genau gegenüber sind?', r'\(0.50\;\text{m/s}\) nebeneinander, \(16.5\;\text{m/s}\) gegenüber',
     r'<p><strong>Ansatz:</strong> Die relative Geschwindigkeit ist die Differenz der beiden Vektoren. Nebeneinander zeigen beide in dieselbe Richtung:</p>\[ 8.5\;\text{m/s} - 8.0\;\text{m/s} = 0.50\;\text{m/s} \]<p>Genau gegenüber zeigen die Tangenten in entgegengesetzte Richtungen:</p>\[ 8.5\;\text{m/s} + 8.0\;\text{m/s} = 16.5\;\text{m/s} \]<p>Die Beträge der Geschwindigkeiten sind immer dieselben. Nur weil sich die Richtungen ändern, schwankt die relative Geschwindigkeit zwischen diesen beiden Werten.</p>',
     '(relativ(8.0*m/s, 8.5*m/s, 0), relativ(8.0*m/s, 8.5*m/s, 180))'),
+ ]),
+
+ dict(id='z5', abschnitt='', kompetenz='4.1-3', stufe='zusatz', titel='Drei Lichtschranken', figur=f_lichtschranken(),
+  auftrag=r'Ein leerer Schlitten gleitet gleichmässig beschleunigt einen flachen Hang hinunter. Drei Lichtschranken stehen im Abstand von je \(10.0\;\text{m}\). Für die erste Strecke braucht er \(4.00\;\text{s}\), für die zweite \(2.43\;\text{s}\).', teile=[
+  t(r'Berechne die Beschleunigung und die Geschwindigkeit bei der ersten Lichtschranke.', r'\(a \approx 0.502\;\text{m/s}^2\), \(v_1 \approx 1.50\;\text{m/s}\)',
+    r'<p><strong>Ansatz:</strong> Bei gleichmässiger Beschleunigung ist die Durchschnittsgeschwindigkeit eines Abschnitts gleich der Momentangeschwindigkeit in der Mitte seiner Zeit.</p>\[ v_A = \frac{10.0\;\text{m}}{4.00\;\text{s}} = 2.50\;\text{m/s} \]\[ v_B = \frac{10.0\;\text{m}}{2.43\;\text{s}} \approx 4.115\;\text{m/s} \]<p>Zwischen diesen beiden Zeitpunkten vergehen die zweite Hälfte der ersten und die erste Hälfte der zweiten Zeit:</p>\[ \Delta t = 2.00\;\text{s} + 1.215\;\text{s} = 3.215\;\text{s} \]\[ a = \frac{v_B - v_A}{\Delta t} \]\[ a = \frac{4.115\;\text{m/s} - 2.50\;\text{m/s}}{3.215\;\text{s}} \approx 0.502\;\text{m/s}^2 \]\[ v_1 = v_A - a \cdot 2.00\;\text{s} \approx 1.50\;\text{m/s} \]<p>Der andere Weg sind zwei Gleichungen für die beiden Strecken mit den Unbekannten \(v_1\) und \(a\).</p>',
+    'schranken(10.0*m, 4.00*s, 2.43*s)[:2]', werte=dict(v_A='10.0*m/(4.00*s)', v_B='10.0*m/(2.43*s)', Dt='3.215*s', a='schranken(10.0*m, 4.00*s, 2.43*s)[0]', v_1='schranken(10.0*m, 4.00*s, 2.43*s)[1]')),
+  t(r'Der Schlitten wurde weiter oben aus der Ruhe losgelassen. Wie weit oberhalb der ersten Lichtschranke war das?', r'\(\Delta s \approx 2.22\;\text{m}\)',
+    r'<p><strong>Ansatz:</strong> Geschwindigkeit-Weg-Gesetz mit Anfangsgeschwindigkeit null.</p>\[ v_1^2 = 2 \cdot a \cdot \Delta s \]\[ \Delta s = \frac{v_1^2}{2 \cdot a} \]\[ \Delta s = \frac{(1.495\;\text{m/s})^2}{2 \cdot 0.5024\;\text{m/s}^2} \approx 2.22\;\text{m} \]<p>Rechnest du mit den gerundeten Werten \(1.50\;\text{m/s}\) und \(0.502\;\text{m/s}^2\) weiter, erhältst du \(2.24\;\text{m}\). Zwischenwerte darum im Rechner stehen lassen.</p>',
+    'schranken(10.0*m, 4.00*s, 2.43*s)[2]', werte=dict(a='schranken(10.0*m, 4.00*s, 2.43*s)[0]', v_1='schranken(10.0*m, 4.00*s, 2.43*s)[1]', Ds='schranken(10.0*m, 4.00*s, 2.43*s)[2]')),
  ]),
 ]

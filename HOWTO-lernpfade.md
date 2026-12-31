@@ -31,6 +31,9 @@ Kräfteskizze und ganzem Lösungsweg. Wer nur damit arbeitet, übt den ganzen St
 - **Mengen sind Richtwerte.** Die übrigen Lernpfade haben 25 (5.1) bis 56 Aufgaben mit 65 bis 155 Teilen. Jeder Aufgabentyp des Teilgebiets kommt vor; mit einfachen Aufgaben beginnen.
 - **Taschenrechner und Formelsammlung sind in Physik immer erlaubt.** Die Marke «oHm» gibt es nur in Mathe.
 - Der Massstab ist der Lehrplan, nicht eine einzelne Klasse.
+- **Richtzeiten** je Teilaufgabe, für alle Lernpfade gleich und nicht erprobt: Kern 4 Minuten, Vertiefung 6, Anwendung 7 bis 8, Zusatz 10, Antippen 2
+  (`MINUTEN`, `WAHL_MINUTEN`). Darin steckt auch das Lesen von Auftrag und Figur.
+- Ein Lösungsweg, der einen Kunstgriff braucht, gehört in den **Zusatz**, auch wenn die Rechnung kurz ist (Beispiel: drei Lichtschranken, 4.1).
 - **Beschreibende Kompetenzen** kommen mit Antippen, Zuordnen und kurzen Begründungen vor, ohne eigene Rechenaufgaben.
 
 ## 3 · Aufgaben schreiben
@@ -94,7 +97,7 @@ die Angaben ändern, nicht die Grenze im Test. Ausgangsfiguren (Situation ohne L
 | Was | Womit |
 |---|---|
 | Resultate, Lösungswege, Einheiten, Kräftepfeile | `verify_lernpfade.py` (im Pre-Flight) |
-| Merkt der Test Fehler überhaupt? | `verify_lernpfade.py --gegenprobe` (rund 20 s): verfälscht jede Ziffer einzeln |
+| Merkt der Test Fehler überhaupt? | `verify_lernpfade.py --nur p4_3 --gegenprobe` (rund 20 s, alle zehn zusammen rund 2 Minuten): verfälscht jede Ziffer einzeln |
 | Knöpfe, Antippen, Filter, Ordnung, Breite, Druck | `node .claude/tools/pruef-lernpfad.mjs <url> <ordner>` (rund 45 s; Zusatz `1280`, `360` oder `blatt` prüft nur diesen Teil) |
 | Aussehen | die Bilder und die Seiten des Aufgabenblatts ansehen |
 | Fachlich und didaktisch | Skill `check-quali` |
@@ -109,6 +112,11 @@ rechnet man von Hand nach. Ebenso wenig sieht er unklare Aufträge, Doppelungen 
 dasselbe prüfen; ein Seil, eine Stütze oder ein Gestell ohne Befestigung; dieselbe Kraft mit zwei Zeichen im selben Lernpfad; ein Sachkontext mit
 unrealistischen Werten.
 
+**Dazu aus 4.1, 5.1 bis 5.3 und 6.1, 6.2:** ein Auftrag, der sich auf zwei Arten lesen lässt («auf demselben Radius»); ein Kern aus lauter gleichen
+Rechnungen, in dem ein Prüfungstyp fehlt (nach jeder Kürzung die Liste der Typen nochmals durchgehen); Begründungen, die zu viel behaupten
+(«ein Spiegel absorbiert gar nichts»); ein Richtwert, der von Themenseite, Leitprogramm oder Formelsammlung abweicht. Temperaturen in °C, die nur im
+Auftrag stehen, vergleicht der Selbsttest nicht mit `pruefung`: selber lesen.
+
 Beim lokalen Server einen freien Port wählen: Auf 8899 läuft oft jener einer Mathe-Sitzung.
 
 ## 6 · Einbinden (nach der Freigabe)
@@ -118,7 +126,8 @@ Beim lokalen Server einen freien Port wählen: Auf 8899 läuft oft jener einer M
 2. **Themenseite:** Kasten «✏️ Aufgaben zum Üben» oben beim Verweis auf das Leitprogramm; im **Leitprogramm** eine
    Zeile nach dem Gesamttest (`scripts/lp/<name>/seite.py`).
 3. **Übersicht** `lernpfade.html`: entsteht aus `lernpfade_liste.py`. Startseite und Menü «Nachschlagen» zeigen dorthin.
-4. **`build-seo.py`:** Eintrag in `SEITEN`; **`build-kompetenzen.py`** und **`build-suchindex.py`** laufen lassen.
+4. **`build-seo.py`:** Eintrag in `SEITEN`; **`build-kompetenzen.py`** und **`build-suchindex.py`** laufen lassen, den Suchindex immer im ganzen Repo:
+   Aus einer Kopie ohne `clips/sprechertext-*.txt` fehlen die Sprechertexte, und niemand meldet es.
 5. `README.md` (Tabelle der Lernpfade), `CLAUDE.md` nur bei neuen Regeln.
 
 Mehrere Lernpfade nebeneinander: Datendateien und Seiten, die noch nicht eingebunden sind, vor `build-suchindex.py` und dem Commit aus dem Repo

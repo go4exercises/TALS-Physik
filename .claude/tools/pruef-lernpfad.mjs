@@ -106,6 +106,7 @@ async function loesungen(w, nr) {
   melde(wo, 'Formelsatz', !r.roh.length && !r.merr, r.roh.join(' | '));
   melde(wo, 'Breite', !r.eng.length && r.breit <= w, r.eng.join(' | '));
   melde(wo, 'Laufzeit und Netz', !p.err.length, p.err.join(' | '));
+  await p.setViewportSize({ width: w, height: 3000 });   // sonst sind lange Aufgaben im Bild unten abgeschnitten (aus Mathe, 31.12.2026)
   for (const a of aufg) await a.screenshot({ path: `${ziel}/${await a.getAttribute('id')}-${w}.png` });
 }
 

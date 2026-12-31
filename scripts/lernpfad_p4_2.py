@@ -113,8 +113,8 @@ UMFANG = {('A', 'kern'): (6, 16), ('A', 'vertiefung'): (1, 2), ('B', 'kern'): (6
           ('', 'anwendung'): (8, 20), ('', 'zusatz'): (5, 10)}
 
 # Minuten je Teilaufgabe mit Kräfteskizze (Annahme, nicht erprobt); Teile zum Ankreuzen zählen WAHL_MINUTEN
-MINUTEN = dict(kern=3, vertiefung=6, anwendung=8, zusatz=10)
-WAHL_MINUTEN = 1
+MINUTEN = dict(kern=4, vertiefung=6, anwendung=8, zusatz=10)
+WAHL_MINUTEN = 2
 
 
 def t(text, resultat, loesung, pruefung, **mehr):

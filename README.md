@@ -139,7 +139,7 @@ bleibt. Sie umfasst alle 44 Kompetenzen der Lerngebiete 4 bis 6. Gepflegt werden
 
 Mit `kompetenzen.html#tg-4-3` öffnet sich nur ein Teilgebiet; so verweisen die Themenseiten und Leitprogramme darauf
 («Meinen Stand einschätzen»). Dieselben vier Gruppen gliedern die Startseite, der Link zur Matrix steht dort neben dem Titel. Die Spalte «Üben» führt zu den
-Lernpfaden, wo es sie schon gibt (Feld `lernpfad`).
+Lernpfaden (Feld `lernpfad`).
 
 ## Lernpfade
 
