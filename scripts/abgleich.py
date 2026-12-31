@@ -103,7 +103,6 @@ GRUNDLINIE = {
     '.claude/tools/render-check.mjs': 0.968,
     '.claude/tools/build-bilder.mjs': 0.753,
     '.claude/settings.json': 0.509,
-    'scripts/build-lernpfade.py': 0.533,   # seit 30.12.2026; Physik gliedert nach Abschnitten statt Kompetenzen und hat Figuren
 }
 
 # Projektdaten in KERN-Dateien: Diese Python-Zuweisungen auf oberster Ebene
@@ -137,6 +136,8 @@ OFFEN = [
 FACH = {
     'HOWTO-lernpfade.md': 'Niveau, Felder und Pruefer je Fach.',
     '.claude/tools/pruef-lernpfad.mjs': 'Mathe prueft Zuordnen und Themenlinks, Physik Antippen und die Leiste; Aufbau gleich.',
+    'scripts/build-lernpfade.py': 'Seit 31.12.2026 FACH (vorher KERN, Grundlinie 0.533): Physik gliedert nach Abschnitten und hat Figuren, Mathe '
+        'baut zwei Faecher, auch ohne Praesentation. Neues am Aussehen oder Druck, das beide brauchen, weiterhin per OFFEN.',
     'scripts/verify_lernpfade.py': 'Seit 30.12.2026: Physik rechnet mit Einheiten und misst Kraeftepfeile, Mathe mit Termen und '
         'Rechnereingaben. Aufgaben (lernpfad_*.py) und Figuren (lernpfad_figuren.py) gibt es nur je Fach.',
     '.claude/skills/preflight/preflight.py': 'Seit 30.11.2026 FACH (vorher KERN, Grundlinie 0.880): Ordner, Bibliothek, '
@@ -154,7 +155,8 @@ FACH = {
     'leitprogramme.html': 'Andere Leitprogramme.',
     'rechtliches.html': 'Nennt das jeweilige Angebot.',
     'CLAUDE.md': 'Projektregeln je Repo.',
-    'STYLEGUIDE.md': 'Fachkonventionen.',
+    'STYLEGUIDE.md': 'Fachkonventionen. Wortwahl: Mathe horizontal/vertikal; Physik bleibt bei waagrecht/senkrecht und horizontal/vertikal '
+        'nebeneinander (Entscheid des Auftraggebers fuer Physik, 31.12.2026). Kein offener Uebertrag.',
     'README.md': 'Projektbeschreibung.',
     'SETUP.md': 'Projektbeschreibung.',
     'HOWTO-clips.md': 'Zahlen und Beispiele je Fach.',
