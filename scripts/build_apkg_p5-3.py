@@ -167,7 +167,7 @@ p53_cards = [
      "Den <b>absoluten Druck</b>. Zum Manometerdruck (relativ) muss der Luftdruck (\u2248 1 bar) addiert werden."),
     ("Gesetz von Boyle-Mariotte?",
      "Bei <b>konstanter Temperatur</b>: <b>p \u00b7 V = const</b> \u2014 verdoppelt man den Druck, halbiert sich das Volumen."),
-    ("Gesetz von Amontons (Gay-Lussac, V konstant)?",
+    ("Gesetz von Amontons (V konstant)?",
      "Bei <b>konstantem Volumen</b>: <b>p / T = const</b> \u2014 der Druck steigt proportional zur absoluten Temperatur."),
     ("Warum steigt der Druck in einem Gas bei Erwärmung (festes Volumen)?",
      "Die Teilchen bewegen sich schneller und stossen <b>häufiger und heftiger</b> gegen die Wände \u2014 der Druck nimmt zu (Amontons)."),
@@ -182,6 +182,12 @@ p53_cards = [
      "Weil sich die Flüssigkeit bei Erwärmung ausdehnt (\u0394V = \u03b3\u00b7V\u2080\u00b7\u0394T). Ohne Ausdehnungsraum läuft sie über oder es entsteht gefährlicher Überdruck."),
     ("Welche drei Zustandsgrössen verknüpft das ideale Gasgesetz?",
      "<b>Druck p, Volumen V und (absolute) Temperatur T.</b>"),
+    ("Was bedeutet <i>isotherm</i>, <i>isobar</i>, <i>isochor</i>?",
+     "isotherm: <b>T</b> konstant; isobar: <b>p</b> konstant; isochor: <b>V</b> konstant."),
+    ("Gesetz von Gay-Lussac (p konstant)?",
+     "Bei <b>konstantem Druck</b>: <b>V / T = const</b> — das Volumen wächst proportional zur absoluten Temperatur."),
+    ("Welche Kurve gibt die isotherme Zustandsänderung im p-V-Diagramm?",
+     "Eine <b>Hyperbel</b>, denn p · V = const."),
 ]
 
 if __name__ == '__main__':

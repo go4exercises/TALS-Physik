@@ -276,7 +276,7 @@ MathJax = {
 
 <div class="block block-def">
   <div class="block-titel">📘 Aggregatzustände im Teilchenmodell</div>
-  <p>Wie stark die Teilchen sich bewegen, entscheidet über den <strong>Aggregatzustand</strong> eines Stoffes. Mit zunehmender Temperatur durchläuft ein Stoff die drei Zustände fest, flüssig und gasförmig:</p>
+  <p>Wie stark die Teilchen sich bewegen, entscheidet über den <strong>Aggregatzustand</strong> eines Stoffes. Mit zunehmender Temperatur durchlaufen die meisten Stoffe die drei Zustände fest, flüssig und gasförmig:</p>
   <table class="ftb-tabelle">
     <thead><tr><th>Zustand</th><th>Teilchenmodell</th><th>Eigenschaften</th></tr></thead>
     <tbody>
@@ -285,7 +285,7 @@ MathJax = {
       <tr><td>gasförmig</td><td>grosse Abstände, Teilchen fliegen frei und stossen nur gelegentlich zusammen</td><td>füllt jeden Raum aus, leicht komprimierbar</td></tr>
     </tbody>
   </table>
-  <p>Die Übergänge tragen eigene Namen: fest&nbsp;→&nbsp;flüssig heisst <strong>schmelzen</strong> (umgekehrt erstarren), flüssig&nbsp;→&nbsp;gasförmig heisst <strong>verdampfen</strong> (umgekehrt kondensieren). Sie finden bei stoffspezifischen Temperaturen statt — dem Schmelz- und dem Siedepunkt.</p>
+  <p>Die Übergänge tragen eigene Namen: fest&nbsp;→&nbsp;flüssig heisst <strong>schmelzen</strong> (umgekehrt erstarren), flüssig&nbsp;→&nbsp;gasförmig heisst <strong>verdampfen</strong> (umgekehrt kondensieren). Sie finden bei stoffspezifischen Temperaturen statt — dem Schmelz- und dem Siedepunkt. An der Oberfläche einer Flüssigkeit entweichen auch unterhalb des Siedepunkts die schnellsten Teilchen: Die Flüssigkeit <strong>verdunstet</strong>. Darum trocknet Wäsche auch bei \(20\,^\circ\text{C}\).</p>
 </div>
 
 <div class="block block-def">
@@ -297,6 +297,7 @@ MathJax = {
   <div class="block-titel">📘 Absoluter Nullpunkt und Kelvin-Skala</div>
   <p>William Thomson (später <strong>Lord Kelvin</strong>) erkannte, dass es eine tiefstmögliche Temperatur gibt, bei der die thermische Bewegung minimal wird: den <strong>absoluten Nullpunkt</strong>. Er liegt bei \(-273.15\,^\circ\text{C}\) und kann aus prinzipiellen Gründen nie ganz erreicht werden. Kelvin legte den Nullpunkt seiner <strong>absoluten Temperaturskala</strong> genau dorthin. Sie wird in <strong>Kelvin</strong> (\(\text{K}\)) angegeben, kennt keine negativen Werte und hat dieselbe Schrittweite wie die Celsius-Skala. Für die Temperatur in Kelvin verwendet man das Symbol \(T\).</p>
   \[ 0\;\text{K} = -273.15\,^\circ\text{C} \]
+  <p><strong>Wozu welche Skala?</strong> Celsius dient im Alltag: Wetter, Kochen, Körpertemperatur. Kelvin braucht man in Wissenschaft und Technik, sobald mit der Temperatur selbst gerechnet wird, zum Beispiel im Gasgesetz oder bei Verhältnissen wie «doppelt so hohe Temperatur». Auch sehr tiefe Temperaturen gibt man in Kelvin an: Flüssiges Helium siedet bei \(4.2\,\text{K}\). Kelvin ist zudem die SI-Einheit der Temperatur.</p>
 </div>
 
 <div class="block block-def">
@@ -1439,7 +1440,13 @@ function a2Tick(dt){
   // sinkt die Fluessigkeit ins Gitter bzw. der Dampf in die Fluessigkeit und
   // das Nebeneinander ist nicht mehr zu sehen.
   const flBoden  = (z === 'schmelzen') ? 0.72 : 0.92;   // Fluessigkeit steht auf dem Kristall
-  const gasBoden = (z === 'sieden')    ? 0.45 : 0.95;   // Dampf bleibt über der Fluessigkeit
+  // Die Fluessigkeit fuellt genau so viel Flaeche je Teilchen wie das Gitter —
+  // sonst saehe sie viel duenner aus als der Festkoerper.
+  const flOben   = {schmelzen:0.52, sieden:0.80}[z] || 0.71;
+  const flL = (z === 'schmelzen') ? 0.30 : 0.07, flR = 1 - flL;
+  const gasBoden = (z === 'sieden')    ? 0.74 : 0.95;   // Dampf bleibt über der Fluessigkeit
+  const wPx = document.getElementById('a2-cv').offsetWidth || 600, hPx = 300;
+  const dMin = 0.9*Math.sqrt(0.34*wPx/6 * 0.34*hPx/3);  // Mindestabstand: 90 % des mittleren Gitterabstands
   const n = a2State.p.length;
   for(let i=0;i<n;i++){
     const q = a2State.p[i], rolle = a2Rolle(z, i, n);
@@ -1449,12 +1456,16 @@ function a2Tick(dt){
       q.y = h.y + (Math.random()-0.5)*ampFest;
     } else if(rolle === 'fluessig'){
       q.vx += (Math.random()-0.5)*0.5*dt; q.vy += (Math.random()-0.5)*0.5*dt;
-      q.vy += 0.30*dt;  // leichte Schwerkraft -> sammelt sich unten
+      for(let j=0;j<n;j++){              // Teilchen beruehren sich, durchdringen sich aber nicht
+        if(j===i || a2Rolle(z, j, n)!=='fluessig') continue;
+        const r=a2State.p[j], dx=(q.x-r.x)*wPx, dy=(q.y-r.y)*hPx, d=Math.hypot(dx,dy)||1;
+        if(d<dMin){ const s=0.5*(dMin-d)/d; q.x+=dx*s/wPx; q.y+=dy*s/hPx; }
+      }
       const m=Math.hypot(q.vx,q.vy); if(m>spFl){q.vx=q.vx/m*spFl;q.vy=q.vy/m*spFl;}
       q.x += q.vx*dt; q.y += q.vy*dt;
-      if(q.x<0.07){q.x=0.07;q.vx=Math.abs(q.vx);} if(q.x>0.93){q.x=0.93;q.vx=-Math.abs(q.vx);}
-      if(q.y>flBoden){q.y=flBoden;q.vy=-Math.abs(q.vy)*0.5;}
-      if(q.y<0.50){q.y=0.50;q.vy=Math.abs(q.vy);}   // Oberflaeche
+      if(q.x<flL){q.x=flL;q.vx=Math.abs(q.vx);} if(q.x>flR){q.x=flR;q.vx=-Math.abs(q.vx);}
+      if(q.y>flBoden){q.y=flBoden;q.vy=-Math.abs(q.vy);}
+      if(q.y<flOben){q.y=Math.min(flOben,q.y+0.6*dt);q.vy=Math.abs(q.vy);}   // Oberflaeche
     } else {
       const m=Math.hypot(q.vx,q.vy);
       if(m<1e-6){const a=Math.random()*6.283;q.vx=Math.cos(a)*spGas;q.vy=Math.sin(a)*spGas;}
@@ -1526,7 +1537,8 @@ function a2Render(z, T){
   // Fluessigkeitsfuellung andeuten (auch waehrend Schmelzen und Sieden)
   if(z === 'fluessig' || z === 'schmelzen' || z === 'sieden'){
     ctx.fillStyle = 'rgba(120,170,210,0.18)';
-    ctx.fillRect(W*0.05, HB*0.49, W*0.90, HB*0.46);
+    if(z === 'schmelzen') ctx.fillRect(W*0.28, HB*0.49, W*0.44, HB*0.26);
+    else { const o = (z === 'sieden') ? 0.77 : 0.68; ctx.fillRect(W*0.05, HB*o, W*0.90, HB*(0.95-o)); }
   }
   const col = lerpCol((T+80)/280);
   const n = a2State.p.length;
