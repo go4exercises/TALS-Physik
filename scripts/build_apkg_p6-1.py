@@ -129,10 +129,10 @@ p61_cards = [
     ("Wie lautet die Wellengleichung?",
      "<b>c = λ · f = λ / T</b>. c ist die Phasen- bzw. Ausbreitungsgeschwindigkeit."),
     ("Wovon hängt die Geschwindigkeit c einer mechanischen Welle ab?",
-     "Nur vom <b>Medium</b>, <b>nicht</b> von der Frequenz. Höhere Frequenz bedeutet bei gleichem Medium eine <b>kürzere</b> Wellenlänge."),
+     "Vom <b>Wellentyp</b> und vom <b>Medium</b> (Dichte, Steifigkeit), näherungsweise <b>nicht</b> von der Frequenz. Höhere Frequenz bedeutet dann eine <b>kürzere</b> Wellenlänge."),
     # Wellentypen
     ("Transversalwelle — Schwingungsrichtung und Beispiele?",
-     "Die Teilchen schwingen <b>quer (senkrecht)</b> zur Ausbreitung. Beispiele: Seilwelle, Wasserwelle, Licht."),
+     "Die Teilchen schwingen <b>quer (senkrecht)</b> zur Ausbreitung. Beispiele: Seilwelle, Licht. (Wasserwellen sind ein Sonderfall: Die Teilchen laufen näherungsweise auf Kreisbahnen.)"),
     ("Longitudinalwelle — Schwingungsrichtung und Beispiele?",
      "Die Teilchen schwingen <b>längs (in Ausbreitungsrichtung)</b>; es entstehen Verdichtungen und Verdünnungen. Beispiele: Schall, Druckwellen."),
     ("Ist Schall transversal oder longitudinal?",
@@ -144,8 +144,8 @@ p61_cards = [
      "Ein <b>Medium</b> (fest, flüssig oder gasförmig) mit gekoppelten Teilchen. Beispiele: Wasser-, Erdbeben- und Schallwellen."),
     ("Schallgeschwindigkeit in Luft (15 °C)?",
      "Etwa <b>340 m/s</b> (bei 25 °C ca. 346 m/s)."),
-    ("Wo ist der Schall schneller — Luft, Wasser oder Stahl?",
-     "Im <b>festen Stoff</b> am schnellsten: Stahl ≈ 5170 m/s, Wasser ≈ 1500 m/s, Luft ≈ 340 m/s."),
+    ("Wo ist der Schall schneller — Luft, Wasser oder Eisen?",
+     "Im <b>festen Stoff</b> am schnellsten: Eisen ≈ 5170 m/s, Wasser ≈ 1500 m/s, Luft ≈ 340 m/s."),
     ("Hörbereich des menschlichen Ohrs?",
      "Etwa <b>20 Hz bis 20 kHz</b>; unter 50 Hz wird es schwierig."),
     # Elektromagnetische Wellen
@@ -179,9 +179,9 @@ p61_cards = [
      "Sie <b>absorbieren die langwellige Wärmestrahlung</b> des Bodens. Mehr Treibhausgas verstärkt den Treibhauseffekt."),
     # Rechnen
     ("Wellenlänge des Kammertons a (440 Hz) in Luft (340 m/s)?",
-     "λ = c/f = 340/440 ≈ <b>0.77 m</b>."),
+     "λ = c/f = 340 m/s / 440 Hz ≈ <b>0.77 m</b>."),
     ("Frequenz eines roten Lasers mit λ = 632.8 nm (c = 3·10⁸ m/s)?",
-     "f = c/λ = 3·10⁸ / 632.8·10⁻⁹ ≈ <b>4.7 · 10¹⁴ Hz</b>."),
+     "f = c/λ = 3·10⁸ m/s / (632.8·10⁻⁹ m) ≈ <b>4.7 · 10¹⁴ Hz</b>."),
 ]
 
 if __name__ == '__main__':
