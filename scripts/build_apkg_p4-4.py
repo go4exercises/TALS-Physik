@@ -162,28 +162,30 @@ p44_cards = [
     ("Welches von zwei Seilen ist stärker belastet?",
      "Das <b>steilere</b> Seil — es hat den grösseren vertikalen Kraftanteil und trägt daher mehr vom Gewicht."),
     ("Warum stehen straff gespannte Seile unter enormer Zugkraft?",
-     "Bei kleinen Winkeln zur Horizontalen wird sin(\u03b1+\u03b2) klein, also die Seilkraft gross. Flache Seile können das Gewicht <b>um ein Vielfaches</b> übersteigen (durchhängende Wäscheleine)."),
+     "Bei kleinen Winkeln zur Horizontalen wird sin(\u03b1+\u03b2) klein, also die Seilkraft gross. Bei flachen Seilen kann die Seilkraft das Gewicht <b>um ein Vielfaches</b> übersteigen (durchhängende Wäscheleine)."),
     # Auflagerkräfte
     ("Auflagerkräfte am Balken (Last F_G im Abstand x von A, Stützweite L)",
      "F_B = F_G \u00b7 x/L &nbsp; und &nbsp; F_A = F_G \u00b7 (1 \u2212 x/L).<br>Drehachse bei A, dann \u03a3M_A = 0 und \u03a3F_y = 0."),
     ("Wie kontrolliert man die Auflagerkräfte?",
-     "Über die Kräftebedingung: <b>F_A + F_B = F_ges</b> (Summe aller Lasten). Stimmt das, ist die Rechnung konsistent."),
+     "Mit der Momentengleichung um die <b>andere</b> Stütze: ΣM_B = 0 muss dasselbe F_A liefern. (F_A + F_B = F_ges allein prüft nichts, wenn man F_A daraus berechnet hat.)"),
     ("Welche Stütze eines Balkens trägt mehr?",
      "Die Stütze, die <b>näher an der Last</b> liegt. Bei mehreren Lasten summiert man die einzelnen Momente."),
     # Schiefe Ebene
     ("Zerlegung der Gewichtskraft auf der schiefen Ebene",
-     "<b>F_H = F_G\u00b7sin\u03b1</b> (hangabwärts) &nbsp; und &nbsp; <b>F_N = F_G\u00b7cos\u03b1</b> (senkrecht zur Ebene)."),
+     "<b>F_H = F_G·sinα</b> (hangabwärts) und <b>F_G⊥ = F_G·cosα</b> (in die Ebene). Die Unterlage drückt gleich stark zurück: <b>F_N = F_G·cosα</b>, aus der Ebene heraus."),
     ("Haftbedingung auf der schiefen Ebene",
      "Der Körper bleibt liegen, solange <b>F_H \u2264 \u03bc_H\u00b7F_N</b>, also <b>tan\u03b1 \u2264 \u03bc_H</b>. F_G kürzt sich heraus."),
     ("Grenzwinkel auf der schiefen Ebene",
-     "<b>\u03b1_max = arctan(\u03bc_H)</b>. Hängt <b>nur</b> vom Reibungskoeffizienten ab \u2014 nicht von der Masse."),
-    ("Warum verrät der Kipp-/Grenzwinkel direkt die Haftreibungszahl?",
+     "<b>\u03b1_max = arctan(\u03bc_H)</b>. Hängt <b>nur</b> von der Haftreibungszahl ab \u2014 nicht von der Masse."),
+    ("Warum verrät der Grenzwinkel, bei dem ein Körper zu rutschen beginnt, direkt die Haftreibungszahl?",
      "Weil im Grenzfall tan\u03b1 = \u03bc_H gilt. Misst man den Winkel, bei dem ein Körper gerade zu rutschen beginnt, ist \u03bc_H = tan\u03b1."),
     # Methodik
     ("Rezept für Statik-Aufgaben",
      "1. <b>Freikörperbild</b> zeichnen (alle Kräfte am Körper). 2. Bei Drehproblemen mit der <b>Momentengleichung</b> beginnen, Drehachse bei einer Unbekannten. 3. Dann \u03a3F_x = 0 und \u03a3F_y = 0. 4. Auflösen."),
     ("Einheit Newtonmeter",
      "<b>1 Nm = 1 N \u00b7 m</b> \u2014 die Einheit des Drehmoments. Nicht zu verwechseln mit dem Joule (auch N\u00b7m, aber Energie/Arbeit)."),
+    ("Was ist eine <i>Kraft</i>?",
+     "Die <b>Ursache</b> dafür, dass ein Körper <b>verformt</b> oder <b>beschleunigt</b> wird. Man erkennt sie nur an diesen Wirkungen."),
 ]
 
 if __name__ == '__main__':
