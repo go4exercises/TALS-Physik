@@ -10,7 +10,7 @@ Schwesterprojekt zu [Mathe begreifbar](https://mathe.begreifbar.ch) (Repo [`tals
 
 3 Lerngebiete, 10 Teilgebiete, 160 Lektionen — alle Pflicht-Inhalte nach RLP-BM 2030 Ziff. 7.5.4.1 (Gruppe 1: Technik, Architektur, Life Sciences), Fassung vom 13. Juni 2025, S. 85–88, in Kraft seit 1. März 2026. Der Kompetenzblock jeder Themenseite zitiert diesen Wortlaut 1:1; was dieses Haus daraus macht, steht in den Lernzielen darunter.
 
-**Stand:** Alle 10 Teilgebiete vollständig ausgebaut (10/10 ✅). Jede Themenseite umfasst interaktive Canvas-Animationen, Aufgaben A1–A6, Zusammenfassung mit Merksatz, Zusatzmaterial (Handout, Anki-Deck, Teste-dich-selbst, Aufgabenserie) sowie eine dreispaltige Sektion mit externen Ressourcen.
+**Stand:** Alle 10 Teilgebiete vollständig ausgebaut (10/10 ✅). Jede Themenseite umfasst interaktive Canvas-Animationen, mindestens sechs Aufgaben (ab A1), Zusammenfassung mit Merksatz, Zusatzmaterial (Handout, Anki-Deck, Teste-dich-selbst, Aufgabenserie) sowie eine dreispaltige Sektion mit externen Ressourcen.
 
 Davor steht die **Vorwissen-Reihe** (Themenkreis 0, kein RLP-Lerngebiet, 5 Seiten): 0.0 Alltagstour, 0.1 Rechnen und Schliessen, 0.2 Grössen, Einheiten und Messen, 0.3 Messen — Waagen, Dichte, Einheiten, 0.5 Die sieben SI-Basiseinheiten. Diese Seiten folgen dem 13-Punkte-Schema nur sinngemäss.
 
@@ -50,7 +50,7 @@ Jede Themenseite der Lerngebiete 4 bis 6 folgt einem festen 13-Punkte-Master-Sch
 2. Einstieg (konkretes Alltagsphänomen)
 3. Grundbegriffe und Definitionen
 4-9. Interaktive Animationen (5-10 pro Seite) mit eingebettetem Theorieteil
-10. Aufgaben A1-A6 (zunehmend selbstständig)
+10. Aufgaben A1-A6 (zunehmend selbstständig; Ausnahmen in `STYLEGUIDE.md` §4.3)
 11. Zusammenfassung mit Merksatz
 12. Zusatzmaterial (Handout, Anki-Deck, Teste-dich-selbst, Aufgabenserie)
 13. Externe Ressourcen — **dreispaltig**: 🎬 Videos · 🧪 Simulationen · 📝 Aufgaben
@@ -60,7 +60,7 @@ Jede Themenseite der Lerngebiete 4 bis 6 folgt einem festen 13-Punkte-Master-Sch
 Zu jeder Themenseite der Lerngebiete 4 bis 6 und zum Vorwissen gehört eine
 Reihe kurzer, vertonter Erklärclips; dazu erklärt zu **jeder Animation** der
 Themen- und Vorwissenseiten ein eigener Clip, was sie zeigt — **205 Clips in
-25 Reihen, zusammen 223:06 min** (89 zum Stoff, 116 zu je einer Animation). Ein Clip
+25 Reihen, zusammen 223:07 min** (89 zum Stoff, 116 zu je einer Animation). Ein Clip
 baut einen einzigen Gedanken in rund einer Minute auf: animierte Zeilen auf
 einer Bühne von 1920 × 1080, dazu eine gesprochene Tonspur.
 

@@ -132,6 +132,11 @@ BAUSTELLE = {
 # liegt; abgearbeitet wird im jeweils anderen. Wer einen Eintrag erledigt,
 # streicht ihn hier und uebernimmt die Datei ins eigene Repo.
 OFFEN = [
+    dict(quelle='Physik', was='Stern am Merkkasten der Druckseiten (01.01.2027)',
+         wie='downloads/print.css, .merksatz: padding 3mm 5mm -> 5.5mm 5mm 3mm. Der Stern sitzt auf dem oberen Rand; beginnt der Kasten '
+             'eine neue Druckseite, rutscht er in den Kasten. In Mathe steht die Regel unveraendert, betroffen '
+             'sind 15 Druckseiten mit 16 Kaesten (class="merksatz", nicht block-merksatz); drei Dateien (g2-modellieren '
+             'handout und uebersichtstabelle, g1-4 handout) haben eine eigene .merksatz-Regel.'),
 ]
 FACH = {
     'HOWTO-lernpfade.md': 'Niveau, Felder und Pruefer je Fach.',

@@ -541,7 +541,9 @@ Bei umfangreichen Themen kann das `.widget`-Schema mit `id`-Suffix `a`/`b`/`c` s
 - **Genau** 6 Aufgaben (A1-A6), nicht mehr — die Aufgabenserie unter „Zusatzmaterial" deckt mehr ab.
   Optional dazu **eine** Vertiefungsaufgabe (A7, Pille «Vertiefung», §5.5), immer am Ende der Reihe.
   **Ausnahmen** (festgehalten 03.10.2026, Inhalt bleibt, wie er ist): die Vorwissenseiten
-  `p0-1` und `p0-2` (je A1–A12) und `p6-2` (A1–A16) — ohne Vertiefungsmarkierung.
+  `p0-1` und `p0-2` (je A1–A12) und `p6-2` (A1–A16) — ohne Vertiefungsmarkierung. Seit der Prüfung der
+  Themenseiten vom 01.01.2027 auch `p4-2` und `p4-3` (je A1–A7) und `p5-2` (A1–A8): Die zusätzlichen Aufgaben
+  schliessen Lücken, die die Prüfung fand (Kreisbewegung, Energiebilanz mit Reibung und Motor, Heizwert, Solarstrom), und gehören zum Kern.
 - **Genau** 3 Druckseiten + 1 Anki-Deck unter „Zusatzmaterial": Handout,
   Teste-dich-selbst, Aufgabenserie. Einen seitenweisen Formelauszug gibt es seit
   dem 01.08.2026 nicht mehr — an seine Stelle tritt die illustrierte
@@ -607,7 +609,7 @@ Pflicht für alle Canvas: nutze `initCanvas()` aus `physiklib.js`. Diese Funktio
 
 ### 5.5 Aufgaben-Struktur (verbindlich, identisch zur Mathe-Plattform)
 
-**Alle** Aufgaben einer Themenseite (A1 bis A6) verwenden dieselbe Struktur. Es gibt **keine** Sonderbehandlung für „einfache" vs. „Anwendungs"-Aufgaben. Sämtliche Klassen kommen aus `style.css`; **nichts** davon lokal in der Themenseite redefinieren. Insbesondere ist das frühere `aw`/`aw-head`/`aw-nr`/`aw-titel`-Wrapper-System **abgeschafft** und darf nicht mehr verwendet werden.
+**Alle** Aufgaben einer Themenseite verwenden dieselbe Struktur. Es gibt **keine** Sonderbehandlung für „einfache" vs. „Anwendungs"-Aufgaben. Sämtliche Klassen kommen aus `style.css`; **nichts** davon lokal in der Themenseite redefinieren. Insbesondere ist das frühere `aw`/`aw-head`/`aw-nr`/`aw-titel`-Wrapper-System **abgeschafft** und darf nicht mehr verwendet werden.
 
 **Aufgaben-Karte** (jede Aufgabe ist eine `block-aufg`-Karte mit Pillen-Titel):
 
