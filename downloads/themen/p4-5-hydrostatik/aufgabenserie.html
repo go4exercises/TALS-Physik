@@ -127,7 +127,7 @@ MathJax = {
       <tr><td class="nr">6</td><td>Antike</td><td>Goldkrone des Hieron</td><td class="s">●●●</td></tr>
       <tr><td class="nr">7</td><td>Labor</td><td>Aräometer in unbekannter Flüssigkeit</td><td class="s">●●○</td></tr>
       <tr><td class="nr">8</td><td>Bauwesen</td><td>Wassertank und Bodenkraft</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">9</td><td>Tauchtechnik</td><td>U-Boot in Schwebe-Bedingung</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">9</td><td>Baustelle</td><td>Mobilkran auf weichem Boden</td><td class="s">●●○</td></tr>
     </tbody>
   </table>
 
@@ -429,52 +429,23 @@ MathJax = {
   <div class="aufg-rahmen">
     <div class="aufg-kopf">
       <span class="aufg-nr">9</span>
-      <span class="aufg-titel">U-Boot in Schwebe-Bedingung</span>
-      <span class="bereich-tag">Tauchtechnik</span>
-      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt">●</span></span>
+      <span class="aufg-titel">Mobilkran auf weichem Boden</span>
+      <span class="bereich-tag">Baustelle</span>
+      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt-leer">●</span></span>
     </div>
     <div class="skizze-wrap">
       <div>
-        <p>Ein Forschungs-U-Boot hat ein konstantes Aussenvolumen von \( V = 50\,\text{m}^3 \) und eine
-        Leermasse von \( m_\text{leer} = 45\,\text{t} \) (ohne Wasser in den Ballasttanks). Um zu tauchen,
-        wird Wasser von aussen in die Ballasttanks gelassen; zum Auftauchen wird das Wasser mit Druckluft
-        wieder hinausgedrückt.</p>
-        <p>(a) Welche Wassermasse muss in die Ballasttanks geflutet werden, damit das U-Boot in
-        <em>Süsswasser</em> in jeder Tiefe schwebt (\( F_\text{A} = F_\text{G} \))?</p>
-        <p>(b) Wieviel Ballastwasser ist in <em>Meerwasser</em> (\( \rho_\text{M} = 1025\,\text{kg/m}^3 \))
-        nötig? Erkläre die Differenz zum Süsswasser-Wert.</p>
-        <p>(c) Das U-Boot taucht im Meer auf \( h = 100\,\text{m} \) Tiefe ab. Welcher Schweredruck wirkt
-        auf die Aussenhülle? Welcher Gesamtdruck inklusive Atmosphäre?</p>
+        <p>Ein Mobilkran steht auf vier ausgefahrenen Stützen. Die am stärksten belastete Stütze drückt mit
+        \( F = 120\,\text{kN} \) auf ihren quadratischen Stützteller mit \( 40\,\text{cm} \) Seitenlänge.
+        Der Boden der Baustelle hält höchstens \( 250\,\text{kPa} \) aus.</p>
+        <p>(a) Welchen Druck übt der Stützteller auf den Boden aus? Hält der Boden?</p>
+        <p>(b) Der Kranführer legt eine quadratische, steife Platte unter den Teller. Welche Seitenlänge muss
+        sie mindestens haben? (Ihre eigene Gewichtskraft ist vernachlässigbar.)</p>
+        <p>(c) Was ändert die Platte, was ändert sie nicht?</p>
       </div>
       <div class="skizze">
-        <div class="skizze-titel">U-Boot mit Ballasttank</div>
-        <svg viewBox="0 0 165 100" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--mono);font-size:8pt">
-          <!-- Wasser-Hintergrund -->
-          <rect x="0" y="15" width="165" height="85" fill="#bcd9ec"/>
-          <line x1="0" y1="15" x2="165" y2="15" stroke="#3a7a96" stroke-width="0.6"/>
-          <text x="3" y="13" font-size="5.5" fill="#3a7a96">Meeresoberfläche</text>
-          <!-- U-Boot-Körper (Ellipse) -->
-          <ellipse cx="70" cy="55" rx="48" ry="14" fill="#5c5f6b" stroke="#1a1a1a" stroke-width="0.6"/>
-          <!-- Turm -->
-          <rect x="62" y="35" width="16" height="8" fill="#5c5f6b" stroke="#1a1a1a" stroke-width="0.5"/>
-          <!-- Ballasttank-Andeutung (zwei Kammern unten) -->
-          <rect x="35" y="58" width="22" height="6" fill="#1a4f8a" stroke="#fff" stroke-width="0.4"/>
-          <rect x="83" y="58" width="22" height="6" fill="#1a4f8a" stroke="#fff" stroke-width="0.4"/>
-          <text x="46" y="63" text-anchor="middle" font-size="4.5" fill="#fff">Ballast</text>
-          <text x="94" y="63" text-anchor="middle" font-size="4.5" fill="#fff">Ballast</text>
-          <!-- Kraftpfeile -->
-          <line x1="70" y1="35" x2="70" y2="20" stroke="#1f6b3a" stroke-width="0.9" marker-end="url(#mU)"/>
-          <line x1="70" y1="70" x2="70" y2="85" stroke="#a02828" stroke-width="0.9" marker-end="url(#mD)"/>
-          <defs>
-            <marker id="mU" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#1f6b3a"/></marker>
-            <marker id="mD" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#a02828"/></marker>
-          </defs>
-          <text x="74" y="27" font-size="6" fill="#1f6b3a">F_A</text>
-          <text x="74" y="84" font-size="6" fill="#a02828">F_G</text>
-          <!-- Tiefenangabe -->
-          <line x1="125" y1="15" x2="125" y2="55" stroke="#a02828" stroke-width="0.4" stroke-dasharray="2 1"/>
-          <text x="128" y="38" font-size="6" fill="#a02828">h = 100 m</text>
-        </svg>
+        <div class="skizze-titel">Stütze mit Platte</div>
+        <svg viewBox="0 5 165 95" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--mono);font-size:8pt"><rect x="0" y="82" width="165" height="18" fill="#d9cdb8"/><line x1="0" y1="82" x2="165" y2="82" stroke="#9a8a6e" stroke-width="0.8"/><rect x="0" y="22" width="78" height="10" fill="#d7dde3" stroke="#1c1a17" stroke-width="0.6"/><rect x="62" y="18" width="16" height="30" fill="#d7dde3" stroke="#1c1a17" stroke-width="0.6"/><rect x="66" y="48" width="8" height="22" fill="#eceae3" stroke="#1c1a17" stroke-width="0.6"/><rect x="52" y="70" width="36" height="5" fill="#5c5f6b" stroke="#1c1a17" stroke-width="0.6"/><rect x="38.5" y="75" width="63" height="7" fill="#fbecd2" stroke="#8a4a0e" stroke-width="0.6"/><line x1="83" y1="46" x2="83.0" y2="66.0" stroke="#9b1c1c" stroke-width="1"/><path d="M83 70L80.9 65.0L85.1 65.0Z" fill="#9b1c1c"/><text x="88" y="56" font-size="6" fill="#9b1c1c" text-anchor="start">F = 120 kN</text><text x="91" y="72.6" font-size="6" fill="#1c1a17" text-anchor="start">Teller 40 cm</text><text x="104" y="80.2" font-size="6" fill="#8a4a0e" text-anchor="start">Platte</text><text x="3" y="15" font-size="6" fill="#1c1a17" text-anchor="start">Ausleger der Stütze</text><text x="6" y="94" font-size="6" fill="#1c1a17" text-anchor="start">Boden: höchstens 250 kPa</text></svg>
       </div>
     </div>
     <p style="font-family:var(--mono);font-size:8pt;color:var(--tinte-2);margin-top:2mm">Lösungsweg:</p>
@@ -589,28 +560,16 @@ MathJax = {
   </div>
 
   <div class="loes">
-    <div class="loes-titel">✓ Lösung 9 — U-Boot in Schwebe-Bedingung</div>
-    <p>(a) Schwebebedingung: Auftrieb = Gewicht, also \( \rho_\text{W} \cdot V \cdot g =
-    (m_\text{leer} + m_\text{ballast}) \cdot g \). Daraus:</p>
-    <p style="text-align:center">\( m_\text{ballast} = \rho_\text{W} \cdot V - m_\text{leer}
-    = 1000 \cdot 50 - 45\,000 = 5000\,\text{kg} = 5.0\,\text{t} \).</p>
-    <p>(b) Analog in Meerwasser:
-    \( m_\text{ballast,M} = 1025 \cdot 50 - 45\,000 = 6250\,\text{kg} = 6.25\,\text{t} \).</p>
-    <p>Differenz zum Süsswasser: \( 1.25\,\text{t} \) <em>mehr</em> Ballast nötig.
-    Das mag überraschen — Meerwasser ist doch dichter, der Auftrieb also <em>grösser</em>?
-    Genau deshalb: in Meerwasser bekommt das U-Boot bei gleichem Volumen mehr Auftrieb, also muss
-    es <em>schwerer</em> gemacht werden, um den Auftrieb auszugleichen. Ein U-Boot, das im
-    Süsswassersee austariert wurde, würde im Meer aufsteigen.</p>
-    <p>(c) Schweredruck in 100 m Meerwasser:</p>
-    <p style="text-align:center">\( p_\text{S} = \rho_\text{M} \cdot g \cdot h = 1025 \cdot 9.81 \cdot 100
-    \approx 1.006 \cdot 10^6\,\text{Pa} \approx 10.06\,\text{bar} \).</p>
-    <p>Gesamtdruck mit Atmosphäre: \( p = p_0 + p_\text{S} \approx 1.013 + 10.06 \approx 11.07\,\text{bar} \).
-    Innen herrscht normaler Luftdruck. Die Hülle muss darum den Unterschied aushalten, und das ist gerade
-    der Schweredruck von rund \( 10.06\,\text{bar} \).</p>
-    <p><strong>Diskussion:</strong> Diese Aufgabe verbindet drei Konzepte: Schweredruck (Teil c),
-    Auftrieb (Teil a, b) und Dichtevergleich (die Differenz in b). Reale U-Boote haben zusätzlich
-    einen <em>Trimm-Mechanismus</em> für Feinjustierung, weil sich Wasserdichte mit Temperatur und
-    Salzgehalt geringfügig ändert.</p>
+    <div class="loes-titel">✓ Lösung 9 — Mobilkran auf weichem Boden</div>
+    <p>(a) Ansatz: \( p = \dfrac{F}{A} \) mit \( A = (0.40\,\text{m})^2 = 0.16\,\text{m}^2 \):
+    \( p = \dfrac{120\,000\,\text{N}}{0.16\,\text{m}^2} = 750\,000\,\text{Pa} = 750\,\text{kPa} \).
+    Das ist dreimal so viel, wie der Boden aushält: Die Stütze würde einsinken, und der Kran könnte umkippen.</p>
+    <p>(b) Ansatz nach der Fläche umgestellt:
+    \( A = \dfrac{F}{p} = \dfrac{120\,000\,\text{N}}{250\,000\,\text{Pa}} = 0.48\,\text{m}^2 \).
+    Seitenlänge: \( a = \sqrt{A} = \sqrt{0.48\,\text{m}^2} \approx 0.69\,\text{m} \), aufgerundet also \( 70\,\text{cm} \).</p>
+    <p>(c) Die Kraft auf den Boden bleibt gleich, \( 120\,\text{kN} \). Sie verteilt sich aber auf die dreifache
+    Fläche, darum ist der Druck nur ein Drittel so gross. Steif muss die Platte sein, damit sie die Kraft wirklich auf ihre ganze
+    Fläche verteilt.</p>
   </div>
 
 </div>
