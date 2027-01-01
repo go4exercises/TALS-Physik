@@ -156,7 +156,7 @@ p43_cards = [
     ("Kann der Wirkungsgrad grösser als 100 % sein?",
      "<b>Nein.</b> Es gibt immer Verluste (Reibung, Wärme). η = 1 (100 %) wäre der verlustfreie Idealfall, der real nie erreicht wird."),
     ("Beispiel-Wirkungsgrade: Glühlampe vs. LED",
-     "Glühlampe ≈ <b>5–10 %</b> (Rest wird Wärme), LED ≈ <b>40–90 %</b>. Deshalb sind LEDs viel energieeffizienter."),
+     "Glühlampe ≈ <b>5 %</b> (Rest wird Wärme), LED ≈ <b>30–40 %</b>. Für gleich viel Licht braucht die LED nur etwa einen Achtel der Energie."),
     ("Nutzenergie aus zugeführter Energie berechnen",
      "<b>E_nutz = η · E_zu</b>. Beispiel: η = 0.85, E_zu = 2000 J → E_nutz = 1700 J; 300 J gehen als Verlust verloren."),
     # Anwendung / Verständnis
@@ -170,6 +170,14 @@ p43_cards = [
      "Verrichtete Arbeit <b>ändert die Energie</b> des Körpers: Hubarbeit erhöht E_pot, Beschleunigungsarbeit erhöht E_kin, Reibungsarbeit verringert die mechanische Energie."),
     ("Einheit Joule in Basiseinheiten und als Wattsekunde",
      "<b>1 J = 1 N·m = 1 kg·m²/s² = 1 W·s</b>. Daraus folgt auch 1 kWh = 3.6 · 10⁶ J = 3.6 MJ."),
+    ("Wesentliche <i>Energieformen</i> mit je einem Beispiel",
+     "<b>Mechanisch</b>: Lage- (Stausee), Bewegungs- (Auto), Spannenergie (Feder). <b>Thermisch</b> (heisses Wasser), <b>chemisch</b> (Benzin), <b>elektrisch</b> (Netz), <b>Strahlung</b> (Sonnenlicht), <b>Kernenergie</b> (Uran)."),
+    ("Energiebilanz mit <i>Reibung und Motor</i>",
+     "<b>E_vorher + W_Motor = E_nachher + W_R</b><br>Reibungsarbeit W_R = F_R · s wird zu Wärme."),
+    ("Energiebilanz der <i>Erde</i>",
+     "Aufgenommene Sonnenstrahlung = ins All abgegebene Wärmestrahlung:<br><b>(1 − a) · S/4 = σ · T⁴</b> ≈ 238 W/m². Daraus folgen −18 °C; der natürliche Treibhauseffekt hebt das an der Oberfläche auf rund +15 °C."),
+    ("Warum erwärmt sich die Erde?",
+     "Treibhausgase (CO₂ aus Kohle, Erdöl und Erdgas, dazu Methan und Lachgas) bremsen die Abstrahlung. Es kommt mehr Energie herein als hinaus, und die Temperatur steigt, bis die Bilanz wieder stimmt."),
 ]
 
 if __name__ == '__main__':
