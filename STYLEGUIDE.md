@@ -860,7 +860,7 @@ Die Knöpfe bleiben trotzdem da und bleiben die **einzige Quelle des Zustands**:
 Strikt einhalten, sonst bricht das Layout. Jede Themenseite hat folgende Wurzelstruktur:
 
 Im `<head>` steht direkt nach dem `<title>` der generierte SEO-Block zwischen
-`<!-- SEO:ANFANG -->` und `<!-- SEO:ENDE -->` (Beschreibung, canonical, Favicons,
+`<!-- SEO:ANFANG -->` und `<!-- SEO:ENDE -->` (Beschreibung, canonical, Zeichen im Browser-Tab nach der Seitenart,
 Open Graph, JSON-LD). Er wird **nie von Hand** bearbeitet, sondern über
 `scripts/build-seo.py` erzeugt; eine neue Seite muss dort in der Tabelle `SEITEN`
 eingetragen werden.
@@ -913,6 +913,19 @@ Footer. Seiten ohne Footer (`feedback.html`, `loesungen/…`) tragen `fuss=False
 „Lizenz". „GitHub" ist für die Lernenden Fachjargon. Seit dem Umzug auf
 `physik.begreifbar.ch` verrät die Adresse das Repo nicht mehr — der Link im Über-Panel
 ist darum der einzige Weg dorthin, und er bleibt dort.
+
+### 6.1b Zeichen im Browser-Tab und Home-Knopf (seit 01.01.2027, wie Mathe §5.3.2)
+
+- **Browser-Tab:** Das Bild zeigt die Seitenart (Themenseite, Leitprogramm, Lernpfad …), die Farbe das Fach. Welche Seite welches Zeichen
+  trägt, steht in der Tabelle `ZEICHEN` in `scripts/build-seo.py`; das Skript schreibt die zwei Zeilen in den SEO-Block. Startseite, `404.html`,
+  `feedback.html`, `rechtliches.html` und die Druckblätter in `downloads/` behalten `favicon.svg`. Eingebettete Clips tragen keines.
+- **Home-Knopf:** Oben links steht auf jeder Seite das Hauptzeichen von begreifbar.ch und führt dorthin. Seiten mit `nav.js` haben ihn im Menü
+  (`.logo-hub`). Seiten ohne `nav.js` binden `heim.css` ein und setzen `a.heim` vor den Titel: `.ecke` bei zentriertem Kopf, `.hell` (weisses
+  Plättchen) auf dunklem Grund. Er verdeckt nichts und fehlt im Druck. Druckblätter und Clips haben keinen Knopf.
+- **Präsentationen:** `a.heim.hell` als erstes Element in `#buehne`, oben links im dunklen Rand. Ist der Rand oben und links schmaler als der
+  Knopf, rückt `passe()` das Blatt nach unten (`praesentationen/CLAUDE.md`).
+- Die Dateien in `zeichen/` sind Kopien aus dem Repo `begreifbar` (dort `zeichen/bauen.py`) und werden hier nicht geändert; `heim.css` ist
+  dieselbe Datei wie in Mathe.
 
 ### 6.2 buildNav-Signatur
 

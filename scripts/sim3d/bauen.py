@@ -3,12 +3,14 @@
 Aufruf:  python3 scripts/sim3d/bauen.py ORDNER [name …]      ORDNER = entpackte Originale BM2_Physik_*.html
 Danach:  python3 scripts/build-seo.py · python3 scripts/build-suchindex.py · node scripts/verify_sim_3d.js
 
+         python3 scripts/sim3d/bauen.py --heim                   Home-Knopf in die bestehenden Seiten nachtragen (ohne Originale)
+
 Die Originale liegen beim Auftraggeber, nicht im Repo. Korrekturen stehen je Seite in patch_<name>.py als Liste
 P = [(alt, neu), (alt, neu, anzahl) …]; jede Stelle muss genau so oft vorkommen, sonst bricht der Bau ab.
 So lässt sich eine neue Fassung des Originals mit denselben Korrekturen wieder einbauen.
 """
 import re,sys,importlib.util,os
-H=os.path.dirname(os.path.abspath(__file__)); SRC=sys.argv[1].rstrip('/')+'/BM2_Physik_' if len(sys.argv)>1 else ''; ZIEL=os.path.normpath(H+'/../../simulationen')+'/'
+H=os.path.dirname(os.path.abspath(__file__)); SRC=sys.argv[1].rstrip('/')+'/BM2_Physik_' if len(sys.argv)>1 and sys.argv[1]!='--heim' else ''; ZIEL=os.path.normpath(H+'/../../simulationen')+'/'
 SEO='<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->\n<!-- SEO:ENDE -->'
 FUSS='<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->\n<!-- FUSS:ENDE -->'
 K,D,E,S,H4='p4-1-kinematik','p4-2-dynamik','p4-3-energie','p4-4-statik','p4-5-hydrostatik'
@@ -50,6 +52,12 @@ CSS='''<style>
 @media print{.erklaert,.site-footer{display:none}}
 </style>
 '''
+HEIM='<a class="heim" href="https://begreifbar.ch/" aria-label="begreifbar.ch" title="begreifbar.ch"><img src="../zeichen/begreifbar.svg" alt=""></a>'
+def heim(t):
+    """Home-Knopf zu begreifbar.ch (seit 01.01.2027): ../heim.css einbinden, a.heim als Erstes in die Kopfzeile."""
+    if 'class="heim"' in t: return t
+    a='<link rel="stylesheet" href="../schriften.css">'; assert t.count(a)==1 and t.count('<header><h1>')==1
+    return t.replace(a,a+'\n<link rel="stylesheet" href="../heim.css">').replace('<header><h1>','<header>'+HEIM+'<h1>')
 def lade(name):
     p=f'{H}/patch_{name.replace("-","_")}.py'
     if not os.path.exists(p): return []
@@ -131,7 +139,12 @@ def bau(name):
     k=t.index('<script>',t.index('</head>')); t=t[:k]+lic+t[k:]
     t=allgemein(t)
     for p in lade(name): t=eins(t,*p)
+    t=heim(t)
     open(ZIEL+name+'.html','w',encoding='utf8').write(t); print(name,len(t.encode()))
 if __name__=='__main__':
+    if sys.argv[1:]==['--heim']:
+        for n in SEITEN:
+            t=open(ZIEL+n+'.html',encoding='utf8').read(); open(ZIEL+n+'.html','w',encoding='utf8').write(heim(t)); print(n)
+        sys.exit()
     if not SRC: sys.exit(__doc__)
     for n in (sys.argv[2:] or SEITEN): bau(n)

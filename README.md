@@ -113,7 +113,7 @@ nach aussen zusammengefasst werden — und endet bei der Frage, warum in Reihe d
 Teilgebiet 6.2 in fünf Kapiteln ab, und jedes Kapitel läuft gleich — ein Clip zum
 Zuschauen, eine Simulation, die ihre Aufgaben selbst stellt und ✓ zeigt, ein Clip,
 der anhält und fragt, Übungen mit sofortiger Rückmeldung zu typischen Fehlern und
-Aufgaben auf Papier. Der Gesamttest kommt als PDF, mit einem Bewertungspaket, das
+Aufgaben auf Papier. Vor dem Gesamttest lassen sich alle Übungen gemischt wiederholen. Der Gesamttest kommt als PDF, mit einem Bewertungspaket, das
 man selbst oder mit einer KI anwenden kann. Die Seite entsteht aus einem Bauskript
 (`scripts/lp/elektrizitaet/`). Nach demselben Muster folgten die fünf der Mechanik
 (4.1 bis 4.5), die drei der Thermodynamik (5.1 bis 5.3) und Wellen (6.1), jedes mit eigenen
@@ -277,6 +277,8 @@ Formelsammlung, Volltextsuche, Rechtliches & Datenschutz) dazubringt:
   Dazu die Vorwissenseiten 0.3 und 0.5.
 - **Kompetenzmatrix** (seit 26. Dezember 2026): alle 44 Kompetenzen mit Material, 132 Prüfaufgaben und
   Selbsteinschätzung; die Startseite ist seither nach Lernen, Üben, Automatisieren und Verknüpfen gegliedert.
+- **Anleitung** zu allen Lehrmitteln und Lernformen auf [begreifbar.ch/anleitung](https://begreifbar.ch/anleitung/) (Menü *Über → Anleitung*,
+  seit 1. Januar 2027); der Knopf oben links führt von jeder Seite zu begreifbar.ch, und der Browser-Tab zeigt je Seitenart ein eigenes Zeichen.
 - **Keine fremden Hosts:** Schriften und MathJax werden seit 30. August 2026 lokal ausgeliefert.
 - **Suche** über Themenseiten, Clips, Leitprogramme, Glossar und Formelsammlung.
 - **Eine Version für das ganze Lehrmittel:** Der Footer jeder Seite wird erzeugt und trägt

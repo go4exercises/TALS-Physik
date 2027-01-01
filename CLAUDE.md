@@ -155,8 +155,8 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
 - `leitprogramme.html` + `leitprogramme/` — Selbstlerneinheiten, gebaut mit `scripts/lp/<name>/`. Details (Bestand,
   veraltete Programme, Freischaltung mit `/lp-pruefung`): `scripts/lp/CLAUDE.md`.
 - `kompetenzen.html` — **Kompetenzmatrix** (seit 26.12.2026, alle 44 Kompetenzen von 4.1 bis 6.2; Menü «Nachschlagen» unter dem Glossar,
-  Startseite neben dem Titel). Je RLP-Kompetenz eine Zeile mit den vier Spalten **Lernen** (Präsentation, Leitprogramm,
-  Clips, Themenseite), **Üben** (Feld `lernpfad`, sonst «Lernpfad folgt»), **Automatisieren** (Werkzeuge),
+  Startseite neben dem Titel). Je RLP-Kompetenz eine Zeile mit den vier Spalten **Lernen** (Präsentation, Themenseite,
+  Leitprogramm, Clips), **Üben** (Feld `lernpfad`, sonst «Lernpfad folgt»), **Automatisieren** (Werkzeuge),
   **Verknüpfen** (Simulationen), dazu drei Stufen mit Prüfaufgaben (Einteilung dieses Lehrmittels, nicht des Lehrplans; STYLEGUIDE §4.1) und die Selbsteinschätzung (nur `localStorage`,
   Key `tals-physik-kompetenzen-v1`). Dieselben vier Gruppen gliedern die Wege auf `index.html` (zwei Zeilen: Lernen, darunter die drei übrigen). **Generiert** zwischen den
   MATRIX- und den AUSWAHL-Marken: gepflegt werden `scripts/kompetenzen_lg4.py`, `_lg5.py`, `_lg6.py` (Regeln in
@@ -181,6 +181,13 @@ ist die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUI
   Teilkapitel oder Kompetenz; eine Aufgabe steht dort bei ihrer ersten, Kurztitel in `KOMPETENZEN`) und «Aufgabenblatt drucken» (gewählte
   Ansicht ohne Lösungen: ganze Aufgabe am Stück, danach Platz aus `platz()`). «So arbeitest du» ist eingeklappt. Figuren gross ansehen,
   bevor sie fertig sind: Kein Seil, Träger oder Tischbein endet im Nichts. Taschenrechner und Formelsammlung sind in Physik immer erlaubt.
+- `zeichen/` + `heim.css` — seit 01.01.2027 (Auftraggeber, wie in Mathe): **Zeichen im Browser-Tab** nach der Seitenart (Tabelle `ZEICHEN` in
+  `scripts/build-seo.py`, nie von Hand in die Seite) und **Home-Knopf** oben links auf jeder Seite zu begreifbar.ch: mit `nav.js` als
+  `.logo-hub`, ohne `nav.js` als `.heim` aus `heim.css` (Präsentationen, 3D-Simulationen, Elektrolabor, `feedback.html`, `404.html`); nicht in
+  Druckblättern und Clips. Gezeichnet werden die Bilder nur im Repo `begreifbar` (`zeichen/bauen.py`), hier liegen Kopien. Einzelheiten: STYLEGUIDE §6.1b.
+- **Reihenfolge der Lernformen überall gleich** (Auftraggeber, 01.01.2027): Lernen mit Präsentation, Themenseite, Leitprogramm, Clips; dann Üben
+  (Lernpfade), Automatisieren (Werkzeuge), Verknüpfen (Simulationen). Gilt für Startseite, Kompetenzmatrix und Menü «Nachschlagen». Erklärt werden
+  die Lernformen nur auf begreifbar.ch/anleitung/, verlinkt allein im Menü «Über» (Reiter «Anleitung»), nicht auf der Startseite.
 - `rechtliches.html` — Haftung + Datenschutz, verlinkt aus Footer und Feedbackformular
   (bewusst **kein** eigener Headerpunkt). Kontakt läuft ausschliesslich über
   `feedback.html` („Kontakt & Feedback") — es gibt keine veröffentlichte E-Mail-Adresse.

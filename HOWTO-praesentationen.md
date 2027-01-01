@@ -129,6 +129,9 @@ Angepasst werden nur die Punkte hier.
   «Weiter ›» auf der letzten Folie grau (`disabled`, wie in Mathe; 09.12.2026).
   Sind die Folien in `rem` gesetzt (Vorlage der Kinematik), setzt das Navigationsskript die Schriftgrösse aus der
   Blatthöhe (`1 rem = 0.02 · Höhe`), so skaliert der Inhalt mit wie die Bühne 1600 × 900 in Mathe.
+- **Home-Knopf** (seit 01.01.2027): nach `schriften.css` auch `<link rel="stylesheet" href="../heim.css">`, dazu `a.heim.hell` als erstes
+  Element in `#buehne` und die Regel `#buehne>.heim` im eigenen `<style>`; beides aus `kinematik.html` kopieren. Der Knopf steht oben links
+  im dunklen Rand; `passe()` rückt das Blatt nach unten, wenn der Rand zu schmal ist. Auf der Folie selbst steht er nie.
 - **Abschnitt und Stichwort je Folie:** Jede `<section class="folie">` trägt `data-abschnitt="…"` (Kopfzeile des Blatts,
   Gruppe im Index) und `data-stichwort="…"` (Eintrag im Index; zwei bis fünf Wörter, ohne Formel, Aufgaben als
   «Aufgabe: …», die erste Folie «Titelfolie»). Im Navigationsskript keinen `//`-Kommentar ans Ende einer Zeile setzen,
@@ -242,7 +245,7 @@ Nummer nicht mehr gibt, nicht wenn sie auf eine andere Folie zeigt.
 
 - [ ] Präsentation, nicht Simulation oder Werkzeug (§1)
 - [ ] erste Präsentation: Rubrik freigeschaltet (§4a)
-- [ ] `praesentationen/<name>.html`, `lang="de-CH"`, SEO- und FUSS-Marken, Footer-CSS, `../schriften.css`, kein fremder Host
+- [ ] `praesentationen/<name>.html`, `lang="de-CH"`, SEO- und FUSS-Marken, Footer-CSS, `../schriften.css`, Home-Knopf mit `../heim.css`, kein fremder Host
 - [ ] MathJax-Einstellung mit vorgeladenen Erweiterungen, `mjHTML` für Skript-Texte, Start am Skriptende, keine Formel mehr als HTML
 - [ ] CSS-Fallen: `svg`-Regeln eingeschränkt, Formeln in Flex-Leisten in `<span>`; Karoraster entfernt
 - [ ] Rücklink mit Anker auf der Titelfolie, Enter auf Links; Fusszeile mit physik.begreifbar.ch

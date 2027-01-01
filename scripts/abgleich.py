@@ -67,6 +67,9 @@ WURZEL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GLEICH_PRAEFIX = ['vendor/', 'schriften/']
 GLEICH = [
     'minicheck.js',
+    'heim.css',
+    'leitprogramme/gemischt.js',
+    'zeichen/begreifbar.svg',
     'downloads/diagram.js',
     'autor.jpg',
     'clips/themes/heft.json',
@@ -132,11 +135,17 @@ BAUSTELLE = {
 # liegt; abgearbeitet wird im jeweils anderen. Wer einen Eintrag erledigt,
 # streicht ihn hier und uebernimmt die Datei ins eigene Repo.
 OFFEN = [
-    dict(quelle='Physik', was='Stern am Merkkasten der Druckseiten (01.01.2027)',
-         wie='downloads/print.css, .merksatz: padding 3mm 5mm -> 5.5mm 5mm 3mm. Der Stern sitzt auf dem oberen Rand; beginnt der Kasten '
-             'eine neue Druckseite, rutscht er in den Kasten. In Mathe steht die Regel unveraendert, betroffen '
-             'sind 15 Druckseiten mit 16 Kaesten (class="merksatz", nicht block-merksatz); drei Dateien (g2-modellieren '
-             'handout und uebersichtstabelle, g1-4 handout) haben eine eigene .merksatz-Regel.'),
+    dict(quelle='Mathe', was='Clip-Abspieler und Ton-Werkzeuge (01.01.2027)',
+         wie='build-clips.py: Play haelt bei offener Frage, Klickfragen mit Fadenkreuz und Tastatur, aria-hidden auf unsichtbaren '
+             'Ebenen, Kasten am Handy flacher, Tipps bis 12 px, Winkelfeld als Ziel, Begleiter an festen Geraden, liste als Block in '
+             'der Mitte. build-clip-ton.py/-fragen-ton.py: clips/ton/texte.json, --szenen neu, --fragen neu, --pruefen, --merken. '
+             'pruef-clip.mjs (Abloesung), pruef-fragen.mjs (Faelle P und T). Danach --merken und alle 347 Clips neu bauen. '
+             'Einzelheiten und Zahlen in Mathes TODO-schwesterprojekt.md.'),
+    dict(quelle='Physik', was='Anki-Decks nachfuehren statt neu bauen (01.01.2027)',
+         wie='Physiks scripts/anki-nachfuehren.py aendert nur den Kartentext und behaelt die Kennungen. Mathes build_apkg.py bildet sie aus '
+             'hash(), der bei jedem Python-Start anders ist: Ein neu gebautes Deck doppelt beim Import alle Karten. Anpassen: Mathe hat EIN '
+             'Bauskript mit NEW_DECKS statt je Thema eines, und 35 von 46 Decks haben dort eine Quelle; fuer die uebrigen elf zuerst die '
+             'Karten aus dem Deck ins Skript holen.'),
 ]
 FACH = {
     'HOWTO-lernpfade.md': 'Niveau, Felder und Pruefer je Fach.',

@@ -132,6 +132,9 @@ Fenster. Zusammen 46 Modelle auf acht Rahmen-Seiten, dazu drei Einzelseiten, ver
   `vendor/three/LICENSE`). Änderungen gehen als Eintrag in `scripts/sim3d/patch_<name>.py`, gebaut wird mit
   `scripts/sim3d/bauen.py ORDNER [name]` aus den Originalen (die liegen beim Auftraggeber, nicht im Repo). Danach
   `build-seo.py`, `build-suchindex.py`, `verify_sim_3d.js`.
+- **Home-Knopf** (seit 01.01.2027): `a.heim` als Erstes in der Kopfzeile, `../heim.css` eingebunden. `bauen.py` setzt ihn beim Bau;
+  in die bestehenden Seiten kam er mit `python3 scripts/sim3d/bauen.py --heim` (braucht die Originale nicht, ändert sonst nichts).
+  Im Virtuellen Elektrolabor steht er vor der Marke «Messübung».
 - **Beim Einbau geändert:** Schriften lokal, SEO- und FUSS-Marken, Link «Theorie: …» im Kopf (folgt dem Modell),
   Rücklinks über der Fusszeile, Verweise zwischen den Dateien als Links, Liter klein, «Reihenschaltung»,
   \(E_\text{zu}\), \(F_\text{z}\); dazu die fachlichen Korrekturen in den `patch_*.py`. In `wellen-3d` standen

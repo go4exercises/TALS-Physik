@@ -13,6 +13,10 @@ Bildern» ist seit 26.12.2026 überall gestrichen (Entscheid des Auftraggebers).
 Mathe-Präsentationen** (HOWTO §3): Blatt 16:9 auf dunklem Rand, Leiste unten mit Taste «Präsentationen» und, wenn der Index aus ist, einer Auswahlliste der Folien, Folienindex
 rechts aus `data-abschnitt` und `data-stichwort`; die frühere Kopfzeile mit den Folienpunkten ist weg (ihre CSS-Regeln
 `.kopf` stehen noch, ungenutzt). Das Navigationsskript ist in allen gleich; wer es ändert, ändert es in allen.
+**Home-Knopf (seit 01.01.2027):** `a.heim.hell` zu begreifbar.ch als erstes Element in `#buehne`, oben links im dunklen Rand (`../heim.css`, Regel
+`#buehne>.heim` im eigenen `<style>`). `passe()` ruft `einpassen()` dreimal (Leiste und Fusszeile sind in rem gesetzt, die freie Fläche ändert
+sich mit der Schrift) und rückt das Blatt um 56 px nach unten, wenn der Rand oben und links schmaler ist als der Knopf. Geprüft in 180 Lagen
+(9 Präsentationen, 10 Fenstergrössen, Index an und aus): Der Knopf liegt nie auf dem Blatt.
 **check-quali vom 08.12.2026:** Kinematik einheitlich \(z\), \(z_0\) für die senkrechte Koordinate (vorher auf drei
 Folien \(s_z\), \(s_{0,z}\)); der Satz «Formeln und Formelzeichen wie in der Formelsammlung» und die übrigen «wie in der
 Formelsammlung» gestrichen (die Formelsammlung der Site schreibt \(x\), \(y\), \(h\), \(a_\mathrm{z}\), die Aussage stimmte

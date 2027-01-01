@@ -8,8 +8,8 @@
 <meta name="description" content="Foliensatz zur Energie: Arbeit, Energieformen, Energieerhaltung mit Reibung, Leistung, Wirkungsgrad und Energiebilanz der Erde, mit Animationen und Aufgaben.">
 <meta name="author" content="Raphael Arnold Kohler">
 <link rel="canonical" href="https://physik.begreifbar.ch/praesentationen/energie.html">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../zeichen/praesentation.svg" type="image/svg+xml">
+<link rel="icon" href="../zeichen/praesentation-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Physik begreifbar">
@@ -110,6 +110,7 @@
 </script>
 <!-- SEO:ENDE -->
 <link rel="stylesheet" href="../schriften.css">
+<link rel="stylesheet" href="../heim.css">
 <script>
   window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { displayAlign: 'left', fontCache: 'none' } };
 </script>
@@ -232,6 +233,8 @@
      Die Schriftgrösse (rem) setzt das Navigationsskript aus der Höhe des Blatts, so skaliert der ganze Inhalt mit. */
   .deck{height:100vh;display:flex;flex-direction:column;background:#2a3247}
   #buehne{flex:1;min-height:0;display:flex}
+  /* Home-Knopf (../heim.css) mit Plättchen oben links im dunklen Rand; ist der Rand oben und links zu schmal, rückt passe() das Blatt nach unten. */
+  #buehne>.heim{display:inline-flex;position:absolute;top:8px;left:8px;z-index:5}
   #flaeche{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
   .blatt{position:relative;display:flex;flex-direction:column;background:var(--bg);width:100%;height:100%;overflow:hidden}
   .blattkopf,.blattfuss{flex:none;display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--grau);padding:.4rem 1.6rem 0}
@@ -266,7 +269,7 @@
 </head>
 <body>
 <div class="deck" id="deck">
-  <div id="buehne"><div id="flaeche"><div class="blatt" id="blatt">
+  <div id="buehne"><a class="heim hell" href="https://begreifbar.ch/" aria-label="begreifbar.ch" title="begreifbar.ch"><img src="../zeichen/begreifbar.svg" alt=""></a><div id="flaeche"><div class="blatt" id="blatt">
   <div class="blattkopf"><span></span><span id="abschnitt"></span></div>
   <div class="rahmen">
 <section class="folie" data-abschnitt="Energie" data-stichwort="Titelfolie" data-szene="">
@@ -1835,11 +1838,16 @@
   }
   window.zeigeFolie = zeige;
   // Blatt 16:9 in die freie Fläche einpassen; rem aus der Blatthöhe, damit der Inhalt mitskaliert
-  function passe() {
+  function passe() { for (var i = 0; i < 3; i++) einpassen(); }   // Leiste und Fusszeile sind in rem gesetzt: Mit der Schrift ändert sich die freie Fläche
+  function einpassen() {
     var fl = document.getElementById('flaeche'), bl = document.getElementById('blatt');
     var W = fl.clientWidth, H = fl.clientHeight; if (!W || !H) return;
-    var w = Math.min(W, H * 16 / 9), h = w * 9 / 16;
-    bl.style.width = w + 'px'; bl.style.height = h + 'px';
+    var w = Math.min(W, H * 16 / 9), h = w * 9 / 16, platz = 0;
+    // Der Home-Knopf steht oben links im dunklen Rand. Ist der Rand oben und links schmaler als er, rückt das Blatt nach unten.
+    if ((H - h) / 2 < 56 && (W - w) / 2 < 56) {
+      platz = 56; w = Math.min(W, (H - platz) * 16 / 9); h = w * 9 / 16;
+    }
+    bl.style.width = w + 'px'; bl.style.height = h + 'px'; bl.style.marginTop = platz + 'px';
     document.documentElement.style.fontSize = (h * 0.02) + 'px';
   }
   window.addEventListener('resize', passe);

@@ -24,8 +24,8 @@ SEITE = os.path.join(ROOT, 'kompetenzen.html')
 ANFANG = '<!-- MATRIX:ANFANG — generiert von scripts/build-kompetenzen.py, nicht von Hand ändern -->'
 ENDE = '<!-- MATRIX:ENDE -->'
 AUSWAHL_A, AUSWAHL_E = '<!-- AUSWAHL:ANFANG — generiert -->', '<!-- AUSWAHL:ENDE -->'
-LERNEN = [('praesentation', 'Präsentation'), ('leitprogramm', 'Leitprogramm'),
-          ('clips', 'Clips'), ('themenseite', 'Themenseite')]
+LERNEN = [('praesentation', 'Präsentation'), ('themenseite', 'Themenseite'),
+          ('leitprogramm', 'Leitprogramm'), ('clips', 'Clips')]
 STAND = ['noch nicht', 'mit Hilfe', 'meistens', 'sicher']
 STUFEN = ['Verstehen', 'Anwenden', 'Übertragen']
 fehler, verweise, vorhanden = [], [], set()

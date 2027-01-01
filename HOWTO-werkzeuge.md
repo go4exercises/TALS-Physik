@@ -290,7 +290,8 @@ ist sie eine gewöhnliche Seite nach §3 und öffnet sich im selben Fenster.
    - Eine fremde Bibliothek nur lokal unter `vendor/` einbinden, mit Lizenz.
 3. **Gerüst:** `<!DOCTYPE html>`, `<html lang="de-CH">`, `charset`, `viewport`. SEO- und
    FUSS-Marken wörtlich aus dem Vorbild kopieren (§3). Weil `style.css` fehlt, kommen die zwei
-   Zeilen `.site-footer` aus dem Vorbild ins eigene `<style>`.
+   Zeilen `.site-footer` aus dem Vorbild ins eigene `<style>`. Ohne `nav.js` braucht die Seite den Home-Knopf oben
+   links: `../heim.css` einbinden und `a.heim` vor den Titel setzen (Vorbild `simulationen/virtuelles-elektrolabor.html`, STYLEGUIDE §6.1b).
 4. **Sprache und Notation** wie überall (CLAUDE.md, STYLEGUIDE §2):
    - Schweizer Hochdeutsch, kein ß.
    - Dezimalpunkt auch in Live-Anzeigen und Messwerten. Also kein
@@ -328,7 +329,7 @@ Scratchpad liegt und nicht im Repo.
 
 - [ ] Datei ganz gelesen, jede `http`-Adresse entfernt oder lokal ersetzt
 - [ ] `../schriften.css`, `../vendor/mathjax/tex-svg.js`, Schriftfamilien aus `schriften.css`
-- [ ] `lang="de-CH"`, SEO- und FUSS-Marken wörtlich, `.site-footer` im eigenen `<style>`
+- [ ] `lang="de-CH"`, SEO- und FUSS-Marken wörtlich, `.site-footer` im eigenen `<style>`, ohne `nav.js` der Home-Knopf (`../heim.css`)
 - [ ] kein ß, Dezimalpunkt (auch im JS), `\(…\)`, Notation der Themenseiten oder Abweichung vermerkt
 - [ ] Farbbedeutungen wie auf der Site, Rücklink mit Anker
 - [ ] `scripts/verify_<name>.js` mit `python3`-Gegenrechnung, im Pre-Flight eingetragen

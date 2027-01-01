@@ -927,6 +927,19 @@ def jsonld(url, cfg, titel, komp, ist_thema):
     return {'@context': 'https://schema.org', '@graph': graph}
 
 
+# Zeichen im Browser-Tab: Bild = Seitenart, Farbe = Fach. Die Dateien in zeichen/ sind Kopien aus dem Repo begreifbar
+# (dort gezeichnet, zeichen/bauen.py). Was hier fehlt, behaelt das Fachzeichen favicon.svg.
+ZEICHEN = (('kompetenzen.html', 'kompetenzmatrix'), ('praesentationen', 'praesentation'), ('grundlagen/', 'themenseite'),
+           ('schwerpunkt/', 'themenseite'), ('themen/', 'themenseite'), ('leitprogramme', 'leitprogramm'),
+           ('clips.html', 'clips'), ('lernpfade', 'lernpfad'), ('werkzeuge', 'werkzeug'), ('simulationen', 'simulation'),
+           ('kurzserien/', 'pruefung'), ('formelsammlung.html', 'formelsammlung'), ('glossar.html', 'glossar'))
+
+
+def zeichen(datei):
+    """Pfad des Tab-Zeichens ohne Endung, vom Repo-Root aus."""
+    return next(('zeichen/' + z for anfang, z in ZEICHEN if datei.startswith(anfang)), 'favicon')
+
+
 def block(datei, cfg, seite_html):
     tief = datei.count('/')
     auf = '../' * tief
@@ -948,8 +961,8 @@ def block(datei, cfg, seite_html):
         z.append('<meta name="robots" content="noindex, nofollow">')
     z += [
          f'<link rel="canonical" href="{url}">',
-         f'<link rel="icon" href="{auf}favicon.svg" type="image/svg+xml">',
-         f'<link rel="icon" href="{auf}favicon-32.png" sizes="32x32" type="image/png">',
+         f'<link rel="icon" href="{auf}{zeichen(datei)}.svg" type="image/svg+xml">',
+         f'<link rel="icon" href="{auf}{zeichen(datei)}-32.png" sizes="32x32" type="image/png">',
          f'<link rel="apple-touch-icon" href="{auf}apple-touch-icon.png">',
          f'<meta property="og:type" content="{cfg.get("typ", "article")}">',
          f'<meta property="og:site_name" content="{SEITENNAME}">',

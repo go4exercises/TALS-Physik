@@ -419,6 +419,10 @@ Verbindlich:
 ## 9 · Selbsttests und Gesamttest
 
 - **Vortest** prüft nur Voraussetzungen, 8–13 Punkte, mit Verweis bei Lücken.
+- **«Gemischt üben» vor dem Gesamttest** (seit 01.01.2027, aus Mathe; nur Kapitelmuster): `leitprogramme/gemischt.js` zeigt alle Zufallsübungen
+  des Leitprogramms durcheinander, eine auf einmal; Misslungenes kommt am Schluss nochmals, danach die Auswertung je Kapitel mit Verweis.
+  Einbau als erste Zeile in `<section class="kap" id="gesamttest">`: `<div id="gemischt"></div><script src="gemischt.js"></script>` (in
+  `seite.py`, vor dem Grundskript der Seite). Die Datei ist dieselbe wie in Mathe und braucht mindestens vier `.uebung[data-typ]`.
 - **Selbsttest je Kapitel**, 7–16 Punkte, 3–6 Aufgaben à 2–5 Punkte. Mischung:
   Rechnen · Erkennen/Entscheiden · Begründen (mindestens eine «Warum»-Frage).
 - **Lösungen nach dem Ansatz-Prinzip:** erst die benannte Formel, dann die Werte **mit

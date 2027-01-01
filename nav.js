@@ -89,15 +89,17 @@ function buildNav(cfg) {
     // Kompetenzmatrix: gebaut mit scripts/build-kompetenzen.py, seit 26.12.2026
     { href:`${prefix}kompetenzen.html`,     nr:'KM',  tit:'Kompetenzmatrix',              cur:(cfg.id==='kompetenzen') },
     { href:`${prefix}formelsammlung.html`,  nr:'∑',   tit:'Formelsammlung',               cur:(cfg.id==='formeln') },
-    { href:`${prefix}clips.html`,           nr:'▶',   tit:'Clips',                        cur:(cfg.id==='clips') },
-    { href:`${prefix}leitprogramme.html`,   nr:'LP',  tit:'Leitprogramme',                cur:(cfg.id==='leitprogramme') },
-    { href:`${prefix}lernpfade.html`,       nr:'ÜB',  tit:'Lernpfade',                    cur:(cfg.id==='lernpfade') },
-    // Simulationen und Werkzeuge: eigene Seiten in simulationen/ und werkzeuge/,
-    // verlinkt aus dem Abschnitt der Themenseite (HOWTO-simulationen.md, HOWTO-werkzeuge.md)
-    { href:`${prefix}simulationen.html`,    nr:'SIM', tit:'Simulationen',                 cur:(cfg.id==='simulationen') },
-    { href:`${prefix}werkzeuge.html`,       nr:'WZ',  tit:'Werkzeuge',                    cur:(cfg.id==='werkzeuge') },
+    // Reihenfolge wie überall (Auftraggeber, 01.01.2027): Lernen mit Präsentation, Leitprogramm, Clips (die Themenseiten haben
+    // eigene Menüs), dann Üben (Lernpfade), Automatisieren (Werkzeuge), Verknüpfen (Simulationen).
     // Präsentationen: Foliensätze für den Beamer (HOWTO-praesentationen.md), seit 30.11.2026
     { href:`${prefix}praesentationen.html`, nr:'PRÄ', tit:'Präsentationen',               cur:(cfg.id==='praesentationen') },
+    { href:`${prefix}leitprogramme.html`,   nr:'LP',  tit:'Leitprogramme',                cur:(cfg.id==='leitprogramme') },
+    { href:`${prefix}clips.html`,           nr:'▶',   tit:'Clips',                        cur:(cfg.id==='clips') },
+    { href:`${prefix}lernpfade.html`,       nr:'ÜB',  tit:'Lernpfade',                    cur:(cfg.id==='lernpfade') },
+    // Werkzeuge und Simulationen: eigene Seiten in werkzeuge/ und simulationen/,
+    // verlinkt aus dem Abschnitt der Themenseite (HOWTO-werkzeuge.md, HOWTO-simulationen.md)
+    { href:`${prefix}werkzeuge.html`,       nr:'WZ',  tit:'Werkzeuge',                    cur:(cfg.id==='werkzeuge') },
+    { href:`${prefix}simulationen.html`,    nr:'SIM', tit:'Simulationen',                 cur:(cfg.id==='simulationen') },
     { href:`${prefix}TALS-Physik-Formelsammlung.pdf`, nr:'PDF',
       tit:'Formelsammlung illustriert — zum Herunterladen und Drucken', extern:true },
   ];
@@ -120,6 +122,11 @@ function buildNav(cfg) {
   }
 
   // ── META-DROPDOWN-INHALTE ──
+  const metaAnleitungHTML = `
+    <div class="meta-titel">So funktioniert begreifbar.ch</div>
+    <p>Welches Lehrmittel passt, womit du lernst und übst und wie sich alles im Unterricht einsetzen lässt:
+       <a href="https://begreifbar.ch/anleitung/#lernen" target="_blank" rel="noopener" class="meta-link">Anleitung ansehen ↗</a></p>`;
+
   const metaAutorHTML = `
     <div class="meta-titel">Autor</div>
     <img class="meta-portrait" src="${prefix}autor.jpg" width="112" height="112" loading="lazy"
@@ -177,7 +184,7 @@ function buildNav(cfg) {
   // ── HEADER ──
   const headerHTML = `
 <header class="site-hdr">
-  <a href="https://begreifbar.ch/" class="logo-hub" aria-label="begreifbar.ch" title="begreifbar.ch"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1c1a17"/><rect x="14" y="16" width="14" height="32" rx="4" fill="#5b8fc9"/><rect x="36" y="16" width="14" height="32" rx="4" fill="#c98028"/></svg></a>
+  <a href="https://begreifbar.ch/" class="logo-hub" aria-label="begreifbar.ch" title="begreifbar.ch"><img src="${prefix}zeichen/begreifbar.svg" alt="" width="30" height="30"></a>
   <a href="${indexHref}" class="logo">
     Physik
   </a>
@@ -208,12 +215,14 @@ function buildNav(cfg) {
       </button>
       <div class="dd-menu dd-menu-ueber" id="dd-ueber">
         <div class="ueber-tabs" role="tablist">
-          <button class="ueber-tab aktiv" role="tab" data-target="ueber-autor">Autor</button>
+          <button class="ueber-tab aktiv" role="tab" data-target="ueber-anleitung">Anleitung</button>
+          <button class="ueber-tab"        role="tab" data-target="ueber-autor">Autor</button>
           <button class="ueber-tab"        role="tab" data-target="ueber-ausblick">Ausblick</button>
           <button class="ueber-tab"        role="tab" data-target="ueber-lizenz">Lizenz</button>
         </div>
         <div class="ueber-panels">
-          <div class="ueber-panel aktiv" id="ueber-autor"   role="tabpanel">${metaAutorHTML}</div>
+          <div class="ueber-panel aktiv" id="ueber-anleitung" role="tabpanel">${metaAnleitungHTML}</div>
+          <div class="ueber-panel"        id="ueber-autor"   role="tabpanel">${metaAutorHTML}</div>
           <div class="ueber-panel"        id="ueber-ausblick" role="tabpanel">${metaAusblickHTML}</div>
           <div class="ueber-panel"        id="ueber-lizenz"   role="tabpanel">${metaLizenzHTML}</div>
         </div>
@@ -243,6 +252,7 @@ function buildNav(cfg) {
   <details class="mn-sektion">
     <summary>Über dieses Lehrmittel</summary>
     <div class="mn-sektion-body">
+      <details class="mn-meta"><summary>Anleitung</summary><div class="mn-meta-body">${metaAnleitungHTML}</div></details>
       <details class="mn-meta"><summary>Autor</summary><div class="mn-meta-body">${metaAutorHTML}</div></details>
       <details class="mn-meta"><summary>Ausblick</summary><div class="mn-meta-body">${metaAusblickHTML}</div></details>
       <details class="mn-meta"><summary>Lizenz</summary><div class="mn-meta-body">${metaLizenzHTML}</div></details>
