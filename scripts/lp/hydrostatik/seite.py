@@ -947,6 +947,7 @@ k6 = kapitel(6, 'schwimmen', 'Schwimmen, Schweben, Sinken', 'K5', 60,
 PDF = '../downloads/leitprogramme/hydrostatik/'
 gt = f'''
     <section class="kap" id="gesamttest">
+      <div id="gemischt"></div><script src="gemischt.js"></script>
       <div class="gesamt">
         <div class="gesamt-kopf">
           <div class="kap-meta"><span class="marker">Abschluss</span><span class="abz">4.5 · K1 bis K5</span><span class="zeit">≈ 45 min · 25 Punkte</span></div>

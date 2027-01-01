@@ -858,6 +858,7 @@ k5 = kapitel(5, 'kreisbewegung', 'Die Kraft zur Mitte', 'K2', 60,
 PDF = '../downloads/leitprogramme/dynamik/'
 gt = f'''
     <section class="kap" id="gesamttest">
+      <div id="gemischt"></div><script src="gemischt.js"></script>
       <div class="gesamt">
         <div class="gesamt-kopf">
           <div class="kap-meta"><span class="marker">Abschluss</span><span class="abz">4.2 · K1 · K2</span><span class="zeit">≈ 25 min · 25 Punkte</span></div>

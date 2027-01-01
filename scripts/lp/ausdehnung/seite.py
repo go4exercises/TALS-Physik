@@ -897,6 +897,7 @@ k5 = kapitel(5, 'spezialfaelle', 'Isotherm, isobar, isochor', 'K2', 60,
 PDF = '../downloads/leitprogramme/ausdehnung/'
 gt = f'''
     <section class="kap" id="gesamttest">
+      <div id="gemischt"></div><script src="gemischt.js"></script>
       <div class="gesamt">
         <div class="gesamt-kopf">
           <div class="kap-meta"><span class="marker">Abschluss</span><span class="abz">5.3 · K1 und K2</span><span class="zeit">≈ 45 min · 25 Punkte</span></div>

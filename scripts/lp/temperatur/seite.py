@@ -886,6 +886,7 @@ k4 = kapitel(4, 'umrechnen', 'Umrechnen und Temperaturdifferenz', 'K3', 55,
 PDF = '../downloads/leitprogramme/temperatur/'
 gt = f'''
     <section class="kap" id="gesamttest">
+      <div id="gemischt"></div><script src="gemischt.js"></script>
       <div class="gesamt">
         <div class="gesamt-kopf">
           <div class="kap-meta"><span class="marker">Abschluss</span><span class="abz">5.1 · K1 bis K3</span><span class="zeit">≈ 30 min · 25 Punkte</span></div>

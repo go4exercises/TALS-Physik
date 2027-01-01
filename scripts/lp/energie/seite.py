@@ -938,6 +938,7 @@ k6 = kapitel(6, 'energiebilanz-erde', 'Die Energiebilanz der Erde', 'K5', 55,
 PDF = '../downloads/leitprogramme/energie/'
 gt = f'''
     <section class="kap" id="gesamttest">
+      <div id="gemischt"></div><script src="gemischt.js"></script>
       <div class="gesamt">
         <div class="gesamt-kopf">
           <div class="kap-meta"><span class="marker">Abschluss</span><span class="abz">4.3 · K1 bis K6</span><span class="zeit">≈ 30 min · 25 Punkte</span></div>

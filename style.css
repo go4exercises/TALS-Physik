@@ -1674,3 +1674,11 @@ span.anim-ref { white-space: nowrap; }
   .lp-karte { padding: 11px 12px; gap: 9px; }
   .lp-beschr { font-size: 0.8rem; }
 }
+
+/* Druck aus dem Browser (aus Mathe, 01.01.2027): Die klebende Kopfleiste stünde sonst mitten im Text, und Formeln
+   druckt Chrome fett, weil MathJax einen Rand der Breite 0 setzt. */
+@media print {
+  #nav-root { display: none !important; }
+  .toc-wrap { position: static; }
+  mjx-container svg g { stroke: none; }
+}

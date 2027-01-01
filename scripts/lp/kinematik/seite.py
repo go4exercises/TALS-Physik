@@ -869,6 +869,7 @@ k5 = kapitel(5, 'kreisbewegung', 'Gleichförmige Kreisbewegung', 'K4 · K1', 50,
 PDF = '../downloads/leitprogramme/kinematik/'
 gt = f'''
     <section class="kap" id="gesamttest">
+      <div id="gemischt"></div><script src="gemischt.js"></script>
       <div class="gesamt">
         <div class="gesamt-kopf">
           <div class="kap-meta"><span class="marker">Abschluss</span><span class="abz">4.1 · K1–K4</span><span class="zeit">≈ 35 min · 25 Punkte</span></div>

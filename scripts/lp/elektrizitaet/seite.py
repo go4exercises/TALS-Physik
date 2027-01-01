@@ -1023,6 +1023,7 @@ k5 = kapitel(7, 'gefahren-und-schutz', 'Gefahren und Schutzmassnahmen', 'K5', 60
 PDF = '../downloads/leitprogramme/elektrizitaet/'
 gt = f'''
     <section class="kap" id="gesamttest">
+      <div id="gemischt"></div><script src="gemischt.js"></script>
       <div class="gesamt">
         <div class="gesamt-kopf">
           <div class="kap-meta"><span class="marker">Abschluss</span><span class="abz">6.2 · K1–K5</span><span class="zeit">≈ 25 min · 25 Punkte</span></div>

@@ -1132,6 +1132,7 @@ k7 = kapitel(7, 'treibhauseffekt', 'Durchlässigkeit der Atmosphäre und Treibha
 PDF = '../downloads/leitprogramme/waerme/'
 gt = f'''
     <section class="kap" id="gesamttest">
+      <div id="gemischt"></div><script src="gemischt.js"></script>
       <div class="gesamt">
         <div class="gesamt-kopf">
           <div class="kap-meta"><span class="marker">Abschluss</span><span class="abz">5.2 · K1 bis K7</span><span class="zeit">≈ 40 min · 25 Punkte</span></div>
